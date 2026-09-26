@@ -27,6 +27,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     extract = commands.add_parser("extract", help="extract text from a preserved file")
     extract.add_argument("document_id", help="the document_id printed by ingest")
+    extract.add_argument(
+        "--method",
+        default=None,
+        help="extraction method to use (default: chosen by file type)",
+    )
     _add_data_dir(extract)
     return parser
 
@@ -46,7 +51,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "ingest":
             record = ingest_file(args.file, args.data_dir, license=args.license)
         else:
-            record = extract_document(args.document_id, args.data_dir)
+            record = extract_document(
+                args.document_id, args.data_dir, method=args.method
+            )
     except (IngestError, ExtractError) as error:
         print(f"{args.command} failed: {error}", file=sys.stderr)
         return 1

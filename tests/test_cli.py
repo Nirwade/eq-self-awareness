@@ -56,3 +56,29 @@ def test_extract_command_reports_unknown_document(tmp_path, capsys):
 
     assert exit_code == 1
     assert "extract failed" in capsys.readouterr().err
+
+
+def test_extract_command_accepts_method(tmp_path, capsys):
+    source = tmp_path / "doc.txt"
+    source.write_bytes(b"cli method")
+    main(["ingest", str(source), "--data-dir", str(tmp_path / "data")])
+    document_id = json.loads(capsys.readouterr().out)["document_id"]
+
+    exit_code = main(["extract", document_id, "--method", "txt_utf8",
+                      "--data-dir", str(tmp_path / "data")])
+
+    assert exit_code == 0
+    assert json.loads(capsys.readouterr().out)["extraction_method"] == "txt_utf8"
+
+
+def test_extract_command_rejects_wrong_method(tmp_path, capsys):
+    source = tmp_path / "doc.txt"
+    source.write_bytes(b"cli method")
+    main(["ingest", str(source), "--data-dir", str(tmp_path / "data")])
+    document_id = json.loads(capsys.readouterr().out)["document_id"]
+
+    exit_code = main(["extract", document_id, "--method", "pypdf",
+                      "--data-dir", str(tmp_path / "data")])
+
+    assert exit_code == 1
+    assert "does not handle" in capsys.readouterr().err
