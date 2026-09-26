@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# macOS
+.DS_Store
+
+# Project data: never committed (D-017).
+# Holds private source documents and text derived from them.
+# Any exception requires its own recorded decision.
+/data/
+
+# Secrets: never committed (D-019).
+# .env.example is allowed: it holds variable names only, never real values.
+.env
+.env.*
+!.env.example
