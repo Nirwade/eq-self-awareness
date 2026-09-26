@@ -1,4 +1,4 @@
-"""Command-line entry point: `uv run ai-data-worker ingest <file>`."""
+"""Command-line entry point: `uv run ai-data-worker <command> ...`."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
+from ai_data_worker.extract import ExtractError, extract_document
 from ai_data_worker.ingest import UNKNOWN_LICENSE, IngestError, ingest_file
 
 
@@ -22,23 +23,35 @@ def build_parser() -> argparse.ArgumentParser:
         default=UNKNOWN_LICENSE,
         help='license or usage basis, if known (default: "unknown")',
     )
-    ingest.add_argument(
+    _add_data_dir(ingest)
+
+    extract = commands.add_parser("extract", help="extract text from a preserved file")
+    extract.add_argument("document_id", help="the document_id printed by ingest")
+    _add_data_dir(extract)
+    return parser
+
+
+def _add_data_dir(command: argparse.ArgumentParser) -> None:
+    command.add_argument(
         "--data-dir",
         type=Path,
         default=Path("data"),
         help="where originals and the registry are kept (default: ./data)",
     )
-    return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if args.command == "ingest":
-        try:
+    try:
+        if args.command == "ingest":
             record = ingest_file(args.file, args.data_dir, license=args.license)
-        except IngestError as error:
-            print(f"ingest failed: {error}", file=sys.stderr)
-            return 1
-        print(json.dumps(asdict(record), indent=2, sort_keys=True))
-        print(f"stored under: {args.data_dir.resolve()}", file=sys.stderr)
+        else:
+            record = extract_document(args.document_id, args.data_dir)
+    except (IngestError, ExtractError) as error:
+        print(f"{args.command} failed: {error}", file=sys.stderr)
+        return 1
+    print(json.dumps(asdict(record), indent=2, sort_keys=True))
+    print(f"data directory: {args.data_dir.resolve()}", file=sys.stderr)
+    if getattr(record, "extraction_status", "success") == "failed":
+        return 1
     return 0
