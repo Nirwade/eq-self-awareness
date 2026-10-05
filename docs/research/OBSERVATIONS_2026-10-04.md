@@ -219,3 +219,105 @@ Previous versions:
 ```
 
 Now the AI does not have to choose between "you never change" and "I forget who you were." It can say: "You changed, and I know how you changed." This is the longitudinal person model I want.
+
+## 5. Other people in the user's life: empathy with privacy boundaries
+
+Empathy requires inference. Privacy requires boundaries. We do not have to sacrifice either one. The AI may reason about other people when it needs to, but an inference is not automatically a fact, and private information is not automatically permanent memory.
+
+### Relationship memory, not a person profile
+
+The AI models the user's relationship with another person. It does not build a complete profile of that person. Instead of trying to know "John" completely, the useful model is:
+
+```text
+User ↔ John
+
+Relationship:          friend
+Closeness:             high
+Trust:                 high
+Shared history:        ...
+Important experiences: ...
+Current situation:     ...
+User's perception:     ...
+AI's temporary inference: ...
+```
+
+The AI's guiding question is "What do I need to know about this person to help this user in this situation?", never "What can I learn about this person?" This keeps the focus on helping the user, not on quietly building a database about everyone around them. The user's perception of someone ("Shashi sees John as dependable") can be stored; an objective claim ("John is dependable") cannot.
+
+### Temporary inference about others
+
+The AI is allowed to think "Your partner may be upset because of X." That is necessary for empathy and theory of mind, and the quality of that thinking will come from what it is trained on (the human behavior, psychology, physiology and other topics in our research list). Internally the thought is marked as a temporary inference. It is used for the current question and does not become a fact about the partner.
+
+```text
+Conversation
+   ↓
+Observed information
+   ↓
+AI inference about person
+   ↓
+Use for current decision
+   ↓
+Conversation ends (end of chat, or a time limit, whichever comes first)
+   ↓
+Inference disappears as a fact about the person
+```
+
+One thing survives, for learning: the AI's own decision record ("I guessed X, advised Y, outcome Z"), marked unconfirmed, with a short lifetime, used only to judge the AI's own advice. Without it the AI could never learn from misreading a situation. If the user says "Yes, my partner was upset because of X," it becomes a memory confirmed by the user: stronger than a guess, but still the user's account, not the partner's own.
+
+### Use now is not remember forever
+
+If John tells the user something private ("John is having relationship problems"), the AI can use it right now ("Since John is dealing with that, maybe give him some space and ask how he is doing"). Afterward, John's private problem is not saved as memory unless the user explicitly says "Remember this about John."
+
+### Sensitivity: the AI suggests, rules decide, the user can override
+
+```text
+AI classifier
+      ↓
+Suggest sensitivity
+      ↓
+Fixed safety/privacy rules
+      ↓
+User override
+      ↓
+Store / don't store
+```
+
+If the AI detects health, finances, political beliefs, sexual information or highly private relationship information, fixed rules automatically make it restricted. The AI can still use it temporarily when the current conversation needs it. When the user explicitly asks to remember something in a restricted category, the request wins but the item is stored as restricted: extra protection, never used for training, never shared.
+
+### Two labels on every piece of social information
+
+The kind of evidence and the strength of evidence are kept as two separate labels. "Memory" is not a kind of evidence; it is whether something is stored, and any kind can be stored or not.
+
+Kind of evidence:
+
+```text
+OBSERVED       "John cancelled the meeting."
+REPORTED       "John said he was overwhelmed." (the user telling what John said)
+INFERRED       "John may be overwhelmed."
+USER'S BELIEF  "Shashi thinks John is unreliable."
+UNKNOWN        not enough information
+```
+
+Strength of evidence, in plain categories instead of exact numbers for now: strongly supported (repeated evidence), possible (reasonable inference), uncertain (weak evidence), unknown (insufficient information). Later we can research whether numbers actually help.
+
+These are not the same thing. The AI must never silently turn "I think John is unreliable" into "John is unreliable," or "John cancelled the meeting" into "John is unreliable."
+
+### Every piece of social information has a lifetime
+
+```text
+Current emotion            → temporary
+Current situation          → days/weeks
+Relationship pattern       → months/years
+Stable relationship fact   → potentially long-term
+```
+
+So the system never has to choose between remembering everything forever and forgetting everything.
+
+### Where "use now" data goes
+
+Even using information only for the current conversation means sending it to whichever model runs the AI. With a cloud model, that is the provider. This is fine while I am the only user. Before going public, privacy design must cover this (for example a local model for sensitive topics, or clear disclosure to users).
+
+### The rule
+
+Observe → infer → use → evaluate → decide whether to remember.
+
+For training data, this means we will need examples that show the AI making a temporary inference about another person, labelling it as an inference, and updating it when the user confirms or corrects it.
