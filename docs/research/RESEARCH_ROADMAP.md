@@ -1,6 +1,6 @@
-# Research Roadmap (draft v0.1)
+# Research Roadmap (draft v0.2)
 
-Date: 2026-10-04. Status: DRAFT for Shashi's review. Follows D-026 (research before math and dataset design).
+Date: 2026-10-04. Status: DRAFT v0.2 (OpenStax license resolved; topic order review pending). Follows D-026 (research before math and dataset design).
 
 ## Purpose
 
@@ -16,7 +16,7 @@ These sources are for reading and learning. They are not training data. Free to 
 
 Verification: VERIFIED means the page was fetched and title, authors and access matched (2026-10-04). NOT VERIFIED sources are listed separately and must not be relied on until checked. PubMed Central pages blocked automated checks, so several PMC links still need checking in a normal browser.
 
-Open conflict: OpenStax Psychology 2e license. On 2026-10-03 Claude read "CC BY 4.0" on the Maricopa adaptation page (open.maricopa.edu/intropsych); on 2026-10-04 research helpers read "CC BY-NC-SA 4.0" on openstax.org itself. Adaptations can carry different licenses. Not resolved: check the license line at the bottom of an openstax.org Psychology 2e page before any reuse.
+OpenStax Psychology 2e license (resolved 2026-10-11): the openstax.org pages state Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA). Claude's earlier reading of "CC BY 4.0" came from a university adaptation (open.maricopa.edu) and does not apply to the original. Treat OpenStax as non-commercial.
 
 ## Order
 
@@ -46,7 +46,7 @@ Feeds: identity as a versioned model (D-042), social memory (D-043), evidence la
 
 Sources (VERIFIED):
 - Social Cognition and Attitudes — Hess & Pickett, NOBA — https://nobaproject.com/modules/social-cognition-and-attitudes — CC BY-NC-SA 4.0 — schemas, heuristics, fast first impressions.
-- 12.1 What Is Social Psychology? (Psychology 2e) — Spielman, Jenkins & Lovett, OpenStax — https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology — license: see open conflict above — attribution and its biases.
+- 12.1 What Is Social Psychology? (Psychology 2e) — Spielman, Jenkins & Lovett, OpenStax — https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology — CC BY-NC-SA 4.0 — attribution and its biases.
 
 Paywalled (read via UB library, not for corpus): A learning and memory account of impression formation and updating — Amodio (2025), Nature Reviews Psychology — https://www.nature.com/articles/s44159-025-00445-x — the key paper for this topic.
 
@@ -59,7 +59,7 @@ Question: How do episodic and semantic memory differ, how do memories consolidat
 Feeds: memory types (D-038, D-041), consolidation and selective forgetting (D-031), memory lifetimes (D-043).
 
 Sources (VERIFIED):
-- Psychology 2e, Chapter 8 Memory — OpenStax — https://openstax.org/books/psychology-2e/pages/8-summary — license: see open conflict above — encoding, storage, retrieval, forgetting.
+- Psychology 2e, Chapter 8 Memory — OpenStax — https://openstax.org/books/psychology-2e/pages/8-summary — CC BY-NC-SA 4.0 — encoding, storage, retrieval, forgetting.
 - Memory (Encoding, Storage, Retrieval) — McDermott & Roediger, NOBA — https://nobaproject.com/modules/memory-encoding-storage-retrieval — CC BY-NC-SA 4.0 — episodic versus semantic memory.
 - An historical perspective on Endel Tulving's episodic-semantic distinction — Renoult & Rugg — https://ueaeprints.uea.ac.uk/id/document/56928 — repository manuscript, no license stated — how the two systems relate.
 - The Yin and Yang of Memory Consolidation: Hippocampal and Neocortical — Genzel et al. (2017), PLOS Biology — https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.2000531 — CC BY — sleep and novelty in consolidation (a primary study, not a review).
@@ -115,7 +115,7 @@ Question: How do people manage strong emotions, and which strategies (such as re
 Feeds: channelling emotions toward good outcomes (D-039), the reframe idea.
 
 Sources (VERIFIED):
-- 10.4 Emotion (Psychology 2e) — OpenStax — https://openstax.org/books/psychology-2e/pages/10-4-emotion — license: see open conflict above.
+- 10.4 Emotion (Psychology 2e) — OpenStax — https://openstax.org/books/psychology-2e/pages/10-4-emotion — CC BY-NC-SA 4.0.
 - Emotion Regulation — Zarolia, McRae & Gross (2015), Emerging Trends in the Social and Behavioral Sciences — https://emergingtrends.stanford.edu/files/original/91918bc0b9659cda25dabb59beb8be03d91e2313.pdf — read-only — Gross's process model and reappraisal.
 
 PARTLY VERIFIED: The Future of Emotion Regulation Research — Petrova & Gross (2023), Affective Science (lab copy via https://spl.stanford.edu/papers; PMC10751286).

@@ -710,3 +710,13 @@ Decided by: Shashi
 Status: ACCEPTED as direction
 
 The AI models the user's relationship with other people, not complete profiles of them; its guiding question is what it needs to know about a person to help the user in the current situation. The user's perception of someone may be stored; objective claims about them may not. The AI may make temporary inferences about other people (needed for empathy and theory of mind); they disappear as facts about the person when the conversation ends (end of chat or a time limit, whichever comes first). The AI's own decision record ("guessed X, advised Y, outcome Z") is kept, marked unconfirmed, short-lived, and used only to evaluate its own advice. A user confirmation turns an inference into a user-confirmed memory (the user's account, not the other person's). Private information told by others may be used in the current conversation but is not saved unless the user explicitly asks. Sensitivity: an AI classifier suggests, fixed rules decide (health, finances, political beliefs, sexual information and highly private relationship information are automatically restricted), and the user can override; an explicit request to remember restricted information is honoured but the item is stored as restricted (extra protection, never trained on, never shared). Every piece of social information carries two labels: kind of evidence (observed, reported, inferred, user's belief, unknown) and strength (strongly supported, possible, uncertain, unknown); exact confidence numbers are not used for now (narrows D-039). Every piece of social information has a lifetime (temporary, days or weeks, months or years, long-term). Open for the public version: information used "only now" is still sent to the model provider when a cloud model is used. Rule: observe, infer, use, evaluate, decide whether to remember. Details in `claude/research/OBSERVATIONS_2026-10-04.md`, section 5.
+
+---
+
+## S-006 — Research stage started; OpenStax license corrected
+
+Date: 2026-10-11
+Recorded by: Claude
+Status: VERIFIED where stated
+
+Research roadmap draft committed to the repo as `104a784`. OpenStax Psychology 2e license checked on openstax.org (footer link reads "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY NC-SA) license"): CC BY-NC-SA 4.0. Claude's 2026-10-03 statement that it is CC BY 4.0 was wrong for the original; it came from a university adaptation. The roadmap is corrected (v0.2). Amodio (2025) remains paywalled: institutional access through the publisher needs Shashi's own UB login, which Claude cannot enter. Deep dive 1 (impression formation and updating) summary written as `claude/research/DEEP_DIVE_01_impression_formation.md`; Shashi's notes and the joint design implications are pending.
