@@ -1,6 +1,6 @@
 # Deep Dive 2: Memory types and how memories change over time
 
-Date: 2026-10-11. Status: summary done; five questions decided (D-048); Shashi's notes received (SHASHI_NOTES_DEEP_DIVE_02.md); two follow-up decisions pending.
+Date: 2026-10-11. Status: DONE (2026-10-11). Decisions D-048 to D-051; Shashi's notes in SHASHI_NOTES_DEEP_DIVE_02.md.
 
 Question: What kinds of memory do humans have, how do memories strengthen, fade, change and get reorganised over time, and what should our AI's memory copy or improve on?
 
@@ -93,7 +93,7 @@ Q2: fully consistent with the research and with D-048 rule 1.
 
 Q3: consistent with D-048 rule 4 (the "don't bring this up" flag), and adds two new ideas: the user labels what a memory means to them (painful, embarrassing, fun, moved past), and that label can change over time. Research supports the second point: the negative feeling attached to memories tends to fade faster than the positive feeling (the fading affect bias; to be verified with a source in topic 6). One conflict to resolve: "keep only the lesson" for moved-past memories would delete the evidence behind the lesson, which D-044 and D-048 forbid unless the user asks.
 
-## Follow-up decisions pending
+## Follow-up decisions (decided 2026-10-11: A approved as D-049; B decided as option A, D-050; unwanted memories D-051)
 
 A. User-set emotional meaning for memories: painful, embarrassing, fun, moved past or neutral, changeable over time with history kept; handling rules per label as in Shashi's Q3.
 

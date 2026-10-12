@@ -21,8 +21,8 @@ OpenStax Psychology 2e license (resolved 2026-10-11): the openstax.org pages sta
 ## Order
 
 1. Impression formation and updating (DONE 2026-10-11)
-2. Memory types and memory over time (summary done 2026-10-11; notes and decisions pending)
-14. The math of learning, forgetting and consolidation (right after topic 2)
+2. Memory types and memory over time (DONE 2026-10-11)
+14. The math of learning, forgetting and consolidation (next; summary drafted 2026-10-11)
 3. Social cognition and theory of mind
 4. Trust and close relationships
 5. Emotion and decision-making
@@ -236,7 +236,7 @@ Each stage is built and tested on its own before the next one starts. Stages 1 t
 
 Stage 1 — Evidence-linked memory store. Memory items for the eight memory types, each with time stamps, use count, importance, context and links to supporting evidence (D-038, D-044). Beliefs weaken or are flagged when their evidence goes. Test: deleting an episode weakens every belief that depended only on it.
 
-Memory rules that apply to stages 1, 2 and 4 (D-048): recall never raises a belief's confidence, only new evidence does; important identity details, goals and key relationships have a minimum strength; the AI never stores its own suggestions as the user's memories; a "don't bring this up" flag keeps a memory but stops the AI raising it; contradicted memories are updated with the previous version and evidence kept in history. Internal psychological assessment follows D-045a and D-045b.
+Memory rules that apply to stages 1, 2 and 4 (D-048): recall never raises a belief's confidence, only new evidence does; important identity details, goals and key relationships have a minimum strength; the AI never stores its own suggestions as the user's memories; a "don't bring this up" flag keeps a memory but stops the AI raising it; contradicted memories are updated with the previous version and evidence kept in history. Internal psychological assessment follows D-045a and D-045b. Emotional labels (D-049), archived moved-past memories (D-050) and reappraisal before suppression (D-051) also apply.
 
 Stage 2 — Strength, fading and retrieval. Each memory has a strength that grows with use and fades with time; retrieval ranks by recency, importance and relevance; weak memories become cleanup candidates, never silently deleted (D-031). Test: with fixed time stamps, ranking and fading follow the chosen formulas exactly.
 

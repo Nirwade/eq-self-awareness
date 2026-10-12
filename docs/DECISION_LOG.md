@@ -798,3 +798,33 @@ The findings of deep dive 2 guide the design of memory types, memory strength, f
 3. The AI never stores its own suggestions as the user's memories; unconfirmed suggestions remain AI inferences (D-043).
 4. Any memory can carry a "don't bring this up" flag: it is kept and can still be used if the user raises it, but the AI does not raise it on its own.
 5. When a memory is contradicted, it is updated and the previous version and its evidence are preserved in history (D-042).
+
+---
+
+## D-049 — User-set emotional meaning for memories
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED
+
+The user can label what a memory means to them: painful, embarrassing, fun, moved past or neutral. The label can change over time, with earlier labels kept in history. Handling: painful memories are not raised unless relevant or the user brings them up, and the AI responds gently; embarrassing memories are not mentioned unnecessarily and never used to judge the user, though the AI can help learn from them; moved-past memories follow D-050. Research basis: the negative feeling attached to memories tends to fade faster than the positive feeling (fading affect bias; Hoehne & Zimprich 2025, Frontiers in Psychology, CC BY).
+
+---
+
+## D-050 — Moved-past memories are archived, not deleted
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED (option A)
+
+When the user has moved past a memory, the original memory is archived, marked "don't bring this up" (D-048 rule 4) and kept linked to the lesson or preference drawn from it, so the AI can explain its reasoning without raising the memory. Deletion still happens only on the user's explicit request (D-031).
+
+---
+
+## D-051 — Unwanted memories: reappraisal and acceptance before suppression
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED as direction; details in research topic 6
+
+When unpleasant memories or thoughts keep returning, the AI does not mainly try to push them away or only divert attention, because trying not to think about something can make it return more (Wegner's ironic process theory). It favours reappraisal (seeing the event differently) and acceptance (letting the thought be there without fighting it), with positive refocusing as one tool among several. Research basis so far: Bouton 2004 and Cutuli 2014 (reappraisal reduces negative emotion without raising arousal; suppression does not). The D-045 safety boundary applies to repeated, distressing intrusive memories.
