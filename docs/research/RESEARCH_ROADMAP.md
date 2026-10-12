@@ -1,6 +1,6 @@
-# Research Roadmap (draft v0.2)
+# Research Roadmap (draft v0.3)
 
-Date: 2026-10-04. Status: DRAFT v0.2 (OpenStax license resolved; topic order review pending). Follows D-026 (research before math and dataset design).
+Date: 2026-10-04. Status: DRAFT v0.3 (topic 14 and the staged build plan added 2026-10-11; topic 1 done; topic order review pending). Follows D-026 (research before math and dataset design).
 
 ## Purpose
 
@@ -20,8 +20,9 @@ OpenStax Psychology 2e license (resolved 2026-10-11): the openstax.org pages sta
 
 ## Order
 
-1. Impression formation and updating (first deep dive)
-2. Memory types and memory over time
+1. Impression formation and updating (DONE 2026-10-11)
+2. Memory types and memory over time (next)
+14. The math of learning, forgetting and consolidation (right after topic 2)
 3. Social cognition and theory of mind
 4. Trust and close relationships
 5. Emotion and decision-making
@@ -208,6 +209,42 @@ Sources (VERIFIED):
 - Zodiac and Personality: An Empirical Study — Gauquelin (1982), Skeptical Inquirer — https://cdn.centerforinquiry.org/wp-content/uploads/sites/29/1982/04/22165422/p59.pdf — no license stated.
 
 Still to do: the include/exclude list of practices (Vedic astrology, numerology and others), and sources on why people believe in them (belief as behavior, not as evidence).
+
+---
+
+## 14. The math of learning, forgetting and consolidation
+
+Question: Which known models of learning and forgetting should the memory system use, and how do the fast and slow learning systems hand knowledge to each other?
+
+Feeds: D-047 (and D-031, D-036, D-042, D-044).
+
+Models to study (well-known; sources to be verified during the deep dive):
+- Forgetting curve and savings (Ebbinghaus): memory fades over time; relearning is faster than first learning.
+- ACT-R base-level activation: each use refreshes a memory; strength depends on how often and how recently it was used.
+- Rescorla–Wagner learning and reward prediction error: values change in proportion to surprise.
+- Extinction, renewal and spontaneous recovery: unlearning adds new learning on top of old learning; old responses can return, especially in a different context or under stress.
+- Learning-rate adaptation under change (for example volatility-based learning rates): learn faster when the environment changes.
+- Memory retrieval by recency, importance and relevance (Park et al., 2023, "Generative Agents").
+- Complementary learning systems (McClelland, McNaughton & O'Reilly, 1995): fast hippocampal learning, slow neocortical learning, replay during sleep.
+- Continual learning in neural networks: elastic weight consolidation (Kirkpatrick et al., 2017), replay, and parameter-efficient adapters such as LoRA.
+
+Possible data implications: every memory item needs a creation time, last-used time, use count, importance, context and links to its evidence; every outcome needs the expected result and the actual result.
+
+## Staged build plan for learning and memory (D-047)
+
+Each stage is built and tested on its own before the next one starts. Stages 1 to 3 need no model training and no GPU.
+
+Stage 1 — Evidence-linked memory store. Memory items for the eight memory types, each with time stamps, use count, importance, context and links to supporting evidence (D-038, D-044). Beliefs weaken or are flagged when their evidence goes. Test: deleting an episode weakens every belief that depended only on it.
+
+Stage 2 — Strength, fading and retrieval. Each memory has a strength that grows with use and fades with time; retrieval ranks by recency, importance and relevance; weak memories become cleanup candidates, never silently deleted (D-031). Test: with fixed time stamps, ranking and fading follow the chosen formulas exactly.
+
+Stage 3 — Outcome learning. Outcome records (D-036, D-041) update the value of advice and strategies in proportion to the gap between expected and actual outcome, kept per context; unlearning lowers values without erasing history, so old patterns can return. Test: repeated failures in one context lower that strategy's value there but not in another context.
+
+Stage 4 — Scheduled "sleep" consolidation. A periodic job merges duplicates, turns repeated episodes into semantic or behavioral memories with links back to the episodes, fades and cleans up, and prepares candidates for slow learning. Test: running it twice on the same input gives the same result, and every new consolidated memory points to its source episodes.
+
+Stage 5 — Slow learning. Occasional training of an adapter on approved, consolidated data, with replay of older examples and EWC evaluated against simpler options to protect existing skills; every trained model is evaluated and approved by a person before use (D-031, model release rules). Test: skills measured before training do not drop after training beyond an agreed limit.
+
+Stage 6 — Weak-evidence check (D-046) and psychologically informed guidance (D-045) built on top of stages 1 to 3, including the safety boundary for serious distress.
 
 ---
 

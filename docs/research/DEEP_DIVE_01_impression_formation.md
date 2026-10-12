@@ -1,6 +1,6 @@
 # Deep Dive 1: Impression formation and updating
 
-Date: 2026-10-11. Status: Claude's summary done; Shashi's notes and the joint design implications still to do.
+Date: 2026-10-11. Status: DONE (2026-10-11). Summary, Shashi's notes (SHASHI_NOTES_DEEP_DIVE_01.md) and decisions D-044 to D-047.
 
 Question: How do humans build, revise and sometimes drop their picture of another person, and how often do they confuse what they saw, what they remember and what they guessed?
 
@@ -63,3 +63,7 @@ Which of the eight points matches your own experience of changing your mind abou
 Also on the Ferguson Lab page, for going deeper: Mann and Ferguson (2015) on reinterpretation; Cone and Ferguson (2015) on diagnosticity; Cone, Flaharty and Ferguson (2019) on believability; Cone, Flaharty and Ferguson (2021) on long-term effects.
 
 None of these sources may go into a training corpus; they are for reading and writing our own notes.
+
+## Decided design implications (2026-10-11)
+
+D-044: every belief stays linked to its evidence and weakens or is flagged when that evidence goes. D-045: facts and feelings are remembered separately, and the AI uses psychology, counseling, human behavior and mindfulness knowledge to interpret patterns and guide the user, separating evidence from interpretation, never diagnosing, and pointing to human help in serious distress (this replaced the simple emotional tag). D-046: the weak-evidence check exists but is off by default. D-047: learning, forgetting, unlearning, relearning, adapting, prioritization and the return of old patterns are part of the memory design, with fast memory, slow learning and a scheduled sleep consolidation step; EWC is to be considered. The build order is in the research roadmap's staged plan.

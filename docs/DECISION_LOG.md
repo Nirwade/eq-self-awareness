@@ -719,4 +719,44 @@ Date: 2026-10-11
 Recorded by: Claude
 Status: VERIFIED where stated
 
-Research roadmap draft committed to the repo as `104a784`. OpenStax Psychology 2e license checked on openstax.org (footer link reads "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY NC-SA) license"): CC BY-NC-SA 4.0. Claude's 2026-10-03 statement that it is CC BY 4.0 was wrong for the original; it came from a university adaptation. The roadmap is corrected (v0.2). Amodio (2025) remains paywalled: institutional access through the publisher needs Shashi's own UB login, which Claude cannot enter. Deep dive 1 (impression formation and updating) summary written as `claude/research/DEEP_DIVE_01_impression_formation.md`; Shashi's notes and the joint design implications are pending.
+Research roadmap draft committed to the repo as `104a784`. OpenStax Psychology 2e license checked on openstax.org (footer link reads "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY NC-SA) license"): CC BY-NC-SA 4.0. Claude's 2026-10-03 statement that it is CC BY 4.0 was wrong for the original; it came from a university adaptation. The roadmap is corrected (v0.2). Amodio (2025) remains paywalled: institutional access through the publisher needs Shashi's own UB login, which Claude cannot enter. Deep dive 1 (impression formation and updating) summary written (completed in D-044 to D-047) as `claude/research/DEEP_DIVE_01_impression_formation.md`; Shashi's notes and the joint design implications are pending.
+
+---
+
+## D-044 — Every belief stays linked to its evidence
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED
+
+Every belief about the user or another person remains connected to the events or information supporting it. If that evidence is deleted, expires or becomes outdated, the belief is weakened or flagged; it never survives on its own. Basis: deep dive 1 (people forget the evidence but keep the conclusion; the AI must not).
+
+---
+
+## D-045 — Facts and feelings kept separately; psychologically informed guidance
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED; replaces Claude's proposal of a simple emotional tag per relationship
+
+The AI remembers facts and feelings separately. It uses knowledge from psychology, counseling, human behavior and mindfulness to understand what may be happening, identify possible patterns, explain them clearly and guide the user toward a good response. It distinguishes evidence from interpretation, avoids unsupported conclusions and diagnoses, and gives thoughtful, practical guidance. Safety boundary added by Claude, consistent with D-025 and the earlier no-diagnosis rule: the AI uses supportive, evidence-based techniques but does not present itself as a therapist, does not prescribe treatment, and must recognise signs of serious distress or risk and point the user to human help. How these crisis signals and responses work is an open design item that must be settled before any public release (D-027).
+
+---
+
+## D-046 — Weak-evidence check, off by default
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED
+
+The AI may gently point out that an impression rests on limited or old evidence (for example, a negative view based on a few old events followed by avoidance). It only describes the evidence and never tells the user they are wrong. The feature is off by default and the user switches it on.
+
+---
+
+## D-047 — Learning, forgetting and consolidation; two learning systems
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED as direction; exact formulas and values are research topic 14 and are not fixed yet
+
+The memory system models: learning (strength grows with use), forgetting (strength fades with time unless refreshed), unlearning (values updated in proportion to the gap between expected and actual outcome), relearning (weakened memories recover faster than new ones are learned), adapting (faster learning after big changes; separate expectations per context), prioritization (recency, importance and relevance decide what is retrieved and what is cleaned up), and the return of old patterns (unlearning lowers, it does not erase, unless the user asks for deletion). Two learning systems, following complementary learning systems theory: fast memory stores new experiences immediately (memory and RAG); slow learning builds long-term knowledge in model weights only through periodic, evaluated training; a scheduled "sleep" process reviews, merges, weakens and consolidates memories between them. Elastic weight consolidation (EWC) is to be considered, alongside alternatives such as replay, to preserve existing skills during slow learning. All of this is to be implemented gradually in the stages listed in the research roadmap, each stage testable on its own.
