@@ -760,3 +760,15 @@ Decided by: Shashi
 Status: ACCEPTED as direction; exact formulas and values are research topic 14 and are not fixed yet
 
 The memory system models: learning (strength grows with use), forgetting (strength fades with time unless refreshed), unlearning (values updated in proportion to the gap between expected and actual outcome), relearning (weakened memories recover faster than new ones are learned), adapting (faster learning after big changes; separate expectations per context), prioritization (recency, importance and relevance decide what is retrieved and what is cleaned up), and the return of old patterns (unlearning lowers, it does not erase, unless the user asks for deletion). Two learning systems, following complementary learning systems theory: fast memory stores new experiences immediately (memory and RAG); slow learning builds long-term knowledge in model weights only through periodic, evaluated training; a scheduled "sleep" process reviews, merges, weakens and consolidates memories between them. Elastic weight consolidation (EWC) is to be considered, alongside alternatives such as replay, to preserve existing skills during slow learning. All of this is to be implemented gradually in the stages listed in the research roadmap, each stage testable on its own.
+
+---
+
+## D-045a — Internal psychological assessment (amends D-045)
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED
+
+D-044, D-046 and D-047 are approved as written. D-045 is amended: the AI may perform internal psychological assessments and consider possible diagnoses in order to understand behavior and give appropriate guidance, but it must not reveal diagnoses to the user or present them as confirmed medical conclusions, and it must clearly separate facts from interpretations. The safety boundary in D-045 (not acting as a therapist, not prescribing treatment, pointing to human help in serious distress) still applies.
+
+Claude's recorded concerns, with safeguards PROPOSED and awaiting Shashi's approval: (1) a hidden diagnostic label is an inference about the user's health that the user cannot see or correct, which conflicts with D-042 and D-044 (beliefs open to correction and linked to evidence) and can bias every later interpretation (deep dive 1); (2) for a public product, inferred health information is highly sensitive and hiding it from the person it is about raises legal and trust risks. Proposed safeguards: diagnostic hypotheses are temporary working inferences, not stored labels, and only observable patterns with evidence are stored; they are restricted, never trained on and never shared; the user can always ask "what are you assuming about me?" and see them; and the rule is reviewed before any public release.

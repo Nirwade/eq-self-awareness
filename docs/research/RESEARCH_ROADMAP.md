@@ -21,7 +21,7 @@ OpenStax Psychology 2e license (resolved 2026-10-11): the openstax.org pages sta
 ## Order
 
 1. Impression formation and updating (DONE 2026-10-11)
-2. Memory types and memory over time (next)
+2. Memory types and memory over time (summary done 2026-10-11; notes and decisions pending)
 14. The math of learning, forgetting and consolidation (right after topic 2)
 3. Social cognition and theory of mind
 4. Trust and close relationships
