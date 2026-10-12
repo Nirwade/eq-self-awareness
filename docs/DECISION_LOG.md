@@ -771,4 +771,30 @@ Status: ACCEPTED
 
 D-044, D-046 and D-047 are approved as written. D-045 is amended: the AI may perform internal psychological assessments and consider possible diagnoses in order to understand behavior and give appropriate guidance, but it must not reveal diagnoses to the user or present them as confirmed medical conclusions, and it must clearly separate facts from interpretations. The safety boundary in D-045 (not acting as a therapist, not prescribing treatment, pointing to human help in serious distress) still applies.
 
-Claude's recorded concerns, with safeguards PROPOSED and awaiting Shashi's approval: (1) a hidden diagnostic label is an inference about the user's health that the user cannot see or correct, which conflicts with D-042 and D-044 (beliefs open to correction and linked to evidence) and can bias every later interpretation (deep dive 1); (2) for a public product, inferred health information is highly sensitive and hiding it from the person it is about raises legal and trust risks. Proposed safeguards: diagnostic hypotheses are temporary working inferences, not stored labels, and only observable patterns with evidence are stored; they are restricted, never trained on and never shared; the user can always ask "what are you assuming about me?" and see them; and the rule is reviewed before any public release.
+Claude's recorded concerns, with safeguards PROPOSED and awaiting Shashi's approval: (1) a hidden diagnostic label is an inference about the user's health that the user cannot see or correct, which conflicts with D-042 and D-044 (beliefs open to correction and linked to evidence) and can bias every later interpretation (deep dive 1); (2) for a public product, inferred health information is highly sensitive and hiding it from the person it is about raises legal and trust risks. Safeguards (accepted in D-045b): diagnostic hypotheses are temporary working inferences, not stored labels, and only observable patterns with evidence are stored; they are restricted, never trained on and never shared; the user can always ask "what are you assuming about me?" and see them; and the rule is reviewed before any public release.
+
+---
+
+## D-045b — Safeguards for internal psychological assessment accepted
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED (completes D-045a)
+
+All four safeguards are approved. The AI may consider temporary explanations, including possible diagnoses, but stores only evidence-based observations, never diagnostic labels. These temporary explanations are restricted: never shared and never used for training. The user can ask at any time to see what the AI is assuming about them, and the AI must show it. These safeguards are reviewed before any public release.
+
+---
+
+## D-048 — Memory design rules from deep dive 2
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED
+
+The findings of deep dive 2 guide the design of memory types, memory strength, forgetting, relearning and the scheduled sleep process. Links to original evidence are preserved, facts are kept separate from interpretations, and frequent use is never treated as proof that a belief is true. Five rules:
+
+1. Recalling a memory may refresh how recent it is, but never increases a belief's confidence; only new evidence can change confidence.
+2. Memories may fade over time, but important identity details, goals and key relationships have a minimum strength they cannot fall below.
+3. The AI never stores its own suggestions as the user's memories; unconfirmed suggestions remain AI inferences (D-043).
+4. Any memory can carry a "don't bring this up" flag: it is kept and can still be used if the user raises it, but the AI does not raise it on its own.
+5. When a memory is contradicted, it is updated and the previous version and its evidence are preserved in history (D-042).

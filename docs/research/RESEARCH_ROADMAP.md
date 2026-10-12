@@ -236,6 +236,8 @@ Each stage is built and tested on its own before the next one starts. Stages 1 t
 
 Stage 1 — Evidence-linked memory store. Memory items for the eight memory types, each with time stamps, use count, importance, context and links to supporting evidence (D-038, D-044). Beliefs weaken or are flagged when their evidence goes. Test: deleting an episode weakens every belief that depended only on it.
 
+Memory rules that apply to stages 1, 2 and 4 (D-048): recall never raises a belief's confidence, only new evidence does; important identity details, goals and key relationships have a minimum strength; the AI never stores its own suggestions as the user's memories; a "don't bring this up" flag keeps a memory but stops the AI raising it; contradicted memories are updated with the previous version and evidence kept in history. Internal psychological assessment follows D-045a and D-045b.
+
 Stage 2 — Strength, fading and retrieval. Each memory has a strength that grows with use and fades with time; retrieval ranks by recency, importance and relevance; weak memories become cleanup candidates, never silently deleted (D-031). Test: with fixed time stamps, ranking and fading follow the chosen formulas exactly.
 
 Stage 3 — Outcome learning. Outcome records (D-036, D-041) update the value of advice and strategies in proportion to the gap between expected and actual outcome, kept per context; unlearning lowers values without erasing history, so old patterns can return. Test: repeated failures in one context lower that strategy's value there but not in another context.

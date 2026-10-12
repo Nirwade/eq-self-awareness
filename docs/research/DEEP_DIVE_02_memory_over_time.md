@@ -1,6 +1,6 @@
 # Deep Dive 2: Memory types and how memories change over time
 
-Date: 2026-10-11. Status: Claude's summary done; Shashi's notes and decisions on the open questions pending.
+Date: 2026-10-11. Status: summary done; all five open questions decided (D-048); Shashi's own notes pending.
 
 Question: What kinds of memory do humans have, how do memories strengthen, fade, change and get reorganised over time, and what should our AI's memory copy or improve on?
 
@@ -76,3 +76,7 @@ None of these sources may go into a training corpus; they are for reading and wr
 ## Questions for your notes
 
 Which of Schacter's seven sins do you notice most in yourself? Do you agree a belief should never get stronger just from being recalled? What would you want the AI to do with memories you'd rather not revisit?
+
+## Decided (2026-10-11)
+
+All five open questions were approved as recommended, recorded as D-048: recall never raises confidence, only new evidence does; important memories have a minimum strength; the AI never stores its own suggestions as the user's memories; a "don't bring this up" flag exists; contradicted memories are updated with history kept.
