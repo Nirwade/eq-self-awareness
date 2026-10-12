@@ -1,6 +1,6 @@
 # Deep Dive 2: Memory types and how memories change over time
 
-Date: 2026-10-11. Status: summary done; all five open questions decided (D-048); Shashi's own notes pending.
+Date: 2026-10-11. Status: summary done; five questions decided (D-048); Shashi's notes received (SHASHI_NOTES_DEEP_DIVE_02.md); two follow-up decisions pending.
 
 Question: What kinds of memory do humans have, how do memories strengthen, fade, change and get reorganised over time, and what should our AI's memory copy or improve on?
 
@@ -80,3 +80,21 @@ Which of Schacter's seven sins do you notice most in yourself? Do you agree a be
 ## Decided (2026-10-11)
 
 All five open questions were approved as recommended, recorded as D-048: recall never raises confidence, only new evidence does; important memories have a minimum strength; the AI never stores its own suggestions as the user's memories; a "don't bring this up" flag exists; contradicted memories are updated with history kept.
+
+## Comparing Shashi's notes with the research (Claude, 2026-10-11)
+
+Transience: matches Schacter, and the wish to check details against the original event is exactly D-044.
+
+"Confirmation bias": not one of Schacter's seven by name. The closest sin is bias, where current beliefs and feelings reshape how the past is remembered. The example given (focusing on details that support one view) also matches deep dive 1 on impressions that are easy to form and hard to revise. The design response (separate facts from assumptions, offer other explanations) fits D-043 and D-046.
+
+Persistence: matches Schacter. One caution from the research: simply trying to push an unwanted thought away can make it come back more (Wegner's ironic process theory, cited in Amodio 2025's reference list). Diverting toward positive things is one useful strategy, but the emotion-regulation research (topic 6) points to reappraisal (seeing the event differently) and acceptance as better supported than suppression. Repeated, distressing intrusive memories fall under the D-045 safety boundary: the AI supports, and points to human help when needed.
+
+Q2: fully consistent with the research and with D-048 rule 1.
+
+Q3: consistent with D-048 rule 4 (the "don't bring this up" flag), and adds two new ideas: the user labels what a memory means to them (painful, embarrassing, fun, moved past), and that label can change over time. Research supports the second point: the negative feeling attached to memories tends to fade faster than the positive feeling (the fading affect bias; to be verified with a source in topic 6). One conflict to resolve: "keep only the lesson" for moved-past memories would delete the evidence behind the lesson, which D-044 and D-048 forbid unless the user asks.
+
+## Follow-up decisions pending
+
+A. User-set emotional meaning for memories: painful, embarrassing, fun, moved past or neutral, changeable over time with history kept; handling rules per label as in Shashi's Q3.
+
+B. Moved-past memories: keep the event archived and linked to its lesson but never raised (recommended), or delete the event and keep the lesson as a user-confirmed statement.
