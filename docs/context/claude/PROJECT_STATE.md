@@ -19,8 +19,8 @@ Written 2026-10-15 after reading every file in the repo. This file is a map and 
 | 06 Pipeline workflow | `docs/context/06_PIPELINE_WORKFLOW.md` | Original. MVP section replaced by D-011. |
 | 07 Progress checklist | `docs/context/07_PROGRESS_CHECKLIST.md` | Original. Still says 0%. Stale. |
 | 08 Experiment tracking | `docs/context/08_EXPERIMENT_TRACKING.md` | Template only. No experiments recorded. |
-| Decision log | `docs/context/claude/DECISION_LOG.md` | Current. D-001 to D-057. |
-| MVP backlog | `docs/context/claude/MVP_BACKLOG.md` | Current working plan. MVP-0 done, MVP-1 next. |
+| Decision log | `docs/context/claude/DECISION_LOG.md` | Current. D-001 to D-058, S-001 to S-007. |
+| MVP backlog | `docs/context/claude/MVP_BACKLOG.md` | Current working plan. MVP-0 and MVP-1 done, MVP-2 next. |
 | Experiment EXP-001 | `experiments/exp001_vector_index/` | Run. Results in RESULTS.md. |
 | Research roadmap | `docs/context/claude/research/RESEARCH_ROADMAP.md` | v0.3. Current. |
 | Deep dive 1 | `.../research/DEEP_DIVE_01_impression_formation.md` | DONE (D-044 to D-047). |
@@ -34,7 +34,7 @@ Precedence (D-006): Project Instructions, 01, 03, 04, 05, 06, 02, 07, 08. Preced
 
 ## 3. Progress
 
-Pipeline code (35 tests pass, ruff clean, checked 2026-10-15):
+Code (59 tests pass, ruff clean, checked 2026-10-15). Memory store `src/eq_memory/` is MVP-1 and is done (S-007). Pipeline code:
 
 - Ingest: content-addressed read-only originals, append-only `sources.jsonl` (S-002).
 - Extract: pluggable methods, `txt_utf8` v1 and `pypdf` v1, `extractions.jsonl` (S-003, S-004, S-005).
@@ -53,7 +53,7 @@ Next, in order:
 1. Shashi writes his notes for deep dive 14 (its three questions).
 2. Pick the next research topic from 3 to 13, one at a time. Topic order review is deferred.
 
-Build order is now in `MVP_BACKLOG.md` (D-057). Next: MVP-1, the memory record store. Needs Shashi's approval of its scope.
+Build order is now in `MVP_BACKLOG.md` (D-057). Next: MVP-2, vector retrieval (needs an embedding-model choice and Shashi's approval of scope).
 
 Experiments:
 

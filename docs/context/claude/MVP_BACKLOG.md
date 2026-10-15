@@ -29,7 +29,7 @@ These exist from the first line of code, not as a later retrofit.
 Evidence: S-002 to S-005; 35 tests pass.
 Known gaps: no normalize stage; no undo for ingest.
 
-### MVP-1: Memory record store. NOT STARTED
+### MVP-1: Memory record store. DONE (2026-10-15, S-007)
 
 Research stage 1. A local store for memory records with namespaces.
 
@@ -48,6 +48,26 @@ Acceptance checks:
 6. A deleted record leaves an audit entry and no content.
 
 Decisions needed first: exact schema; SQLite versus another store; how evidence strength is stored (the D-043 labels).
+
+### MVP-1 review (2026-10-15)
+
+Evidence: `uv run pytest` 59 passed (35 earlier + 24 in `tests/test_memory.py`); `uv run ruff check` clean. All six acceptance checks have tests. Growth check (`experiments/mvp1_growth/growth.py`, M5): 100k records, 31 MB, 2.2 s to insert, 0.03 ms per lookup; 1M records, 311 MB, 21 s, 0.12 ms per lookup.
+
+Unfinished or missing, with where it goes:
+
+| Item | Detail | Goes to |
+|---|---|---|
+| Expiry is stored, not enforced | `expires_at` and `lifetime` exist; nothing acts on them yet | MVP-5 |
+| `accessibility` unused | Column exists and is empty | MVP-3 |
+| Evidence must be a memory record | A document cannot be evidence yet; it would first need a record | MVP-7 (decide: evidence reference to a document ID, or a record per document) |
+| Band thresholds are provisional | Weights and cut-offs in `service.py` are starting values | Tune in MVP-3 with realistic cases |
+| Deleted rows keep metadata | Kind, importance, timestamps and use times stay; content, source reference and old versions are removed | Decide before public release whether use times and label history must be purged too |
+| Deletion tested on the main file only | Backups and exports do not exist yet | When export is built |
+| One process only | No concurrency tests | Before any server use |
+| No migration tool | Opening a file with another schema version is refused | When the schema first changes |
+| Each recall commits on its own | 0.4 ms per recall because of disk sync; batch later | MVP-3 |
+| No command-line or API entry point | Only the Python API | Decide with MVP-2 |
+| Encryption at rest | Gate: required before another person's data is stored (D-058) | Gate |
 
 ### MVP-2: Vector retrieval. NOT STARTED
 
@@ -115,6 +135,10 @@ Both use the same record store, index and retrieval. They differ only in rules.
 | Safety | May contain private data; follows the restricted flag | Must not store the user's private details beyond what a lesson needs |
 
 Open questions: how a project memory is shared between projects; whether agent lessons can be promoted to the user's personal memory (default: no, only with the user's confirmation).
+
+## Gates (must be done before the condition, not optional)
+
+- Encryption at rest for memory files: before any person other than Shashi has data in the system (D-058).
 
 ## Missing or unfinished work (running list)
 

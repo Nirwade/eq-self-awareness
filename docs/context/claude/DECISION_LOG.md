@@ -908,3 +908,36 @@ Decided by: Shashi
 Status: ACCEPTED
 
 The project is built one MVP at a time, each completed and tested, with progress tracked in `MVP_BACKLOG.md` and a review of missing or unfinished work and open problems before the next MVP begins. This takes the memory research stages (build stages 1 to 4) ahead of further document-pipeline work. D-026 and D-028 are otherwise unchanged: Dataset 1 design still follows the research.
+
+---
+
+## D-058 — MVP-1 design choices approved
+
+Date: 2026-10-15
+Decided by: Shashi (all recommended options)
+Status: ACCEPTED
+
+1. One SQLite file per namespace (user and memory space).
+2. A public text ID (sortable, never reused) plus an integer `slot_id`, which becomes the vector ID in MVP-2.
+3. A new package `src/eq_memory/`, separate from `ai_data_worker`.
+4. Importance is a whole number from 1 to 10.
+5. Confidence is stored as four plain bands plus evidence counts, no decimal numbers (D-043). Numbers may be added later if testing shows they help.
+6. Time is stored as UTC milliseconds (integers).
+7. Standard-library `sqlite3`, dataclasses and hand-written validation, no new packages. Database operations sit behind a store interface, user isolation is enforced, and SQLite-specific code lives in one module only. Memory rules live in a separate service layer. Switching databases later still needs a data migration, schema changes and re-testing; the interface limits it to the store module.
+8. Encryption at rest is left out of MVP-1. The file gets owner-only permissions now. Encryption is a required task before any other person's data is stored (listed in the backlog as a gate).
+
+---
+
+## S-007 — MVP-1 memory record store: VERIFIED
+
+Date: 2026-10-15
+Recorded by: Claude, from test and benchmark output on Shashi's Mac
+Status: VERIFIED (six acceptance checks, with the limits listed in `MVP_BACKLOG.md`)
+
+Code: `src/eq_memory/` (model, store interface, SQLite store, memory rules service). Tests: `tests/test_memory.py`, 24 tests. `pyproject.toml` now lists both packages for the build, and ruff skips `experiments/`.
+
+Evidence: `uv run pytest` reports 59 passed; `uv run ruff check` passes. The deletion test reads the raw database file and finds no trace of the deleted text, including its older versions. The namespace test shows three namespaces in three files that cannot read each other, and a file cannot be opened under another namespace's name.
+
+Growth: 100k records took 2.2 s to insert, 31 MB, 0.03 ms per lookup. 1M records took 21 s, 311 MB, 0.12 ms per lookup.
+
+Known limits: see the MVP-1 review table in `MVP_BACKLOG.md`.

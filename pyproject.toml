@@ -1,7 +1,7 @@
 [project]
 name = "ai-data-worker"
 version = "0.1.0"
-description = "Add your description here"
+description = "eq-self-awareness: document pipeline and memory system"
 readme = "README.md"
 authors = [
     { name = "Shashi Nirwade", email = "98536247+Nirwade@users.noreply.github.com" }
@@ -14,6 +14,9 @@ dependencies = [
 [project.scripts]
 ai-data-worker = "ai_data_worker:main"
 
+[tool.uv.build-backend]
+module-name = ["ai_data_worker", "eq_memory"]
+
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]
 build-backend = "uv_build"
@@ -23,3 +26,6 @@ dev = [
     "pytest>=9.1.1",
     "ruff>=0.16.9",
 ]
+
+[tool.ruff]
+extend-exclude = ["experiments"]
