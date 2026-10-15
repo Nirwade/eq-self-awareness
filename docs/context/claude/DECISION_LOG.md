@@ -862,3 +862,49 @@ Role in the memory design: it would only find memories related to a question and
 Assessment (Claude, from web search on 2026-10-15; not tested): useful in principle. Not needed yet, because a personal memory store holds thousands of items, not millions, so plain float vectors or a simple index fit easily. Claims that it is always faster than FAISS are disputed by independent write-ups, and its benefit is mainly smaller memory and no training step. It also has no built-in deletion model for our rules, so removal on deleted evidence (D-044) must be tested. It is an optimisation, so it comes after build stages 1 and 2 work with a plain index.
 
 Experiment definition (to be recorded in the 08 template when run): after stage 2, compare a plain vector search against TurboVec on the same memory set. Measure recall of the right memories, storage size, speed, and whether add, remove and ID filtering fit the rules in D-044 and D-048. Adopt only if it helps and passes those checks.
+
+---
+
+## D-054 — Vector index: TurboVec 4-bit with re-ranking as default, FAISS Flat as reference (resolves D-053's choice)
+
+Date: 2026-10-15
+Decided by: Claude, on benchmark evidence; for Shashi's approval
+Status: PROPOSED. Becomes final after the real-embedding check in MVP-2.
+
+Evidence: `experiments/exp001_vector_index/RESULTS.md` (run on Apple M5, 10k, 100k and 1M synthetic 384-dimension vectors). Both libraries are MIT-licensed.
+
+Choice: use TurboVec 4-bit to find candidates, then re-rank about 30 candidates with the original float32 vectors. Keep FAISS Flat (exact search) as the reference for tests and as the fallback backend. Both sit behind one vector-index interface.
+
+Reasons: 4-bit index is 7.5 times smaller than float32 (195 MB against 1.5 GB at 1M); with re-ranking recall was 1.00 at 1.5 ms per query against 21.6 ms for exact search; it supports removal by ID, search limited to allowed IDs, and incremental durable saving, which D-044 and D-048 need. FAISS HNSW was fastest but cannot delete and took 321 s to build at 1M. FAISS IVF-PQ gave low recall on this data.
+
+Risks: synthetic data; TurboVec is a small unofficial project, so the interface and the FAISS fallback are required, not optional; the original vectors must be kept (they are, with the records).
+
+---
+
+## D-055 — Build for growth from the first MVP
+
+Date: 2026-10-15
+Decided by: Shashi (direction); Claude (rules)
+Status: ACCEPTED as a design principle
+
+The system is designed from the beginning for long-term growth and later commercial use. Eight rules apply to every MVP and are listed in `MVP_BACKLOG.md`: namespaces for every record and index, backends behind interfaces, records as the source of truth, versioned embeddings and schemas, stable IDs with audit entries, deletion across every layer, measured growth, and free open-source tools first. Commercial concerns that are not designed yet are listed in the backlog so they are placed in a named MVP.
+
+---
+
+## D-056 — Project memory and agent memory as separate policies on shared infrastructure
+
+Date: 2026-10-15
+Decided by: Shashi (idea); Claude (draft rules)
+Status: ACCEPTED as direction; rules are a draft
+
+Project memory (goals, decisions, progress, tasks, technical details) and agent memory (past actions, results, errors, lessons) are separate memory algorithms with their own update, priority and forgetting rules. Both use the shared record store, vector index and retrieval. The draft rules are in the table in `MVP_BACKLOG.md`. Scheduled as MVP-6; the shared infrastructure is built in MVP-1 and MVP-2.
+
+---
+
+## D-057 — Agile build order
+
+Date: 2026-10-15
+Decided by: Shashi
+Status: ACCEPTED
+
+The project is built one MVP at a time, each completed and tested, with progress tracked in `MVP_BACKLOG.md` and a review of missing or unfinished work and open problems before the next MVP begins. This takes the memory research stages (build stages 1 to 4) ahead of further document-pipeline work. D-026 and D-028 are otherwise unchanged: Dataset 1 design still follows the research.

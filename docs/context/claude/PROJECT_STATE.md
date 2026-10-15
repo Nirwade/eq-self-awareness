@@ -19,7 +19,9 @@ Written 2026-10-15 after reading every file in the repo. This file is a map and 
 | 06 Pipeline workflow | `docs/context/06_PIPELINE_WORKFLOW.md` | Original. MVP section replaced by D-011. |
 | 07 Progress checklist | `docs/context/07_PROGRESS_CHECKLIST.md` | Original. Still says 0%. Stale. |
 | 08 Experiment tracking | `docs/context/08_EXPERIMENT_TRACKING.md` | Template only. No experiments recorded. |
-| Decision log | `docs/context/claude/DECISION_LOG.md` | Current. D-001 to D-053. |
+| Decision log | `docs/context/claude/DECISION_LOG.md` | Current. D-001 to D-057. |
+| MVP backlog | `docs/context/claude/MVP_BACKLOG.md` | Current working plan. MVP-0 done, MVP-1 next. |
+| Experiment EXP-001 | `experiments/exp001_vector_index/` | Run. Results in RESULTS.md. |
 | Research roadmap | `docs/context/claude/research/RESEARCH_ROADMAP.md` | v0.3. Current. |
 | Deep dive 1 | `.../research/DEEP_DIVE_01_impression_formation.md` | DONE (D-044 to D-047). |
 | Deep dive 2 | `.../research/DEEP_DIVE_02_memory_over_time.md` | DONE (D-048 to D-051). |
@@ -51,9 +53,11 @@ Next, in order:
 1. Shashi writes his notes for deep dive 14 (its three questions).
 2. Pick the next research topic from 3 to 13, one at a time. Topic order review is deferred.
 
-Experiments (proposed, not started):
+Build order is now in `MVP_BACKLOG.md` (D-057). Next: MVP-1, the memory record store. Needs Shashi's approval of its scope.
 
-- EXP-001: TurboVec as the memory vector index (D-053).
+Experiments:
+
+- EXP-001 vector index: run 2026-10-15 on synthetic data. Proposed choice D-054. Real-embedding check is part of MVP-2.
 
 Later, each picked one at a time:
 

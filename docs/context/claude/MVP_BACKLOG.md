@@ -1,0 +1,127 @@
+# MVP backlog (agile plan)
+
+Started 2026-10-15. Decisions behind it: D-054 (vector index), D-055 (built to scale from the start), D-056 (project and agent memory). This file is the working plan. The research roadmap's six build stages (v0.3) are placed inside it.
+
+## How we work
+
+- One MVP at a time. An MVP is done only when its acceptance checks have been run and the evidence is recorded here.
+- Each MVP ends with a short review: what was finished, what is missing or unfinished, what problems came up. Open problems are fixed or written down before the next MVP starts.
+- New decisions go in the decision log. Experiments are recorded under `experiments/`.
+- Status values: NOT STARTED, IN PROGRESS, DONE (verified), BLOCKED.
+
+## Design rules that apply to every MVP (D-055)
+
+These exist from the first line of code, not as a later retrofit.
+
+1. **Namespaces.** Every record and every index belongs to a `user_id` and a `memory_space`. There is no global memory. One user's data can be exported, deleted or moved without touching another's.
+2. **Backends behind interfaces.** Vector index, record store and embedding model are each used through a small interface, so one can be swapped (for example TurboVec for another index, SQLite for Postgres) without changing the memory logic.
+3. **Records are the truth.** Original memory records and original embeddings are stored separately from any compressed index. An index can always be rebuilt from them.
+4. **Versioned everything.** Each embedding stores the model name and version that made it. Each stored record has a schema version. Changing the embedding model means re-embedding from records, which must be possible.
+5. **Stable IDs.** Memory IDs are never reused. Deletion leaves an audit entry (what was deleted, when, why), not the content.
+6. **Deletion reaches every layer** (D-031): record, vector index, derived summaries, and the training-data list.
+7. **Growth is measured.** Each MVP reports counts, size on disk, and query time, so growth problems show early.
+8. **Free and open source first** (cost control). Anything paid needs a decision first.
+
+## MVP list
+
+### MVP-0: Ingest and extract. DONE (2026-09-26)
+
+Evidence: S-002 to S-005; 35 tests pass.
+Known gaps: no normalize stage; no undo for ingest.
+
+### MVP-1: Memory record store. NOT STARTED
+
+Research stage 1. A local store for memory records with namespaces.
+
+Scope:
+- Record fields (from deep dives 1, 2, 14): id, namespace, kind, content, source (user, AI inference, document), created time, list of use times, importance, confidence, accessibility, user emotional label, "don't bring this up" flag, restricted flag, links to evidence, version history, lifetime.
+- Kinds: episodic, semantic, behavioral, goal, social, outcome, identity, temporal (D-041), plus the project and agent kinds (MVP-6).
+- Evidence links: a belief points to the episodes that support it. Removing evidence weakens or flags the belief (D-044).
+- Storage: SQLite behind a record-store interface (free, in the Python standard library, one file per namespace).
+
+Acceptance checks:
+1. Create, read, update and delete work, and every update keeps the previous version (D-042, D-048 rule 5).
+2. Deleting an episode flags every belief that depended only on it (D-044).
+3. Recalling a record never changes its confidence (D-048 rule 1).
+4. The AI's own suggestion is stored as an AI inference, never as a user memory (D-048 rule 3).
+5. Two namespaces cannot read each other's records.
+6. A deleted record leaves an audit entry and no content.
+
+Decisions needed first: exact schema; SQLite versus another store; how evidence strength is stored (the D-043 labels).
+
+### MVP-2: Vector retrieval. NOT STARTED
+
+Research stage 2, first half. Find memories related to a question.
+
+Scope:
+- Vector index interface with TurboVec 4-bit plus re-ranking as the default and FAISS Flat as the exact reference and fallback (D-054).
+- An embedding model, chosen by a short comparison of free local models. Not decided yet.
+- Search limited to allowed IDs, so "don't bring this up" and restricted memories are excluded before ranking.
+- Rebuild the index from the records.
+
+Acceptance checks:
+1. Re-run EXP-001 on real embeddings of real memory-like text. Recall@10 after re-ranking is at least 0.98 against exact search.
+2. Query time at 100k vectors stays under 10 ms; memory use is measured.
+3. Removing a record removes it from search results at once.
+4. An index deleted from disk can be rebuilt from the records with identical results.
+5. Switching to the FAISS backend needs no change outside the backend module.
+
+### MVP-3: Strength, fading and retrieval scoring. NOT STARTED
+
+Research stage 2, second half; formulas from deep dive 14 and D-052.
+
+Scope: accessibility from use times (ACT-R, d = 0.5), real-hour fading with a floor for protected memories, retrieval score of accessibility, importance and relevance with equal weights, AI-suggested importance with override.
+
+Acceptance checks: with fixed timestamps the ranking and fading match hand-calculated values exactly; protected memories never drop below the floor; flagged memories are never surfaced unprompted.
+
+### MVP-4: Outcome learning. NOT STARTED
+
+Research stage 3. Rescorla–Wagner value updates per context, silence never updates anything (D-041), adaptive learning rate.
+
+Acceptance checks: repeated failures in one context lower that strategy's value there but not in another; old values can return; silence changes nothing.
+
+### MVP-5: Sleep consolidation. NOT STARTED
+
+Research stage 4. Daily job plus manual run (D-052).
+
+Acceptance checks: running it twice on the same input gives the same result; every consolidated memory points to its source episodes; nothing is deleted without being listed for the user first.
+
+### MVP-6: Project memory and agent memory. NOT STARTED
+
+Two memory policies on the shared storage and retrieval (D-056). See the table below.
+
+Acceptance checks: each policy has its own update, priority and forgetting rules, tested separately; both use the same record store and index interfaces; a project namespace and an agent namespace cannot read personal memory unless explicitly allowed.
+
+### MVP-7: Pipeline: normalize and the quality, privacy and review stages. NOT STARTED
+
+Return to the document pipeline (ingest, extract, normalize, quality, relevance, PII, dedup, review) once memory MVPs 1 to 3 work. Normalize may start earlier (D-028).
+
+### Later MVPs (not scheduled)
+
+Slow learning with adapters and replay (research stage 5, needs a GPU). Weak-evidence check and guidance with a safety boundary (stage 6). Dataset 1 design. Crisis handling. Belief-practices list. Multi-agent structure. Training, evaluation and release.
+
+## Project memory and agent memory (D-056)
+
+Both use the same record store, index and retrieval. They differ only in rules.
+
+| | Project memory | Agent memory |
+|---|---|---|
+| Holds | Goals, decisions, progress, tasks, technical details | Past actions, results, errors, lessons |
+| Scope | One namespace per project | One namespace per agent, separate from the user's personal memory |
+| Update | A decision is replaced only by a later decision that points to it; history kept. Progress and tasks update in place with history. | Append-only log of actions and results. Lessons are created from repeated outcomes and link back to them. |
+| Priority | Decisions and goals first, then open tasks, then recent progress | Errors and their fixes first, then lessons that raised outcome value, then routine actions |
+| Forgetting | Decisions and goals never fade. Finished tasks fade fast. Technical details fade only when superseded. | Routine actions fade quickly. Lessons fade by outcome value (outcome learning). Errors fade only after the fix is confirmed. |
+| Learning | None beyond updates | Uses outcome learning (MVP-4): values per context |
+| Safety | May contain private data; follows the restricted flag | Must not store the user's private details beyond what a lesson needs |
+
+Open questions: how a project memory is shared between projects; whether agent lessons can be promoted to the user's personal memory (default: no, only with the user's confirmation).
+
+## Missing or unfinished work (running list)
+
+- No embedding model chosen.
+- EXP-001 used synthetic data; real-embedding check is MVP-2 check 1.
+- Normalize stage not built.
+- Pipeline A- and B-items still open (see PROJECT_STATE.md).
+- 02 roadmap and 07 checklist are stale (this file replaces them for tracking until they are updated).
+- No packaging, config or logging conventions defined yet. Decide in MVP-1.
+- Commercial concerns not yet designed: multi-user hosting, encryption at rest, per-user export and delete tooling, cost tracking, terms for stored data. Each is listed here so it is designed in a named MVP instead of forgotten. Proposed: encryption and export/delete tooling in MVP-1, hosting and cost tracking after MVP-5.
