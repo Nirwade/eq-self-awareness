@@ -8,11 +8,15 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "fastembed>=0.9.0",
+    "numpy>=2.5.4",
     "pypdf>=6.19.0",
+    "turbovec>=1.1.2",
 ]
 
 [project.scripts]
 ai-data-worker = "ai_data_worker:main"
+eq-memory = "eq_memory.cli:main"
 
 [tool.uv.build-backend]
 module-name = ["ai_data_worker", "eq_memory"]

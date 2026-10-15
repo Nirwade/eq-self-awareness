@@ -69,7 +69,7 @@ Unfinished or missing, with where it goes:
 | No command-line or API entry point | Only the Python API | Decide with MVP-2 |
 | Encryption at rest | Gate: required before another person's data is stored (D-058) | Gate |
 
-### MVP-2: Vector retrieval. NOT STARTED
+### MVP-2: Vector retrieval. DONE (2026-10-15, S-008)
 
 Research stage 2, first half. Find memories related to a question.
 
@@ -85,6 +85,25 @@ Acceptance checks:
 3. Removing a record removes it from search results at once.
 4. An index deleted from disk can be rebuilt from the records with identical results.
 5. Switching to the FAISS backend needs no change outside the backend module.
+
+### MVP-2 review (2026-10-15)
+
+Evidence: S-008. 77 tests pass, ruff clean. Embedding model chosen by measurement (D-061). The command line works: `uv run eq-memory add`, `search`, `delete`, `rebuild`, `stats`.
+
+Unfinished or missing, with where it goes:
+
+| Item | Detail | Goes to |
+|---|---|---|
+| Search quality is modest | The right memory was in the top 10 for 88% of test questions and first for 48%. The test is hard and partly ambiguous, but jargon and indirect wording clearly miss. | Follow-up after MVP-3: try hybrid keyword plus vector search, a larger model (Qwen3-Embedding-0.6B, mxbai-large) and a re-ranker. Re-measure on real memories. |
+| Test set is synthetic and small | 200 memories | Add real (private, local) memories when available |
+| Scale test used noise-expanded vectors | 100k vectors derived from 200 real ones | Re-run when there are real memories |
+| One-by-one adds are slow for bulk | Each add embeds, writes and saves the index | Bulk import path when the document pipeline feeds memory (MVP-7) |
+| Search does not record a use | Caller must call `recall` | Wire into scoring in MVP-3 |
+| Index is saved after every change | Durable but costs a disk sync per change | Batch saves if it becomes a bottleneck |
+| Embedding is not multilingual | English only (D-060) | When another language is needed: new model, then `reembed_all` |
+| Single process only | No concurrency tests | Before any server use |
+| Model files are downloaded on first use | About 130 MB; needs network once | Document for installation |
+| Encryption at rest | Applies to vectors and the index file as well as records | Gate (D-058) |
 
 ### MVP-3: Strength, fading and retrieval scoring. NOT STARTED
 
@@ -142,8 +161,7 @@ Open questions: how a project memory is shared between projects; whether agent l
 
 ## Missing or unfinished work (running list)
 
-- No embedding model chosen.
-- EXP-001 used synthetic data; real-embedding check is MVP-2 check 1.
+- Search quality on real memories is untested (see MVP-2 review).
 - Normalize stage not built.
 - Pipeline A- and B-items still open (see PROJECT_STATE.md).
 - 02 roadmap and 07 checklist are stale (this file replaces them for tracking until they are updated).

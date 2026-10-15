@@ -11,6 +11,8 @@ from collections.abc import Iterator
 from contextlib import AbstractContextManager
 from typing import Protocol
 
+import numpy as np
+
 from eq_memory.model import (
     AuditRow,
     EvidenceLink,
@@ -37,6 +39,8 @@ class MemoryStore(Protocol):
     def replace(self, record: MemoryRecord) -> None:
         """Overwrite the row of an existing record (matched by memory_id)."""
         ...
+
+    def get_by_slots(self, slot_ids: list[int]) -> dict[int, MemoryRecord]: ...
 
     def iter_ids(self) -> Iterator[str]: ...
 
@@ -67,5 +71,31 @@ class MemoryStore(Protocol):
     def add_audit(self, row: AuditRow) -> None: ...
 
     def list_audit(self, memory_id: str | None = None) -> list[AuditRow]: ...
+
+    # --- embeddings: the original vectors; any index is rebuilt from these ---
+
+    def embedding_model(self) -> tuple[str, str, int] | None:
+        """(model name, model version, dimension) used by this namespace, if any."""
+        ...
+
+    def set_embedding_model(self, name: str, version: str, dim: int) -> None: ...
+
+    def put_embedding(
+        self, slot_id: int, vector: np.ndarray, model_name: str, model_version: str
+    ) -> None:
+        """Store a vector. Raises ModelMismatch if the model is not the namespace's."""
+        ...
+
+    def get_embeddings(self, slot_ids: list[int]) -> dict[int, np.ndarray]: ...
+
+    def delete_embedding(self, slot_id: int) -> None: ...
+
+    def clear_embeddings(self) -> None:
+        """Remove every vector and the recorded model (used when re-embedding)."""
+        ...
+
+    def iter_embeddings(self) -> Iterator[tuple[int, np.ndarray]]: ...
+
+    def count_embeddings(self) -> int: ...
 
     def close(self) -> None: ...

@@ -941,3 +941,66 @@ Evidence: `uv run pytest` reports 59 passed; `uv run ruff check` passes. The del
 Growth: 100k records took 2.2 s to insert, 31 MB, 0.03 ms per lookup. 1M records took 21 s, 311 MB, 0.12 ms per lookup.
 
 Known limits: see the MVP-1 review table in `MVP_BACKLOG.md`.
+
+---
+
+## D-059 — Exact-search fallback uses NumPy, not FAISS (amends D-054)
+
+Date: 2026-10-15
+Decided by: Shashi
+Status: ACCEPTED
+
+The exact-search fallback and test reference is plain NumPy. FAISS is not a product dependency; it stays in `experiments/exp001_vector_index/` as the benchmark baseline. TurboVec 4-bit with re-ranking remains the default (D-054). `fastembed` and `turbovec` become runtime dependencies.
+
+---
+
+## D-060 — MVP-2 choices approved
+
+Date: 2026-10-15
+Decided by: Shashi
+Status: ACCEPTED
+
+1. English only for now; the embedding model sits behind an interface so multilingual can be added later.
+2. The embedding model is chosen by measured search accuracy on a synthetic test set, from the four named candidates plus other suitable ones. Model files may be downloaded from Hugging Face for this comparison.
+3. Test data: 200 synthetic memories and 50 questions with known answers; no private data.
+4. A small command-line tool `eq-memory` (add, search) is added for manual testing.
+5. Acceptance checks: recall@10 at least 0.98 against exact search; search at 100k vectors under 10 ms with memory use reported; deleted memories never returned and their vector bytes removed; delete-and-rebuild of the index gives identical results; switching backend changes nothing outside the backend module; restricted and "don't bring this up" memories hidden unless the search is user-initiated; vectors from another model name or version are rejected.
+6. Project memory and agent memory stay in MVP-6 only (D-056).
+
+---
+
+## D-061 — Embedding model: nomic-embed-text-v1.5 (quantized)
+
+Date: 2026-10-15
+Decided by: Claude, by measured accuracy, under D-060 item 2; for Shashi's review
+Status: ACCEPTED as the default; the model sits behind the `Embedder` interface and can be changed with `reembed_all`
+
+Six models were compared on the synthetic test set (`experiments/exp002_embedding_models/RESULTS.md`). nomic-embed-text-v1.5 (quantized, 768 dimensions, 130 MB, Apache-2.0) found the right memory in the top 10 for 88% of questions, against 74% to 78% for the BGE and MiniLM models. Runs on CPU through FastEmbed (Apache-2.0, ONNX).
+
+Limits: small, partly ambiguous test set; larger models were not tested. Re-test on real memories and consider a larger model if search quality becomes the weak point.
+
+---
+
+## S-008 — MVP-2 vector retrieval: VERIFIED
+
+Date: 2026-10-15
+Recorded by: Claude, from test and benchmark output on Shashi's Mac
+Status: VERIFIED against the seven acceptance checks in D-060, with the limits below
+
+Code: `src/eq_memory/embedding.py`, `vector_index.py`, `retrieval.py`, `cli.py`; store extended with an `embeddings` table (schema version 2, with automatic migration from version 1). `fastembed` and `turbovec` added as runtime dependencies. Tests: `tests/test_retrieval.py`, 17 tests, using a stand-in embedder.
+
+Evidence: `uv run pytest` 77 passed; `uv run ruff check` clean.
+
+| Check | Result |
+|---|---|
+| 1. Recall@10 at least 0.98 against exact | 1.000 on the 200 real-model memories; 0.998 on 100k vectors (the 200 real vectors expanded with noise) with 100 candidates re-ranked. With 30 candidates it was 0.978, so the default was raised to 100. |
+| 2. 100k vectors under 10 ms, memory reported | 1.3 to 1.4 ms per full search (embedding lookup, SQLite read, record fetch included). TurboVec: 64 MB extra memory when loaded from a saved index, 222 MB on first build; index file 39 MB against 293 MB for float32 vectors. Exact search: about 800 MB and 5.6 to 7.8 ms. The stored vectors in the database are 417 MB at 768 dimensions. |
+| 3. Deleted memories never returned, vector bytes removed | Passes on both backends; the raw database file is searched for the vector bytes before and after deletion. |
+| 4. Delete and rebuild the index gives identical results | Passes; also rebuilt by `rebuild_index`. |
+| 5. Switching backend changes nothing else | Passes; same files opened with the other backend give the same top results. |
+| 6. Hidden memories need a user-initiated search | Passes in tests and in the command line. |
+| 7. Other model name or version rejected | Passes at open time and at the store. |
+
+Bugs found and fixed during the build: opening a namespace with the exact backend deleted the TurboVec index file; the index file was created world-readable and is now owner-only (0600). Both have tests.
+
+Known limits: see the MVP-2 review in `MVP_BACKLOG.md`.

@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 from enum import StrEnum
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 _NAME = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 
 
@@ -108,6 +108,10 @@ class RuleViolation(MemoryError_):
 
 class NotFound(MemoryError_):
     """The memory does not exist in this namespace."""
+
+
+class ModelMismatch(MemoryError_):
+    """A vector comes from a different embedding model or version than the namespace uses."""
 
 
 @dataclass(frozen=True)

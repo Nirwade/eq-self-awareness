@@ -14,6 +14,8 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+import numpy as np
+
 from eq_memory.model import (
     SCHEMA_VERSION,
     Actor,
@@ -27,6 +29,7 @@ from eq_memory.model import (
     Kind,
     Lifetime,
     MemoryRecord,
+    ModelMismatch,
     Namespace,
     SourceType,
     Status,
@@ -114,6 +117,16 @@ CREATE TABLE audit_log (
 );
 """
 
+_EMBEDDINGS_SCHEMA = """
+CREATE TABLE embeddings (
+    slot_id INTEGER PRIMARY KEY,
+    model_name TEXT NOT NULL,
+    model_version TEXT NOT NULL,
+    dim INTEGER NOT NULL,
+    vector BLOB NOT NULL
+);
+"""
+
 _COLUMNS = [
      "memory_id", "namespace", "kind", "content", "source_type", "source_ref",
      "created_at", "importance", "importance_by", "protected", "dont_raise",
@@ -186,7 +199,7 @@ class SqliteMemoryStore:
         db.execute("PRAGMA secure_delete = ON")
         db.execute("PRAGMA journal_mode = DELETE")
         if is_new:
-            db.executescript(_SCHEMA)
+            db.executescript(_SCHEMA + _EMBEDDINGS_SCHEMA)
             db.executemany(
                 "INSERT INTO meta VALUES (?, ?)",
                 [("namespace", str(namespace)), ("schema_version", str(SCHEMA_VERSION))],
@@ -199,7 +212,15 @@ class SqliteMemoryStore:
                     f"{path} belongs to namespace {meta.get('namespace')!r}, "
                     f"not {str(namespace)!r}"
                 )
-            if int(meta.get("schema_version", 0)) != SCHEMA_VERSION:
+            found = int(meta.get("schema_version", 0))
+            if found == 1:  # v1 -> v2: add the embeddings table
+                db.executescript("BEGIN;" + _EMBEDDINGS_SCHEMA)
+                db.execute(
+                    "UPDATE meta SET value = ? WHERE key = 'schema_version'",
+                    (str(SCHEMA_VERSION),),
+                )
+                db.execute("COMMIT")
+            elif found != SCHEMA_VERSION:
                 db.close()
                 raise ValueError("Unsupported schema version; migration needed")
         return cls(namespace, db)
@@ -246,6 +267,17 @@ class SqliteMemoryStore:
             f"UPDATE memories SET {sets} WHERE memory_id = ?",
             values[1:] + [record.memory_id],
         )
+
+    def get_by_slots(self, slot_ids: list[int]) -> dict[int, MemoryRecord]:
+        found: dict[int, MemoryRecord] = {}
+        for start in range(0, len(slot_ids), 500):  # stay under SQLite's variable limit
+            chunk = slot_ids[start : start + 500]
+            marks = ", ".join("?" for _ in chunk)
+            rows = self._db.execute(
+                f"SELECT * FROM memories WHERE slot_id IN ({marks})", chunk
+            ).fetchall()
+            found.update({r["slot_id"]: _from_row(r) for r in rows})
+        return found
 
     def iter_ids(self) -> Iterator[str]:
         for row in self._db.execute("SELECT memory_id FROM memories ORDER BY slot_id"):
@@ -347,6 +379,66 @@ class SqliteMemoryStore:
             AuditRow(r["memory_id"], r["action"], Actor(r["actor"]), r["reason"], r["at"])
             for r in rows
         ]
+
+    def embedding_model(self) -> tuple[str, str, int] | None:
+        rows = dict(self._db.execute(
+            "SELECT key, value FROM meta WHERE key LIKE 'embedding_%'"
+        ).fetchall())
+        if "embedding_model" not in rows:
+            return None
+        return rows["embedding_model"], rows["embedding_version"], int(rows["embedding_dim"])
+
+    def set_embedding_model(self, name: str, version: str, dim: int) -> None:
+        self._db.executemany(
+            "INSERT OR REPLACE INTO meta VALUES (?, ?)",
+            [("embedding_model", name), ("embedding_version", version),
+             ("embedding_dim", str(dim))],
+        )
+
+    def put_embedding(
+        self, slot_id: int, vector: np.ndarray, model_name: str, model_version: str
+    ) -> None:
+        current = self.embedding_model()
+        vector = np.ascontiguousarray(vector, dtype=np.float32)
+        if current is None:
+            self.set_embedding_model(model_name, model_version, int(vector.shape[0]))
+        elif current[:2] != (model_name, model_version):
+            raise ModelMismatch(
+                f"Namespace uses {current[0]} {current[1]}, got {model_name} {model_version}"
+            )
+        elif current[2] != vector.shape[0]:
+            raise ModelMismatch(f"Expected dimension {current[2]}, got {vector.shape[0]}")
+        self._db.execute(
+            "INSERT OR REPLACE INTO embeddings VALUES (?, ?, ?, ?, ?)",
+            (slot_id, model_name, model_version, int(vector.shape[0]), vector.tobytes()),
+        )
+
+    def get_embeddings(self, slot_ids: list[int]) -> dict[int, np.ndarray]:
+        found: dict[int, np.ndarray] = {}
+        for start in range(0, len(slot_ids), 500):
+            chunk = slot_ids[start : start + 500]
+            marks = ", ".join("?" for _ in chunk)
+            rows = self._db.execute(
+                f"SELECT slot_id, vector FROM embeddings WHERE slot_id IN ({marks})", chunk
+            ).fetchall()
+            found.update(
+                {r["slot_id"]: np.frombuffer(r["vector"], dtype=np.float32) for r in rows}
+            )
+        return found
+
+    def delete_embedding(self, slot_id: int) -> None:
+        self._db.execute("DELETE FROM embeddings WHERE slot_id = ?", (slot_id,))
+
+    def clear_embeddings(self) -> None:
+        self._db.execute("DELETE FROM embeddings")
+        self._db.execute("DELETE FROM meta WHERE key LIKE 'embedding_%'")
+
+    def iter_embeddings(self) -> Iterator[tuple[int, np.ndarray]]:
+        for row in self._db.execute("SELECT slot_id, vector FROM embeddings ORDER BY slot_id"):
+            yield row["slot_id"], np.frombuffer(row["vector"], dtype=np.float32)
+
+    def count_embeddings(self) -> int:
+        return self._db.execute("SELECT COUNT(*) FROM embeddings").fetchone()[0]
 
     def close(self) -> None:
         self._db.close()
