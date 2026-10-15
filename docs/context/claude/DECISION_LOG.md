@@ -828,3 +828,37 @@ Decided by: Shashi
 Status: ACCEPTED as direction; details in research topic 6
 
 When unpleasant memories or thoughts keep returning, the AI does not mainly try to push them away or only divert attention, because trying not to think about something can make it return more (Wegner's ironic process theory). It favours reappraisal (seeing the event differently) and acceptance (letting the thought be there without fighting it), with positive refocusing as one tool among several. Research basis so far: Bouton 2004 and Cutuli 2014 (reappraisal reduces negative emotion without raising arousal; suppression does not). The D-045 safety boundary applies to repeated, distressing intrusive memories.
+
+---
+
+## D-052 — Deep dive 14: five design decisions approved
+
+Date: 2026-10-15
+Decided by: Shashi
+Status: ACCEPTED as starting design; values to be tuned by testing (build stage 2 onward)
+
+Approved as recommended in `research/DEEP_DIVE_14_learning_math.md`:
+
+1. Two numbers per memory: accessibility (how easily it can be recalled) and confidence (how strongly the system believes it is accurate) are tracked separately. Recall changes accessibility only (D-048 rule 1).
+2. Fading uses real elapsed hours. Memories never fall below a minimum level (D-048 rule 2).
+3. A daily sleep job runs automatically once a day, plus a manual run.
+4. The AI suggests an initial importance score. Fixed rules mark protected categories as important. Shashi can change any score.
+5. Starting values: decay d = 0.5 and equal weights for the retrieval factors. The small learning-rate adjustment and the floor value are also starting values only, as proposed in the deep dive.
+
+Still pending for deep dive 14: Shashi's own notes on its three questions.
+
+---
+
+## D-053 — Experiment EXP-001: TurboVec as the memory vector index (proposed)
+
+Date: 2026-10-15
+Decided by: Shashi (added to the plan); Claude's assessment below
+Status: ACCEPTED as a planned experiment, not started
+
+TurboQuant (Zandieh and colleagues, arXiv 2504.19874, Google Research) compresses vectors while keeping similarity information. TurboVec (RyanCodrai/turbovec) is an independent, unofficial open-source Rust library with Python bindings built on it. It is a vector index only. It supports adding vectors, saving and loading, and filtering a search by allowed IDs.
+
+Role in the memory design: it would only find memories related to a question and reduce embedding storage. Memory records stay in their own store with details, time stamps, importance, confidence, accessibility, evidence links and history. Fading, confidence updates and corrections are done by our own memory logic. The compressed vectors are never the only copy (D-044, D-048).
+
+Assessment (Claude, from web search on 2026-10-15; not tested): useful in principle. Not needed yet, because a personal memory store holds thousands of items, not millions, so plain float vectors or a simple index fit easily. Claims that it is always faster than FAISS are disputed by independent write-ups, and its benefit is mainly smaller memory and no training step. It also has no built-in deletion model for our rules, so removal on deleted evidence (D-044) must be tested. It is an optimisation, so it comes after build stages 1 and 2 work with a plain index.
+
+Experiment definition (to be recorded in the 08 template when run): after stage 2, compare a plain vector search against TurboVec on the same memory set. Measure recall of the right memories, storage size, speed, and whether add, remove and ID filtering fit the rules in D-044 and D-048. Adopt only if it helps and passes those checks.
