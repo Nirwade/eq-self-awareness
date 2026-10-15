@@ -1,0 +1,830 @@
+# Decision Log
+
+This log records project decisions made by Shashi during Phase 0 reconciliation. Each entry states what was decided, what it affects, and what it deliberately leaves open. The location and name of this file are provisional: under D-016 it will move into the repository's `docs/` folder, but its filename there is still open.
+
+Entries are append-only. A later decision that changes an earlier one supersedes it by reference; the earlier entry's text is not edited. Only this header's status line is updated as items are resolved.
+
+Status: Phase 0 reconciliation ENDED as a separate activity (D-020); remaining items are resolved just in time. Phase 1 COMPLETE (S-001). MVP ingest stage and CLI VERIFIED (S-002). MVP extract stage for TXT VERIFIED (S-003). Pluggable extraction with pypdf as the current MVP PDF method decided (D-023, D-024) and VERIFIED (S-004); first real PDF extracted (S-005). Project purpose set to Human Behavior AI (D-025); research comes before math and dataset schema (D-026). Pipeline feature work paused except necessary general stages such as normalize (D-028). Copyrighted test PDF kept as local test only (D-035, resolves P-002). Core architecture principles for memory, outcomes, affect and social world recorded (D-036 to D-040). Precedence confirmed (D-006). A10 resolved (D-005). A23/B2 resolved (D-007). A3 method chosen (D-008); A3(a) resolved (D-010); A3 differences (b) to (f) open. Triage rule adopted (D-009). A5 resolved (D-011). Phase 1 tools confirmed (D-012). Working repository name and location decided (D-013). Package name decided (D-014). Phase 1 sequencing and .env.example deferral decided (D-015). Initial repository organization decided (D-016, partial A9). `.gitignore` decided and verified (D-017, D-018). Secrets protection decided and verified (D-019). Just-in-time rule, README documentation, and Phase 1 checklist decided (D-020). Original identity and intake registry decided (D-021). MVP formats and extraction rules decided (D-022, resolves A7 for the MVP). All other A-items open, to be resolved only when they block the next implementation step.
+
+---
+
+## D-001 — Document precedence
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED, with one open question
+
+When project documents conflict, precedence is: (1) Project Instructions, (2) 01_PROJECT_REQUIREMENTS.md, (3) 03_ARCHITECTURE.md, (4) 05_DATA_MODEL_AND_SCHEMAS.md, (5) 06_PIPELINE_WORKFLOW.md, (6) 02_MASTER_ROADMAP.md, (7) 07_PROGRESS_CHECKLIST.md, (8) 08_EXPERIMENT_TRACKING.md.
+
+Precedence is not an automatic resolution rule. It indicates which document is expected to carry more weight, but when two documents conflict, the conflict must be identified and presented to Shashi, and neither document is changed until Shashi decides.
+
+Open question: 04_ENVIRONMENT_SETUP.md does not appear in the precedence list. Its rank has not been assigned and must not be assumed. Separately, precedence cannot settle conflicts inside a single document, such as the quality-versus-relevance ordering difference within the Project Instructions (A4) or the stage-order difference within 06 (A2); those still need explicit decisions.
+
+---
+
+## D-002 — Status of 03_ARCHITECTURE.md
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED
+
+No longer version of 03_ARCHITECTURE.md exists. The current file is treated as incomplete. It contains a purpose statement and a high-level diagram only, and its section 2 code fence is never closed.
+
+The missing architecture must not be invented. 03 will be reconstructed only after these have been reconciled: foundational requirements, the runtime workflow, lifecycle states, schemas, and repository structure.
+
+Consequence noted, not resolved: 04 sections 7 and 20 name 03 as the source of truth for the project structure, but 03 currently contains no structure. Open item A10 remains open until 03 is reconstructed or ownership of the structure is reassigned.
+
+---
+
+## D-003 — The system is domain-agnostic
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED
+
+The Personal AI Data Worker must remain domain-agnostic. None of the following are finalized: the corpus topic, the final dataset format, the model, the tokenizer, the training method, or the final model use case. The system must not be designed around any specific dataset or domain.
+
+The corpus domain, the relevance criteria, and the downstream purpose must be configurable later rather than built into the design.
+
+Consequence noted, not resolved: this requirement is not yet written into 01_PROJECT_REQUIREMENTS.md, and adding it requires Shashi's approval because existing files are not being modified yet. Some existing documents contain domain-specific or purpose-specific example values (for example, the topic list in 05 section 10 and the purpose value in 05 section 14). Whether those examples are binding or illustrative is part of open item B20 and has not been decided.
+
+---
+
+## D-004 — Revised document precedence (supersedes the order in D-001)
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED as stated; confirmation requested on one point
+
+Precedence is now: (1) Project Instructions, (2) 01_PROJECT_REQUIREMENTS.md, (3) 02_MASTER_ROADMAP.md, (4) 03_ARCHITECTURE.md, (5) 04_ENVIRONMENT_SETUP.md, (6) 05_DATA_MODEL_AND_SCHEMAS.md, (7) 06_PIPELINE_WORKFLOW.md, (8) 07_PROGRESS_CHECKLIST.md, (9) 08_EXPERIMENT_TRACKING.md.
+
+This resolves D-001's open question: 04 is rank 5. It also changes one earlier ranking: 02 moved from rank 6 to rank 3, above 03, 05 and 06. Confirmation that the 02 move was intentional has been requested, because it shifts weight in open items A7, A17, A19 and A21.
+
+The rule from D-001 still applies unchanged: precedence never silently resolves a conflict. Each actual contradiction is presented to Shashi for a decision before any project file is changed. Precedence still cannot settle conflicts inside a single document (A2, A4).
+
+---
+
+## D-005 — A10: 03 remains the source of truth for repository structure
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED (resolves A10)
+
+Option 1 is chosen. 04 sections 7 and 20 keep delegating the final repository structure to 03_ARCHITECTURE.md, and 03 remains the source of truth for it. 03 is not reconstructed or rewritten yet. The dependent requirements and the repository-structure decisions (including A9) are resolved first, and 03 is then reconstructed from those approved decisions. Until then, approved structure decisions live in this log. No change to 04 is required by this decision.
+
+---
+
+## P-001 — PENDING: document precedence order is ambiguous
+
+Date: 2026-09-25
+Raised by: Claude
+Status: PENDING Shashi's decision. No precedence order is currently confirmed.
+
+On 2026-09-25 Shashi stated that moving 02_MASTER_ROADMAP.md to rank 3 (as recorded in D-004) was not intentional, and asked that the original relative order of the eight items be preserved with 04 inserted. The same message also listed an "intended original order" that places 02 at rank 3, which matches D-004 rather than the order first given in D-001, where 02 is rank 6. The position of 04 within the D-001 order ("the appropriate position") was also not specified.
+
+Until Shashi confirms which order is correct and where 04 goes, D-004 is disputed and neither D-001 nor D-004 is treated as the confirmed precedence. The rule that precedence never silently resolves a conflict applies regardless of which order is confirmed.
+
+---
+
+## D-006 — Confirmed document precedence (final)
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED. Resolves P-001. Supersedes the order in D-004. Resolves D-001's open question on 04.
+
+The confirmed precedence order is: (1) Project Instructions, (2) 01_PROJECT_REQUIREMENTS.md, (3) 03_ARCHITECTURE.md, (4) 04_ENVIRONMENT_SETUP.md, (5) 05_DATA_MODEL_AND_SCHEMAS.md, (6) 06_PIPELINE_WORKFLOW.md, (7) 02_MASTER_ROADMAP.md, (8) 07_PROGRESS_CHECKLIST.md, (9) 08_EXPERIMENT_TRACKING.md.
+
+This is the D-001 order with 04_ENVIRONMENT_SETUP.md inserted directly after 03_ARCHITECTURE.md. The relative order of the original eight items is unchanged. Moving 02_MASTER_ROADMAP.md to rank 3 in D-004 was not intentional; 02 keeps its D-001 position after 06 and before 07 (rank 7 overall, sixth among the numbered files).
+
+D-004's order is therefore withdrawn. Its note about weight shifting in A7, A17, A19 and A21 no longer applies, because 02 again ranks below 03, 04, 05 and 06.
+
+The rule from D-001 still applies unchanged: precedence never silently resolves a conflict. Each actual contradiction is presented to Shashi for a decision before any project file is changed. Precedence cannot settle conflicts inside a single document (A2, A4).
+
+---
+
+## D-007 — A23/B2: phase order is a build order; cross-cutting concerns are introduced early and hardened later
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED (resolves A23 and B2), with one open detail
+
+Decision 1, option (a). The phase order in 02_MASTER_ROADMAP.md and the Project Instructions defines the implementation and build sequence only. It does not have to match the runtime pipeline order. The canonical runtime pipeline order will be defined separately under A3.
+
+Decision 2, option (i). Cross-cutting concerns, including identifiers, provenance, logging, auditability, validation and documentation, are introduced at the earliest phase where they are required and then hardened in their dedicated later phase. Basic document and source identity is introduced when ingestion requires it and finalized later. Basic provenance is present from the beginning and later expanded. Basic logging is introduced with the first pipeline stages and hardened in the logging and monitoring phase (Phase 27). Documentation is maintained continuously; the documentation phase (Phase 28) covers final synchronization and completeness. Any auditability the MVP requires must exist in the MVP; the later audit and logging work hardens it rather than introducing it.
+
+Open detail, not resolved: 02 has no phase named for the data model, so the phase that finalizes identity is not yet named. The closest candidate is Phase 6 (Provenance), whose tasks include "Document ID", but that has not been decided. Validation also has no dedicated hardening phase. The introduce-and-harden phase for each cross-cutting concern still needs to be mapped explicitly, most likely when 02 and 07 are reconciled.
+
+---
+
+## D-008 — A3 method: resolve runtime-order differences one at a time
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED
+
+Option 3 is chosen. The canonical runtime order is built from neither the Project Instructions' order nor 06 section 2's order as a baseline. Instead, the six differences identified in the reconciliation report are decided one at a time, and each decision is recorded before moving to the next: (a) where license checking sits, (b) whether provenance is a stage or captured throughout, (c) validation, (d) where chunking sits, (e) where the split sits, (f) whether evaluation is a separate branch. A2 (internal conflict in 06) and A4 (internal conflict in the Project Instructions) remain separate items.
+
+---
+
+## D-009 — Reconciliation triage rule
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED
+
+Decisions that directly block MVP implementation are resolved first. Decisions that affect only later phases are marked OPEN and deferred; they do not block MVP work and are resolved when the phase that depends on them is reached. Documents are not redesigned or rewritten unless a decision requires it. Missing architecture, schemas, requirements and implementation details are not invented. Each item is classified as one of: required for MVP, required for a later phase, or open future decision. Once the decisions necessary for the MVP are resolved, Phase 0 reconciliation stops and implementation begins.
+
+Dependency noted: whether an item is MVP-blocking depends in part on the MVP scope, which is open item A5 (the Project Instructions and 06 section 33 define the MVP differently).
+
+---
+
+## D-010 — A3(a): license and usage handled as two separate responsibilities
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED (resolves A3 difference (a)), with open items
+
+Option 3 is chosen. License and usage handling consists of two distinct responsibilities, not two identical license checks.
+
+Responsibility 1, early source and usage capture. Available license and usage evidence is recorded at intake. Licensing information is never invented. Clearly prohibited sources can be stopped. For URLs, source and usage permission must be checked before fetching.
+
+Responsibility 2, later approval decision. Unclear or unknown cases can continue through the appropriate processing, but must be routed to human review when the licensing or usage decision matters. "Unknown" is never treated as permission.
+
+Open decision, not resolved: the definition of "clearly not permitted" (or "clearly prohibited") is deliberately not defined yet. Consequence: until it is defined, the early responsibility has no rule for stopping a source automatically, so it captures evidence only, and any stop must be an explicit human decision.
+
+Open decision, not resolved: when the licensing or usage decision "matters" is not yet defined. It depends on open item B4 (intended use and distribution of outputs).
+
+Classification under D-009 (MVP, later phase, open) is not yet assigned. It depends on the A5 MVP-scope decision. The URL pre-fetch check applies only once URL ingestion exists.
+
+---
+
+## D-011 — A5: the Project Instructions' MVP governs
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED (resolves A5), with distinctions kept open
+
+Option 1 is chosen. The MVP is defined by the Project Instructions' "Initial MVP" section: DOCUMENT → INGEST → PRESERVE ORIGINAL → EXTRACT → NORMALIZE → CREATE METADATA → CHECK PROVENANCE → CHECK RELEVANCE → CHECK QUALITY → CHECK PII → CHECK DUPLICATES → DECISION → AUDIT RECORD. The MVP ends at DECISION → AUDIT RECORD.
+
+The MVP must support accepted, rejected and review outcomes and record the resulting decision and audit information.
+
+Post-MVP: human approval as a separate required step, and versioned corpus creation. These come from 06 section 33 and are not part of the MVP.
+
+Kept open, not resolved by this decision: the MVP includes relevance and PII checks, but this decision does not require the full relevance worker or the full PII worker to be implemented in the MVP. The depth of those MVP checks is decided separately. Also still open and decided separately: whether the MVP duplicate check is exact only or also near-duplicate, what "complete pipeline" in 01 section 7 means, the MVP input formats (A7), whether a language check is in the MVP, and the MVP classification of D-010's two license responsibilities.
+
+Direct consequence for A6, and only for the MVP: because human approval is post-MVP, no MVP document requires a human approval step; documents are routed to a review outcome and recorded. A6's general question (whether every document requires human approval in later phases) remains OPEN.
+
+---
+
+## D-012 — Phase 1 development tools
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED
+
+Option 1 is chosen. Python 3.12, uv, Git, pytest and ruff are the binding Phase 1 development tools, based on 04_ENVIRONMENT_SETUP.md (sections 4, 5, 6 and 11).
+
+They are not permanently unchangeable. If a concrete compatibility issue or project requirement makes a change necessary, that change is recorded as a new decision before the project setup is changed. Alternative technology choices are not reopened without such a concrete reason.
+
+Condition: before any installation or setup command is given, the current recommended installation method and compatibility of each tool are verified from current official sources rather than assumed.
+
+---
+
+## D-013 — Working repository name and location
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED (resolves the naming and location part of A9 only), with open items
+
+The working project and repository name is `eq-self-awareness`. It is a working name, not a permanent one; the repository may be renamed later if a better name is found. The project folder is `~/Projects/eq-self-awareness`. `~/Projects` does not exist yet and will be created.
+
+Neither `ai-data-worker` (Project Instructions) nor `personal-ai-data-worker` (04 section 7) is used as the overall project name. Reason given by Shashi: the document-processing and data-worker work is only the first part of a larger long-term project, a personal AI assistant with multi-agent capabilities and eventually EQ and self-awareness capabilities, and the repository name should reflect that broader goal. The temporary `ai-data-worker` name must not become built into the architecture.
+
+Scope of this decision: it sets only the working repository name and folder location. It does not change the architecture, the MVP (D-011), the requirements, or any project document. The broader long-term goal is recorded here as Shashi's stated direction; it is not yet a requirement in any project document and does not expand the current scope.
+
+Open, not resolved: the Python package name (04 section 7 uses `src/ai_data_worker/`). It must be decided before the project is initialized, because renaming a package later is much more costly than renaming a folder or repository.
+
+Open future decision: how the data-worker component relates to the broader project, for example whether it lives in this repository alongside future components or in its own repository. This is an architecture question for 03 and is not decided.
+
+Consequence noted: the Project Instructions and 04 section 7 still show the old folder names. Updating them requires Shashi's approval and is deferred until documents are reconciled.
+
+---
+
+## D-014 — Python package name: `ai_data_worker`
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED (resolves D-013's open package-name item), with one open item
+
+The Python package name is `ai_data_worker`, as in 04 section 7. It names the current document and data-processing component, not the overall project. The working repository and project name remains `eq-self-awareness` (D-013).
+
+Stated by Shashi: `ai_data_worker` is the first component being built inside the larger `eq-self-awareness` project. This partly settles D-013's open future decision: the data-worker component lives in this repository.
+
+Still open, not decided: how future components are arranged inside the repository (for example, several packages side by side). Until that is decided, the project starts with `ai_data_worker` as its single package. Rearranging folders later does not change the package's import name.
+
+Verification: the project folder `~/Projects/eq-self-awareness` was created and confirmed on 2026-09-25 (`ls -ld` shows an empty directory owned by shashi).
+
+---
+
+## D-015 — Phase 1 sequencing, basic test, and `.env.example` deferral
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED
+
+The basic environment test is approved: `tests/test_environment.py`, checking that the project runs on Python 3.12 and that `ai_data_worker` imports from the project environment. It tests no pipeline behavior.
+
+Sequence for the rest of Phase 1: after the basic test passes, the remaining mechanical verification items are completed one step at a time. Then A9 (minimal project structure), A13 (`.gitignore` contents), secrets protection, and environment documentation are each presented as separate decisions before any of those parts is created.
+
+`.env.example` is deferred until the project actually has environment variables to document. This departs from 04 section 21 and 02 Phase 1, which both list it as a Phase 1 item; the deferral is recorded here as Shashi's decision.
+
+Phase 1 is not treated as complete until the required blockers have been explicitly resolved. Which list is the authoritative Phase 1 completion checklist (04 section 21, 02 Phase 1, or 07 section 2) is still open.
+
+Verified so far (2026-09-25): uv 0.12.19, Python 3.12.14 (uv-managed), Git 2.50.1, Git identity, project initialized with `uv init`, `pyproject.toml` contents, `.venv` created and ignored by Git, `uv.lock` present, pytest 9.1.1 and ruff 0.16.9 run via `uv run`, and `ruff check` passes.
+
+---
+
+## D-016 — A9 (partial): initial repository organization
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED (resolves the initial-organization part of A9), with open items
+
+A9.1, option 1. Folders are created only when the current phase actually needs them, following the Project Instructions' rule: "Do not create the entire structure unnecessarily on the first day. Create components when they are needed." Today only `src/ai_data_worker/` and `tests/` exist. Each additional folder is proposed to Shashi in the phase that first needs it, together with its purpose.
+
+A9.2, option 3. `README.md` stays at the repository root. The project documents live inside `docs/`, keeping their existing numbered filenames (for example `docs/01_PROJECT_REQUIREMENTS.md`).
+
+Scope, as stated by Shashi: this decides only the initial repository organization. It does not finalize the future architecture of the larger `eq-self-awareness` project, and it does not decide how future components will be organized.
+
+Open, not resolved: (1) how new documents without an existing number are named inside `docs/`, including the decision log, a changelog and a data policy; (2) the conversion of the seven RTF project files to Markdown before they can be placed in `docs/`, which requires Shashi's approval as a separate action; (3) whether `docs/` later gets per-component subfolders, deferred until a second component exists; (4) the data-folder layout, which depends on A11 and is decided in the phase that first needs data folders.
+
+Phase 1 verification completed since D-015 (2026-09-25): the basic test passes (2 passed) in the project environment; `ruff check` passes including the test file; `.pytest_cache` is ignored by Git; `uv lock --check` confirms the lock file is current; a throwaway environment built only from `uv.lock` at `/tmp/eqsa-repro-venv` installed identical package versions and passed the tests; that throwaway environment was then deleted and its removal confirmed.
+
+---
+
+## D-017 — A13 (except secrets): `.gitignore` scope
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED (resolves A13 except the secrets entries); exact file contents pending Shashi's approval
+
+Baseline: the `.gitignore` created by `uv init` (verified contents: `__pycache__/`, `*.py[oc]`, `build/`, `dist/`, `wheels/`, `*.egg-info`, `.venv`) is kept.
+
+Group 1, add now: `.DS_Store`, `.pytest_cache/`, `.ruff_cache/`. Reason: these are produced by tools and the operating system already in use, and listing them explicitly removes reliance on each tool's own self-ignore behavior, which was not verified.
+
+Group 3, option (a): the entire `data/` folder is ignored now, before it exists. If anything inside `data/` later needs to be version-controlled (for example dataset manifests), it is handled by an explicit exception recorded as its own decision at that time. This does not decide the data-folder layout (A11). Reason: once a private document is committed, deleting it later does not remove it from Git history, so protection must exist before the first real document is added.
+
+Group 4, deferred: `logs/`, `*.log`, `datasets/`, `artifacts/`, `.mypy_cache/`, `.ipynb_checkpoints/`. Each is added in the same step that introduces its folder or tool, consistent with D-016.
+
+Not decided here: the secrets entries (`.env`, `.env.*`, `!.env.example`) belong to the separate secrets-protection decision.
+
+Noted departure from 04 section 9: 04 section 9 lists five `data/` subfolders but not `data/extracted/` or `data/processed/`, which 04 section 7 defines and which would hold extracted private text. Ignoring the whole `data/` folder closes that gap.
+
+---
+
+## D-018 — Approved `.gitignore` contents
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED (completes D-017); file not yet written or verified
+
+The data entry is anchored to the repository root as `/data/`, so only the root-level `data/` folder is ignored. An unanchored `data/` would also ignore any folder named `data` elsewhere, such as a future `tests/data/` holding synthetic test files that should be committed.
+
+The approved file contents are exactly:
+
+```
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# macOS
+.DS_Store
+
+# Project data: never committed (D-017).
+# Holds private source documents and text derived from them.
+# Any exception requires its own recorded decision.
+/data/
+```
+
+The secrets entries will be added after the secrets-protection decision, as a separate approved change.
+
+---
+
+## D-019 — Secrets protection in `.gitignore`
+
+Date: 2026-09-25
+Decided by: Shashi
+Status: ACCEPTED; exact file change pending Shashi's approval
+
+Option 1 is chosen. All three secrets entries from 04 section 9 are added now, before any secret exists: `.env`, `.env.*`, and `!.env.example`. They are added together so that the future `.env.example` (deferred by D-015) is not silently ignored by `.env.*`. The exception line must come after `.env.*`, because Git applies the last matching rule.
+
+Reason: a secret that reaches Git history cannot be removed by deleting the file; it must be treated as leaked and rotated. Protection therefore has to exist before the first secret appears.
+
+Still open, not decided: where secrets are stored once the project needs them (for example environment variables, a `.env` file, or macOS Keychain). This is decided in the phase that first needs a secret.
+
+Verification evidence recorded for D-018 (2026-09-25): `cat .gitignore` matched the approved D-018 contents exactly; `git status --short` showed only the seven expected untracked entries, with `.venv`, `.pytest_cache` and `.ruff_cache` hidden; `git check-ignore -v data/example.pdf` returned `.gitignore:22:/data/`, confirming the root data rule; `git check-ignore -v tests/data/example.txt` returned exit code 1, confirming a nested `data` folder is not ignored. D-018's file is therefore written and verified.
+
+---
+
+## D-020 — Just-in-time decisions, environment documentation, Phase 1 checklist
+
+Date: 2026-09-25
+Decided by: Shashi (the checklist choice was delegated by Shashi to Claude)
+Status: ACCEPTED
+
+Working rule from now on: decisions are brought to Shashi only when the next concrete implementation step cannot proceed without them. Later-phase architecture is not pre-decided unless it blocks current implementation. Items that can safely remain OPEN stay OPEN and are not raised. When a blocking decision is needed, it is explained in plain language with the smallest number of options. Phase 0 reconciliation ends as a separate activity; the remaining A-items are resolved just in time. This supersedes the resolve-first sequencing in D-009 and D-015 where they conflict.
+
+Environment documentation, option 1: a short, verified "Development setup" section is added to the existing root `README.md`, which was empty. It holds commands only; 04_ENVIRONMENT_SETUP.md remains the source for rationale and is updated when its RTF conversion is approved. When that happens, the README is checked against it to prevent drift.
+
+Phase 1 completion checklist: 04 section 21 is used, because it is the most complete of the three candidate lists (04 section 21, 02 Phase 1, 07 section 2), 04 outranks 02 and 07 (D-006), and it is the list Phase 1 was tracked against. Its `.env.example` item is deferred by D-015. 07_PROGRESS_CHECKLIST.md is not modified now; its update is deferred until the project documents are converted and placed in `docs/`.
+
+Verification evidence recorded for D-019 (2026-09-25): `cat .gitignore` matched the approved 28-line content; `git check-ignore -v .env .env.local` returned `.gitignore:26:.env` and `.gitignore:27:.env.*`; `git check-ignore .env.example` returned exit code 1, confirming the exception works. D-019's change is therefore written and verified.
+
+---
+
+## S-001 — Phase 1 status: COMPLETE
+
+Date: 2026-09-26
+Recorded by: Claude, from verified terminal output
+Status: Phase 1 COMPLETE against 04 section 21, with `.env.example` deferred by D-015
+
+Evidence: `README.md` was written with the approved Development setup section (`wc -l` reports 44 lines, matching the approved content). Exactly seven files were staged (`.gitignore`, `.python-version`, `README.md`, `pyproject.toml`, `src/ai_data_worker/__init__.py`, `tests/test_environment.py`, `uv.lock`), with nothing from `.venv`, `/data/`, caches or `.env` included. The first commit is `9471680` on `main` ("Phase 1: uv project, dev tooling, gitignore, baseline environment test"), 7 files changed, 224 insertions. `git status` afterwards reported a clean working tree.
+
+04 section 21 items: development machine identified (Apple Silicon Mac, recorded in README), Python, uv and Git verified, repository initialized, environment created, dependencies resolved, lock file created and current, `.gitignore` configured and verified, secrets protected and verified, basic test executed, linter executed, project structure verified against D-016, reproducibility checked on this machine, environment documentation updated (README). `.env.example`: deferred (D-015).
+
+Known limits: reproducibility was checked on this machine only, reusing uv's local download cache. 07_PROGRESS_CHECKLIST.md has not been updated (deferred by D-020).
+
+---
+
+## D-021 — Identity of preserved originals and the intake registry (MVP ingest)
+
+Date: 2026-09-26
+Decided by: Shashi
+Status: ACCEPTED
+
+1A: a preserved original is identified by the SHA-256 hash of its exact bytes. It is stored once, read-only, at `data/raw/<sha256><original extension, lowercased>`, and the hash is its `document_id`. The same bytes always produce the same ID, including after a rebuild from scratch, and byte-identical inputs share one stored copy. This satisfies 05 section 3 (ID must not depend only on the filename, and stable IDs must be defined). The original filename is kept in the intake record, not lost. This departs from 05's illustrative sequential `doc_000001` format (open item B20: 05 examples treated as illustrative for this field).
+
+2A: intake records are stored in an append-only JSON Lines file at `data/registry/sources.jsonl`, one line per ingestion event. Each event gets its own `source_id`, so ingesting the same bytes twice keeps both source records linked to one stored original (consistent with 06 section 15).
+
+Both locations are inside the Git-ignored `/data/` folder (D-017), so private filenames and hashes never reach Git. New folders under D-016: `data/raw/` holds untouched originals; `data/registry/` holds intake records.
+
+Implementation notes carried with this decision: the byte hash field is named `raw_sha256` rather than 05's `content_hash`, so it cannot be confused with the future normalized-text hash (open item A14); a license value is captured at intake and defaults to `unknown`, never inferred (D-010); a later SQLite migration is not planned and is raised only if the JSONL file becomes a real problem.
+
+---
+
+## S-002 — MVP ingest stage and CLI: VERIFIED
+
+Date: 2026-09-26
+Recorded by: Claude, from verified terminal output on Shashi's Mac
+Status: VERIFIED (ingest + preserve original, with a command-line entry point)
+
+Code: `src/ai_data_worker/ingest.py` (hash, verified copy via temporary file, read-only storage, tamper check on re-ingest, append-only registry), `src/ai_data_worker/cli.py` (`uv run ai-data-worker ingest <file> [--license X] [--data-dir D]`), `src/ai_data_worker/__init__.py` (entry point now delegates to the CLI; `pyproject.toml` unchanged). Tests: `tests/test_ingest.py` (10 tests) and `tests/test_cli.py` (3 tests).
+
+Evidence: `uv run pytest` reports 15 passed on Python 3.12.14 (2 environment, 10 ingest, 3 CLI); `uv run ruff check` passes. Commits: `df50832` (ingest stage), `c311f74` (CLI); working tree clean after each.
+
+First real file (a short text written by Shashi, license `own-work`): ingested with `document_id` 7aeae963a172b3ba44f32ec9559b57a620f3e4aa2d8e1bc683dc12c89b345e32 and size 70 bytes. The same hash and size were computed independently from the same text. On disk: the stored copy has permissions `-r--r--r--` and size 70; `shasum -a 256` of the original and the stored copy are identical; the registry holds exactly one matching line; `git status --short` shows nothing, confirming `/data/` is not seen by Git.
+
+Problems found and fixed: ruff 0.16.9 flagged `timezone.utc` (UP017) because `requires-python >= 3.12` enables that rule; replaced with `datetime.UTC`, no behavior change. The sandbox pre-check had missed it because it lacked the project's `pyproject.toml`; sandbox checks now mirror the project configuration. A long heredoc paste was truncated once; it was cancelled with no partial file written, and long files are now given in parts.
+
+Known limits: there is no removal or undo command for an ingested file yet; cleanup would be manual and would break the append-only registry. The `--data-dir` default is relative to the current directory, so commands must be run from the project root (the CLI prints the resolved path every time).
+
+---
+
+## D-022 — MVP input formats and extraction rules (resolves A7 for the MVP)
+
+Date: 2026-09-26
+Decided by: Shashi (formats); extraction rules proposed by Claude as defaults and not objected to
+Status: ACCEPTED
+
+Option 1 is chosen. TXT extraction is built first. PDF extraction is the next extraction step, after the PDF library and licensing options are researched and verified from current official sources and presented for a decision. DOCX stays outside the MVP (consistent with 06 section 34).
+
+Extraction rules: extracted text is written to `data/extracted/<document_id>.txt`, and every extraction attempt, successful or not, is appended to `data/registry/extractions.jsonl`. TXT is decoded as strict UTF-8; a leading byte-order mark is dropped and nothing else is changed. Bytes that are not valid UTF-8 are recorded as a failed extraction with the reason and the position of the first bad byte, never guessed or silently fixed (05 section 6). Unsupported formats, including PDF until it is added, are recorded as failed with `unsupported_format`. A failed extraction writes no text file. The extracted text has its own hash field, `extracted_text_sha256`, kept separate from the file hash `raw_sha256` (open item A14). Extraction refuses to run if the preserved original is missing or its hash no longer matches its `document_id`.
+
+---
+
+## S-003 — MVP extract stage (TXT): VERIFIED
+
+Date: 2026-09-26
+Recorded by: Claude, from verified terminal output on Shashi's Mac
+Status: VERIFIED (TXT extraction, with `ai-data-worker extract <document_id>`)
+
+Code: `src/ai_data_worker/extract.py` (new), `src/ai_data_worker/cli.py` (adds the `extract` command; exits 1 when extraction fails). Tests: `tests/test_extract.py` (9 tests) and 2 new tests in `tests/test_cli.py`.
+
+Evidence: `uv run pytest` reports 26 passed (2 environment, 10 ingest, 5 CLI, 9 extract); `uv run ruff check` passes. Commit `35b4ae9` ("Extract stage: TXT extraction with strict UTF-8 and extraction registry (D-022)"), 4 files changed; working tree clean.
+
+Real file: `ai-data-worker extract 7aeae963…345e32` returned `extraction_status: success`, `char_count: 70`, `failure_reason: null`. `cmp` confirmed the extracted text is byte-for-byte identical to the original file. The extraction registry holds exactly one line. `git status` showed no files under `data/`.
+
+Known limits: only TXT is supported; PDF is recorded as `unsupported_format` until the PDF step. The extract stage does no cleanup of the text; that is the normalize stage's job.
+
+---
+
+## D-023 — Pluggable extraction methods; pypdf as the current MVP PDF method
+
+Date: 2026-09-26
+Decided by: Shashi
+Status: ACCEPTED (requirement and library choice); the implementation changes listed below are proposed and awaiting approval
+
+Requirement: the extract stage must not treat any single library as permanent. pypdf is the current MVP method for text-based PDFs, not the PDF extractor. The design must allow further methods to be added later without redesigning the pipeline, for example pdfplumber for layout, columns or tables; OCR for scanned or image-only PDFs with no text layer; and a specialized table extractor where table structure matters. None of these are added now.
+
+Invariants restated: the original stays immutable in `data/raw/`. Extracted text is derived data and may be regenerated with a different method. Every extraction record states at least the method and the extractor version that produced it.
+
+Routing: an extraction that succeeds technically but yields poor, empty or structurally problematic text is not permanently correct. A later quality-check stage must be able to detect this and send the document to another extraction method.
+
+Library: pypdf (BSD-3-Clause, pure Python, no required dependencies; version 6.19.0 on PyPI as of 2026-09-26). PyMuPDF was not chosen because of its AGPL v3 license. pdfplumber (MIT, adds 8 packages including compiled ones) is kept as a candidate later method.
+
+Supersedes part of D-022: extracted text will no longer be written to a single `data/extracted/<document_id>.txt` path, because a second method would overwrite the first. The proposed replacement layout and the other changes are listed in the conversation of 2026-09-26 and are recorded here once approved.
+
+---
+
+## D-024 — Pluggable-extraction implementation details (completes D-023)
+
+Date: 2026-09-26
+Decided by: Shashi ("Approved. Please implement changes 1–6 exactly as described")
+Status: ACCEPTED. Completes D-023's pending implementation part. Supersedes D-022's single output path.
+
+1. Output per document and method: extracted text is written to `data/extracted/<document_id>/<method>-v<extractor version>.txt`, so different methods never overwrite each other. Outputs already written at the old D-022 path are left in place and not migrated.
+
+2. Extractor table: each method is an entry in `EXTRACTORS` with a name, an extractor version, the file extensions it handles, a library-version function and the extraction function. Each file type has a default method (`.txt` → `txt_utf8` v1, `.pdf` → `pypdf` v1). `ai-data-worker extract <document_id> --method <name>` selects a method explicitly. An unknown method, or a method that does not handle the file's type, is refused with an error and records nothing.
+
+3. Every extraction record includes `library_version` (for example `pypdf 6.19.0`; `null` for `txt_utf8`, which uses no library).
+
+4. Zero extracted text is a success, not a failure. PDF records include `page_count` and `pages_with_text`, so a later quality stage can detect scanned or image-only PDFs and route them to another method. "Failed" means no text could be produced at all (for example `unreadable_pdf: <error type>`, `encrypted_pdf`, `not_valid_utf8`, `unsupported_format`). This withdraws Claude's earlier proposal of a `no_text_layer` failure.
+
+5. Every extraction record has a unique `extraction_id` (`ext_<uuid hex>`). Downstream stages record the `extraction_id` they consumed, so each derived output traces back to one exact extraction.
+
+6. Warnings emitted by pypdf (log messages and Python warnings) are captured into the record's `warnings` list instead of being printed.
+
+PDF text layout: pages are joined with a form-feed character (`\f`) to mark page boundaries. pypdf is added as the project's first runtime dependency (`pypdf>=6.19.0`).
+
+---
+
+## S-004 — Pluggable extract stage with pypdf: VERIFIED
+
+Date: 2026-09-26
+Recorded by: Claude, from verified terminal output on Shashi's Mac
+Status: VERIFIED (D-024 changes 1–6)
+
+Code: `src/ai_data_worker/extract.py` (rewritten, 260 lines), `src/ai_data_worker/cli.py` (adds `--method`, 64 lines), `pyproject.toml` and `uv.lock` (pypdf 6.19.0). Tests: `tests/test_extract.py` (rewritten, 16 tests), 2 new tests in `tests/test_cli.py` (7 total), and `tests/pdf_samples.py`, a helper that builds small synthetic PDFs in memory. Every file's SHA-256 was checked on the Mac against the reference copy it was written from, and matched.
+
+Evidence: `uv run pytest` reports 35 passed (2 environment, 10 ingest, 7 CLI, 16 extract), with no warnings printed; `uv run ruff check` passes on the whole project. Commit `69e46d2` ("Make extraction pluggable; add pypdf as the MVP PDF method (D-023)"), 7 files changed, 366 insertions, 36 deletions; working tree clean.
+
+The tests cover: exact TXT extraction, a dropped byte-order mark, invalid UTF-8 recorded as failed, an empty file as success; a 2-page synthetic PDF extracted by pypdf with `page_count` 2 and `pages_with_text` 2; a text-less PDF recorded as success with `pages_with_text` 0; a non-PDF file with a `.pdf` extension recorded as failed with its warnings captured and nothing printed; two methods writing separate outputs; unknown and incompatible methods refused; `.docx` recorded as `unsupported_format`; an unknown ID and an altered original both refused; the original's hash, permissions and modification time unchanged by extraction; and each attempt getting its own `extraction_id`.
+
+Real file: `ai-data-worker extract 7aeae963…345e32` returned `extraction_method: txt_utf8`, `extractor_version: "1"`, `library_version: null`, `extraction_status: success`, `char_count: 70`, `warnings: []`, `extraction_id: ext_fc60a8355e854f67bca1be7309e406db`, with output at `extracted/7aeae963…345e32/txt_utf8-v1.txt`. Exit code 0. `cmp` confirmed the new output is byte-identical to the original file and to the old D-022 output. `extracted_text_sha256` equals `document_id`, as expected for a UTF-8 file without a byte-order mark. The extraction registry now holds 2 lines.
+
+Problems: during the step-by-step write, Claude stated that a partial `extract.py` had been lint-checked in the sandbox and passed; it had not been run. The actual result (9 expected unused-import warnings, cleared once the file was complete) was then reproduced in the sandbox. No code was affected. Expected outputs are now only stated after being run.
+
+Known limits: pypdf has been run only on synthetic PDFs, not yet on a real one. Encrypted PDFs always fail with `encrypted_pdf`; no password handling. The first registry line (from S-003) has none of the new fields (`extraction_id`, `library_version`, `page_count`, `pages_with_text`, `warnings`); readers of the registry must tolerate those fields being absent. The old output at `data/extracted/7aeae963…345e32.txt` remains. There is still no removal or undo command.
+
+---
+
+## S-005 — First real PDF through ingest and pypdf extraction
+
+Date: 2026-09-26
+Recorded by: Claude, from verified terminal output on Shashi's Mac
+Status: VERIFIED (extraction on one real text-based PDF)
+
+A 741,003-byte PDF from Shashi's Downloads folder was ingested with license `unknown` (document_id 6bae2024395e202637fb88a0cf7f883ce715dc0acfcab65071f9020a7f61bd53) and extracted with `pypdf` v1 (pypdf 6.19.0): status success, 23 of 23 pages with text, 50,658 characters, 22 page breaks, 0 replacement characters, 0 stray control characters. One pypdf warning (a CFF font needing the optional fontTools library) was captured inside the record and nothing was printed outside it. The affected font covers only the letters of the publisher logo, which extracted with the right letters and one spurious space.
+
+Findings for later stages: typesetting slug lines (`.indd` file stamps), a printer's key, spurious spaces inside words, long runs of layout whitespace and non-breaking spaces. Whitespace issues belong to normalize; slug lines and printer's keys are boilerplate for the quality stage.
+
+Reproducibility gap noted, not fixed: if fontTools were installed, the same PDF could extract differently while the record still says `pypdf v1, pypdf 6.19.0`.
+
+Rights: the extracted text shows the document is an excerpt of a commercially published, all-rights-reserved book. See P-002.
+
+---
+
+## D-025 — Project purpose: Human Behavior AI (updates D-003)
+
+Date: 2026-10-03
+Decided by: Shashi
+Status: ACCEPTED
+
+The data pipeline was never the end goal by itself; it is infrastructure for the larger Human Behavior AI project. The project's purpose is an AI that models an individual's behavior, context, history, goals and cognitive and emotional patterns to give personalized help with everyday decisions and tasks, with AGI-like generality as a long-term research direction, not an assumed capability. The pipeline code itself stays general (it does not hard-code a topic); D-003's rule against designing around one dataset still applies to the pipeline, but the project now has a stated domain: human behavior.
+
+Knowledge areas named by Shashi: biology and brain, development and evolution, the individual mind, social life, emotional intelligence (self-awareness, self-regulation, motivation, empathy, social skills, social-emotional learning), decision-making, and traditional practices people use to make decisions or calm the mind, with astrology, yoga and mindfulness named as examples. How evidence levels are recorded for these sources is open (see the 2026-10-03 conversation).
+
+---
+
+## D-026 — Order of work: research, then math, then dataset
+
+Date: 2026-10-03
+Decided by: Shashi
+Status: ACCEPTED
+
+The Master Research Specification draft's order (section 32) is chosen: study the human-behavior research first, then define what the model must learn and the mathematical framework, and only then design Dataset 1 and the final schema(s). Reason given: the research narrows down what the data must contain. The goal of the next phase is a roadmap that leads to the right dataset design.
+
+---
+
+## D-027 — Users: Shashi first, public later
+
+Date: 2026-10-03
+Decided by: Shashi
+Status: ACCEPTED
+
+The first user is Shashi. If it succeeds, it will be made public. Consequence noted: privacy, consent, retention and safety rules must be designed so they still hold when other people's data is involved.
+
+---
+
+## D-028 — Pipeline pause, with necessary general stages continuing
+
+Date: 2026-10-03
+Decided by: Shashi ("yeh lets do the necessary ones too")
+Status: ACCEPTED
+
+New pipeline features are paused until the research and Dataset 1 design define what the pipeline must produce. Stages needed whatever the final dataset looks like, such as normalize, may continue.
+
+---
+
+## D-029 — Status of the research documents
+
+Date: 2026-10-03
+Decided by: Shashi
+Status: ACCEPTED
+
+The Master Research Specification draft is one reference source among several. More sources will be collected; when the set is complete they will be merged into one final document and the rest retired. Until then these drafts do not outrank the Project Instructions or documents 01 to 08 (D-006). Saved verbatim in the Project under `claude/research/`: the specification draft, the direction draft (written with another LLM, to be treated as Shashi's own rough draft), the memory-consolidation note, and Shashi's raw notes of 2026-10-03.
+
+---
+
+## D-030 — Filtering and deduplication happen before approval
+
+Date: 2026-10-03
+Decided by: Shashi
+Status: ACCEPTED
+
+Section 29 of the specification draft, which shows filtering and deduplication after approval, is a drawing error. Filtering and deduplication happen before approval. The remaining order differences between the specification draft's section 16 and the D-011 MVP (license check position, chunking position) stay open under A3.
+
+---
+
+## D-031 — Memory, consolidation and deletion principles
+
+Date: 2026-10-03
+Decided by: Shashi
+Status: ACCEPTED as principles; mechanisms open
+
+Personal information is not used for model training by default. Interaction history passes through memory management first: useful information goes to long-term memory, temporary information to short-term memory that expires, junk is deleted, and memory is periodically consolidated (merge duplicates, compress old items, expire temporary items). Only explicitly selected information may enter a training dataset. A user's deletion request propagates to raw history, memory/RAG and training datasets; if the information was already trained into model weights, an unlearning or retraining process is triggered. Personal data deliberately used for training must keep provenance and have an explicit unlearning/retraining strategy, since removing specific information from model weights is still an open research problem. Name used for the approach: continual memory consolidation and selective forgetting.
+
+---
+
+## P-002 — PENDING: copyrighted test PDF and the source-rights approach
+
+Date: 2026-10-03
+Raised by: Claude
+Status: PENDING Shashi's decision
+
+The PDF in S-005 is an all-rights-reserved book excerpt. Shashi asked whether copyrighted PDFs could be used anyway (because the content is useful and publicly reachable) or rewritten into a new PDF. Claude's position: no workaround is offered. Public availability is not permission, and rewriting a book's text into a new file does not change who owns it; the specification draft (section 18) and the Project Instructions also rule out loopholes. The lawful route is openly licensed, public-domain and user-owned sources, plus Shashi's own notes in his own words, each with its license recorded and reviewed. Claude is not a lawyer and this is not legal advice. Pending: keep the PDF as a local extraction test only, never in RAG, training or datasets (Claude's recommendation), or delete it.
+
+---
+
+## D-032 — Copyrighted books: learn from them, write own notes
+
+Date: 2026-10-03
+Decided by: Shashi
+Status: ACCEPTED
+
+For copyrighted books, Shashi reads them and writes his own notes in his own words; those notes are his and can become sources. The books' text itself is not copied, reworded into new files, or put into any dataset. P-002's question about the existing test PDF (keep as local test only, or delete) is still open.
+
+---
+
+## D-033 — Belief systems and traditional practices as knowledge, with evidence labels
+
+Date: 2026-10-03
+Decided by: Shashi
+Status: ACCEPTED; the list itself is open
+
+The AI must know what human decisions depend on, including belief systems and traditional practices such as astrology, Indian (Vedic) astrology, numerology, yoga and mindfulness. They are included as knowledge about what people believe and practice and how that shapes their decisions, each with an evidence label; the AI does not present a practice's claims as fact when evidence does not support them. A list of practices to include or exclude will be made later.
+
+---
+
+## D-034 — "Consciousness" as a research goal: self-awareness and awareness of others
+
+Date: 2026-10-03
+Decided by: Shashi
+Status: ACCEPTED as a research direction; supersedes Claude's earlier suggestion to rename it "agent identity"
+
+Shashi does not mean a fixed system prompt. He means that the model should have EQ-style awareness: awareness of its own state and of the fact that different people exist, each with their own emotions, needs and history (self-awareness, self-regulation, motivation, empathy, social skills, social-emotional learning), so that its decisions combine emotional intelligence with the logical ability current models already have. Working framing proposed by Claude, not yet decided: build functional versions (the model tracks its own confidence, mistakes and state, and models other people's states and perspectives) while treating whether the model truly experiences anything as an open question that the system does not claim to answer.
+
+---
+
+## D-035 — Copyrighted test PDF kept as a local extraction test only (resolves P-002)
+
+Date: 2026-10-04
+Decided by: Shashi
+Status: ACCEPTED
+
+Document 6bae2024395e202637fb88a0cf7f883ce715dc0acfcab65071f9020a7f61bd53 (all-rights-reserved book excerpt) stays in the local, Git-ignored `data/` folder as an extraction test only. It must never enter RAG, training, evaluation or any dataset version. Until the license stage exists this exclusion is enforced only by this record.
+
+---
+
+## D-036 — Outcome feedback loop and ratings
+
+Date: 2026-10-04
+Decided by: Shashi
+Status: ACCEPTED as direction; rating rules open
+
+Every recommendation or action is followed by an outcome record (state, action, outcome, evaluation, update), stored as its own memory type, so the system learns what worked for this person. User feedback becomes a rating, for example on a 1 to 10 scale (explicit thanks or "it worked" high, task done badly low). The reinforcement-learning idea that learning is driven by the gap between expected and actual outcome (reward prediction error, the dopamine analogy) is part of the intended learning logic. Open: how silence is treated (Shashi's message said both "counted as 10 or 1" and "not rated at all"); how explicit ratings are separated from ratings inferred from language; and how reward also includes real outcomes (task completed, goal progress), not only user satisfaction, to avoid training a people-pleasing model.
+
+---
+
+## D-037 — The user's social world model
+
+Date: 2026-10-04
+Decided by: Shashi
+Status: ACCEPTED as direction
+
+A person's "world" is mostly their own circles: partner, family, kids, relatives, close friends, friends by origin (school, college, online), neighbours, and work (colleagues, peers, boss), plus people they look up to and people they dislike. Wider world knowledge (news, politics, markets, their industry) sits outside that. Circles expand into sub-groups. In a given situation only the relevant connections are used; the others are not deleted, they stay dormant until a different situation triggers them. Open: consent and privacy rules for storing information about other people who never agreed to it, which matters once the product is public (D-027).
+
+---
+
+## D-038 — Memory types and time
+
+Date: 2026-10-04
+Decided by: Shashi
+Status: ACCEPTED as direction
+
+Each interaction can produce a structured experience record: event, what happened, context, user goal, user behavior, decision, outcome, what was learned. Memory types: episodic (what happened), semantic (facts and preferences about the person), behavioral (recurring patterns), goal (current and long-term goals), social (relationships and context), outcome (what worked and what did not). Time is essential: the system must know how patterns change over weeks and months, not only what was said. A stable identity layer (name, lasting facts, relatively stable personality and nature) persists across conversations; how and when that layer may be updated is open.
+
+---
+
+## D-039 — Affective state as evidence-based inference, not fake emotion
+
+Date: 2026-10-04
+Decided by: Shashi
+Status: ACCEPTED as direction; representation open
+
+The system does not pretend to feel emotions. It represents the user's observable affective state as an inference: observed signals, emotion inference, affective state, confidence, behavioral response, with the evidence attached (for example recent language plus repeated failed attempts). These inferences are never treated as facts and must allow unknown or insufficient evidence. Shashi wants the representation improved beyond simple per-emotion scores. How emotion should guide the AI's own choices is a research question to be studied from human brain examples and patterns. Deciding what is actually right for the person, including channelling strong emotions toward good outcomes instead of harmful actions, is part of the value signal (research area: emotion regulation).
+
+---
+
+## D-040 — Decision environment instead of a simulated body
+
+Date: 2026-10-04
+Decided by: Shashi
+Status: ACCEPTED as direction
+
+The model is not made to believe it is physically alive. Consequences come from an environment and consequence model: goal, recommendation or action, observed outcome, reason, learning (for example a recommended experiment failing because of GPU memory limits teaches that the recommendation did not fit the user's hardware). The interaction loop becomes: understand context, decide, act, observe outcome, evaluate, store experience, improve future decisions. Signals can include time, resources, task completion, errors, user satisfaction, success or failure, environmental state and constraints. Stated by Shashi: these limitations are solved mainly by system architecture (memory, environment, feedback loops, longitudinal data, evaluation), with periodic model updates as one part. Working research question: how to build a system that models an individual's context, memory, behavior, affective state, goals, decisions and outcomes over time and uses them to make increasingly personalized decisions. Candidate research-dataset example content: person and context, history, goal, constraints, observed behavior, affective signals, decision, action, outcome, evaluation, uncertainty; training-data formats will differ by learning objective.
+
+---
+
+## D-041 — Feedback signals, relationship graph, memory types (refines D-036 to D-038)
+
+Date: 2026-10-04
+Decided by: Shashi
+Status: ACCEPTED as direction
+
+No response means no observed feedback: unknown, never counted as success or failure. Words such as "thanks" or "I'm happy" are signals, not automatic scores; a separate outcome-evaluation step decides whether the outcome was actually successful. Chain: AI recommendation, user action, actual outcome, user feedback, outcome evaluation, learning signal. Signal types: explicit rating, explicit success or failure, user satisfaction, task completion, objective outcome, later behavior, user correction, no evidence. Unknown stays separate from good and bad.
+
+The user's personally relevant world is a dynamic relationship graph (family, partner, friends by origin, professional world, education, broader world, plus people the user looks up to or dislikes), where people can hold several roles and roles change over time. For each situation the relevant subgraph is retrieved; nothing else is deleted.
+
+Memory types: episodic, semantic, behavioral, goal, social, outcome, identity, temporal. A current state is not a permanent identity: a temporary state becomes a trait only with longitudinal evidence.
+
+Shashi's reframed observations are saved as `claude/research/OBSERVATIONS_2026-10-04.md`.
+
+---
+
+## D-042 — Identity as a versioned, time-aware model (refines D-038)
+
+Date: 2026-10-04
+Decided by: Shashi
+Status: ACCEPTED as direction
+
+Identity is not permanent. The person model has three layers: stable identity (name, long-term values, persistent personality characteristics, important life history, enduring preferences; changes need stronger evidence), evolving identity (career direction, interests, priorities, habits, relationships, beliefs, goals; updated continuously) and current state (emotion, goal, stress, workload, constraints, priorities; strongest influence on today's decision). History is never overwritten: old values stay with dates, confidence and status (historical or current), and current values get more weight. Repeated behavior can challenge a belief, and the model may make a belief more precise (adding contexts and exceptions) instead of only replacing it. Every belief is stored as a claim with evidence, confidence, first observed, last confirmed, context, exceptions and previous versions. Confidence numbers in the examples are illustrative; how confidence is represented remains open (D-039). Details in `claude/research/OBSERVATIONS_2026-10-04.md`, section 4.
+
+---
+
+## D-043 — Other people: empathy with privacy boundaries (resolves the open consent item in D-037)
+
+Date: 2026-10-04
+Decided by: Shashi
+Status: ACCEPTED as direction
+
+The AI models the user's relationship with other people, not complete profiles of them; its guiding question is what it needs to know about a person to help the user in the current situation. The user's perception of someone may be stored; objective claims about them may not. The AI may make temporary inferences about other people (needed for empathy and theory of mind); they disappear as facts about the person when the conversation ends (end of chat or a time limit, whichever comes first). The AI's own decision record ("guessed X, advised Y, outcome Z") is kept, marked unconfirmed, short-lived, and used only to evaluate its own advice. A user confirmation turns an inference into a user-confirmed memory (the user's account, not the other person's). Private information told by others may be used in the current conversation but is not saved unless the user explicitly asks. Sensitivity: an AI classifier suggests, fixed rules decide (health, finances, political beliefs, sexual information and highly private relationship information are automatically restricted), and the user can override; an explicit request to remember restricted information is honoured but the item is stored as restricted (extra protection, never trained on, never shared). Every piece of social information carries two labels: kind of evidence (observed, reported, inferred, user's belief, unknown) and strength (strongly supported, possible, uncertain, unknown); exact confidence numbers are not used for now (narrows D-039). Every piece of social information has a lifetime (temporary, days or weeks, months or years, long-term). Open for the public version: information used "only now" is still sent to the model provider when a cloud model is used. Rule: observe, infer, use, evaluate, decide whether to remember. Details in `claude/research/OBSERVATIONS_2026-10-04.md`, section 5.
+
+---
+
+## S-006 — Research stage started; OpenStax license corrected
+
+Date: 2026-10-11
+Recorded by: Claude
+Status: VERIFIED where stated
+
+Research roadmap draft committed to the repo as `104a784`. OpenStax Psychology 2e license checked on openstax.org (footer link reads "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY NC-SA) license"): CC BY-NC-SA 4.0. Claude's 2026-10-03 statement that it is CC BY 4.0 was wrong for the original; it came from a university adaptation. The roadmap is corrected (v0.2). Amodio (2025) remains paywalled: institutional access through the publisher needs Shashi's own UB login, which Claude cannot enter. Deep dive 1 (impression formation and updating) summary written (completed in D-044 to D-047) as `claude/research/DEEP_DIVE_01_impression_formation.md`; Shashi's notes and the joint design implications are pending.
+
+---
+
+## D-044 — Every belief stays linked to its evidence
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED
+
+Every belief about the user or another person remains connected to the events or information supporting it. If that evidence is deleted, expires or becomes outdated, the belief is weakened or flagged; it never survives on its own. Basis: deep dive 1 (people forget the evidence but keep the conclusion; the AI must not).
+
+---
+
+## D-045 — Facts and feelings kept separately; psychologically informed guidance
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED; replaces Claude's proposal of a simple emotional tag per relationship
+
+The AI remembers facts and feelings separately. It uses knowledge from psychology, counseling, human behavior and mindfulness to understand what may be happening, identify possible patterns, explain them clearly and guide the user toward a good response. It distinguishes evidence from interpretation, avoids unsupported conclusions and diagnoses, and gives thoughtful, practical guidance. Safety boundary added by Claude, consistent with D-025 and the earlier no-diagnosis rule: the AI uses supportive, evidence-based techniques but does not present itself as a therapist, does not prescribe treatment, and must recognise signs of serious distress or risk and point the user to human help. How these crisis signals and responses work is an open design item that must be settled before any public release (D-027).
+
+---
+
+## D-046 — Weak-evidence check, off by default
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED
+
+The AI may gently point out that an impression rests on limited or old evidence (for example, a negative view based on a few old events followed by avoidance). It only describes the evidence and never tells the user they are wrong. The feature is off by default and the user switches it on.
+
+---
+
+## D-047 — Learning, forgetting and consolidation; two learning systems
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED as direction; exact formulas and values are research topic 14 and are not fixed yet
+
+The memory system models: learning (strength grows with use), forgetting (strength fades with time unless refreshed), unlearning (values updated in proportion to the gap between expected and actual outcome), relearning (weakened memories recover faster than new ones are learned), adapting (faster learning after big changes; separate expectations per context), prioritization (recency, importance and relevance decide what is retrieved and what is cleaned up), and the return of old patterns (unlearning lowers, it does not erase, unless the user asks for deletion). Two learning systems, following complementary learning systems theory: fast memory stores new experiences immediately (memory and RAG); slow learning builds long-term knowledge in model weights only through periodic, evaluated training; a scheduled "sleep" process reviews, merges, weakens and consolidates memories between them. Elastic weight consolidation (EWC) is to be considered, alongside alternatives such as replay, to preserve existing skills during slow learning. All of this is to be implemented gradually in the stages listed in the research roadmap, each stage testable on its own.
+
+---
+
+## D-045a — Internal psychological assessment (amends D-045)
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED
+
+D-044, D-046 and D-047 are approved as written. D-045 is amended: the AI may perform internal psychological assessments and consider possible diagnoses in order to understand behavior and give appropriate guidance, but it must not reveal diagnoses to the user or present them as confirmed medical conclusions, and it must clearly separate facts from interpretations. The safety boundary in D-045 (not acting as a therapist, not prescribing treatment, pointing to human help in serious distress) still applies.
+
+Claude's recorded concerns, with safeguards PROPOSED and awaiting Shashi's approval: (1) a hidden diagnostic label is an inference about the user's health that the user cannot see or correct, which conflicts with D-042 and D-044 (beliefs open to correction and linked to evidence) and can bias every later interpretation (deep dive 1); (2) for a public product, inferred health information is highly sensitive and hiding it from the person it is about raises legal and trust risks. Safeguards (accepted in D-045b): diagnostic hypotheses are temporary working inferences, not stored labels, and only observable patterns with evidence are stored; they are restricted, never trained on and never shared; the user can always ask "what are you assuming about me?" and see them; and the rule is reviewed before any public release.
+
+---
+
+## D-045b — Safeguards for internal psychological assessment accepted
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED (completes D-045a)
+
+All four safeguards are approved. The AI may consider temporary explanations, including possible diagnoses, but stores only evidence-based observations, never diagnostic labels. These temporary explanations are restricted: never shared and never used for training. The user can ask at any time to see what the AI is assuming about them, and the AI must show it. These safeguards are reviewed before any public release.
+
+---
+
+## D-048 — Memory design rules from deep dive 2
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED
+
+The findings of deep dive 2 guide the design of memory types, memory strength, forgetting, relearning and the scheduled sleep process. Links to original evidence are preserved, facts are kept separate from interpretations, and frequent use is never treated as proof that a belief is true. Five rules:
+
+1. Recalling a memory may refresh how recent it is, but never increases a belief's confidence; only new evidence can change confidence.
+2. Memories may fade over time, but important identity details, goals and key relationships have a minimum strength they cannot fall below.
+3. The AI never stores its own suggestions as the user's memories; unconfirmed suggestions remain AI inferences (D-043).
+4. Any memory can carry a "don't bring this up" flag: it is kept and can still be used if the user raises it, but the AI does not raise it on its own.
+5. When a memory is contradicted, it is updated and the previous version and its evidence are preserved in history (D-042).
+
+---
+
+## D-049 — User-set emotional meaning for memories
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED
+
+The user can label what a memory means to them: painful, embarrassing, fun, moved past or neutral. The label can change over time, with earlier labels kept in history. Handling: painful memories are not raised unless relevant or the user brings them up, and the AI responds gently; embarrassing memories are not mentioned unnecessarily and never used to judge the user, though the AI can help learn from them; moved-past memories follow D-050. Research basis: the negative feeling attached to memories tends to fade faster than the positive feeling (fading affect bias; Hoehne & Zimprich 2025, Frontiers in Psychology, CC BY).
+
+---
+
+## D-050 — Moved-past memories are archived, not deleted
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED (option A)
+
+When the user has moved past a memory, the original memory is archived, marked "don't bring this up" (D-048 rule 4) and kept linked to the lesson or preference drawn from it, so the AI can explain its reasoning without raising the memory. Deletion still happens only on the user's explicit request (D-031).
+
+---
+
+## D-051 — Unwanted memories: reappraisal and acceptance before suppression
+
+Date: 2026-10-11
+Decided by: Shashi
+Status: ACCEPTED as direction; details in research topic 6
+
+When unpleasant memories or thoughts keep returning, the AI does not mainly try to push them away or only divert attention, because trying not to think about something can make it return more (Wegner's ironic process theory). It favours reappraisal (seeing the event differently) and acceptance (letting the thought be there without fighting it), with positive refocusing as one tool among several. Research basis so far: Bouton 2004 and Cutuli 2014 (reappraisal reduces negative emotion without raising arousal; suppression does not). The D-045 safety boundary applies to repeated, distressing intrusive memories.
