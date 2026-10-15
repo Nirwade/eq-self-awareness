@@ -1,5 +1,7 @@
 # MVP backlog (agile plan)
 
+Visual roadmap: [ROADMAP.png](ROADMAP.png) (drawn from this file by `scripts/make_roadmap.py`; update both when status changes).
+
 Started 2026-10-15. Decisions behind it: D-054 (vector index), D-055 (built to scale from the start), D-056 (project and agent memory). This file is the working plan. The research roadmap's six build stages (v0.3) are placed inside it.
 
 ## How we work
@@ -88,12 +90,13 @@ Acceptance checks:
 
 ### MVP-2 review (2026-10-15)
 
-Evidence: S-008. 77 tests pass, ruff clean. Embedding model chosen by measurement (D-061). The command line works: `uv run eq-memory add`, `search`, `delete`, `rebuild`, `stats`.
+Evidence: S-008. 97 tests pass (77 plus 20 meaning tests in `tests/test_semantic_search.py`), ruff clean. Embedding model chosen by measurement (D-061). The command line works: `uv run eq-memory add`, `search`, `delete`, `rebuild`, `stats`.
 
 Unfinished or missing, with where it goes:
 
 | Item | Detail | Goes to |
 |---|---|---|
+| Meaning tests added after review | The unit tests use a stand-in that matches whole words only, so they test mechanics. `tests/test_semantic_search.py` runs the real model on singular/plural, synonyms and rephrasings with natural wording: 10 cases on both backends all rank the right memory first. The cases are easy (ten distinct topics). | Keep adding cases from real use |
 | Search quality is modest | The right memory was in the top 10 for 88% of test questions and first for 48%. The test is hard and partly ambiguous, but jargon and indirect wording clearly miss. | Follow-up after MVP-3: try hybrid keyword plus vector search, a larger model (Qwen3-Embedding-0.6B, mxbai-large) and a re-ranker. Re-measure on real memories. |
 | Test set is synthetic and small | 200 memories | Add real (private, local) memories when available |
 | Scale test used noise-expanded vectors | 100k vectors derived from 200 real ones | Re-run when there are real memories |

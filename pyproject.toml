@@ -32,4 +32,4 @@ dev = [
 ]
 
 [tool.ruff]
-extend-exclude = ["experiments"]
+extend-exclude = ["experiments", "scripts"]

@@ -20,6 +20,7 @@ Written 2026-10-15 after reading every file in the repo. This file is a map and 
 | 07 Progress checklist | `docs/context/07_PROGRESS_CHECKLIST.md` | Original. Still says 0%. Stale. |
 | 08 Experiment tracking | `docs/context/08_EXPERIMENT_TRACKING.md` | Template only. No experiments recorded. |
 | Decision log | `docs/context/claude/DECISION_LOG.md` | Current. D-001 to D-061, S-001 to S-008. |
+| Roadmap picture | `docs/context/claude/ROADMAP.png` (and `.svg`) | Current. Regenerate with `scripts/make_roadmap.py`. |
 | MVP backlog | `docs/context/claude/MVP_BACKLOG.md` | Current working plan. MVP-0, MVP-1 and MVP-2 done, MVP-3 next. |
 | Experiment EXP-001 | `experiments/exp001_vector_index/` | Run. Results in RESULTS.md. |
 | Research roadmap | `docs/context/claude/research/RESEARCH_ROADMAP.md` | v0.3. Current. |
@@ -34,7 +35,7 @@ Precedence (D-006): Project Instructions, 01, 03, 04, 05, 06, 02, 07, 08. Preced
 
 ## 3. Progress
 
-Code (77 tests pass, ruff clean, checked 2026-10-15). `src/eq_memory/` is the memory store (MVP-1, S-007) and vector retrieval (MVP-2, S-008). Pipeline code:
+Code (97 tests pass, ruff clean, checked 2026-10-15). `src/eq_memory/` is the memory store (MVP-1, S-007) and vector retrieval (MVP-2, S-008). Pipeline code:
 
 - Ingest: content-addressed read-only originals, append-only `sources.jsonl` (S-002).
 - Extract: pluggable methods, `txt_utf8` v1 and `pypdf` v1, `extractions.jsonl` (S-003, S-004, S-005).
