@@ -137,8 +137,10 @@ def test_recall_records_use_and_leaves_confidence_alone(memory):
     assert after.support_count == before.support_count
     assert after.version == before.version
     uses = memory.store.list_uses(belief.memory_id)
-    assert len(uses) == 25
-    assert all(u.how is UseKind.RETRIEVED for u in uses)
+    retrieved = [u for u in uses if u.how is UseKind.RETRIEVED]
+    confirmed = [u for u in uses if u.how is UseKind.CONFIRMED_BY_EVIDENCE]
+    assert len(retrieved) == 25
+    assert len(confirmed) == 2  # one per supporting link (D-062: a confirmation is a use)
 
 
 def test_get_does_not_record_a_use(memory):

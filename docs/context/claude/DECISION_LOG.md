@@ -1004,3 +1004,51 @@ Evidence: `uv run pytest` 77 passed; `uv run ruff check` clean.
 Bugs found and fixed during the build: opening a namespace with the exact backend deleted the TurboVec index file; the index file was created world-readable and is now owner-only (0600). Both have tests.
 
 Known limits: see the MVP-2 review in `MVP_BACKLOG.md`.
+
+---
+
+## D-062 — MVP-3 ranking design: staged, relevance-led (amends D-052 starting weights)
+
+Date: 2026-10-15
+Decided by: Shashi (staged ranking, profiles, per-feature breakdown, checks); Claude (the formula, on measurement)
+Status: ACCEPTED
+
+Agreed with Shashi:
+1. Ranking is staged: a relevance gate, then privacy guards, then ranking, and every result carries a breakdown (relevance, importance, accessibility, profile, uses).
+2. Confidence and emotional labels are not ranking terms. Confidence controls how a memory is stated; labels control handling (D-048, D-049).
+3. Accessibility is one number from use history (ACT-R, d = 0.5, real hours, minimum one minute). Creation counts as the first use, and confirming evidence counts as a use. If there are no use times, the floor value is used, not a logarithm of zero.
+4. Protected memories (identity, goal, or flagged) have a floor equal to one use a year ago. They can still be edited or deleted.
+5. Three named profiles chosen by simple wording rules: default, goal/identity, recent.
+6. Importance is suggested by rule from the kind (identity and goal 8, social and project 6, semantic, behavioral, outcome and agent 5, episodic and temporal 4). An AI scorer is later and needs a cost decision.
+7. The cleanup list is read-only (D-031).
+
+Changed by measurement (`experiments/mvp3_gate/RESULTS.md`): the equal-weight sum in D-052 failed the approved check by 24 to 46 points because importance and recency overpowered relevance. The formula is now relevance × (0.7 + 0.3 × boost), where the boost is the profile-weighted mean of importance and accessibility. Importance and accessibility can move a score by at most 30%, and the profile only sets their balance. The gate stays at 100: a larger gate was measurably worse. Starting values (gate, boost share, curve midpoint, profiles) are to be re-tuned on real use.
+
+Not included: a time filter for questions like "what did we discuss yesterday?" (the recent profile only raises recency). Listed in the backlog.
+
+---
+
+## S-009 — MVP-3 strength, fading and retrieval scoring: VERIFIED
+
+Date: 2026-10-15
+Recorded by: Claude, from test output on Shashi's Mac
+Status: VERIFIED against the approved checks, with the limits below
+
+Code: `src/eq_memory/ranking.py` (new); staged `search` and `cleanup_candidates` in `retrieval.py`; evidence confirmation recorded as a use and rule-based importance suggestion in `service.py`; batch use lookup and record scan in the store; `--explain`, `--profile` and `cleanup-candidates` in the command line. Tests: `tests/test_ranking.py` (formula, profiles, ranking, cleanup) and `tests/test_ranking_quality.py` (real model).
+
+Evidence: `uv run pytest` 126 passed; `uv run ruff check` clean.
+
+| Check | Result |
+|---|---|
+| Accessibility matches hand-worked values | One use 1 h ago gives 0; uses 1 h and 4 h ago give ln 1.5 = 0.4055; 100 h gives −0.5 ln 100; asserted to 1e-6 or better |
+| Fades with time, a use raises it | Passes |
+| Old repeated use recovers higher than a single old use | Passes |
+| Protected memories never below floor, others can | Passes |
+| Recall raises accessibility, never confidence | Passes |
+| Ranking equals hand-calculated score, stable ties | Passes (0.6656 worked example; ties ordered by memory ID) |
+| Hidden memories stay hidden under ranking | Passes |
+| Cleanup list changes nothing | Passes: database file hash, row counts and audit count identical before and after |
+| Top-10 recall within 2 points of relevance-only | Passes for all three profiles (real model, 50 questions) |
+| Empty use list handled | Passes: floor value, no logarithm of zero |
+
+Known limits: see the MVP-3 review in `MVP_BACKLOG.md`.

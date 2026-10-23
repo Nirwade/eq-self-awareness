@@ -56,6 +56,14 @@ class MemoryStore(Protocol):
 
     def list_uses(self, memory_id: str) -> list[UseRow]: ...
 
+    def uses_for(self, memory_ids: list[str]) -> dict[str, list[int]]:
+        """Use times (UTC ms) for many memories at once, oldest first."""
+        ...
+
+    def iter_records(self) -> Iterator[MemoryRecord]:
+        """Every stored record, including deleted tombstones, in slot order."""
+        ...
+
     def put_evidence(self, link: EvidenceLink) -> None:
         """Insert or replace the link for (belief_id, evidence_id)."""
         ...

@@ -1,5 +1,7 @@
 # MVP backlog (agile plan)
 
+> 2026-10-23: partly superseded by `docs/context/project/PROJECT_PLAN.md`. Where the two differ, the project plan wins. MVP-0 to MVP-3 remain the record of what was built; MVP-4 onward are reorganised into the plan's milestones.
+
 Visual roadmap: [ROADMAP.png](ROADMAP.png) (drawn from this file by `scripts/make_roadmap.py`; update both when status changes).
 
 Started 2026-10-15. Decisions behind it: D-054 (vector index), D-055 (built to scale from the start), D-056 (project and agent memory). This file is the working plan. The research roadmap's six build stages (v0.3) are placed inside it.
@@ -108,13 +110,30 @@ Unfinished or missing, with where it goes:
 | Model files are downloaded on first use | About 130 MB; needs network once | Document for installation |
 | Encryption at rest | Applies to vectors and the index file as well as records | Gate (D-058) |
 
-### MVP-3: Strength, fading and retrieval scoring. NOT STARTED
+### MVP-3: Strength, fading and retrieval scoring. DONE (2026-10-15, S-009)
 
 Research stage 2, second half; formulas from deep dive 14 and D-052.
 
 Scope: accessibility from use times (ACT-R, d = 0.5), real-hour fading with a floor for protected memories, retrieval score of accessibility, importance and relevance with equal weights, AI-suggested importance with override.
 
 Acceptance checks: with fixed timestamps the ranking and fading match hand-calculated values exactly; protected memories never drop below the floor; flagged memories are never surfaced unprompted.
+
+### MVP-3 review (2026-10-15)
+
+Evidence: S-009 and D-062. 126 tests pass, ruff clean. The ranking is staged (relevance gate of 100, guards, relevance-led ranking with a bounded importance and accessibility boost, three profiles) and every result carries its breakdown. The equal-weight design from D-052 failed the approved quality check and was replaced after measurement (EXP-003).
+
+Unfinished or missing, with where it goes:
+
+| Item | Detail | Goes to |
+|---|---|---|
+| Value of importance and recency untested on real use | The test used random importance and ages, so they could only hurt or be neutral | Re-measure with real usage; tune boost share, profiles and curve |
+| Profile choice is keyword rules | Misses paraphrases ("what am I working toward?") | Test more wordings; consider an AI intent step only if rules prove too crude |
+| No time filter | "What did we discuss yesterday?" only raises recency; it does not filter by date | New small task after MVP-4 |
+| Importance suggestion is by kind only | The AI scorer needs a cost and model decision | Before MVP-5, with the sleep job |
+| Accessibility is computed at query time | Fine up to 1M records; cleanup scans every record | Cache during the sleep job (MVP-5) |
+| Use lists grow without limit | Exact sum over every use | Compact in MVP-5 |
+| Search does not record uses | The caller must call `recall` when a memory is actually used | Wire up when a conversation layer exists |
+| Expiry and lifetime unused | Stored only | MVP-5 |
 
 ### MVP-4: Outcome learning. NOT STARTED
 

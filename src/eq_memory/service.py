@@ -42,6 +42,7 @@ from eq_memory.model import (
     UseRow,
     VersionRow,
 )
+from eq_memory.ranking import suggest_importance
 from eq_memory.store import MemoryStore
 
 KIND_WEIGHT = {
@@ -111,7 +112,7 @@ class MemoryService:
         source_type: SourceType,
         actor: Actor,
         *,
-        importance: int = 5,
+        importance: int | None = None,
         importance_by: ImportanceBy | None = None,
         source_ref: str | None = None,
         protected: bool = False,
@@ -122,9 +123,12 @@ class MemoryService:
     ) -> MemoryRecord:
         if not content.strip():
             raise RuleViolation("Memory content is empty")
-        self._check_importance(importance)
         if actor is Actor.LLM and source_type is SourceType.USER:
             raise RuleViolation("The AI cannot store its own output as the user's memory")
+        if importance is None:  # nobody gave one: suggest by rule (D-062)
+            importance = suggest_importance(kind.value)
+            importance_by = importance_by or ImportanceBy.RULE
+        self._check_importance(importance)
         if importance_by is None:
             importance_by = {
                 Actor.LLM: ImportanceBy.AI,
@@ -297,6 +301,10 @@ class MemoryService:
                             self._clock())
         with self.store.transaction():
             self.store.put_evidence(link)
+            if role is EvidenceRole.SUPPORTS:  # a confirmation is a use (D-062)
+                self.store.add_use(
+                    UseRow(belief_id, link.added_at, UseKind.CONFIRMED_BY_EVIDENCE)
+                )
             self._audit(belief_id, "evidence_linked", actor,
                         f"{role.value} {kind.value}/{strength.value}")
             return self._recompute(belief_id, actor)

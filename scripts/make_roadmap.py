@@ -14,7 +14,7 @@ from pathlib import Path
 
 OUT = Path("docs/context/claude/ROADMAP.svg")
 AS_OF = "2026-10-15"
-FOOT = "97 tests pass · latest commit 7d1fe19 (MVP-2) · decisions D-001 to D-061"
+FOOT = "126 tests pass · MVP-3 done · decisions D-001 to D-062"
 
 W = 1500
 SPINE = 750
@@ -110,26 +110,26 @@ NODES = [
         ],
     ),
     dict(
-        title="MVP-3  Strength, fading, scoring", status="progress",
-        marker="YOU ARE HERE: design drafted, waiting for your approval",
-        left_title="Key tasks (design stage)",
+        title="MVP-3  Strength, fading, scoring", status="done",
+        left_title="Key tasks",
         left=[
-            ("p", "Accessibility from use times, d = 0.5, real hours"),
-            ("p", "Floor for protected memories"),
-            ("p", "Score = accessibility + importance + relevance, equal weights"),
-            ("p", "Importance suggestion: rules now, LLM later"),
-            ("o", "Cleanup-candidate list (never deletes)"),
-            ("o", "Tests against hand-calculated values"),
+            ("d", "Accessibility from use times: ACT-R, d = 0.5, real hours"),
+            ("d", "Floor for protected memories; empty use list handled"),
+            ("d", "Staged ranking: gate, guards, relevance-led boost (D-062)"),
+            ("d", "Three profiles by wording; breakdown on every result"),
+            ("d", "Cleanup list that changes nothing; rule-based importance"),
+            ("g", "Not yet: time filter, real-use tuning, AI importance"),
         ],
         right_title="Dependencies and evidence",
         right=[
             ("Depends on", "MVP-1, MVP-2; D-047, D-048, D-052"),
             ("Unlocks", "MVP-4, MVP-5"),
-            ("Needs", "your approval of 8 design decisions"),
+            ("Evidence", "126 tests; equal weights lost 24 to 46 points, new form within 1 (EXP-003)"),
         ],
     ),
     dict(
-        title="MVP-4  Outcome learning", status="pending",
+        title="MVP-4  Outcome learning", status="progress",
+        marker="NEXT: needs your approval of scope",
         left_title="Key tasks",
         left=[
             ("o", "Rescorla-Wagner value updates per context"),

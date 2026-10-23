@@ -11,7 +11,7 @@ Rules (D-048, D-044, D-031):
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -27,7 +27,18 @@ from eq_memory.model import (
     SourceType,
     Status,
 )
-from eq_memory.service import MemoryService
+from eq_memory.ranking import (
+    DEFAULT,
+    RankingConfig,
+    accessibility_level,
+    accessibility_score,
+    boost,
+    combine,
+    importance_score,
+    scale_relevance,
+    select_profile,
+)
+from eq_memory.service import MemoryService, _now_ms
 from eq_memory.sqlite_store import SqliteMemoryStore
 from eq_memory.vector_index import VectorIndex, make_index
 
@@ -36,8 +47,18 @@ DEFAULT_BACKEND = "turbovec"
 
 @dataclass(frozen=True)
 class SearchHit:
+    """One result with the breakdown of why it ranked where it did."""
+
     record: MemoryRecord
-    score: float
+    score: float  # final ranking score, 0..1
+    relevance: float = 0.0  # cosine similarity to the question
+    relevance_scaled: float = 0.0  # scaled across the candidates, 0..1
+    importance_scaled: float = 0.0  # (importance - 1) / 9
+    boost: float = 0.0  # profile-weighted mean of importance and accessibility
+    base_level: float = 0.0  # ACT-R base level B (before the S-curve)
+    accessibility: float = 0.0  # B mapped to 0..1
+    use_count: int = 0
+    profile: str = DEFAULT
 
 
 class MemorySearch:
@@ -49,7 +70,11 @@ class MemorySearch:
         embedder: Embedder,
         backend: str = DEFAULT_BACKEND,
         index_path: Path | None = None,
+        ranking: RankingConfig | None = None,
+        clock: Callable[[], int] = _now_ms,
     ) -> None:
+        self.ranking = ranking or RankingConfig()
+        self._clock = clock
         self.memory = memory
         self.store = memory.store
         self.embedder = embedder
@@ -65,10 +90,11 @@ class MemorySearch:
         namespace: Namespace,
         embedder: Embedder,
         backend: str = DEFAULT_BACKEND,
+        ranking: RankingConfig | None = None,
     ) -> MemorySearch:
         store = SqliteMemoryStore.open(base_dir, namespace)
         path = Path(base_dir) / namespace.user_id / f"{namespace.memory_space}.tvim"
-        return cls(MemoryService(store), embedder, backend, path)
+        return cls(MemoryService(store), embedder, backend, path, ranking)
 
     # --- setup ----------------------------------------------------------------
 
@@ -168,27 +194,93 @@ class MemorySearch:
     # --- searching ------------------------------------------------------------
 
     def search(
-        self, query: str, k: int = 10, user_initiated: bool = False
+        self,
+        query: str,
+        k: int = 10,
+        user_initiated: bool = False,
+        now_ms: int | None = None,
+        profile: str | None = None,
     ) -> list[SearchHit]:
-        """Find memories related to `query`. Does not record a use."""
+        """Find memories related to `query`, best first. Does not record a use.
+
+        Stage 1 keeps the closest `ranking.gate` memories by meaning. Hidden
+        memories are removed before ranking unless `user_initiated`. Stage 3
+        orders the rest by relevance, adjusted by a bounded boost from
+        importance and accessibility balanced by `profile` (chosen from the
+        wording of the query if not given).
+        """
         if k <= 0 or len(self.index) == 0:
             return []
+        cfg = self.ranking
+        now = self._clock() if now_ms is None else now_ms
         vector = self.embedder.embed_query(query)
-        fetch = max(3 * k, 30)
+        candidates = self._gather(vector, max(cfg.gate, k), user_initiated)
+        if not candidates:
+            return []
+        name = profile or select_profile(query)
+        weights = cfg.profiles[name]
+        uses = self.store.uses_for([r.memory_id for r, _ in candidates])
+        scaled = scale_relevance([cos for _, cos in candidates])
         hits: list[SearchHit] = []
+        for (record, cosine), rel in zip(candidates, scaled, strict=True):
+            times = [record.created_at, *uses.get(record.memory_id, [])]
+            level = accessibility_level(times, now, record.protected, cfg)
+            acc = accessibility_score(level, cfg)
+            imp = importance_score(record.importance)
+            hits.append(SearchHit(
+                record=record, score=combine(rel, imp, acc, weights, cfg.boost_share),
+                boost=boost(imp, acc, weights),
+                relevance=cosine, relevance_scaled=rel, importance_scaled=imp,
+                base_level=level, accessibility=acc, use_count=len(times),
+                profile=name,
+            ))
+        hits.sort(key=lambda h: (-h.score, h.record.memory_id))
+        return hits[:k]
+
+    def _gather(
+        self, vector: np.ndarray, want: int, user_initiated: bool
+    ) -> list[tuple[MemoryRecord, float]]:
+        """The `want` closest visible memories with their cosine similarity."""
+        fetch = max(3 * want, 30)
         while True:
             raw = self.index.search(vector, fetch)
             records = self.store.get_by_slots([slot for slot, _ in raw])
-            hits = []
-            for slot, score in raw:
+            found: list[tuple[MemoryRecord, float]] = []
+            for slot, cosine in raw:
                 record = records.get(slot)
                 if record is not None and self._visible(record, user_initiated):
-                    hits.append(SearchHit(record, score))
-                    if len(hits) == k:
-                        return hits
+                    found.append((record, cosine))
+                    if len(found) == want:
+                        return found
             if len(raw) < fetch or fetch >= len(self.index):
-                return hits
+                return found
             fetch *= 4
+
+    def cleanup_candidates(
+        self, now_ms: int | None = None, threshold: float | None = None,
+        limit: int = 100,
+    ) -> list[tuple[MemoryRecord, float]]:
+        """Faded, unprotected memories a person may want to review.
+
+        Read-only: this never changes or deletes anything (D-031). Returns
+        (record, accessibility 0..1), least accessible first.
+        """
+        cfg = self.ranking
+        now = self._clock() if now_ms is None else now_ms
+        limit_score = cfg.cleanup_below if threshold is None else threshold
+        live = [r for r in self.store.iter_records()
+                if r.status is not Status.DELETED and not r.protected]
+        found: list[tuple[MemoryRecord, float]] = []
+        for start in range(0, len(live), 500):
+            chunk = live[start : start + 500]
+            uses = self.store.uses_for([r.memory_id for r in chunk])
+            for record in chunk:
+                times = [record.created_at, *uses.get(record.memory_id, [])]
+                acc = accessibility_score(accessibility_level(times, now, False, cfg), cfg)
+                if acc < limit_score:
+                    found.append((record, acc))
+        found.sort(key=lambda item: (item[1], item[0].memory_id))
+        return found[:limit]
 
     @staticmethod
     def _visible(record: MemoryRecord, user_initiated: bool) -> bool:

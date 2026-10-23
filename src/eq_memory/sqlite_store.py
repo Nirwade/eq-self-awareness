@@ -320,6 +320,24 @@ class SqliteMemoryStore:
         ).fetchall()
         return [UseRow(r["memory_id"], r["used_at"], UseKind(r["how"])) for r in rows]
 
+    def uses_for(self, memory_ids: list[str]) -> dict[str, list[int]]:
+        found: dict[str, list[int]] = {}
+        for start in range(0, len(memory_ids), 500):
+            chunk = memory_ids[start : start + 500]
+            marks = ", ".join("?" for _ in chunk)
+            rows = self._db.execute(
+                f"SELECT memory_id, used_at FROM memory_uses WHERE memory_id IN ({marks}) "
+                "ORDER BY used_at",
+                chunk,
+            ).fetchall()
+            for r in rows:
+                found.setdefault(r["memory_id"], []).append(r["used_at"])
+        return found
+
+    def iter_records(self) -> Iterator[MemoryRecord]:
+        for row in self._db.execute("SELECT * FROM memories ORDER BY slot_id"):
+            yield _from_row(row)
+
     def put_evidence(self, link: EvidenceLink) -> None:
         self._db.execute(
             "INSERT OR REPLACE INTO evidence_links VALUES (?, ?, ?, ?, ?, ?, ?)",
