@@ -568,4 +568,8 @@ When the next step is clear and safe, tell me what to do.
 
 When a decision genuinely requires my preference or approval, explain the choices and ask me.
 
-Never skip verification simply to move faster.
+Never skip verification simply to move faster
+
+Before making changes, review the relevant context files in docs/context/, along with the existing docs/research/, README.md, and docs/DECISION_LOG.md.
+
+Treat these documents as project background,
