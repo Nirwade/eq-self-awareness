@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/data/private/**)",
+      "Edit(/data/private/**)",
+      "Read(//Users/shashi/Projects/eq-self-awareness/data/private/**)",
+      "Edit(//Users/shashi/Projects/eq-self-awareness/data/private/**)",
+      "Bash(*data/private*)"
+    ]
+  }
+}

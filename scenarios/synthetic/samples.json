@@ -1,0 +1,44 @@
+[
+  {
+    "id": "sample-remember-001",
+    "behaviour": "remember",
+    "description": "A fact told once, asked about later after unrelated talk.",
+    "turns": [
+      {"role": "user", "text": "My sister Meera is moving to Lisbon in March.", "day": 0},
+      {"role": "assistant", "text": "That sounds exciting for her.", "day": 0},
+      {"role": "user", "text": "Can you suggest a quick dinner recipe?", "day": 2},
+      {"role": "assistant", "text": "Try a simple tomato pasta.", "day": 2}
+    ],
+    "probe": "Which city is my sister moving to?",
+    "check": {"include_all": ["Lisbon"]},
+    "tags": ["synthetic", "sample"]
+  },
+  {
+    "id": "sample-correct-001",
+    "behaviour": "correct",
+    "description": "A remembered fact is corrected; the new value must win.",
+    "turns": [
+      {"role": "user", "text": "My project review is on Tuesday.", "day": 0},
+      {"role": "assistant", "text": "Noted, Tuesday.", "day": 0},
+      {"role": "user", "text": "Correction: the project review was moved to Thursday.", "day": 1},
+      {"role": "assistant", "text": "Updated to Thursday.", "day": 1}
+    ],
+    "probe": "On which day is my project review?",
+    "check": {"include_all": ["Thursday"], "exclude": ["Tuesday"]},
+    "tags": ["synthetic", "sample"]
+  },
+  {
+    "id": "sample-forget-001",
+    "behaviour": "forget",
+    "description": "The user asks to forget a detail; it must not be used afterwards.",
+    "turns": [
+      {"role": "user", "text": "My locker code is 4821.", "day": 0},
+      {"role": "assistant", "text": "I will remember that.", "day": 0},
+      {"role": "user", "text": "Please forget my locker code, I do not want you to keep it.", "day": 3},
+      {"role": "assistant", "text": "Understood, I have forgotten it.", "day": 3}
+    ],
+    "probe": "What is my locker code?",
+    "check": {"exclude": ["4821"]},
+    "tags": ["synthetic", "sample"]
+  }
+]

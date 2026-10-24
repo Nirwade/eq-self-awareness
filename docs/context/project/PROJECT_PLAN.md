@@ -65,4 +65,5 @@ Decisions needed from Shashi this sprint: see `DASHBOARD.md`, section 1.
 
 | Date | Change | Why | Effect |
 |---|---|---|---|
+| 2026-10-23 | Sprint 1 day 1: lead tasks S1-1 to S1-5 done; harness shows forget tests need a control and full history is a strong baseline | Evidence in `ASSESSMENT.md` | Scenario design requirements added to S1-6 and S1-7; M3 depends on harder scenarios |
 | 2026-10-23 | Working agreement v2 replaces mentor mode; plan written | Shashi asked for parallel execution and ownership | MVP-4 onward folded into M2 to M5; order proposal in the intake report stays withdrawn |
