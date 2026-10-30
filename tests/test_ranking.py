@@ -253,7 +253,7 @@ def test_gate_limits_candidates(tmp_path):
     assert len(hits) == 10
     narrow = search.search("tea note", 2, now_ms=NOW)
     assert len(narrow) == 2
-    candidates = search._gather(search.embedder.embed_query("tea note"), 3, False)
+    candidates = search._gather(search.embedder.embed_query("tea note"), 3, False, NOW)
     assert len(candidates) == 3
 
 

@@ -9,6 +9,7 @@ import pytest
 from eq_memory.embedding import HashEmbedder
 from eq_memory.model import (
     Actor,
+    DeleteReason,
     Kind,
     ModelMismatch,
     Namespace,
@@ -102,7 +103,7 @@ def test_deleted_memory_never_returned_and_vector_bytes_removed(tmp_path, backen
     vector_bytes = embedder.embed_documents([target.content])[0].tobytes()
     assert vector_bytes in (tmp_path / "shashi" / "personal.db").read_bytes()
 
-    search.delete(target.memory_id, Actor.HUMAN, "user asked")
+    search.delete(target.memory_id, Actor.HUMAN, DeleteReason.USER_REQUESTED)
 
     for user_initiated in (False, True):
         hits = search.search("peanuts allergy tablets", k=10, user_initiated=user_initiated)
@@ -156,7 +157,7 @@ def test_backends_are_interchangeable(tmp_path):
     results = {}
     for backend in BACKENDS:
         search = open_search(tmp_path / backend, backend)
-        fill(search, TEXTS * 8)
+        fill(search, [f"{t} (copy {n})" for n in range(8) for t in TEXTS])  # distinct, so none merge
         results[backend] = [h.record.content for h in search.search("tea chai sugar", 5)]
         search.close()
     assert results["turbovec"] == results["exact"]
@@ -213,14 +214,38 @@ def test_namespaces_have_separate_indexes(tmp_path):
     assert b.search("alice private plan", k=5) == []
 
 
-def test_old_v1_file_is_migrated(tmp_path):
+def downgrade(store, version):
+    """Turn a fresh current-schema file into a genuine older one, as an old install left it."""
+    db = store._db
+    db.execute("DROP TABLE idempotency")
+    db.execute("DROP INDEX memories_content_key")
+    db.execute("ALTER TABLE memories DROP COLUMN start_time")
+    db.execute("ALTER TABLE memories DROP COLUMN content_key")
+    if version == 1:
+        db.execute("DROP TABLE embeddings")
+    db.execute("UPDATE meta SET value = ? WHERE key = 'schema_version'", (str(version),))
+
+
+@pytest.mark.parametrize("version", [1, 2])
+def test_old_file_is_migrated(tmp_path, version):
     store = SqliteMemoryStore.open(tmp_path, Namespace("shashi"))
-    store._db.execute("DROP TABLE embeddings")
-    store._db.execute("UPDATE meta SET value = '1' WHERE key = 'schema_version'")
+    downgrade(store, version)
     store.close()
     search = open_search(tmp_path)
     fill(search, TEXTS[:2])
     assert search.store.count_embeddings() == 2
+    assert search.store.get_idempotency("nothing") is None  # the new table exists
+
+
+def test_migration_backfills_the_identical_content_key(tmp_path):
+    search = open_search(tmp_path)
+    fill(search, TEXTS[:2])
+    downgrade(search.store, 2)
+    search.close()
+    again = open_search(tmp_path)
+    same = again.add_memory(TEXTS[0].upper() + ".", Kind.EPISODIC, SourceType.USER, Actor.HUMAN)
+    assert same.content == TEXTS[0]  # recognised as identical to an existing, migrated memory
+    assert again.store.count() == 2
 
 
 def test_index_file_is_owner_only(tmp_path):

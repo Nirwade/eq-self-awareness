@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 from enum import StrEnum
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 _NAME = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 
 
@@ -98,6 +98,23 @@ class UseKind(StrEnum):
     CONFIRMED_BY_EVIDENCE = "confirmed_by_evidence"
 
 
+class DeleteReason(StrEnum):
+    """Why a memory was deleted. A fixed list, never free text, so no fact can leak into the audit (D-065)."""
+
+    USER_REQUESTED = "user_requested"
+    OUTDATED = "outdated"
+    INCORRECT = "incorrect"
+    EXPIRED = "expired"
+
+
+class TimeState(StrEnum):
+    """Where a memory sits in time, worked out when it is read, never stored (D-063)."""
+
+    PAST = "past"
+    PRESENT = "present"
+    FUTURE = "future"
+
+
 class MemoryError_(Exception):
     """Base class for memory-store errors."""
 
@@ -159,6 +176,8 @@ class MemoryRecord:
     updated_at: int
     deleted_at: int | None
     slot_id: int | None = None
+    start_time: int | None = None  # UTC ms; before it the memory is in the future (D-063)
+    content_key: str | None = None  # hash of normalised text, kind and time window (D-064)
 
 
 @dataclass(frozen=True)
@@ -187,6 +206,18 @@ class UseRow:
     memory_id: str
     used_at: int
     how: UseKind
+
+
+@dataclass(frozen=True)
+class IdempotencyRow:
+    """A remembered operation. After a delete the fingerprint is scrubbed but the key stays,
+    so a retried "add" cannot bring a forgotten memory back (D-064)."""
+
+    key: str
+    action: str
+    memory_id: str
+    fingerprint: str
+    at: int
 
 
 @dataclass(frozen=True)

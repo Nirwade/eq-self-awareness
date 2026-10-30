@@ -7,7 +7,14 @@ import sys
 from pathlib import Path
 
 from eq_memory.embedding import DEFAULT_MODEL, FastEmbedEmbedder
-from eq_memory.model import Actor, Kind, MemoryError_, Namespace, SourceType
+from eq_memory.model import (
+    Actor,
+    DeleteReason,
+    Kind,
+    MemoryError_,
+    Namespace,
+    SourceType,
+)
 from eq_memory.retrieval import DEFAULT_BACKEND, MemorySearch
 
 
@@ -48,7 +55,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     delete = commands.add_parser("delete", help="delete one memory and its vector")
     delete.add_argument("memory_id")
-    delete.add_argument("--reason", default="deleted from command line")
+    delete.add_argument("--reason", choices=[r.value for r in DeleteReason], default=DeleteReason.USER_REQUESTED.value)
 
     commands.add_parser("rebuild", help="rebuild the search index from stored vectors")
     commands.add_parser("stats", help="show counts")

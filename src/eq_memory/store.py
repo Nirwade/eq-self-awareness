@@ -16,6 +16,7 @@ import numpy as np
 from eq_memory.model import (
     AuditRow,
     EvidenceLink,
+    IdempotencyRow,
     MemoryRecord,
     Namespace,
     UseRow,
@@ -39,6 +40,24 @@ class MemoryStore(Protocol):
     def replace(self, record: MemoryRecord) -> None:
         """Overwrite the row of an existing record (matched by memory_id)."""
         ...
+
+    def find_by_content_key(self, key: str) -> MemoryRecord | None:
+        """The oldest live memory with this identical-content key, if any."""
+        ...
+
+    def get_idempotency(self, key: str) -> IdempotencyRow | None: ...
+
+    def put_idempotency(self, row: IdempotencyRow) -> None: ...
+
+    def scrub_idempotency(self, memory_id: str, marker: str) -> None:
+        """Replace the stored fingerprints of a memory's operations, keeping the keys."""
+        ...
+
+    def index_version(self) -> int:
+        """Counts vector changes; a saved index file is only trusted if it carries this number."""
+        ...
+
+    def bump_index_version(self) -> int: ...
 
     def get_by_slots(self, slot_ids: list[int]) -> dict[int, MemoryRecord]: ...
 

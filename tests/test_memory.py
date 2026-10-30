@@ -9,6 +9,7 @@ from eq_memory import open_memory
 from eq_memory.model import (
     Actor,
     ConfidenceBand,
+    DeleteReason,
     EmotionalLabel,
     EvidenceKind,
     EvidenceRole,
@@ -89,7 +90,7 @@ def test_empty_content_rejected(memory):
 def test_deleting_all_evidence_flags_belief(memory):
     belief, episodes = belief_with_evidence(memory, 1)
     assert memory.get(belief.memory_id).confidence_band is ConfidenceBand.POSSIBLE
-    memory.delete(episodes[0].memory_id, Actor.HUMAN, "user asked")
+    memory.delete(episodes[0].memory_id, Actor.HUMAN, DeleteReason.USER_REQUESTED)
     after = memory.get(belief.memory_id)
     assert after.status is Status.FLAGGED
     assert after.support_count == 0
@@ -100,7 +101,7 @@ def test_deleting_one_of_two_pieces_weakens_but_keeps_belief(memory):
     belief, episodes = belief_with_evidence(memory, 2)
     before = memory.get(belief.memory_id)
     assert before.confidence_band is ConfidenceBand.STRONGLY_SUPPORTED
-    memory.delete(episodes[0].memory_id, Actor.HUMAN, "user asked")
+    memory.delete(episodes[0].memory_id, Actor.HUMAN, DeleteReason.USER_REQUESTED)
     after = memory.get(belief.memory_id)
     assert after.status is Status.ACTIVE
     assert after.support_count == 1
@@ -225,7 +226,7 @@ def test_deleted_memory_leaves_audit_and_no_content_anywhere(memory, tmp_path):
     secret = "UNIQUE-SECRET-PHRASE-12345"
     record = add(memory, secret)
     memory.update_content(record.memory_id, secret + " v2", Actor.HUMAN, "edit")
-    memory.delete(record.memory_id, Actor.HUMAN, "user asked")
+    memory.delete(record.memory_id, Actor.HUMAN, DeleteReason.USER_REQUESTED)
 
     tomb = memory.get(record.memory_id)
     assert tomb.status is Status.DELETED
@@ -244,7 +245,7 @@ def test_deleted_memory_leaves_audit_and_no_content_anywhere(memory, tmp_path):
 
 def test_ids_are_never_reused(memory):
     first = add(memory, "one")
-    memory.delete(first.memory_id, Actor.HUMAN, "gone")
+    memory.delete(first.memory_id, Actor.HUMAN, DeleteReason.USER_REQUESTED)
     second = add(memory, "two")
     assert second.slot_id > first.slot_id
     assert second.memory_id != first.memory_id

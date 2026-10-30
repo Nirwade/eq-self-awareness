@@ -25,6 +25,7 @@ from eq_memory.model import (
     EvidenceKind,
     EvidenceLink,
     EvidenceRole,
+    IdempotencyRow,
     ImportanceBy,
     Kind,
     Lifetime,
@@ -67,9 +68,12 @@ CREATE TABLE memories (
     version INTEGER NOT NULL,
     schema_version INTEGER NOT NULL,
     updated_at INTEGER NOT NULL,
-    deleted_at INTEGER
+    deleted_at INTEGER,
+    start_time INTEGER,
+    content_key TEXT
 );
 CREATE INDEX memories_kind ON memories (kind, status);
+CREATE INDEX memories_content_key ON memories (content_key);
 
 CREATE TABLE memory_versions (
     memory_id TEXT NOT NULL,
@@ -117,6 +121,17 @@ CREATE TABLE audit_log (
 );
 """
 
+_IDEMPOTENCY_SCHEMA = """
+CREATE TABLE idempotency (
+    key TEXT PRIMARY KEY,
+    action TEXT NOT NULL,
+    memory_id TEXT NOT NULL,
+    fingerprint TEXT NOT NULL,
+    at INTEGER NOT NULL
+);
+CREATE INDEX idempotency_memory ON idempotency (memory_id);
+"""
+
 _EMBEDDINGS_SCHEMA = """
 CREATE TABLE embeddings (
     slot_id INTEGER PRIMARY KEY,
@@ -132,7 +147,7 @@ _COLUMNS = [
      "created_at", "importance", "importance_by", "protected", "dont_raise",
      "restricted", "emotional_label", "lifetime", "expires_at", "status",
      "confidence_band", "support_count", "contradict_count", "accessibility", "version",
-     "schema_version", "updated_at", "deleted_at",
+     "schema_version", "updated_at", "deleted_at", "start_time", "content_key",
 ]
 
 
@@ -144,7 +159,7 @@ def _to_row(r: MemoryRecord) -> list:
         r.emotional_label.value if r.emotional_label else None, r.lifetime.value,
         r.expires_at, r.status.value, r.confidence_band.value, r.support_count,
         r.contradict_count, r.accessibility, r.version, r.schema_version,
-        r.updated_at, r.deleted_at,
+        r.updated_at, r.deleted_at, r.start_time, r.content_key,
     ]
 
 
@@ -177,7 +192,29 @@ def _from_row(row: sqlite3.Row) -> MemoryRecord:
         schema_version=row["schema_version"],
         updated_at=row["updated_at"],
         deleted_at=row["deleted_at"],
+        start_time=row["start_time"],
+        content_key=row["content_key"],
     )
+
+
+def _migrate_2_to_3(db: sqlite3.Connection) -> None:
+    from eq_memory.lifecycle import content_key
+
+    db.execute("BEGIN")
+    db.execute("ALTER TABLE memories ADD COLUMN start_time INTEGER")
+    db.execute("ALTER TABLE memories ADD COLUMN content_key TEXT")
+    db.execute("CREATE INDEX memories_content_key ON memories (content_key)")
+    for statement in _IDEMPOTENCY_SCHEMA.strip().split(";"):  # executescript would end the transaction
+        if statement.strip():
+            db.execute(statement)
+    rows = db.execute(
+        "SELECT slot_id, content, kind, expires_at FROM memories WHERE status != 'deleted'"
+    ).fetchall()
+    for row in rows:
+        key = content_key(row["content"], row["kind"], None, row["expires_at"])
+        db.execute("UPDATE memories SET content_key = ? WHERE slot_id = ?", (key, row["slot_id"]))
+    db.execute("UPDATE meta SET value = ? WHERE key = 'schema_version'", (str(SCHEMA_VERSION),))
+    db.execute("COMMIT")
 
 
 class SqliteMemoryStore:
@@ -199,7 +236,7 @@ class SqliteMemoryStore:
         db.execute("PRAGMA secure_delete = ON")
         db.execute("PRAGMA journal_mode = DELETE")
         if is_new:
-            db.executescript(_SCHEMA + _EMBEDDINGS_SCHEMA)
+            db.executescript(_SCHEMA + _IDEMPOTENCY_SCHEMA + _EMBEDDINGS_SCHEMA)
             db.executemany(
                 "INSERT INTO meta VALUES (?, ?)",
                 [("namespace", str(namespace)), ("schema_version", str(SCHEMA_VERSION))],
@@ -213,16 +250,16 @@ class SqliteMemoryStore:
                     f"not {str(namespace)!r}"
                 )
             found = int(meta.get("schema_version", 0))
-            if found == 1:  # v1 -> v2: add the embeddings table
-                db.executescript("BEGIN;" + _EMBEDDINGS_SCHEMA)
-                db.execute(
-                    "UPDATE meta SET value = ? WHERE key = 'schema_version'",
-                    (str(SCHEMA_VERSION),),
-                )
-                db.execute("COMMIT")
-            elif found != SCHEMA_VERSION:
+            if found not in (1, 2, SCHEMA_VERSION):
                 db.close()
                 raise ValueError("Unsupported schema version; migration needed")
+            if found == 1:  # v1 -> v2: add the embeddings table
+                db.execute("BEGIN")
+                db.execute(_EMBEDDINGS_SCHEMA.strip())
+                db.execute("COMMIT")
+                found = 2
+            if found == 2:  # v2 -> v3: start time, identical-content key, idempotency
+                _migrate_2_to_3(db)
         return cls(namespace, db)
 
     @contextmanager
@@ -266,6 +303,29 @@ class SqliteMemoryStore:
         self._db.execute(
             f"UPDATE memories SET {sets} WHERE memory_id = ?",
             values[1:] + [record.memory_id],
+        )
+
+    def find_by_content_key(self, key: str) -> MemoryRecord | None:
+        row = self._db.execute(
+            "SELECT * FROM memories WHERE content_key = ? AND status != 'deleted' "
+            "ORDER BY slot_id LIMIT 1", (key,)
+        ).fetchone()
+        return _from_row(row) if row else None
+
+    def get_idempotency(self, key: str) -> IdempotencyRow | None:
+        row = self._db.execute("SELECT * FROM idempotency WHERE key = ?", (key,)).fetchone()
+        return IdempotencyRow(**dict(row)) if row else None
+
+    def put_idempotency(self, row: IdempotencyRow) -> None:
+        self._db.execute(
+            "INSERT INTO idempotency (key, action, memory_id, fingerprint, at) VALUES (?,?,?,?,?)",
+            (row.key, row.action, row.memory_id, row.fingerprint, row.at),
+        )
+
+    def scrub_idempotency(self, memory_id: str, marker: str) -> None:
+        """Keep the keys of a deleted memory but drop what they say about its content."""
+        self._db.execute(
+            "UPDATE idempotency SET fingerprint = ? WHERE memory_id = ?", (marker, memory_id)
         )
 
     def get_by_slots(self, slot_ids: list[int]) -> dict[int, MemoryRecord]:
@@ -397,6 +457,19 @@ class SqliteMemoryStore:
             AuditRow(r["memory_id"], r["action"], Actor(r["actor"]), r["reason"], r["at"])
             for r in rows
         ]
+
+    def index_version(self) -> int:
+        row = self._db.execute("SELECT value FROM meta WHERE key = 'index_version'").fetchone()
+        return int(row["value"]) if row else 0
+
+    def bump_index_version(self) -> int:
+        """Called inside the same transaction as any vector change; the index file must catch up."""
+        version = self.index_version() + 1
+        self._db.execute(
+            "INSERT INTO meta (key, value) VALUES ('index_version', ?) "
+            "ON CONFLICT(key) DO UPDATE SET value = excluded.value", (str(version),)
+        )
+        return version
 
     def embedding_model(self) -> tuple[str, str, int] | None:
         rows = dict(self._db.execute(

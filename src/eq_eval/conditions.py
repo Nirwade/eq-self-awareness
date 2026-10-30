@@ -74,7 +74,7 @@ def _replayed_store(scenario: Scenario, probe: Probe, embedder=None):
     versions and deletion, and the real retrieval and ranking. Time is driven
     by the turn days, so long gaps affect the accessibility scores.
     """
-    from eq_memory.model import Actor, Kind, Namespace, SourceType
+    from eq_memory.model import Actor, DeleteReason, Kind, Namespace, SourceType
     from eq_memory.retrieval import MemorySearch
     from eq_memory.service import MemoryService
     from eq_memory.sqlite_store import SqliteMemoryStore
@@ -96,7 +96,7 @@ def _replayed_store(scenario: Scenario, probe: Probe, embedder=None):
             elif event.op == "update":
                 search.update_content(live[event.key], event.text, Actor.HUMAN, "user corrected it")
             else:
-                search.delete(live.pop(event.key), Actor.HUMAN, "user asked to forget it")
+                search.delete(live.pop(event.key), Actor.HUMAN, DeleteReason.USER_REQUESTED)
         now[0] = BASE_MS + (scenario.turns[end - 1].day if end else 0) * DAY_MS
         try:
             yield search

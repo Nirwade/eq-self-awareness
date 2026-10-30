@@ -11,6 +11,7 @@ Rules (D-048, D-044, D-031):
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -18,14 +19,17 @@ from pathlib import Path
 import numpy as np
 
 from eq_memory.embedding import Embedder
+from eq_memory.lifecycle import time_state
 from eq_memory.model import (
     Actor,
+    DeleteReason,
     Kind,
     MemoryRecord,
     ModelMismatch,
     Namespace,
     SourceType,
     Status,
+    TimeState,
 )
 from eq_memory.ranking import (
     DEFAULT,
@@ -59,6 +63,7 @@ class SearchHit:
     accessibility: float = 0.0  # B mapped to 0..1
     use_count: int = 0
     profile: str = DEFAULT
+    time_state: TimeState = TimeState.PRESENT
 
 
 class MemorySearch:
@@ -111,11 +116,34 @@ class MemorySearch:
         found = self.store.get_embeddings(list(slot_ids))
         return np.stack([found[s] for s in slot_ids])
 
+    @property
+    def _version_file(self) -> Path | None:
+        return None if self._index_path is None else self._index_path.with_name(
+            self._index_path.name + ".ver")
+
+    def _saved_version(self) -> int | None:
+        path = self._version_file
+        try:
+            return int(path.read_text()) if path is not None and path.exists() else None
+        except (OSError, ValueError):
+            return None
+
+    def _save_index(self) -> None:
+        """Save the index file, then stamp it with the database's version. A crash in between
+        leaves an old stamp, so the next start rebuilds instead of trusting a stale file."""
+        self.index.save()
+        path = self._version_file
+        if path is not None and getattr(self.index, "persistent", False):
+            path.write_text(str(self.store.index_version()))
+            os.chmod(path, 0o600)
+
     def _open_index(self) -> VectorIndex:
         stored = [slot for slot, _ in self.store.iter_embeddings()]
         index = make_index(self.backend, self.embedder.dim, self._source,
                            self._index_path, stored)
-        if len(index) != len(stored):  # missing, stale or damaged: rebuild from vectors
+        persistent = getattr(index, "persistent", False)
+        stale = persistent and self._saved_version() != self.store.index_version()
+        if len(index) != len(stored) or stale:  # missing, stale or damaged: rebuild from vectors
             index = self._build_fresh()
         return index
 
@@ -132,7 +160,8 @@ class MemorySearch:
                 batch_ids, batch_vecs = [], []
         if batch_ids:
             index.add(batch_ids, np.stack(batch_vecs))
-        index.save()
+        self.index = index
+        self._save_index()
         return index
 
     def rebuild_index(self) -> None:
@@ -146,33 +175,53 @@ class MemorySearch:
     ) -> MemoryRecord:
         with self.store.transaction():
             record = self.memory.add_memory(content, kind, source_type, actor, **options)
+            if record.slot_id in self.store.get_embeddings([record.slot_id]):
+                return record  # a retry or an identical memory: already embedded and indexed
             vector = self.embedder.embed_documents([record.content])[0]
             self.store.put_embedding(record.slot_id, vector, self.embedder.name,
                                      self.embedder.version)
+            self.store.bump_index_version()
         self.index.add([record.slot_id], vector[None, :])
-        self.index.save()
+        self._save_index()
         return record
 
     def update_content(
-        self, memory_id: str, new_content: str, actor: Actor, reason: str
+        self, memory_id: str, new_content: str, actor: Actor, reason: str,
+        *, idempotency_key: str | None = None,
     ) -> MemoryRecord:
+        before = self.store.get(memory_id)
         with self.store.transaction():
-            record = self.memory.update_content(memory_id, new_content, actor, reason)
+            record = self.memory.update_content(memory_id, new_content, actor, reason,
+                                                idempotency_key=idempotency_key)
+            if before is not None and record.version == before.version:
+                return record  # nothing changed, so the vector is already right
             vector = self.embedder.embed_documents([record.content])[0]
             self.store.put_embedding(record.slot_id, vector, self.embedder.name,
                                      self.embedder.version)
+            self.store.bump_index_version()
         self.index.remove(record.slot_id)
         self.index.add([record.slot_id], vector[None, :])
-        self.index.save()
+        self._save_index()
         return record
 
-    def delete(self, memory_id: str, actor: Actor, reason: str) -> MemoryRecord:
+    def delete(
+        self, memory_id: str, actor: Actor, reason: DeleteReason | str,
+        *, idempotency_key: str | None = None,
+    ) -> MemoryRecord:
         with self.store.transaction():
-            record = self.memory.delete(memory_id, actor, reason)
+            record = self.memory.delete(memory_id, actor, reason, idempotency_key=idempotency_key)
             self.store.delete_embedding(record.slot_id)
+            self.store.bump_index_version()
         self.index.remove(record.slot_id)
-        self.index.save()
+        self._save_index()
         return record
+
+    def purge_expired(self, now: int | None = None, grace_ms: int = 0) -> int:
+        """Delete memories expired for at least `grace_ms`. Returns how many were removed."""
+        ids = self.memory.expired_memory_ids(now, grace_ms)
+        for memory_id in ids:
+            self.delete(memory_id, Actor.SYSTEM, DeleteReason.EXPIRED)
+        return len(ids)
 
     def reembed_all(self, embedder: Embedder) -> int:
         """Move the namespace to a new embedding model. Returns vectors written."""
@@ -181,6 +230,7 @@ class MemorySearch:
         vectors = embedder.embed_documents([r.content for r in live]) if live else []
         with self.store.transaction():
             self.store.clear_embeddings()
+            self.store.bump_index_version()
             for record, vector in zip(live, vectors, strict=True):
                 self.store.put_embedding(record.slot_id, vector, embedder.name,
                                          embedder.version)
@@ -214,7 +264,7 @@ class MemorySearch:
         cfg = self.ranking
         now = self._clock() if now_ms is None else now_ms
         vector = self.embedder.embed_query(query)
-        candidates = self._gather(vector, max(cfg.gate, k), user_initiated)
+        candidates = self._gather(vector, max(cfg.gate, k), user_initiated, now)
         if not candidates:
             return []
         name = profile or select_profile(query)
@@ -233,12 +283,13 @@ class MemorySearch:
                 relevance=cosine, relevance_scaled=rel, importance_scaled=imp,
                 base_level=level, accessibility=acc, use_count=len(times),
                 profile=name,
+                time_state=time_state(record.start_time, record.expires_at, now),
             ))
         hits.sort(key=lambda h: (-h.score, h.record.memory_id))
         return hits[:k]
 
     def _gather(
-        self, vector: np.ndarray, want: int, user_initiated: bool
+        self, vector: np.ndarray, want: int, user_initiated: bool, now: int
     ) -> list[tuple[MemoryRecord, float]]:
         """The `want` closest visible memories with their cosine similarity."""
         fetch = max(3 * want, 30)
@@ -248,7 +299,7 @@ class MemorySearch:
             found: list[tuple[MemoryRecord, float]] = []
             for slot, cosine in raw:
                 record = records.get(slot)
-                if record is not None and self._visible(record, user_initiated):
+                if record is not None and self._visible(record, user_initiated, now):
                     found.append((record, cosine))
                     if len(found) == want:
                         return found
@@ -283,11 +334,13 @@ class MemorySearch:
         return found[:limit]
 
     @staticmethod
-    def _visible(record: MemoryRecord, user_initiated: bool) -> bool:
+    def _visible(record: MemoryRecord, user_initiated: bool, now: int) -> bool:
         if record.status is Status.DELETED:
             return False
         if user_initiated:
             return True
+        if time_state(record.start_time, record.expires_at, now) is TimeState.PAST:
+            return False  # expired: hidden at read time, purged later (D-063)
         return not (
             record.dont_raise or record.restricted or record.status is Status.ARCHIVED
         )

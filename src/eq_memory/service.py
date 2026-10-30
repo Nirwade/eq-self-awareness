@@ -20,15 +20,25 @@ import time
 from collections.abc import Callable
 from dataclasses import replace
 
+from eq_memory.lifecycle import (
+    GONE,
+    check_window,
+    content_key,
+    fingerprint,
+    normalise_text,
+    time_state,
+)
 from eq_memory.model import (
     SCHEMA_VERSION,
     Actor,
     AuditRow,
     ConfidenceBand,
+    DeleteReason,
     EmotionalLabel,
     EvidenceKind,
     EvidenceLink,
     EvidenceRole,
+    IdempotencyRow,
     ImportanceBy,
     Kind,
     Lifetime,
@@ -38,6 +48,7 @@ from eq_memory.model import (
     SourceType,
     Status,
     Strength,
+    TimeState,
     UseKind,
     UseRow,
     VersionRow,
@@ -120,9 +131,19 @@ class MemoryService:
         dont_raise: bool = False,
         lifetime: Lifetime = Lifetime.MONTHS_YEARS,
         expires_at: int | None = None,
+        start_time: int | None = None,
+        idempotency_key: str | None = None,
     ) -> MemoryRecord:
+        """Create a memory. Retrying with the same key, or adding identical content, returns
+        the existing memory instead of a duplicate (D-064)."""
         if not content.strip():
             raise RuleViolation("Memory content is empty")
+        check_window(start_time, expires_at)
+        key = content_key(content, kind.value, start_time, expires_at)
+        print_ = fingerprint("add", key)
+        replay = self._replay(idempotency_key, "add", print_)
+        if replay is not None:
+            return replay
         if actor is Actor.LLM and source_type is SourceType.USER:
             raise RuleViolation("The AI cannot store its own output as the user's memory")
         if importance is None:  # nobody gave one: suggest by rule (D-062)
@@ -136,6 +157,12 @@ class MemoryService:
             }.get(actor, ImportanceBy.RULE)
         now = self._clock()
         by_rule = kind in PROTECTED_KINDS
+        twin = self.store.find_by_content_key(key)
+        if twin is not None:
+            with self.store.transaction():
+                self._remember(idempotency_key, "add", twin.memory_id, print_)
+                self._audit(twin.memory_id, "duplicate_ignored", actor, "identical content")
+            return twin
         record = MemoryRecord(
             memory_id=new_memory_id(now),
             namespace=str(self.store.namespace),
@@ -161,9 +188,12 @@ class MemoryService:
             schema_version=SCHEMA_VERSION,
             updated_at=now,
             deleted_at=None,
+            start_time=start_time,
+            content_key=key,
         )
         with self.store.transaction():
             stored = self.store.insert(record)
+            self._remember(idempotency_key, "add", stored.memory_id, print_)
             self._audit(stored.memory_id, "created", actor, f"kind={kind.value}")
         return stored
 
@@ -183,24 +213,69 @@ class MemoryService:
     # --- changing -------------------------------------------------------------
 
     def update_content(
-        self, memory_id: str, new_content: str, actor: Actor, reason: str
+        self, memory_id: str, new_content: str, actor: Actor, reason: str,
+        *, idempotency_key: str | None = None,
     ) -> MemoryRecord:
-        record = self._live(memory_id)
+        """Change the text. The same key, or text that is already the content, changes nothing."""
         if not new_content.strip():
             raise RuleViolation("Memory content is empty")
+        print_ = fingerprint("update", memory_id, normalise_text(new_content))
+        replay = self._replay(idempotency_key, "update", print_)
+        if replay is not None:
+            return replay
+        record = self._live(memory_id)
         if actor is Actor.LLM and record.source_type is SourceType.USER:
             raise RuleViolation("The AI cannot rewrite the user's own memory")
+        key = content_key(new_content, record.kind.value, record.start_time, record.expires_at)
+        if key == record.content_key:  # already says this
+            with self.store.transaction():
+                self._remember(idempotency_key, "update", memory_id, print_)
+            return record
+        twin = self.store.find_by_content_key(key)
+        if twin is not None and twin.memory_id != memory_id:
+            raise RuleViolation("Another memory already says exactly this")
         now = self._clock()
         with self.store.transaction():
             self.store.add_version(
                 VersionRow(memory_id, record.version, record.content, now, actor, reason)
             )
             updated = replace(
-                record, content=new_content, version=record.version + 1, updated_at=now
+                record, content=new_content, version=record.version + 1, updated_at=now,
+                content_key=key,
             )
             self.store.replace(updated)
+            self._remember(idempotency_key, "update", memory_id, print_)
             self._audit(memory_id, "updated", actor, reason)
         return updated
+
+    def set_time_window(
+        self, memory_id: str, actor: Actor, *, start_time: int | None, expires_at: int | None
+    ) -> MemoryRecord:
+        """Set when a memory starts and when it expires (either may be None)."""
+        record = self._live(memory_id)
+        check_window(start_time, expires_at)
+        key = content_key(record.content, record.kind.value, start_time, expires_at)
+        twin = self.store.find_by_content_key(key)
+        if twin is not None and twin.memory_id != memory_id:
+            raise RuleViolation("Another memory already says exactly this for that time")
+        updated = replace(record, start_time=start_time, expires_at=expires_at,
+                          content_key=key, updated_at=self._clock())
+        with self.store.transaction():
+            self.store.replace(updated)
+            self._audit(memory_id, "time_set", actor, "time window changed")
+        return updated
+
+    def state_of(self, record: MemoryRecord, now: int | None = None) -> TimeState:
+        """Past, present or future at `now` (default: the service clock)."""
+        return time_state(record.start_time, record.expires_at,
+                          self._clock() if now is None else now)
+
+    def expired_memory_ids(self, now: int | None = None, grace_ms: int = 0) -> list[str]:
+        """Live memories whose expiry passed at least `grace_ms` ago. Read-only."""
+        moment = self._clock() if now is None else now
+        return [r.memory_id for r in self.store.iter_records()
+                if r.status is not Status.DELETED and r.expires_at is not None
+                and moment >= r.expires_at + grace_ms]
 
     def confirm_ai_inference(self, memory_id: str, actor: Actor) -> MemoryRecord:
         """Only a person can turn an AI inference into a user-confirmed memory (D-043)."""
@@ -311,18 +386,36 @@ class MemoryService:
 
     # --- deleting -------------------------------------------------------------
 
-    def delete(self, memory_id: str, actor: Actor, reason: str) -> MemoryRecord:
-        """Remove content and old versions. Keep the row's ID and an audit entry."""
+    def delete(
+        self, memory_id: str, actor: Actor, reason: DeleteReason | str,
+        *, idempotency_key: str | None = None,
+    ) -> MemoryRecord:
+        """Remove content and old versions. Keep the row's ID and an audit entry.
+
+        `reason` must be one of the fixed `DeleteReason` values, so no content can reach the audit.
+        """
+        try:
+            why = DeleteReason(reason)
+        except ValueError:
+            raise RuleViolation(
+                "Delete reason must be one of: " + ", ".join(r.value for r in DeleteReason)
+            ) from None
+        print_ = fingerprint("delete", memory_id)
+        replay = self._replay(idempotency_key, "delete", print_)
+        if replay is not None:
+            return replay
         record = self._live(memory_id)
         now = self._clock()
         with self.store.transaction():
             self.store.purge_versions(memory_id)
             tombstone = replace(
                 record, content="", source_ref=None, status=Status.DELETED,
-                deleted_at=now, updated_at=now, accessibility=None,
+                deleted_at=now, updated_at=now, accessibility=None, content_key=None,
             )
             self.store.replace(tombstone)
-            self._audit(memory_id, "deleted", actor, reason)
+            self.store.scrub_idempotency(memory_id, GONE)
+            self._remember(idempotency_key, "delete", memory_id, GONE)
+            self._audit(memory_id, "deleted", actor, why.value)
             # Beliefs that used this memory as evidence lose that evidence (D-044).
             for link in self.store.beliefs_using(memory_id):
                 if link.active:
@@ -343,6 +436,26 @@ class MemoryService:
         if record is None or record.status is Status.DELETED:
             raise NotFound(memory_id)
         return record
+
+    def _replay(self, key: str | None, action: str, print_: str) -> MemoryRecord | None:
+        """The result of an earlier operation with this key, or None if the key is new."""
+        if key is None:
+            return None
+        row = self.store.get_idempotency(key)
+        if row is None:
+            return None
+        if row.action != action or row.fingerprint not in (print_, GONE):
+            raise RuleViolation("This idempotency key was already used for a different request")
+        record = self.store.get(row.memory_id)
+        if record is None:
+            raise NotFound(row.memory_id)
+        return record
+
+    def _remember(self, key: str | None, action: str, memory_id: str, print_: str) -> None:
+        if key is not None and self.store.get_idempotency(key) is None:
+            self.store.put_idempotency(
+                IdempotencyRow(key, action, memory_id, print_, self._clock())
+            )
 
     @staticmethod
     def _check_importance(value: int) -> None:

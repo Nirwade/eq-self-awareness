@@ -138,3 +138,19 @@ Notes saved verbatim in `docs/context/inbox/2026-10-30_quantum_notes.md`. The vo
 - Encoding: angle encoding first, amplitude encoding later as a variant [DECISION]. Angle encoding is the sensible starting point, not "the absolute best"; Q1 will measure it against the baselines.
 - Hardware: local simulation only (PennyLane `default.qubit`, noiseless) [DECISION]. Real hardware stays off the plan.
 - Gradient method: on `default.qubit` with the PyTorch interface, gradients come from backpropagation through the simulator. The parameter-shift rule is for hardware (or when backprop is unavailable), so the notes' statement applies only to hardware.
+
+## 10. Q0 results (2026-10-30)
+
+Environment: `uv sync --group quantum` (PennyLane 0.45.1, PyTorch 2.15.0, Python 3.12, Apple arm64). Recorded in `experiments/quantum/q0_environment.json`. Package `src/eq_quantum/`, tests `tests/test_quantum_q0.py` (skipped when the group is not installed).
+
+| Check | Result |
+|---|---|
+| Bell pair: measurements always agree, each qubit alone is 50/50 | [VERIFIED] |
+| CHSH: entangled pair 2.828 (above the classical limit of 2); product state 1.414 (below it) | [VERIFIED] |
+| With no entangling gate, one qubit's output ignores the other qubit (the basis of the Q3 ablation); with CNOT it depends on it | [VERIFIED] |
+| Gradient through the circuit equals the calculus answer and a finite-difference estimate | [VERIFIED] |
+| Same inputs give identical results twice | [VERIFIED] (noiseless, exact) |
+| Speed: 4 qubits, 2 layers, batch of 64, forward and backward | about 5 ms with the CNOT ring, about 2.5 ms without, on the CPU |
+| Mac GPU (MPS) for the circuit | [VERIFIED it does not work]: MPS has no float64, and with float32 PennyLane's simulator mixes CPU and MPS tensors and errors. MPS still helps the classical PyTorch layers |
+
+Consequences: circuits run on the CPU, which is fast enough for 2 to 4 qubits and the small datasets planned. Q0's remaining learning tasks (Shashi) and the repeat of these checks on a second clean run are still open, so Q0 is not closed.

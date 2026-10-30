@@ -147,9 +147,9 @@ class ChatApp:
         return {"id": record.memory_id, "text": record.content, "version": record.version}
 
     def delete_memory(self, memory_id: str) -> None:
-        from eq_memory.model import Actor
+        from eq_memory.model import Actor, DeleteReason
 
-        self._memory().delete(memory_id, Actor.HUMAN, "forgotten from the chat window")
+        self._memory().delete(memory_id, Actor.HUMAN, DeleteReason.USER_REQUESTED)
 
 
 def summarise_runs(root: Path) -> list[dict]:

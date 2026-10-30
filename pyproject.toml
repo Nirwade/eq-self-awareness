@@ -21,7 +21,7 @@ eq-eval = "eq_eval.cli:main"
 eq-chat = "eq_ui.server:main"
 
 [tool.uv.build-backend]
-module-name = ["ai_data_worker", "eq_memory", "eq_layer", "eq_eval", "eq_ui"]
+module-name = ["ai_data_worker", "eq_memory", "eq_layer", "eq_eval", "eq_ui", "eq_quantum"]
 
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]
@@ -31,6 +31,10 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.1.1",
     "ruff>=0.16.9",
+]
+quantum = [
+    "pennylane>=0.45.1",
+    "torch>=2.15.0",
 ]
 
 [tool.ruff]
