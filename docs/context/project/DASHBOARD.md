@@ -45,4 +45,4 @@ Updated 2026-10-23 (end of day 1 of sprint 1) by the technical lead.
 
 Environment checked 2026-10-23: Apple M5, 16 GB RAM, 229 GB free; Ollama 0.24.0 with llama3.1:8b, llama3.2:3b, llama3.2:latest, mistral and nomic-embed-text; Llama 3.1 8B answers locally at about 24 tokens a second.
 
-Tests: 146 pass. First harness run on 3 sample scenarios (Llama 3.2 3B): Llama alone 1 of 3, Llama with full history 3 of 3. Results: `experiments/runs/2026-10-23_samples_*_3b/`.
+Tests: 178 pass. 2026-10-25: generator, scripted-memory condition and logic tests added (`TEST_DESIGN.md`); 3 generated scenarios, Llama 3.1 8B: alone 0 of 27, full history 17 of 27, scripted memory (perfect writer) 27 of 27. The EQ layer's own write path is still to be built (M2). First harness run on 3 sample scenarios (Llama 3.2 3B): Llama alone 1 of 3, Llama with full history 3 of 3. Results: `experiments/runs/2026-10-23_samples_*_3b/`.

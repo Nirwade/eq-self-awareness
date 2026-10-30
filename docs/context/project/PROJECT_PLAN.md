@@ -18,6 +18,10 @@ Prove, with measured results, that the same Llama model performs better with the
 | M5 | 2026-11-27 | Outcome learning, emotional understanding, self-monitoring | Each feature added and ablated separately |
 | M6 | from 2026-11-23 | Demo and paper skeleton | Demo script, limitations list, paper outline with real numbers |
 | T1 | after M4, optional | Local adapter experiment (condition B) | Only if M3 and M4 show the layer alone is not enough |
+| E-L | proposed 2026-11-06 | Memory lifecycle: `start_time`, past/present/future, expiry filter, idempotency phase 1, delete reason list | Invariants I1 to I8 tests pass (`MEMORY_LIFECYCLE_INVARIANTS.md`) |
+| Q0 | proposed 2026-11-06 | Quantum environment and fundamentals (parallel track) | Bell-state, gradient and reproducibility checks pass |
+| Q1 | proposed 2026-11-27 | Quantum memory-action classifier vs classical baselines | Result recorded against the pre-set criterion, positive or negative |
+| Q2, Q3 | after Q1 | Quantum similarity scoring; relationship modelling | Same rule |
 
 ## 3. Epics
 
@@ -59,11 +63,14 @@ Decisions needed from Shashi this sprint: see `DASHBOARD.md`, section 1.
 | R3 | 2 to 3 hours a day is not enough for every epic | Late demo | Paper-first scope; drop M5 features before M3 or M4 |
 | R4 | 8B Llama is weak at advice quality | Small effects | Keep the 3B model for fast tests only; pick tasks the layer can truly influence |
 | R5 | Private data reaches a cloud provider through the assistant | Breaks the privacy rule | Real data only in `data/private/`, denied to the assistant; real runs are scripts Shashi starts |
+| R7 | Two parallel tracks share 2 to 3 hours a day | Both slower; paper dates slip | Shared datasets; paper track wins conflicts; Q2 to Q3 and M5 move first |
 | R6 | Idea register (22 items) pulls scope | Nothing finished | Parked ideas stay parked until after M4 |
 
 ## 7. Changes log
 
 | Date | Change | Why | Effect |
 |---|---|---|---|
+| 2026-10-30 | Parallel EQ and quantum workstreams added; lifecycle milestone E-L added; `start_time`, idempotency (phased) and delete reason list decided (D-063 to D-066) | Shashi's decisions after the lifecycle audit; quantum experiments requested in parallel, judged by our own measurements | Detail in `QUANTUM_WORKSTREAM.md`; M2 to M4 dates proposed to move about a week (M2 11-13, M3 11-20, M4 11-27), pending approval |
+| 2026-10-25 | Test generator, scripted-memory condition and logic tests built at Shashi's request | The four capabilities needed a ground-truth evaluator, and the store logic needed inspection apart from the model | Scenario format v2 (events and probes); Ollama context set to 8192; M2 now has a clear target: replace the scripted writer with a real write path and compare |
 | 2026-10-23 | Sprint 1 day 1: lead tasks S1-1 to S1-5 done; harness shows forget tests need a control and full history is a strong baseline | Evidence in `ASSESSMENT.md` | Scenario design requirements added to S1-6 and S1-7; M3 depends on harder scenarios |
 | 2026-10-23 | Working agreement v2 replaces mentor mode; plan written | Shashi asked for parallel execution and ownership | MVP-4 onward folded into M2 to M5; order proposal in the intake report stays withdrawn |

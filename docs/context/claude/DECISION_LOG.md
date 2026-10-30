@@ -1052,3 +1052,55 @@ Evidence: `uv run pytest` 126 passed; `uv run ruff check` clean.
 | Empty use list handled | Passes: floor value, no logarithm of zero |
 
 Known limits: see the MVP-3 review in `MVP_BACKLOG.md`.
+
+## D-063 — Memory time lifecycle: past, present, future, with a start time
+
+Date: 2026-10-30
+Decided by: Shashi
+Status: ACCEPTED (design only; not built)
+
+1. Each memory is classed as past, present or future from the current time, `start_time` and `expires_at`. The class is computed when read, not stored.
+2. Past (expired) memories are hidden at read time in every retrieval path and purged later. `expires_at` is evaluated in one shared place.
+3. `start_time` is added to the schema (migration needed, existing rows get none, meaning "present from creation").
+4. Hidden-by-time is separate from deleted: a past memory is kept until purged, and a person can still ask to see it.
+
+## D-064 — Idempotency as a system-wide principle, built in phases
+
+Date: 2026-10-30
+Decided by: Shashi
+Status: ACCEPTED (design only; not built)
+
+1. Every operation that changes state carries a unique idempotency key; a retry with the same key does nothing new and returns the first result.
+2. Phases: (1) memory create, update and delete; (2) feature and data ingestion; (3) batch inference and training reruns, when those pipelines exist.
+3. Identical facts (same normalised text) do not create duplicates. Similar facts with different meanings stay separate. Embedding similarity is never the test for "identical".
+4. Training and inference reruns use fixed execution parameters (seed, model, data version) so a rerun gives the same result.
+
+## D-065 — Delete audit reasons come from a fixed list
+
+Date: 2026-10-30
+Decided by: Shashi
+Status: ACCEPTED (design only; not built)
+
+Reasons are categories such as `user_requested`, `outdated`, `incorrect` (full list to be agreed). The audit never stores the forgotten fact or any sensitive content in the reason.
+
+## D-066 — Quantum workstream runs in parallel with EQ development
+
+Date: 2026-10-30
+Decided by: Shashi (direction); Claude (experiment design)
+Status: ACCEPTED as a workstream; no component is replaced
+
+1. Quantum experiments run in parallel with EQ foundations, not after them. Three first use cases: memory action classification, memory similarity scoring, relationship modelling.
+2. Each use case needs a classical baseline on the same data, an ablation that removes entanglement, a success criterion written before the experiment, and a recorded result either way.
+3. Published results showing classical models often win on small tasks are context, not our result. Our own measurements decide.
+4. Nothing quantum enters the main architecture unless it meets its pre-set criterion. Autoresearch starts only after the gate in `QUANTUM_WORKSTREAM.md` section 6 is met.
+5. Detail: `docs/context/project/QUANTUM_WORKSTREAM.md`.
+
+## D-067 — Quantum prototypes: angle encoding first, local simulation only
+
+Date: 2026-10-30
+Decided by: Shashi
+Status: ACCEPTED (design only; not built)
+
+1. Start with angle encoding; amplitude encoding is a later variant, compared on the same data.
+2. Local noiseless simulation only (PennyLane `default.qubit`). No real quantum hardware, so no data leaves the Mac.
+3. Sources for the hybrid-transformer ideas were checked: they exist, report no quantum advantage over strong classical baselines, and do not replace our own experiments (see `QUANTUM_WORKSTREAM.md` section 8).
