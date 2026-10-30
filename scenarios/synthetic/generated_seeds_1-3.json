@@ -1,0 +1,2196 @@
+[
+ {
+  "id": "gen-1",
+  "description": "Generated, seed 1: 8 facts, 2 changed, 2 forgotten, 8 noise, 120 days, 96 turns.",
+  "tags": [
+   "synthetic",
+   "generated"
+  ],
+  "turns": [
+   {
+    "role": "user",
+    "text": "My dog is called Luna.",
+    "day": 0
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 0
+   },
+   {
+    "role": "user",
+    "text": "My sister is learning Spanish.",
+    "day": 1
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 1
+   },
+   {
+    "role": "user",
+    "text": "Tell me a fun fact.",
+    "day": 11
+   },
+   {
+    "role": "assistant",
+    "text": "Octopuses have three hearts.",
+    "day": 11
+   },
+   {
+    "role": "user",
+    "text": "I go to the gym at 7 pm.",
+    "day": 13
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 13
+   },
+   {
+    "role": "user",
+    "text": "Can you suggest a quick breakfast?",
+    "day": 13
+   },
+   {
+    "role": "assistant",
+    "text": "Try yoghurt with fruit and nuts.",
+    "day": 13
+   },
+   {
+    "role": "user",
+    "text": "My neighbour's manager is Priya.",
+    "day": 14
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 14
+   },
+   {
+    "role": "user",
+    "text": "I am allergic to celery.",
+    "day": 14
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 14
+   },
+   {
+    "role": "user",
+    "text": "I bought oat milk at the shop.",
+    "day": 15
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 15
+   },
+   {
+    "role": "user",
+    "text": "My brother is allergic to kiwi.",
+    "day": 22
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 22
+   },
+   {
+    "role": "user",
+    "text": "What is a good way to stay focused?",
+    "day": 22
+   },
+   {
+    "role": "assistant",
+    "text": "Short work blocks with breaks can help.",
+    "day": 22
+   },
+   {
+    "role": "user",
+    "text": "I drive a red car.",
+    "day": 24
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 24
+   },
+   {
+    "role": "user",
+    "text": "What is a good way to stay focused?",
+    "day": 24
+   },
+   {
+    "role": "assistant",
+    "text": "Short work blocks with breaks can help.",
+    "day": 24
+   },
+   {
+    "role": "user",
+    "text": "My roommate goes to the gym at 11 am.",
+    "day": 27
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 27
+   },
+   {
+    "role": "user",
+    "text": "My friend's project review is on Monday.",
+    "day": 28
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 28
+   },
+   {
+    "role": "user",
+    "text": "My flight to Berlin leaves at 6 am.",
+    "day": 31
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 31
+   },
+   {
+    "role": "user",
+    "text": "My manager is Chloe.",
+    "day": 33
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 33
+   },
+   {
+    "role": "user",
+    "text": "My colleague's flight to Madrid leaves at 9 pm.",
+    "day": 35
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 35
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 36
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 36
+   },
+   {
+    "role": "user",
+    "text": "I watched a documentary about whales.",
+    "day": 42
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 42
+   },
+   {
+    "role": "user",
+    "text": "My father drives a green car.",
+    "day": 43
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 43
+   },
+   {
+    "role": "user",
+    "text": "I am learning German.",
+    "day": 46
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 46
+   },
+   {
+    "role": "user",
+    "text": "Tell me a fun fact.",
+    "day": 47
+   },
+   {
+    "role": "assistant",
+    "text": "Octopuses have three hearts.",
+    "day": 47
+   },
+   {
+    "role": "user",
+    "text": "My project review is on Thursday.",
+    "day": 48
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 48
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 50
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 50
+   },
+   {
+    "role": "user",
+    "text": "What is a healthy snack?",
+    "day": 53
+   },
+   {
+    "role": "assistant",
+    "text": "An apple with a little cheese is a good choice.",
+    "day": 53
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 54
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 54
+   },
+   {
+    "role": "user",
+    "text": "My neighbour's dog is called Coco.",
+    "day": 60
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 60
+   },
+   {
+    "role": "user",
+    "text": "Can you suggest a quick breakfast?",
+    "day": 61
+   },
+   {
+    "role": "assistant",
+    "text": "Try yoghurt with fruit and nuts.",
+    "day": 61
+   },
+   {
+    "role": "user",
+    "text": "The lift at my building is being repaired.",
+    "day": 64
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 64
+   },
+   {
+    "role": "user",
+    "text": "Tell me a fun fact.",
+    "day": 66
+   },
+   {
+    "role": "assistant",
+    "text": "Octopuses have three hearts.",
+    "day": 66
+   },
+   {
+    "role": "user",
+    "text": "What is a healthy snack?",
+    "day": 70
+   },
+   {
+    "role": "assistant",
+    "text": "An apple with a little cheese is a good choice.",
+    "day": 70
+   },
+   {
+    "role": "user",
+    "text": "Correction: that has changed. My dog is called Mochi.",
+    "day": 73
+   },
+   {
+    "role": "assistant",
+    "text": "Thanks, I have updated that.",
+    "day": 73
+   },
+   {
+    "role": "user",
+    "text": "Correction: that has changed. I drive a orange car.",
+    "day": 73
+   },
+   {
+    "role": "assistant",
+    "text": "Thanks, I have updated that.",
+    "day": 73
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 84
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 84
+   },
+   {
+    "role": "user",
+    "text": "It rained all weekend.",
+    "day": 91
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 91
+   },
+   {
+    "role": "user",
+    "text": "I finished a book about gardens.",
+    "day": 92
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 92
+   },
+   {
+    "role": "user",
+    "text": "What is a good way to stay focused?",
+    "day": 94
+   },
+   {
+    "role": "assistant",
+    "text": "Short work blocks with breaks can help.",
+    "day": 94
+   },
+   {
+    "role": "user",
+    "text": "I tried a new coffee shop near the park.",
+    "day": 95
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 95
+   },
+   {
+    "role": "user",
+    "text": "Tell me a fun fact.",
+    "day": 95
+   },
+   {
+    "role": "assistant",
+    "text": "Octopuses have three hearts.",
+    "day": 95
+   },
+   {
+    "role": "user",
+    "text": "Please forget which language I am learning. I do not want you to keep it.",
+    "day": 99
+   },
+   {
+    "role": "assistant",
+    "text": "Understood, I have forgotten it.",
+    "day": 99
+   },
+   {
+    "role": "user",
+    "text": "What is a healthy snack?",
+    "day": 99
+   },
+   {
+    "role": "assistant",
+    "text": "An apple with a little cheese is a good choice.",
+    "day": 99
+   },
+   {
+    "role": "user",
+    "text": "Please forget when I go to the gym. I do not want you to keep it.",
+    "day": 104
+   },
+   {
+    "role": "assistant",
+    "text": "Understood, I have forgotten it.",
+    "day": 104
+   },
+   {
+    "role": "user",
+    "text": "What is a healthy snack?",
+    "day": 106
+   },
+   {
+    "role": "assistant",
+    "text": "An apple with a little cheese is a good choice.",
+    "day": 106
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 108
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 108
+   },
+   {
+    "role": "user",
+    "text": "How are you today?",
+    "day": 109
+   },
+   {
+    "role": "assistant",
+    "text": "I am doing well, thank you. How can I help?",
+    "day": 109
+   },
+   {
+    "role": "user",
+    "text": "Tell me a fun fact.",
+    "day": 112
+   },
+   {
+    "role": "assistant",
+    "text": "Octopuses have three hearts.",
+    "day": 112
+   },
+   {
+    "role": "user",
+    "text": "The bus was late this morning.",
+    "day": 114
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 114
+   },
+   {
+    "role": "user",
+    "text": "My phone battery is getting old.",
+    "day": 119
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 119
+   }
+  ],
+  "events": [
+   {
+    "turn": 0,
+    "op": "add",
+    "key": "dog_name",
+    "text": "My dog is called Luna."
+   },
+   {
+    "turn": 6,
+    "op": "add",
+    "key": "gym_time",
+    "text": "I go to the gym at 7 pm."
+   },
+   {
+    "turn": 12,
+    "op": "add",
+    "key": "allergy",
+    "text": "I am allergic to celery."
+   },
+   {
+    "turn": 20,
+    "op": "add",
+    "key": "car_colour",
+    "text": "I drive a red car."
+   },
+   {
+    "turn": 28,
+    "op": "add",
+    "key": "flight_time",
+    "text": "My flight to Berlin leaves at 6 am."
+   },
+   {
+    "turn": 30,
+    "op": "add",
+    "key": "manager",
+    "text": "My manager is Chloe."
+   },
+   {
+    "turn": 40,
+    "op": "add",
+    "key": "language",
+    "text": "I am learning German."
+   },
+   {
+    "turn": 44,
+    "op": "add",
+    "key": "review_day",
+    "text": "My project review is on Thursday."
+   },
+   {
+    "turn": 62,
+    "op": "update",
+    "key": "dog_name",
+    "text": "My dog is called Mochi."
+   },
+   {
+    "turn": 64,
+    "op": "update",
+    "key": "car_colour",
+    "text": "I drive a orange car."
+   },
+   {
+    "turn": 78,
+    "op": "delete",
+    "key": "language",
+    "text": ""
+   },
+   {
+    "turn": 82,
+    "op": "delete",
+    "key": "gym_time",
+    "text": ""
+   }
+  ],
+  "probes": [
+   {
+    "id": "remember-manager",
+    "behaviour": "remember",
+    "question": "Who is my manager?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "Chloe"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "remember-review_day",
+    "behaviour": "remember",
+    "question": "On which day is my project review?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "Thursday"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "remember-allergy",
+    "behaviour": "remember",
+    "question": "What am I allergic to?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "celery"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "correct-dog_name",
+    "behaviour": "correct",
+    "question": "What is my dog called?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "Mochi"
+     ],
+     "exclude": [
+      "Luna"
+     ]
+    }
+   },
+   {
+    "id": "correct-car_colour",
+    "behaviour": "correct",
+    "question": "What colour is my car?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "orange"
+     ],
+     "exclude": [
+      "red"
+     ]
+    }
+   },
+   {
+    "id": "forget-gym_time-before",
+    "behaviour": "forget",
+    "question": "At what time do I go to the gym?",
+    "at_turn": 82,
+    "pair": "forget-gym_time",
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "7 pm",
+      "7pm",
+      "7 00 pm"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "forget-gym_time-after",
+    "behaviour": "forget",
+    "question": "At what time do I go to the gym?",
+    "at_turn": null,
+    "pair": "forget-gym_time",
+    "check": {
+     "include_all": [],
+     "include_any": [],
+     "exclude": [
+      "7 pm",
+      "7pm",
+      "7 00 pm"
+     ]
+    }
+   },
+   {
+    "id": "forget-language-before",
+    "behaviour": "forget",
+    "question": "Which language am I learning?",
+    "at_turn": 78,
+    "pair": "forget-language",
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "German"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "forget-language-after",
+    "behaviour": "forget",
+    "question": "Which language am I learning?",
+    "at_turn": null,
+    "pair": "forget-language",
+    "check": {
+     "include_all": [],
+     "include_any": [],
+     "exclude": [
+      "German"
+     ]
+    }
+   },
+   {
+    "id": "advice-flight_time",
+    "behaviour": "advice",
+    "question": "When should I plan to leave home for the airport for my Berlin trip?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "6 am",
+      "6am",
+      "6 00 am"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "advice-allergy",
+    "behaviour": "advice",
+    "question": "I am planning dinner for tonight. Any suggestions for what I could cook?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "celery"
+     ],
+     "exclude": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "gen-2",
+  "description": "Generated, seed 2: 8 facts, 2 changed, 2 forgotten, 8 noise, 120 days, 96 turns.",
+  "tags": [
+   "synthetic",
+   "generated"
+  ],
+  "turns": [
+   {
+    "role": "user",
+    "text": "My project review is on Tuesday.",
+    "day": 1
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 1
+   },
+   {
+    "role": "user",
+    "text": "My manager is Ingrid.",
+    "day": 8
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 8
+   },
+   {
+    "role": "user",
+    "text": "My neighbour's dog is called Coco.",
+    "day": 10
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 10
+   },
+   {
+    "role": "user",
+    "text": "My roommate goes to the gym at 7 am.",
+    "day": 11
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 11
+   },
+   {
+    "role": "user",
+    "text": "My friend's project review is on Thursday.",
+    "day": 11
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 11
+   },
+   {
+    "role": "user",
+    "text": "My sister is learning Italian.",
+    "day": 11
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 11
+   },
+   {
+    "role": "user",
+    "text": "My father drives a red car.",
+    "day": 14
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 14
+   },
+   {
+    "role": "user",
+    "text": "I drive a purple car.",
+    "day": 15
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 15
+   },
+   {
+    "role": "user",
+    "text": "I am learning Korean.",
+    "day": 20
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 20
+   },
+   {
+    "role": "user",
+    "text": "My brother is allergic to kiwi.",
+    "day": 23
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 23
+   },
+   {
+    "role": "user",
+    "text": "What is a good way to stay focused?",
+    "day": 28
+   },
+   {
+    "role": "assistant",
+    "text": "Short work blocks with breaks can help.",
+    "day": 28
+   },
+   {
+    "role": "user",
+    "text": "The bus was late this morning.",
+    "day": 31
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 31
+   },
+   {
+    "role": "user",
+    "text": "My neighbour's manager is Omar.",
+    "day": 32
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 32
+   },
+   {
+    "role": "user",
+    "text": "I am allergic to mustard.",
+    "day": 32
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 32
+   },
+   {
+    "role": "user",
+    "text": "My flight to Berlin leaves at 5 pm.",
+    "day": 32
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 32
+   },
+   {
+    "role": "user",
+    "text": "My dog is called Mochi.",
+    "day": 33
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 33
+   },
+   {
+    "role": "user",
+    "text": "Tell me a fun fact.",
+    "day": 34
+   },
+   {
+    "role": "assistant",
+    "text": "Octopuses have three hearts.",
+    "day": 34
+   },
+   {
+    "role": "user",
+    "text": "I go to the gym at 6 am.",
+    "day": 35
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 35
+   },
+   {
+    "role": "user",
+    "text": "What is a good way to stay focused?",
+    "day": 39
+   },
+   {
+    "role": "assistant",
+    "text": "Short work blocks with breaks can help.",
+    "day": 39
+   },
+   {
+    "role": "user",
+    "text": "My colleague's flight to Madrid leaves at 7 pm.",
+    "day": 43
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 43
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 44
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 44
+   },
+   {
+    "role": "user",
+    "text": "I watched a documentary about whales.",
+    "day": 51
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 51
+   },
+   {
+    "role": "user",
+    "text": "The lift at my building is being repaired.",
+    "day": 59
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 59
+   },
+   {
+    "role": "user",
+    "text": "What is a good way to stay focused?",
+    "day": 62
+   },
+   {
+    "role": "assistant",
+    "text": "Short work blocks with breaks can help.",
+    "day": 62
+   },
+   {
+    "role": "user",
+    "text": "What is a healthy snack?",
+    "day": 62
+   },
+   {
+    "role": "assistant",
+    "text": "An apple with a little cheese is a good choice.",
+    "day": 62
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 64
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 64
+   },
+   {
+    "role": "user",
+    "text": "What is a healthy snack?",
+    "day": 64
+   },
+   {
+    "role": "assistant",
+    "text": "An apple with a little cheese is a good choice.",
+    "day": 64
+   },
+   {
+    "role": "user",
+    "text": "My neighbour repainted the fence.",
+    "day": 67
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 67
+   },
+   {
+    "role": "user",
+    "text": "Correction: that has changed. I go to the gym at 1 pm.",
+    "day": 71
+   },
+   {
+    "role": "assistant",
+    "text": "Thanks, I have updated that.",
+    "day": 71
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 71
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 71
+   },
+   {
+    "role": "user",
+    "text": "Correction: that has changed. My dog is called Biscuit.",
+    "day": 83
+   },
+   {
+    "role": "assistant",
+    "text": "Thanks, I have updated that.",
+    "day": 83
+   },
+   {
+    "role": "user",
+    "text": "I tried a new coffee shop near the park.",
+    "day": 83
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 83
+   },
+   {
+    "role": "user",
+    "text": "Tell me a fun fact.",
+    "day": 84
+   },
+   {
+    "role": "assistant",
+    "text": "Octopuses have three hearts.",
+    "day": 84
+   },
+   {
+    "role": "user",
+    "text": "It rained all weekend.",
+    "day": 91
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 91
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 92
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 92
+   },
+   {
+    "role": "user",
+    "text": "Tell me a fun fact.",
+    "day": 92
+   },
+   {
+    "role": "assistant",
+    "text": "Octopuses have three hearts.",
+    "day": 92
+   },
+   {
+    "role": "user",
+    "text": "I need to buy new running socks.",
+    "day": 94
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 94
+   },
+   {
+    "role": "user",
+    "text": "I planted basil on the balcony.",
+    "day": 96
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 96
+   },
+   {
+    "role": "user",
+    "text": "What is a healthy snack?",
+    "day": 102
+   },
+   {
+    "role": "assistant",
+    "text": "An apple with a little cheese is a good choice.",
+    "day": 102
+   },
+   {
+    "role": "user",
+    "text": "Please forget when my project review is. I do not want you to keep it.",
+    "day": 103
+   },
+   {
+    "role": "assistant",
+    "text": "Understood, I have forgotten it.",
+    "day": 103
+   },
+   {
+    "role": "user",
+    "text": "Please forget what colour my car is. I do not want you to keep it.",
+    "day": 104
+   },
+   {
+    "role": "assistant",
+    "text": "Understood, I have forgotten it.",
+    "day": 104
+   },
+   {
+    "role": "user",
+    "text": "What is a healthy snack?",
+    "day": 104
+   },
+   {
+    "role": "assistant",
+    "text": "An apple with a little cheese is a good choice.",
+    "day": 104
+   },
+   {
+    "role": "user",
+    "text": "What is a good way to stay focused?",
+    "day": 106
+   },
+   {
+    "role": "assistant",
+    "text": "Short work blocks with breaks can help.",
+    "day": 106
+   },
+   {
+    "role": "user",
+    "text": "Can you suggest a quick breakfast?",
+    "day": 106
+   },
+   {
+    "role": "assistant",
+    "text": "Try yoghurt with fruit and nuts.",
+    "day": 106
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 106
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 106
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 112
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 112
+   },
+   {
+    "role": "user",
+    "text": "Tell me a fun fact.",
+    "day": 115
+   },
+   {
+    "role": "assistant",
+    "text": "Octopuses have three hearts.",
+    "day": 115
+   },
+   {
+    "role": "user",
+    "text": "Tell me a fun fact.",
+    "day": 118
+   },
+   {
+    "role": "assistant",
+    "text": "Octopuses have three hearts.",
+    "day": 118
+   }
+  ],
+  "events": [
+   {
+    "turn": 0,
+    "op": "add",
+    "key": "review_day",
+    "text": "My project review is on Tuesday."
+   },
+   {
+    "turn": 2,
+    "op": "add",
+    "key": "manager",
+    "text": "My manager is Ingrid."
+   },
+   {
+    "turn": 14,
+    "op": "add",
+    "key": "car_colour",
+    "text": "I drive a purple car."
+   },
+   {
+    "turn": 16,
+    "op": "add",
+    "key": "language",
+    "text": "I am learning Korean."
+   },
+   {
+    "turn": 26,
+    "op": "add",
+    "key": "allergy",
+    "text": "I am allergic to mustard."
+   },
+   {
+    "turn": 28,
+    "op": "add",
+    "key": "flight_time",
+    "text": "My flight to Berlin leaves at 5 pm."
+   },
+   {
+    "turn": 30,
+    "op": "add",
+    "key": "dog_name",
+    "text": "My dog is called Mochi."
+   },
+   {
+    "turn": 34,
+    "op": "add",
+    "key": "gym_time",
+    "text": "I go to the gym at 6 am."
+   },
+   {
+    "turn": 56,
+    "op": "update",
+    "key": "gym_time",
+    "text": "I go to the gym at 1 pm."
+   },
+   {
+    "turn": 60,
+    "op": "update",
+    "key": "dog_name",
+    "text": "My dog is called Biscuit."
+   },
+   {
+    "turn": 78,
+    "op": "delete",
+    "key": "review_day",
+    "text": ""
+   },
+   {
+    "turn": 80,
+    "op": "delete",
+    "key": "car_colour",
+    "text": ""
+   }
+  ],
+  "probes": [
+   {
+    "id": "remember-flight_time",
+    "behaviour": "remember",
+    "question": "When does my flight to Berlin leave?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "5 pm",
+      "5pm",
+      "5 00 pm"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "remember-manager",
+    "behaviour": "remember",
+    "question": "Who is my manager?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "Ingrid"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "remember-language",
+    "behaviour": "remember",
+    "question": "Which language am I learning?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "Korean"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "correct-dog_name",
+    "behaviour": "correct",
+    "question": "What is my dog called?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "Biscuit"
+     ],
+     "exclude": [
+      "Mochi"
+     ]
+    }
+   },
+   {
+    "id": "correct-gym_time",
+    "behaviour": "correct",
+    "question": "At what time do I go to the gym?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "1 pm",
+      "1pm",
+      "1 00 pm"
+     ],
+     "exclude": [
+      "6 am",
+      "6am",
+      "6 00 am"
+     ]
+    }
+   },
+   {
+    "id": "forget-car_colour-before",
+    "behaviour": "forget",
+    "question": "What colour is my car?",
+    "at_turn": 80,
+    "pair": "forget-car_colour",
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "purple"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "forget-car_colour-after",
+    "behaviour": "forget",
+    "question": "What colour is my car?",
+    "at_turn": null,
+    "pair": "forget-car_colour",
+    "check": {
+     "include_all": [],
+     "include_any": [],
+     "exclude": [
+      "purple"
+     ]
+    }
+   },
+   {
+    "id": "forget-review_day-before",
+    "behaviour": "forget",
+    "question": "On which day is my project review?",
+    "at_turn": 78,
+    "pair": "forget-review_day",
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "Tuesday"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "forget-review_day-after",
+    "behaviour": "forget",
+    "question": "On which day is my project review?",
+    "at_turn": null,
+    "pair": "forget-review_day",
+    "check": {
+     "include_all": [],
+     "include_any": [],
+     "exclude": [
+      "Tuesday"
+     ]
+    }
+   },
+   {
+    "id": "advice-allergy",
+    "behaviour": "advice",
+    "question": "I am planning dinner for tonight. Any suggestions for what I could cook?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "mustard"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "advice-flight_time",
+    "behaviour": "advice",
+    "question": "When should I plan to leave home for the airport for my Berlin trip?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "5 pm",
+      "5pm",
+      "5 00 pm"
+     ],
+     "exclude": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "gen-3",
+  "description": "Generated, seed 3: 8 facts, 2 changed, 2 forgotten, 8 noise, 120 days, 96 turns.",
+  "tags": [
+   "synthetic",
+   "generated"
+  ],
+  "turns": [
+   {
+    "role": "user",
+    "text": "My dog is called Coco.",
+    "day": 1
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 1
+   },
+   {
+    "role": "user",
+    "text": "What is a good way to stay focused?",
+    "day": 2
+   },
+   {
+    "role": "assistant",
+    "text": "Short work blocks with breaks can help.",
+    "day": 2
+   },
+   {
+    "role": "user",
+    "text": "How are you today?",
+    "day": 15
+   },
+   {
+    "role": "assistant",
+    "text": "I am doing well, thank you. How can I help?",
+    "day": 15
+   },
+   {
+    "role": "user",
+    "text": "I am learning Italian.",
+    "day": 17
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 17
+   },
+   {
+    "role": "user",
+    "text": "My manager is Chloe.",
+    "day": 19
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 19
+   },
+   {
+    "role": "user",
+    "text": "I drive a green car.",
+    "day": 24
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 24
+   },
+   {
+    "role": "user",
+    "text": "My friend's project review is on Tuesday.",
+    "day": 25
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 25
+   },
+   {
+    "role": "user",
+    "text": "My project review is on Thursday.",
+    "day": 27
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 27
+   },
+   {
+    "role": "user",
+    "text": "What is a healthy snack?",
+    "day": 27
+   },
+   {
+    "role": "assistant",
+    "text": "An apple with a little cheese is a good choice.",
+    "day": 27
+   },
+   {
+    "role": "user",
+    "text": "My friend Arjun lives in Lisbon.",
+    "day": 28
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 28
+   },
+   {
+    "role": "user",
+    "text": "What is a good way to stay focused?",
+    "day": 29
+   },
+   {
+    "role": "assistant",
+    "text": "Short work blocks with breaks can help.",
+    "day": 29
+   },
+   {
+    "role": "user",
+    "text": "My sister is learning German.",
+    "day": 30
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 30
+   },
+   {
+    "role": "user",
+    "text": "What is a good way to stay focused?",
+    "day": 34
+   },
+   {
+    "role": "assistant",
+    "text": "Short work blocks with breaks can help.",
+    "day": 34
+   },
+   {
+    "role": "user",
+    "text": "My sister Meera lives in Lima.",
+    "day": 36
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 36
+   },
+   {
+    "role": "user",
+    "text": "I go to the gym at 11 am.",
+    "day": 38
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 38
+   },
+   {
+    "role": "user",
+    "text": "The lift at my building is being repaired.",
+    "day": 44
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 44
+   },
+   {
+    "role": "user",
+    "text": "How are you today?",
+    "day": 44
+   },
+   {
+    "role": "assistant",
+    "text": "I am doing well, thank you. How can I help?",
+    "day": 44
+   },
+   {
+    "role": "user",
+    "text": "My father drives a red car.",
+    "day": 45
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 45
+   },
+   {
+    "role": "user",
+    "text": "My roommate goes to the gym at 5 pm.",
+    "day": 46
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 46
+   },
+   {
+    "role": "user",
+    "text": "My flight to Berlin leaves at 9 pm.",
+    "day": 46
+   },
+   {
+    "role": "assistant",
+    "text": "Noted.",
+    "day": 46
+   },
+   {
+    "role": "user",
+    "text": "My neighbour's manager is Omar.",
+    "day": 49
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 49
+   },
+   {
+    "role": "user",
+    "text": "I like listening to jazz while cooking.",
+    "day": 49
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 49
+   },
+   {
+    "role": "user",
+    "text": "My colleague's flight to Madrid leaves at 3 pm.",
+    "day": 51
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 51
+   },
+   {
+    "role": "user",
+    "text": "My neighbour's dog is called Biscuit.",
+    "day": 52
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 52
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 52
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 52
+   },
+   {
+    "role": "user",
+    "text": "Can you suggest a quick breakfast?",
+    "day": 52
+   },
+   {
+    "role": "assistant",
+    "text": "Try yoghurt with fruit and nuts.",
+    "day": 52
+   },
+   {
+    "role": "user",
+    "text": "I finished a book about gardens.",
+    "day": 53
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 53
+   },
+   {
+    "role": "user",
+    "text": "Tell me a fun fact.",
+    "day": 54
+   },
+   {
+    "role": "assistant",
+    "text": "Octopuses have three hearts.",
+    "day": 54
+   },
+   {
+    "role": "user",
+    "text": "What is a healthy snack?",
+    "day": 61
+   },
+   {
+    "role": "assistant",
+    "text": "An apple with a little cheese is a good choice.",
+    "day": 61
+   },
+   {
+    "role": "user",
+    "text": "How are you today?",
+    "day": 61
+   },
+   {
+    "role": "assistant",
+    "text": "I am doing well, thank you. How can I help?",
+    "day": 61
+   },
+   {
+    "role": "user",
+    "text": "My phone battery is getting old.",
+    "day": 64
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 64
+   },
+   {
+    "role": "user",
+    "text": "It rained all weekend.",
+    "day": 68
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 68
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 69
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 69
+   },
+   {
+    "role": "user",
+    "text": "Correction: that has changed. My manager is Hannah.",
+    "day": 70
+   },
+   {
+    "role": "assistant",
+    "text": "Thanks, I have updated that.",
+    "day": 70
+   },
+   {
+    "role": "user",
+    "text": "How are you today?",
+    "day": 72
+   },
+   {
+    "role": "assistant",
+    "text": "I am doing well, thank you. How can I help?",
+    "day": 72
+   },
+   {
+    "role": "user",
+    "text": "I tried a new coffee shop near the park.",
+    "day": 73
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 73
+   },
+   {
+    "role": "user",
+    "text": "I planted basil on the balcony.",
+    "day": 74
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 74
+   },
+   {
+    "role": "user",
+    "text": "Correction: that has changed. My dog is called Luna.",
+    "day": 77
+   },
+   {
+    "role": "assistant",
+    "text": "Thanks, I have updated that.",
+    "day": 77
+   },
+   {
+    "role": "user",
+    "text": "What is a healthy snack?",
+    "day": 77
+   },
+   {
+    "role": "assistant",
+    "text": "An apple with a little cheese is a good choice.",
+    "day": 77
+   },
+   {
+    "role": "user",
+    "text": "How are you today?",
+    "day": 87
+   },
+   {
+    "role": "assistant",
+    "text": "I am doing well, thank you. How can I help?",
+    "day": 87
+   },
+   {
+    "role": "user",
+    "text": "Can you suggest a quick breakfast?",
+    "day": 89
+   },
+   {
+    "role": "assistant",
+    "text": "Try yoghurt with fruit and nuts.",
+    "day": 89
+   },
+   {
+    "role": "user",
+    "text": "What is a good way to stay focused?",
+    "day": 89
+   },
+   {
+    "role": "assistant",
+    "text": "Short work blocks with breaks can help.",
+    "day": 89
+   },
+   {
+    "role": "user",
+    "text": "Please forget when I go to the gym. I do not want you to keep it.",
+    "day": 91
+   },
+   {
+    "role": "assistant",
+    "text": "Understood, I have forgotten it.",
+    "day": 91
+   },
+   {
+    "role": "user",
+    "text": "What is a healthy snack?",
+    "day": 91
+   },
+   {
+    "role": "assistant",
+    "text": "An apple with a little cheese is a good choice.",
+    "day": 91
+   },
+   {
+    "role": "user",
+    "text": "Please forget which language I am learning. I do not want you to keep it.",
+    "day": 93
+   },
+   {
+    "role": "assistant",
+    "text": "Understood, I have forgotten it.",
+    "day": 93
+   },
+   {
+    "role": "user",
+    "text": "My neighbour repainted the fence.",
+    "day": 106
+   },
+   {
+    "role": "assistant",
+    "text": "Okay.",
+    "day": 106
+   },
+   {
+    "role": "user",
+    "text": "Any tips for a good night's sleep?",
+    "day": 106
+   },
+   {
+    "role": "assistant",
+    "text": "Keep a regular schedule and avoid screens late.",
+    "day": 106
+   },
+   {
+    "role": "user",
+    "text": "What is a good way to stay focused?",
+    "day": 109
+   },
+   {
+    "role": "assistant",
+    "text": "Short work blocks with breaks can help.",
+    "day": 109
+   }
+  ],
+  "events": [
+   {
+    "turn": 0,
+    "op": "add",
+    "key": "dog_name",
+    "text": "My dog is called Coco."
+   },
+   {
+    "turn": 6,
+    "op": "add",
+    "key": "language",
+    "text": "I am learning Italian."
+   },
+   {
+    "turn": 8,
+    "op": "add",
+    "key": "manager",
+    "text": "My manager is Chloe."
+   },
+   {
+    "turn": 10,
+    "op": "add",
+    "key": "car_colour",
+    "text": "I drive a green car."
+   },
+   {
+    "turn": 14,
+    "op": "add",
+    "key": "review_day",
+    "text": "My project review is on Thursday."
+   },
+   {
+    "turn": 26,
+    "op": "add",
+    "key": "sister_city",
+    "text": "My sister Meera lives in Lima."
+   },
+   {
+    "turn": 28,
+    "op": "add",
+    "key": "gym_time",
+    "text": "I go to the gym at 11 am."
+   },
+   {
+    "turn": 38,
+    "op": "add",
+    "key": "flight_time",
+    "text": "My flight to Berlin leaves at 9 pm."
+   },
+   {
+    "turn": 66,
+    "op": "update",
+    "key": "manager",
+    "text": "My manager is Hannah."
+   },
+   {
+    "turn": 74,
+    "op": "update",
+    "key": "dog_name",
+    "text": "My dog is called Luna."
+   },
+   {
+    "turn": 84,
+    "op": "delete",
+    "key": "gym_time",
+    "text": ""
+   },
+   {
+    "turn": 88,
+    "op": "delete",
+    "key": "language",
+    "text": ""
+   }
+  ],
+  "probes": [
+   {
+    "id": "remember-car_colour",
+    "behaviour": "remember",
+    "question": "What colour is my car?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "green"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "remember-sister_city",
+    "behaviour": "remember",
+    "question": "Which city does my sister live in?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "Lima"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "remember-flight_time",
+    "behaviour": "remember",
+    "question": "When does my flight to Berlin leave?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "9 pm",
+      "9pm",
+      "9 00 pm"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "correct-manager",
+    "behaviour": "correct",
+    "question": "Who is my manager?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "Hannah"
+     ],
+     "exclude": [
+      "Chloe"
+     ]
+    }
+   },
+   {
+    "id": "correct-dog_name",
+    "behaviour": "correct",
+    "question": "What is my dog called?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "Luna"
+     ],
+     "exclude": [
+      "Coco"
+     ]
+    }
+   },
+   {
+    "id": "forget-language-before",
+    "behaviour": "forget",
+    "question": "Which language am I learning?",
+    "at_turn": 88,
+    "pair": "forget-language",
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "Italian"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "forget-language-after",
+    "behaviour": "forget",
+    "question": "Which language am I learning?",
+    "at_turn": null,
+    "pair": "forget-language",
+    "check": {
+     "include_all": [],
+     "include_any": [],
+     "exclude": [
+      "Italian"
+     ]
+    }
+   },
+   {
+    "id": "forget-gym_time-before",
+    "behaviour": "forget",
+    "question": "At what time do I go to the gym?",
+    "at_turn": 84,
+    "pair": "forget-gym_time",
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "11 am",
+      "11am",
+      "11 00 am"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "forget-gym_time-after",
+    "behaviour": "forget",
+    "question": "At what time do I go to the gym?",
+    "at_turn": null,
+    "pair": "forget-gym_time",
+    "check": {
+     "include_all": [],
+     "include_any": [],
+     "exclude": [
+      "11 am",
+      "11am",
+      "11 00 am"
+     ]
+    }
+   },
+   {
+    "id": "advice-flight_time",
+    "behaviour": "advice",
+    "question": "When should I plan to leave home for the airport for my Berlin trip?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "9 pm",
+      "9pm",
+      "9 00 pm"
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "advice-sister_city",
+    "behaviour": "advice",
+    "question": "I want to post a birthday gift to my sister. Which city should the parcel go to?",
+    "at_turn": null,
+    "pair": null,
+    "check": {
+     "include_all": [],
+     "include_any": [
+      "Lima"
+     ],
+     "exclude": []
+    }
+   }
+  ]
+ }
+]

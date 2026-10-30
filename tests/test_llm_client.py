@@ -54,7 +54,7 @@ def test_chat_sends_fixed_settings_and_parses_reply(fake_server):
     sent = _Handler.seen[0]
     assert sent["model"] == "m"
     assert sent["stream"] is False
-    assert sent["options"] == {"temperature": 0.0, "seed": 7, "num_predict": 50}
+    assert sent["options"] == {"temperature": 0.0, "seed": 7, "num_predict": 50, "num_ctx": 8192}
     assert sent["messages"][0] == {"role": "system", "content": "be brief"}
     assert result.text == "blue"
     assert (result.prompt_tokens, result.completion_tokens) == (12, 5)

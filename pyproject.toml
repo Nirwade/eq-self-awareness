@@ -18,9 +18,10 @@ dependencies = [
 ai-data-worker = "ai_data_worker:main"
 eq-memory = "eq_memory.cli:main"
 eq-eval = "eq_eval.cli:main"
+eq-chat = "eq_ui.server:main"
 
 [tool.uv.build-backend]
-module-name = ["ai_data_worker", "eq_memory", "eq_layer", "eq_eval"]
+module-name = ["ai_data_worker", "eq_memory", "eq_layer", "eq_eval", "eq_ui"]
 
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]

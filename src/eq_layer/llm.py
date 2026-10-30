@@ -46,6 +46,7 @@ class OllamaClient:
         temperature: float = 0.0,
         seed: int = 0,
         num_predict: int = 300,
+        num_ctx: int = 8192,
         timeout: float = 180.0,
         log_path: Path | None = None,
         allow_remote: bool = False,
@@ -58,6 +59,7 @@ class OllamaClient:
         self.temperature = temperature
         self.seed = seed
         self.num_predict = num_predict
+        self.num_ctx = num_ctx  # Ollama silently cuts prompts past its default of 4096 tokens
         self.timeout = timeout
         self.log_path = log_path
 
@@ -78,6 +80,7 @@ class OllamaClient:
                 "temperature": self.temperature,
                 "seed": self.seed,
                 "num_predict": self.num_predict,
+                "num_ctx": self.num_ctx,
             },
         }
         request = urllib.request.Request(
