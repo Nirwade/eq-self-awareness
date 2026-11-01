@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+from eq_eval import actions
 from eq_eval.conditions import CONDITIONS
 from eq_eval.generator import generate
 from eq_eval.runner import run, summarise, write
@@ -23,6 +24,9 @@ def main(argv: list[str] | None = None) -> int:
     gen.add_argument("--seed", type=int, nargs="+", default=[1])
     gen.add_argument("--facts", type=int, default=8)
     gen.add_argument("--out", type=Path, required=True, help="JSON file to write")
+    act = commands.add_parser("actions", help="write the labelled memory-action dataset (synthetic, seeded)")
+    act.add_argument("--seed", type=int, default=1)
+    act.add_argument("--out", type=Path, required=True, help="folder for train, val and test files")
     go = commands.add_parser("run", help="run scenarios under one condition")
     go.add_argument("path", type=Path)
     go.add_argument("--condition", choices=sorted(CONDITIONS), default="plain")
@@ -34,6 +38,9 @@ def main(argv: list[str] | None = None) -> int:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(batch, indent=1), encoding="utf-8")
         print(f"wrote {len(batch)} scenarios to {args.out}")
+        return 0
+    if args.command == "actions":
+        print(json.dumps(actions.write(actions.build(args.seed), args.out), indent=1))
         return 0
     try:
         scenarios = load_scenarios(args.path)

@@ -1104,3 +1104,11 @@ Status: ACCEPTED (design only; not built)
 1. Start with angle encoding; amplitude encoding is a later variant, compared on the same data.
 2. Local noiseless simulation only (PennyLane `default.qubit`). No real quantum hardware, so no data leaves the Mac.
 3. Sources for the hybrid-transformer ideas were checked: they exist, report no quantum advantage over strong classical baselines, and do not replace our own experiments (see `QUANTUM_WORKSTREAM.md` section 8).
+
+## D-068 — Action dataset v1: labelling policy
+
+Date: 2026-11-01
+Decided by: Claude (proposal); Shashi to confirm
+Status: PROPOSED
+
+Labels add, update, delete, none; each example carries the closest stored memories as context. An uncued statement of a kind already stored is an update. Facts about other people, questions, small talk and transient observations are `none` (matches the existing scenario ground truth). The split is by wording template. Detail: `docs/context/project/ACTION_DATASET.md`.
