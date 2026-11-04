@@ -1108,7 +1108,13 @@ Status: ACCEPTED (design only; not built)
 ## D-068 — Action dataset v1: labelling policy
 
 Date: 2026-11-01
-Decided by: Claude (proposal); Shashi to confirm
-Status: PROPOSED
+Decided by: Claude (proposal); confirmed by Shashi 2026-11-01 ("Confirm, commit")
+Status: ACCEPTED
 
 Labels add, update, delete, none; each example carries the closest stored memories as context. An uncued statement of a kind already stored is an update. Facts about other people, questions, small talk and transient observations are `none` (matches the existing scenario ground truth). The split is by wording template. Detail: `docs/context/project/ACTION_DATASET.md`.
+
+### D-069: Action dataset v2 label additions (ACCEPTED, confirmed by Shashi 2026-11-04)
+A message that states a replacement value is an update even if it says forget or drop; talk about forgetting that is not a request is none; an elliptical change ("make my review Friday") with no related stored memory is none. Why: v1 saturated for mid-size models; v2 needs hard cases with defensible labels. Status: ACCEPTED.
+
+### D-070: Q1 circuit experiment pre-registered (2026-11-02)
+Design, comparators and the three-part success criterion are written in QUANTUM_WORKSTREAM.md section 12 before any circuit run. Primary data: action dataset v2. Comparators: B2 and the 56-parameter B3, with a 69-parameter B3 as a parity check.

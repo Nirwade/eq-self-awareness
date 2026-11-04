@@ -154,3 +154,72 @@ Environment: `uv sync --group quantum` (PennyLane 0.45.1, PyTorch 2.15.0, Python
 | Mac GPU (MPS) for the circuit | [VERIFIED it does not work]: MPS has no float64, and with float32 PennyLane's simulator mixes CPU and MPS tensors and errors. MPS still helps the classical PyTorch layers |
 
 Consequences: circuits run on the CPU, which is fast enough for 2 to 4 qubits and the small datasets planned. Q0's remaining learning tasks (Shashi) and the repeat of these checks on a second clean run are still open, so Q0 is not closed.
+
+### 10.1 Bell-pair learning task run (2026-11-01)
+
+Script `experiments/quantum/q0_bell_tasks.py`, output `experiments/quantum/q0_bell_tasks.json`. Two circuits, same measurements.
+
+| | Hadamards only (no entangling gate) | Hadamard + CNOT |
+|---|---|---|
+| Outcome probabilities (00, 01, 10, 11) | 0.25 each | 0.5, 0, 0, 0.5 |
+| Each qubit alone, `<Z>` | 0 | 0 |
+| `<Z0 Z1>` (do they agree?) | 0 (equals the product of the singles) | +1 (singles multiply to 0, so they are linked) |
+| `<X0 X1>` | +1 | +1 |
+| CHSH S | 1.414 | 2.828 |
+
+[VERIFIED] by the run. Note that `<X0 X1>` is +1 in both: one correlator cannot show entanglement. Only the combination in CHSH (or the `<ZZ>` check together with `<XX>`) does.
+
+## 11. Q1 baselines B1 to B5 on action dataset v1 (2026-11-01)
+
+Scripts: `experiments/quantum/q1_baselines.py` (B1 to B4), `q1_llama.py` (B5). Results: `q1_baselines.json`, `q1_llama_llama3.1_8b.json`. Test split (255 examples, unseen wordings), synthetic only. Trained models: mean of 5 seeds. Reduced input for B2/B3 = 8 features (6 PCA of the message embedding, cosine to the closest stored memory, has-memory flag).
+
+| Model | Params | Test macro-F1 | Delete recall |
+|---|---|---|---|
+| Majority class | - | 0.117 | - |
+| B1 keyword rules | - | 0.697 | 1.00 |
+| B2 logistic, 8 features | 36 | 0.745 ± 0.005 | 0.85 |
+| B3 MLP small, 8 features | 56 | 0.833 ± 0.034 | 0.92 |
+| B3 MLP large, 8 features | 420 | 0.942 ± 0.015 | 0.90 |
+| B4 logistic, full embedding | 9,228 | 0.939 | 1.00 |
+| B5 Llama 3.1 8B zero-shot | - | 0.825 | 1.00 |
+| B5 Llama 3.1 8B 12-shot | - | 0.864 | 1.00 |
+
+Caveats: B1 rules were written after reading the templates (flatters B1). The 12 few-shot examples are drawn from train. Llama's weak spot is add (recall 0.47 zero-shot, 0.61 few-shot): it often calls an add an update, even with an empty store or an unrelated stored memory. Dataset v1 is templated; B3-large and B4 may be near its ceiling, so a harder v2 is needed before any claim about a circuit. Open: the success criterion in section 3 (beat B2 and B3) should name which B3 (56 parameters, matched to the circuit, is the fair one).
+
+## 12. Q1 circuit experiment: pre-registered design and criterion (written 2026-11-01, BEFORE any circuit result)
+
+**Data.** Primary: action dataset v2 (unseen fact types and wordings in test). Secondary: v1. Synthetic only.
+**Input.** The same 8 standardised features as B2/B3 (6 PCA components of the message embedding, cosine to the closest stored memory, has-memory flag). PCA and scaling are fitted on train only.
+**Circuit (fixed now).** 8 qubits, simulated, noiseless (`default.qubit`, backprop). Angle encoding: feature i is the angle of an RY gate on qubit i. Then 2 layers, each: RY and RZ with trainable angles on every qubit, then a CNOT ring (0-1, 1-2, ..., 7-0). Readout: the expectation of Pauli-Z on every qubit (8 numbers) into a linear layer to 4 classes. Trainable parameters: 32 (circuit) + 36 (readout) = 68.
+**Training (same for all trained models, not tuned on test).** Adam, learning rate 0.03, 600 full-batch epochs, cross-entropy, no early stopping, the last epoch is reported. Seeds 0 to 4. Test set touched once per seed at the end.
+**Comparators.** B2 (36 parameters), B3 small (56 parameters, the one named in the plan), and as a parameter-parity check B3 with 5 hidden units (69 parameters). Reported for context, not part of the criterion: B3 large, B4, B5.
+**Ablations.** (a) no entangling gates (the CNOT ring removed); (b) untrained circuit: circuit angles frozen at their random start, only the readout trained; (c) 1 layer.
+**Criterion for "useful result" (all must hold on v2):**
+1. Circuit mean test macro-F1 is higher than B2 and than B3 small, and the lower end of its 95% interval (t-interval over 5 seeds) is above the upper end of each of theirs.
+2. The no-entanglement ablation scores lower than the circuit by at least 0.03 macro-F1, with non-overlapping 95% intervals.
+3. Circuit delete recall is not more than 0.05 below B3 small's.
+If 1 holds but 2 does not, the gain is not from entanglement and is recorded as such. If 1 does not hold, the result is recorded as negative. Passing this says nothing about production use: that needs the gap to B4 and B5 as well.
+**Known limits.** Simulation only (no noise, no hardware). 8 features is a strong information bottleneck for every small model. One dataset family. A circuit passing on v2 would still need v3 or real-data confirmation (local, by Shashi).
+
+## 13. Q1 circuit result on action dataset v2 (2026-11-02): NEGATIVE under the pre-registered criterion
+
+Run: `uv run --group quantum python experiments/quantum/q1_circuit.py v2 600`. Output: `experiments/quantum/q1_circuit_v2.json`. Design exactly as section 12; 5 seeds; test macro-F1 mean with 95% interval.
+
+| Model | Trainable params | Test macro-F1 | Delete recall |
+|---|---|---|---|
+| Circuit (2 layers, CNOT ring) | 68 | 0.517 [0.472, 0.561] | 0.81 |
+| Circuit, no entangling gates | 68 | 0.564 [0.562, 0.565] | 0.91 |
+| Circuit, 1 layer | 52 | 0.286 [0.211, 0.361] | 0.34 |
+| Circuit, untrained (readout only) | 36 | 0.224 [0.176, 0.272] | 0.13 |
+| B2 logistic, 8 features | 36 | 0.563 [0.562, 0.565] | 0.90 |
+| B3 MLP, 8 features | 56 | 0.579 [0.564, 0.593] | 0.98 |
+| B3 MLP, 8 features | 69 | 0.588 [0.538, 0.638] | 0.90 |
+| B4 logistic, full embedding (context only) | 9,228 | 0.795 | 1.00 |
+| B5 Llama 3.1 8B zero-shot (context only) | - | 0.668 | 0.95 |
+| B5 Llama 3.1 8B 12-shot (context only) | - | 0.772 | 1.00 |
+
+Criteria: (1) beats B2 and B3 with separated intervals: **failed** (below both). (2) ablation lower by 0.03: **failed** (the ablation without entanglement scored higher, 0.564 vs 0.517). (3) delete recall within 0.05 of B3: **failed** (0.81 vs 0.98).
+
+Diagnostic (one seed, train and validation only, not test): train macro-F1 0.625 at 600 epochs and 0.643 at 1,500; validation 0.539 and 0.536. A longer budget does not change the picture, so the result is not just under-training at this budget. It does not rule out a better design (different encoding, readout, learning rate, data re-uploading), which would be a new pre-registered experiment.
+
+Reading: on this task, with these 8 features, this circuit is no better than a linear model and the entangling gates did not help (they slightly hurt, and made seeds vary more). Add recall is near 0.1 for every 8-feature model except the large MLP: the 8-feature bottleneck, not the model family, looks like the main limit (the full-embedding model reaches 0.795). Not yet run: the secondary dataset v1 (about 50 minutes); amplitude encoding variant; more qubits.
