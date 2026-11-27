@@ -1,0 +1,5 @@
+$ pytest tests/test_quantum_q0.py
+(exit 0, 6.7s)
+
+.......                                                                  [100%]
+7 passed in 5.89s

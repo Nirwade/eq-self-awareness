@@ -1,0 +1,7198 @@
+[
+ {
+  "id": "R-P01-01",
+  "section": "P01",
+  "text": "Charge, fields, quantum behaviour of electrons explained",
+  "type": "N",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "document review"
+ },
+ {
+  "id": "R-P01-02",
+  "section": "P01",
+  "text": "Conservation: totals stay consistent when state moves between parts",
+  "type": "D",
+  "modules": [
+   "M01",
+   "M06",
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03",
+   "T-S2-02"
+  ],
+  "verification_text": "invariant tests: claim, edge and memory counts stay consistent after any update or delete"
+ },
+ {
+  "id": "R-P02-01",
+  "section": "P02",
+  "text": "Recognise own emotions, their causes, and their effect on thinking, behaviour and others",
+  "type": "B",
+  "modules": [
+   "M12"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-02",
+   "T-S3-03",
+   "T-S3-04",
+   "T-S3-05",
+   "T-S3-06",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P02-02",
+  "section": "P02",
+  "text": "Five independent modules, each tested alone, then connected",
+  "type": "B",
+  "modules": [
+   "M12"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-02",
+   "T-S3-03",
+   "T-S3-04",
+   "T-S3-05",
+   "T-S3-06",
+   "T-S3-07"
+  ],
+  "verification_text": "unit tests per module + pipeline-equals-manual test"
+ },
+ {
+  "id": "R-P02-03",
+  "section": "P02",
+  "text": "Observe: monitor inputs, context, memory",
+  "type": "B",
+  "modules": [
+   "M12"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-02"
+  ],
+  "verification_text": "spec 09 section 2 tests"
+ },
+ {
+  "id": "R-P02-04",
+  "section": "P02",
+  "text": "Recognize: identify current internal state",
+  "type": "B",
+  "modules": [
+   "M12",
+   "M13"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-03",
+   "X-01",
+   "T-S3-01"
+  ],
+  "verification_text": "EXP-01"
+ },
+ {
+  "id": "R-P02-05",
+  "section": "P02",
+  "text": "Analyze: determine cause of the state",
+  "type": "B",
+  "modules": [
+   "M12"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-04",
+   "X-02"
+  ],
+  "verification_text": "EXP-02"
+ },
+ {
+  "id": "R-P02-06",
+  "section": "P02",
+  "text": "Evaluate: impact on reasoning and behaviour",
+  "type": "B",
+  "modules": [
+   "M12"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-05",
+   "X-13"
+  ],
+  "verification_text": "tests + EXP-13 rubric"
+ },
+ {
+  "id": "R-P02-07",
+  "section": "P02",
+  "text": "Adjust: modify future responses",
+  "type": "B",
+  "modules": [
+   "M12"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-06",
+   "X-13"
+  ],
+  "verification_text": "tests + EXP-13"
+ },
+ {
+  "id": "R-P02-08",
+  "section": "P02",
+  "text": "One Self-Awareness pipeline",
+  "type": "B",
+  "modules": [
+   "M12"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-07",
+   "X-13"
+  ],
+  "verification_text": "pipeline test; EXP-13"
+ },
+ {
+  "id": "R-P03-01",
+  "section": "P03",
+  "text": "Humans are made of particles, molecules, cells, organs",
+  "type": "N",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "doc"
+ },
+ {
+  "id": "R-P03-02",
+  "section": "P03",
+  "text": "Treated as architecture inspiration, not as the behavioural objective",
+  "type": "D",
+  "modules": [
+   "ALL"
+  ],
+  "evidence_type": "V",
+  "tasks": [
+   "T-S0-11"
+  ],
+  "verification_text": "review: code uses plain names; analogy names only in docs"
+ },
+ {
+  "id": "R-P03-03",
+  "section": "P03",
+  "text": "Atoms and particles: basic data units or signals",
+  "type": "B",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-01"
+  ],
+  "verification_text": "Signal tests"
+ },
+ {
+  "id": "R-P03-04",
+  "section": "P03",
+  "text": "Molecules: relationships between connected data",
+  "type": "B",
+  "modules": [
+   "M01",
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-01",
+   "T-S5-G3"
+  ],
+  "verification_text": "Link tests; edge tests"
+ },
+ {
+  "id": "R-P03-05",
+  "section": "P03",
+  "text": "Cells: independent processing modules",
+  "type": "B",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "Module interface tests"
+ },
+ {
+  "id": "R-P03-06",
+  "section": "P03",
+  "text": "Tissues: groups of cooperating modules",
+  "type": "B",
+  "modules": [
+   "M12",
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-07"
+  ],
+  "verification_text": "pipeline test"
+ },
+ {
+  "id": "R-P03-07",
+  "section": "P03",
+  "text": "Organs: major subsystems such as memory and reasoning",
+  "type": "D",
+  "modules": [
+   "ALL"
+  ],
+  "evidence_type": "V",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "review: package boundaries and ownership table"
+ },
+ {
+  "id": "R-P03-08",
+  "section": "P03",
+  "text": "Brain: central coordination",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-H1",
+   "T-S5-H2",
+   "T-S5-H3"
+  ],
+  "verification_text": "scheduler and thread tests"
+ },
+ {
+  "id": "R-P03-09",
+  "section": "P03",
+  "text": "Neurons: independent units that communicate",
+  "type": "B",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "bus tests"
+ },
+ {
+  "id": "R-P03-10",
+  "section": "P03",
+  "text": "Dendrites input interface; cell body logic; axon output; synapse communication interface",
+  "type": "B",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "`accepts`, `handle`, emitted signals, bus tests"
+ },
+ {
+  "id": "R-P03-11",
+  "section": "P03",
+  "text": "DNA: persistent information and instructions",
+  "type": "B",
+  "modules": [
+   "M06",
+   "C1"
+  ],
+  "evidence_type": "S",
+  "tasks": [
+   "T-S2-01",
+   "T-S0-03"
+  ],
+  "verification_text": "versioned schema and blueprint files load and validate"
+ },
+ {
+  "id": "R-P03-12",
+  "section": "P03",
+  "text": "Positive and negative charges: components with different states",
+  "type": "B",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-01"
+  ],
+  "verification_text": "polarity tests"
+ },
+ {
+  "id": "R-P03-13",
+  "section": "P03",
+  "text": "Attraction: relationships that bring information together",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G3"
+  ],
+  "verification_text": "edge tests"
+ },
+ {
+  "id": "R-P03-14",
+  "section": "P03",
+  "text": "Repulsion: conflicting or incompatible information",
+  "type": "B",
+  "modules": [
+   "M01",
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-01",
+   "T-S5-G6"
+  ],
+  "verification_text": "conflict tests"
+ },
+ {
+  "id": "R-P03-15",
+  "section": "P03",
+  "text": "Ionic bonds: strong relationships through exchange",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G5"
+  ],
+  "verification_text": "user-stated edges outweigh AI-inferred; test"
+ },
+ {
+  "id": "R-P03-16",
+  "section": "P03",
+  "text": "Electron transfer: transferring information or ownership of a state",
+  "type": "B",
+  "modules": [
+   "M01",
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "state hand-off test on the bus"
+ },
+ {
+  "id": "R-P04-01",
+  "section": "P04",
+  "text": "Self-awareness: recognise and understand internal states",
+  "type": "B",
+  "modules": [
+   "M12"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-02",
+   "T-S3-03",
+   "T-S3-04",
+   "T-S3-05",
+   "T-S3-06",
+   "T-S3-07",
+   "X-01",
+   "T-S3-01",
+   "X-02",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P04-02",
+  "section": "P04",
+  "text": "Self-regulation: manage reactive behaviour, adapt responses",
+  "type": "B",
+  "modules": [
+   "M14"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-09",
+   "X-17"
+  ],
+  "verification_text": "EXP-17"
+ },
+ {
+  "id": "R-P04-03",
+  "section": "P04",
+  "text": "Motivation: goals, persistence, progress",
+  "type": "B",
+  "modules": [
+   "M15"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-10",
+   "X-23"
+  ],
+  "verification_text": "tests; EXP-23"
+ },
+ {
+  "id": "R-P04-04",
+  "section": "P04",
+  "text": "Empathy: understand users' emotions, needs, perspectives",
+  "type": "B",
+  "modules": [
+   "M16"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-09",
+   "T-S3-06",
+   "X-13"
+  ],
+  "verification_text": "EXP-13 rubric item"
+ },
+ {
+  "id": "R-P04-05",
+  "section": "P04",
+  "text": "Social skills: communicate effectively, manage interactions",
+  "type": "B",
+  "modules": [
+   "M17"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-06",
+   "X-13"
+  ],
+  "verification_text": "EXP-13 rubric item; style profile tests"
+ },
+ {
+  "id": "R-P04-06",
+  "section": "P04",
+  "text": "Social-emotional learning: improve through experience and reflection",
+  "type": "B",
+  "modules": [
+   "M18",
+   "M11"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-05",
+   "T-S4-11",
+   "X-10"
+  ],
+  "verification_text": "EXP-10"
+ },
+ {
+  "id": "R-P04-07",
+  "section": "P04",
+  "text": "Memory architecture: short-term and long-term",
+  "type": "B",
+  "modules": [
+   "M06",
+   "M25"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-01",
+   "T-S5-C1"
+  ],
+  "verification_text": "lifecycle tests"
+ },
+ {
+  "id": "R-P04-08",
+  "section": "P04",
+  "text": "Reasoning architecture: context and decision support",
+  "type": "B",
+  "modules": [
+   "M19",
+   "M26"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-07",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P04-09",
+  "section": "P04",
+  "text": "Behavioural modelling: individual patterns and preferences",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "X-03"
+  ],
+  "verification_text": "EXP-03"
+ },
+ {
+  "id": "R-P04-10",
+  "section": "P04",
+  "text": "Emotional processing: recognise and evaluate states",
+  "type": "B",
+  "modules": [
+   "M13",
+   "M12"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-03",
+   "X-01"
+  ],
+  "verification_text": "EXP-01"
+ },
+ {
+  "id": "R-P04-11",
+  "section": "P04",
+  "text": "Context awareness: personal history plus current situation",
+  "type": "B",
+  "modules": [
+   "M07",
+   "M11",
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-07"
+  ],
+  "verification_text": "scenario tests"
+ },
+ {
+  "id": "R-P04-12",
+  "section": "P04",
+  "text": "Application integration: Gmail, Calendar, DoorDash, finance, others",
+  "type": "B",
+  "modules": [
+   "M28"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-N1",
+   "T-S7-N2",
+   "T-S7-N3",
+   "T-S7-N4",
+   "T-S7-N5"
+  ],
+  "verification_text": "permission tests"
+ },
+ {
+  "id": "R-P04-13",
+  "section": "P04",
+  "text": "Orchestration layer: coordinate modules, models, tools",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-H3"
+  ],
+  "verification_text": "scheduler tests"
+ },
+ {
+  "id": "R-P04-14",
+  "section": "P04",
+  "text": "File and desktop interaction",
+  "type": "B",
+  "modules": [
+   "M28",
+   "M29"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-N2",
+   "T-S7-N3",
+   "T-S7-N4",
+   "T-S7-V2"
+  ],
+  "verification_text": "permission tests"
+ },
+ {
+  "id": "R-P05-01",
+  "section": "P05",
+  "text": "Nucleus: central source of coordination (analogy)",
+  "type": "N",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "doc"
+ },
+ {
+  "id": "R-P05-02",
+  "section": "P05",
+  "text": "Electrons: information exchange between components",
+  "type": "B",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "bus tests"
+ },
+ {
+  "id": "R-P05-03",
+  "section": "P05",
+  "text": "Chemical bonds: dependencies between data structures",
+  "type": "D",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "S",
+  "tasks": [
+   "T-S2-02"
+  ],
+  "verification_text": "foreign-key check clean; integrity tests"
+ },
+ {
+  "id": "R-P05-04",
+  "section": "P05",
+  "text": "Electromagnetic force: rules governing interactions",
+  "type": "D",
+  "modules": [
+   "M01",
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "documented bus contract and routing table; contract tests"
+ },
+ {
+  "id": "R-P05-05",
+  "section": "P05",
+  "text": "Probability distribution for emotional state",
+  "type": "B",
+  "modules": [
+   "M01",
+   "M13"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-01",
+   "T-S3-03"
+  ],
+  "verification_text": "Distribution spec tests; calibration"
+ },
+ {
+  "id": "R-P05-06",
+  "section": "P05",
+  "text": "Particle interactions: how signals influence each other",
+  "type": "B",
+  "modules": [
+   "M01",
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-01",
+   "T-S5-G7"
+  ],
+  "verification_text": "influence and conflict tests"
+ },
+ {
+  "id": "R-P05-07",
+  "section": "P05",
+  "text": "Observation: track inputs and internal states over time",
+  "type": "B",
+  "modules": [
+   "M12",
+   "M13"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-02",
+   "T-S3-03"
+  ],
+  "verification_text": "history tests"
+ },
+ {
+  "id": "R-P05-08",
+  "section": "P05",
+  "text": "Electrical signals: activation or information transfer",
+  "type": "B",
+  "modules": [
+   "M01",
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G7"
+  ],
+  "verification_text": "activation tests"
+ },
+ {
+  "id": "R-P05-09",
+  "section": "P05",
+  "text": "Neurotransmitters: messages between modules",
+  "type": "B",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-02"
+  ],
+  "verification_text": "message validation tests"
+ },
+ {
+  "id": "R-P05-10",
+  "section": "P05",
+  "text": "Ions: signals that change a module's internal state",
+  "type": "B",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "stateful module tests"
+ },
+ {
+  "id": "R-P05-11",
+  "section": "P05",
+  "text": "Signal strength: confidence, importance or activation",
+  "type": "B",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-01"
+  ],
+  "verification_text": "strength range tests"
+ },
+ {
+  "id": "R-P05-12",
+  "section": "P05",
+  "text": "Electric fields: rules influencing how components interact",
+  "type": "D",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "routing table tests"
+ },
+ {
+  "id": "R-P05-13",
+  "section": "P05",
+  "text": "Voltage: difference in state or activation between components",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G7"
+  ],
+  "verification_text": "activation gradient test"
+ },
+ {
+  "id": "R-P05-14",
+  "section": "P05",
+  "text": "Current: information flowing between components",
+  "type": "D",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-08"
+  ],
+  "verification_text": "message counts logged (no content); test"
+ },
+ {
+  "id": "R-P05-15",
+  "section": "P05",
+  "text": "Conservation laws: consistency when state changes",
+  "type": "D",
+  "modules": [
+   "M06",
+   "M11",
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-02"
+  ],
+  "verification_text": "invariant tests (see R-P01-02)"
+ },
+ {
+  "id": "R-P05-16",
+  "section": "P05",
+  "text": "Wavefunction: uncertainty and possible outcomes",
+  "type": "B",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-01"
+  ],
+  "verification_text": "Distribution with unknown share"
+ },
+ {
+  "id": "R-P05-17",
+  "section": "P05",
+  "text": "Information processing",
+  "type": "B",
+  "modules": [
+   "M12"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-07"
+  ],
+  "verification_text": "pipeline tests"
+ },
+ {
+  "id": "R-P05-18",
+  "section": "P05",
+  "text": "Communication between modules",
+  "type": "B",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "bus tests"
+ },
+ {
+  "id": "R-P05-19",
+  "section": "P05",
+  "text": "State transitions",
+  "type": "B",
+  "modules": [
+   "M26",
+   "M25"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-C3"
+  ],
+  "verification_text": "transition tests"
+ },
+ {
+  "id": "R-P05-20",
+  "section": "P05",
+  "text": "Relationship modelling",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G3",
+   "X-07"
+  ],
+  "verification_text": "edge tests; EXP-07"
+ },
+ {
+  "id": "R-P05-21",
+  "section": "P05",
+  "text": "Uncertainty handling",
+  "type": "B",
+  "modules": [
+   "M01",
+   "M20"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-01",
+   "T-S4-08"
+  ],
+  "verification_text": "unknown-share and abstain tests"
+ },
+ {
+  "id": "R-P05-22",
+  "section": "P05",
+  "text": "Feedback and adaptation",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-05",
+   "T-S4-06",
+   "X-10"
+  ],
+  "verification_text": "EXP-10"
+ },
+ {
+  "id": "R-P05-23",
+  "section": "P05",
+  "text": "Context processing: combine sources",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-07"
+  ],
+  "verification_text": "scenario tests"
+ },
+ {
+  "id": "R-P05-24",
+  "section": "P05",
+  "text": "Memory retrieval: relevant experiences",
+  "type": "B",
+  "modules": [
+   "M07"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "retrieval and ranking tests (built)"
+ },
+ {
+  "id": "R-P05-25",
+  "section": "P05",
+  "text": "Behaviour analysis: patterns in history",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "X-03"
+  ],
+  "verification_text": "EXP-03"
+ },
+ {
+  "id": "R-P05-26",
+  "section": "P05",
+  "text": "Emotion recognition",
+  "type": "B",
+  "modules": [
+   "M12",
+   "M13"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-03",
+   "X-01"
+  ],
+  "verification_text": "EXP-01"
+ },
+ {
+  "id": "R-P05-27",
+  "section": "P05",
+  "text": "Decision-making: evaluate responses and actions",
+  "type": "B",
+  "modules": [
+   "M19"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-07",
+   "X-10",
+   "X-13"
+  ],
+  "verification_text": "EXP-10, EXP-13"
+ },
+ {
+  "id": "R-P05-28",
+  "section": "P05",
+  "text": "Feedback loops: learn from outcomes and user feedback",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-05",
+   "T-S4-11",
+   "X-10"
+  ],
+  "verification_text": "EXP-10"
+ },
+ {
+  "id": "R-P05-29",
+  "section": "P05",
+  "text": "State management: user-context and internal states",
+  "type": "B",
+  "modules": [
+   "M25",
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-C3"
+  ],
+  "verification_text": "checkpoint tests"
+ },
+ {
+  "id": "R-P05-30",
+  "section": "P05",
+  "text": "Action execution: authorised tasks through connected apps",
+  "type": "B",
+  "modules": [
+   "M28"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-N4"
+  ],
+  "verification_text": "confirmation tests"
+ },
+ {
+  "id": "R-P06-01",
+  "section": "P06",
+  "text": "Empty space: do not process everything continuously; retrieve when relevant",
+  "type": "D",
+  "modules": [
+   "M07",
+   "M23"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-B1",
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "test: no retrieval for greetings; idle cost zero"
+ },
+ {
+  "id": "R-P06-02",
+  "section": "P06",
+  "text": "Solid/liquid/gas: storage of different flexibility; recognise uncertainty",
+  "type": "D",
+  "modules": [
+   "M06",
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-01"
+  ],
+  "verification_text": "lifetimes (permanent to temporary) and bands tests"
+ },
+ {
+  "id": "R-P06-03",
+  "section": "P06",
+  "text": "Understand how signals influence internal decisions",
+  "type": "B",
+  "modules": [
+   "M01",
+   "M19"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-07"
+  ],
+  "verification_text": "decision reasons cite signals; test"
+ },
+ {
+  "id": "R-P06-04",
+  "section": "P06",
+  "text": "Adapt responses when new information arrives",
+  "type": "B",
+  "modules": [
+   "M11",
+   "M12"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07",
+   "T-S3-06"
+  ],
+  "verification_text": "update tests"
+ },
+ {
+  "id": "R-P06-05",
+  "section": "P06",
+  "text": "Receive information from multiple sources",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-07"
+  ],
+  "verification_text": "multi-source scenario"
+ },
+ {
+  "id": "R-P06-06",
+  "section": "P06",
+  "text": "Process incoming information",
+  "type": "B",
+  "modules": [
+   "M12"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-02",
+   "T-S3-03",
+   "T-S3-04",
+   "T-S3-05",
+   "T-S3-06",
+   "T-S3-07",
+   "X-01",
+   "T-S3-01",
+   "X-02"
+  ],
+  "verification_text": "pipeline tests (see R-P02-02)"
+ },
+ {
+  "id": "R-P06-07",
+  "section": "P06",
+  "text": "Exchange information with other modules",
+  "type": "B",
+  "modules": [
+   "M01"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "bus tests"
+ },
+ {
+  "id": "R-P06-08",
+  "section": "P06",
+  "text": "Update internal states when new information arrives",
+  "type": "B",
+  "modules": [
+   "M11",
+   "M13"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "update tests"
+ },
+ {
+  "id": "R-P06-09",
+  "section": "P06",
+  "text": "Identify relationships between signals",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G3"
+  ],
+  "verification_text": "edge tests"
+ },
+ {
+  "id": "R-P06-10",
+  "section": "P06",
+  "text": "Detect conflicting information",
+  "type": "B",
+  "modules": [
+   "M01",
+   "M21",
+   "M20"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S1-01",
+   "T-S5-G6",
+   "T-S4-08",
+   "X-09"
+  ],
+  "verification_text": "conflict tests; EXP-09"
+ },
+ {
+  "id": "R-P06-11",
+  "section": "P06",
+  "text": "Understand how one state influences another",
+  "type": "B",
+  "modules": [
+   "M21",
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G3"
+  ],
+  "verification_text": "causal-edge tests (user-stated vs hypothesis)"
+ },
+ {
+  "id": "R-P06-12",
+  "section": "P06",
+  "text": "Emotional intelligence: emotions and social situations",
+  "type": "B",
+  "modules": [
+   "M12",
+   "M16"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-02",
+   "T-S3-03",
+   "T-S3-04",
+   "T-S3-05",
+   "T-S3-06",
+   "T-S3-07",
+   "X-01",
+   "T-S3-01",
+   "X-02",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P06-13",
+  "section": "P06",
+  "text": "Human behaviour modelling",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "X-03"
+  ],
+  "verification_text": "EXP-03"
+ },
+ {
+  "id": "R-P06-14",
+  "section": "P06",
+  "text": "Behaviour prediction from historical patterns",
+  "type": "R",
+  "modules": [
+   "M11",
+   "M19"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "X-30"
+  ],
+  "verification_text": "EXP-30"
+ },
+ {
+  "id": "R-P06-15",
+  "section": "P06",
+  "text": "Emotional understanding of situations affecting someone",
+  "type": "B",
+  "modules": [
+   "M12"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-05",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P06-16",
+  "section": "P06",
+  "text": "Personalised guidance: emotional support and practical guidance",
+  "type": "B",
+  "modules": [
+   "M19",
+   "M12"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-07",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P06-17",
+  "section": "P06",
+  "text": "Problem solving: alternative approaches when something goes wrong",
+  "type": "B",
+  "modules": [
+   "M19"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-07",
+   "T-S4-11"
+  ],
+  "verification_text": "test: failed outcome leads to a different candidate action"
+ },
+ {
+  "id": "R-P06-18",
+  "section": "P06",
+  "text": "Adaptive learning from feedback",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-05",
+   "X-10"
+  ],
+  "verification_text": "EXP-10"
+ },
+ {
+  "id": "R-P06-19",
+  "section": "P06",
+  "text": "Personal AI assistance for everyday decisions and tasks",
+  "type": "B",
+  "modules": [
+   "M19",
+   "M28"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-11",
+   "T-LEG-08",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P07-01",
+  "section": "P07",
+  "text": "Basic profile (age, location, preferences, circumstances)",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "claim tests"
+ },
+ {
+  "id": "R-P07-02",
+  "section": "P07",
+  "text": "Relationships (family, friends, connections)",
+  "type": "B",
+  "modules": [
+   "M21",
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G1",
+   "T-S5-G2",
+   "T-S5-G3"
+  ],
+  "verification_text": "graph tests"
+ },
+ {
+  "id": "R-P07-03",
+  "section": "P07",
+  "text": "Goals and interests",
+  "type": "B",
+  "modules": [
+   "M15",
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-10"
+  ],
+  "verification_text": "goal tests"
+ },
+ {
+  "id": "R-P07-04",
+  "section": "P07",
+  "text": "Past experiences, events, decisions",
+  "type": "B",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "memory tests (built)"
+ },
+ {
+  "id": "R-P07-05",
+  "section": "P07",
+  "text": "Daily activities: routines, schedules, behavioural patterns",
+  "type": "B",
+  "modules": [
+   "M11",
+   "M06"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "X-03"
+  ],
+  "verification_text": "pattern tests; EXP-03"
+ },
+ {
+  "id": "R-P07-06",
+  "section": "P07",
+  "text": "Personal preferences",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "claim tests"
+ },
+ {
+  "id": "R-P07-07",
+  "section": "P07",
+  "text": "Collect only what the user shares or authorises",
+  "type": "D",
+  "modules": [
+   "M03",
+   "M08"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-04",
+   "T-S2-06"
+  ],
+  "verification_text": "test: no store without `store_memory` consent"
+ },
+ {
+  "id": "R-P07-08",
+  "section": "P07",
+  "text": "Read-only access level",
+  "type": "B",
+  "modules": [
+   "M03",
+   "M28"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-N2"
+  ],
+  "verification_text": "permission tests"
+ },
+ {
+  "id": "R-P07-09",
+  "section": "P07",
+  "text": "Permission to suggest actions",
+  "type": "B",
+  "modules": [
+   "M28"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-N3"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P07-10",
+  "section": "P07",
+  "text": "Permission to execute selected actions",
+  "type": "B",
+  "modules": [
+   "M28"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-N4"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P07-11",
+  "section": "P07",
+  "text": "Custom permissions per application and operation",
+  "type": "B",
+  "modules": [
+   "M03"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-04"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P07-12",
+  "section": "P07",
+  "text": "Ability to revoke access",
+  "type": "B",
+  "modules": [
+   "M03"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-04",
+   "T-S7-N5"
+  ],
+  "verification_text": "revocation test"
+ },
+ {
+  "id": "R-P07-13",
+  "section": "P07",
+  "text": "Explicit confirmation for sensitive or consequential actions",
+  "type": "B",
+  "modules": [
+   "M28",
+   "M03"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-N4"
+  ],
+  "verification_text": "test: execute without confirmation impossible"
+ },
+ {
+  "id": "R-P07-14",
+  "section": "P07",
+  "text": "Modules must exchange information and influence each other, not operate in isolation",
+  "type": "D",
+  "modules": [
+   "M01",
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "integration test across at least three modules"
+ },
+ {
+  "id": "R-P07-15",
+  "section": "P07",
+  "text": "Relationship modelling",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G3",
+   "X-07"
+  ],
+  "verification_text": "EXP-07 (see R-P05-20)"
+ },
+ {
+  "id": "R-P07-16",
+  "section": "P07",
+  "text": "Conflict and influence detection",
+  "type": "B",
+  "modules": [
+   "M01",
+   "M21"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S1-01",
+   "T-S5-G6",
+   "T-S4-08",
+   "X-09"
+  ],
+  "verification_text": "conflict tests; EXP-09 (see R-P06-10)"
+ },
+ {
+  "id": "R-P07-17",
+  "section": "P07",
+  "text": "State propagation and updating",
+  "type": "B",
+  "modules": [
+   "M01",
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "propagation test"
+ },
+ {
+  "id": "R-P08-01",
+  "section": "P08",
+  "text": "Long chat history: selective memory + RAG",
+  "type": "B",
+  "modules": [
+   "M07",
+   "M23"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-B1",
+   "T-S5-B2",
+   "T-S5-B3",
+   "T-S5-B4",
+   "T-LEG-03",
+   "T-LEG-04",
+   "X-13",
+   "X-16"
+  ],
+  "verification_text": "EXP-13 token metrics; EXP-16"
+ },
+ {
+  "id": "R-P08-02",
+  "section": "P08",
+  "text": "Token processing: context compression and caching",
+  "type": "B",
+  "modules": [
+   "M25",
+   "M24"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-C1",
+   "T-S5-R2",
+   "X-15"
+  ],
+  "verification_text": "token counts logged; EXP-15"
+ },
+ {
+  "id": "R-P08-03",
+  "section": "P08",
+  "text": "Large model costs: model routing",
+  "type": "B",
+  "modules": [
+   "M24"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-R1",
+   "T-S5-R2",
+   "T-S5-R3",
+   "X-14"
+  ],
+  "verification_text": "EXP-14"
+ },
+ {
+  "id": "R-P08-04",
+  "section": "P08",
+  "text": "Personalisation: structured memory instead of resending history",
+  "type": "B",
+  "modules": [
+   "M06",
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07",
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "prompt-size test"
+ },
+ {
+  "id": "R-P08-05",
+  "section": "P08",
+  "text": "Infrastructure: quantisation, batching, efficient inference",
+  "type": "D",
+  "modules": [
+   "M24"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S5-R2"
+  ],
+  "verification_text": "decision record: quantised local models used; batching not applicable to one user (documented); latency logged"
+ },
+ {
+  "id": "R-P08-06",
+  "section": "P08",
+  "text": "Inference definition",
+  "type": "N",
+  "modules": [
+   "M24"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "doc"
+ },
+ {
+  "id": "R-P08-07",
+  "section": "P08",
+  "text": "Small LLM for greetings, empathy, simple turns, formatting",
+  "type": "B",
+  "modules": [
+   "M24"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-R2",
+   "X-14"
+  ],
+  "verification_text": "EXP-14"
+ },
+ {
+  "id": "R-P08-08",
+  "section": "P08",
+  "text": "Large LLM for reasoning, research, planning, coding, execution",
+  "type": "B",
+  "modules": [
+   "M24"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-R2",
+   "X-14"
+  ],
+  "verification_text": "EXP-14"
+ },
+ {
+  "id": "R-P08-09",
+  "section": "P08",
+  "text": "Memory retrieval: only relevant history",
+  "type": "B",
+  "modules": [
+   "M07"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "tests (built)"
+ },
+ {
+  "id": "R-P08-10",
+  "section": "P08",
+  "text": "Task-based billing",
+  "type": "N",
+  "modules": [
+   "deferred"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "OPEN decision (no billing planned; recorded, not scheduled)"
+ },
+ {
+  "id": "R-P08-11",
+  "section": "P08",
+  "text": "Permanent vs temporary memory; temporary expires",
+  "type": "B",
+  "modules": [
+   "M06",
+   "M09"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-05",
+   "T-S2-08"
+  ],
+  "verification_text": "expiry tests"
+ },
+ {
+  "id": "R-P08-12",
+  "section": "P08",
+  "text": "Selective retrieval, never load full history",
+  "type": "B",
+  "modules": [
+   "M07"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "test: prompt never includes full history"
+ },
+ {
+  "id": "R-P08-13",
+  "section": "P08",
+  "text": "State management: compact current context",
+  "type": "B",
+  "modules": [
+   "M25"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-C1",
+   "T-S5-C3"
+  ],
+  "verification_text": "compact-state size test"
+ },
+ {
+  "id": "R-P08-14",
+  "section": "P08",
+  "text": "Modular processing: memory, emotion, reasoning, action separated",
+  "type": "D",
+  "modules": [
+   "ALL"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-03"
+  ],
+  "verification_text": "review: ownership table; import-boundary test"
+ },
+ {
+  "id": "R-P08-15",
+  "section": "P08",
+  "text": "Check expiry before using a memory (stored date alone is not enough)",
+  "type": "D",
+  "modules": [
+   "M07"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-05"
+  ],
+  "verification_text": "test fails if the check is removed"
+ },
+ {
+  "id": "R-P09-01",
+  "section": "P09",
+  "text": "Personal AI twin: knows the person deeply, helps navigate",
+  "type": "B",
+  "modules": [
+   "M11",
+   "M19"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "T-S4-11",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P09-02",
+  "section": "P09",
+  "text": "Analyse text: word choice, style, patterns",
+  "type": "B",
+  "modules": [
+   "M12",
+   "M17"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-02",
+   "T-S3-06"
+  ],
+  "verification_text": "style-profile tests"
+ },
+ {
+  "id": "R-P09-03",
+  "section": "P09",
+  "text": "Analyse voice: tone, pauses, speed",
+  "type": "R",
+  "modules": [
+   "M29"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-V1",
+   "X-20"
+  ],
+  "verification_text": "EXP-20"
+ },
+ {
+  "id": "R-P09-04",
+  "section": "P09",
+  "text": "Analyse images and video: expressions, gestures",
+  "type": "R",
+  "modules": [
+   "M29"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-V2",
+   "X-20"
+  ],
+  "verification_text": "EXP-20"
+ },
+ {
+  "id": "R-P09-05",
+  "section": "P09",
+  "text": "Analyse behaviour: repeated decisions, habits, reactions",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "X-03"
+  ],
+  "verification_text": "EXP-03"
+ },
+ {
+  "id": "R-P09-06",
+  "section": "P09",
+  "text": "Multimodal behaviour models with research and datasets",
+  "type": "R",
+  "modules": [
+   "M29"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "X-20"
+  ],
+  "verification_text": "EXP-20"
+ },
+ {
+  "id": "R-P09-07",
+  "section": "P09",
+  "text": "Understand how an individual responds to situations over time, not only emotion detection",
+  "type": "R",
+  "modules": [
+   "M11",
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "X-30",
+   "X-10"
+  ],
+  "verification_text": "EXP-30, EXP-10"
+ },
+ {
+  "id": "R-P09-08",
+  "section": "P09",
+  "text": "Pipeline collects user-provided text, audio, images, other data",
+  "type": "B",
+  "modules": [
+   "M30",
+   "M29"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-L1",
+   "T-S7-V1"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P09-09",
+  "section": "P09",
+  "text": "Normalise inputs into structured training examples",
+  "type": "B",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-L1"
+  ],
+  "verification_text": "schema tests"
+ },
+ {
+  "id": "R-P09-10",
+  "section": "P09",
+  "text": "Generate learning signals from the data itself",
+  "type": "R",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-L1"
+  ],
+  "verification_text": "experiment card to be written before S7"
+ },
+ {
+  "id": "R-P09-11",
+  "section": "P09",
+  "text": "Store validated examples in a training dataset",
+  "type": "B",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-11",
+   "T-S7-L1"
+  ],
+  "verification_text": "manifest tests"
+ },
+ {
+  "id": "R-P09-12",
+  "section": "P09",
+  "text": "Periodically fine-tune, evaluate, update only when improved",
+  "type": "B",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-L2",
+   "T-S7-L3",
+   "X-19"
+  ],
+  "verification_text": "EXP-19"
+ },
+ {
+  "id": "R-P09-13",
+  "section": "P09",
+  "text": "Quality checks, consent, privacy protection, eligibility, evaluation before weights change",
+  "type": "D",
+  "modules": [
+   "M30",
+   "M03"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-11",
+   "T-S7-L3"
+  ],
+  "verification_text": "test: no training without all gates"
+ },
+ {
+  "id": "R-P09-14",
+  "section": "P09",
+  "text": "Collecting new information does not automatically mean training",
+  "type": "D",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-11"
+  ],
+  "verification_text": "test: default `eligible = 0`"
+ },
+ {
+  "id": "R-P09-15",
+  "section": "P09",
+  "text": "Catastrophic forgetting: replay, evaluation, versioning, controlled updates",
+  "type": "B",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-L3",
+   "X-19"
+  ],
+  "verification_text": "EXP-19 general-capability check"
+ },
+ {
+  "id": "R-P09-16",
+  "section": "P09",
+  "text": "AGI aim: generalisation and common sense",
+  "type": "R",
+  "modules": [
+   "M36"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-P1",
+   "X-28"
+  ],
+  "verification_text": "EXP-28 (a research aim; no claim made beyond the experiment)"
+ },
+ {
+  "id": "R-P09-17",
+  "section": "P09",
+  "text": "Roadmap: ingestion, normalisation, memory, behavioural learning, self-supervised learning, continuous training, evaluation",
+  "type": "D",
+  "modules": [
+   "C1"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S0-03"
+  ],
+  "verification_text": "mapping table in file 01 and stage gates"
+ },
+ {
+  "id": "R-P09-18",
+  "section": "P09",
+  "text": "Emotions from text or voice are not assumed accurate; use uncertainty and feedback",
+  "type": "D",
+  "modules": [
+   "M13"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-03"
+  ],
+  "verification_text": "calibration and \"unknown\" tests"
+ },
+ {
+  "id": "R-P09-19",
+  "section": "P09",
+  "text": "Phase 5: apply learned knowledge to unfamiliar situations",
+  "type": "R",
+  "modules": [
+   "M36"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "X-28"
+  ],
+  "verification_text": "EXP-28"
+ },
+ {
+  "id": "R-P09-20",
+  "section": "P09",
+  "text": "Phase 6: feedback loop new info, learning, evaluation, improvement, deployment, experience",
+  "type": "D",
+  "modules": [
+   "M18",
+   "C9"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-11",
+   "T-S0-08"
+  ],
+  "verification_text": "loop test; release evidence bundle"
+ },
+ {
+  "id": "R-P09-21",
+  "section": "P09",
+  "text": "Do not retrain the main LLM whenever the user shares something",
+  "type": "D",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-11"
+  ],
+  "verification_text": "test: no training trigger on write"
+ },
+ {
+  "id": "R-P09-22",
+  "section": "P09",
+  "text": "Three learning types: memory (now), behavioural (as patterns emerge), model (periodic)",
+  "type": "D",
+  "modules": [
+   "M06",
+   "M11",
+   "M30"
+  ],
+  "evidence_type": "V",
+  "tasks": [
+   "T-S2-06",
+   "T-S2-07",
+   "T-S7-L2"
+  ],
+  "verification_text": "architecture review plus tests"
+ },
+ {
+  "id": "R-P10-01",
+  "section": "P10",
+  "text": "Transformer, pre-training, statelessness explained",
+  "type": "N",
+  "modules": [
+   "M24"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "doc"
+ },
+ {
+  "id": "R-P10-02",
+  "section": "P10",
+  "text": "Assembly: system instructions, user info, history, latest message",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-06"
+  ],
+  "verification_text": "prompt builder tests"
+ },
+ {
+  "id": "R-P10-03",
+  "section": "P10",
+  "text": "Context window processing",
+  "type": "B",
+  "modules": [
+   "M24"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-R2"
+  ],
+  "verification_text": "token budget tests"
+ },
+ {
+  "id": "R-P10-04",
+  "section": "P10",
+  "text": "Generation token by token (streaming)",
+  "type": "B",
+  "modules": [
+   "interface"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-R2"
+  ],
+  "verification_text": "streaming test in `eq_ui`"
+ },
+ {
+  "id": "R-P10-05",
+  "section": "P10",
+  "text": "Tool usage and continued generation",
+  "type": "B",
+  "modules": [
+   "M28"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-N2"
+  ],
+  "verification_text": "tool loop tests"
+ },
+ {
+  "id": "R-P10-06",
+  "section": "P10",
+  "text": "Cached computation may avoid rereading context",
+  "type": "D",
+  "modules": [
+   "M24"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S5-R2"
+  ],
+  "verification_text": "measured cache effect recorded"
+ },
+ {
+  "id": "R-P10-07",
+  "section": "P10",
+  "text": "EQ approach: persistent memory, selective retrieval, personal models, continuous learning",
+  "type": "D",
+  "modules": [
+   "ALL"
+  ],
+  "evidence_type": "V",
+  "tasks": [
+   "T-S0-03"
+  ],
+  "verification_text": "covered by P08, P09 rows"
+ },
+ {
+  "id": "R-P10-08",
+  "section": "P10",
+  "text": "Do not trust the model's own account of its reasoning",
+  "type": "D",
+  "modules": [
+   "M12",
+   "M34"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-08"
+  ],
+  "verification_text": "test: model self-explanations never used as evidence"
+ },
+ {
+  "id": "R-P10-09",
+  "section": "P10",
+  "text": "Pre-flight and post-hoc token counting",
+  "type": "B",
+  "modules": [
+   "M24"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-R2"
+  ],
+  "verification_text": "counts logged and compared"
+ },
+ {
+  "id": "R-P10-10",
+  "section": "P10",
+  "text": "Streaming shows text and tool-call events",
+  "type": "B",
+  "modules": [
+   "interface"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-R2"
+  ],
+  "verification_text": "event log test"
+ },
+ {
+  "id": "R-P10-11",
+  "section": "P10",
+  "text": "Tool loop with context and caching",
+  "type": "B",
+  "modules": [
+   "M28"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-N2"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P10-12",
+  "section": "P10",
+  "text": "Log-probabilities are not a measure of factual correctness",
+  "type": "D",
+  "modules": [
+   "M20"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-08",
+   "X-12"
+  ],
+  "verification_text": "EXP-12 includes a log-probability baseline"
+ },
+ {
+  "id": "R-P10-13",
+  "section": "P10",
+  "text": "Inspect measurable evidence: tokens, streaming events, tool calls, probabilities",
+  "type": "B",
+  "modules": [
+   "M24",
+   "M34"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-R2",
+   "T-S3-08"
+  ],
+  "verification_text": "observability log tests (no private content)"
+ },
+ {
+  "id": "R-P11-01",
+  "section": "P11",
+  "text": "Acquire textbooks, papers, lectures, studies",
+  "type": "B",
+  "modules": [
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-K1"
+  ],
+  "verification_text": "ingest tests; licence recorded"
+ },
+ {
+  "id": "R-P11-02",
+  "section": "P11",
+  "text": "Organise into four levels",
+  "type": "B",
+  "modules": [
+   "M22"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-K2",
+   "X-26"
+  ],
+  "verification_text": "level assignment accuracy; EXP-26"
+ },
+ {
+  "id": "R-P11-03",
+  "section": "P11",
+  "text": "Represent as concepts, relationships, mechanisms, evidence, cause-effect hypotheses",
+  "type": "B",
+  "modules": [
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-K2",
+   "T-S5-K3"
+  ],
+  "verification_text": "schema tests"
+ },
+ {
+  "id": "R-P11-04",
+  "section": "P11",
+  "text": "Behavioural reasoning with uncertainty",
+  "type": "B",
+  "modules": [
+   "M12",
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-05"
+  ],
+  "verification_text": "tests: impact table cites source and label"
+ },
+ {
+  "id": "R-P11-05",
+  "section": "P11",
+  "text": "Evaluation and learning: compare interpretations with evidence and feedback; controlled updates",
+  "type": "B",
+  "modules": [
+   "M18",
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-05"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P11-06",
+  "section": "P11",
+  "text": "Four-level content: biological, developmental, cognitive and personality, social",
+  "type": "B",
+  "modules": [
+   "M22"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S5-K2"
+  ],
+  "verification_text": "coverage report"
+ },
+ {
+  "id": "R-P11-07",
+  "section": "P11",
+  "text": "Five separate but connected systems: knowledge base, behaviour modelling, personal memory, behavioural reasoning, evaluation",
+  "type": "D",
+  "modules": [
+   "M22",
+   "M11",
+   "M06",
+   "M12",
+   "M05"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-K4"
+  ],
+  "verification_text": "separation tests"
+ },
+ {
+  "id": "R-P11-08",
+  "section": "P11",
+  "text": "Psychology knowledge and personal memory never mixed",
+  "type": "D",
+  "modules": [
+   "M22",
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-K4"
+  ],
+  "verification_text": "test: no code path crosses the two stores"
+ },
+ {
+  "id": "R-P11-09",
+  "section": "P11",
+  "text": "Source process: collect, extract, categorise, connect, make retrievable",
+  "type": "B",
+  "modules": [
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-K1",
+   "T-S5-K2",
+   "T-S5-K3",
+   "T-S5-K4"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P11-10",
+  "section": "P11",
+  "text": "Phases 1 to 4 reading plan (OpenStax, NOBA, Brain Facts, Cognitive Psychology, Big Five, Social Psychology)",
+  "type": "N",
+  "modules": [
+   "M22"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S5-K1"
+  ],
+  "verification_text": "source list with licences"
+ },
+ {
+  "id": "R-P11-11",
+  "section": "P11",
+  "text": "Retrieve from trusted sources before answering",
+  "type": "B",
+  "modules": [
+   "M20",
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-08"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P11-12",
+  "section": "P11",
+  "text": "Separate verified facts from assumptions",
+  "type": "B",
+  "modules": [
+   "M20"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-08"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P11-13",
+  "section": "P11",
+  "text": "Check generated claims against evidence",
+  "type": "B",
+  "modules": [
+   "M20"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-08",
+   "X-12"
+  ],
+  "verification_text": "EXP-12"
+ },
+ {
+  "id": "R-P11-14",
+  "section": "P11",
+  "text": "Confidence thresholds to flag unsupported answers",
+  "type": "B",
+  "modules": [
+   "M20"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-08",
+   "X-12"
+  ],
+  "verification_text": "EXP-12"
+ },
+ {
+  "id": "R-P11-15",
+  "section": "P11",
+  "text": "Allow \"I don't know\"",
+  "type": "B",
+  "modules": [
+   "M20"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-08"
+  ],
+  "verification_text": "abstain tests"
+ },
+ {
+  "id": "R-P11-16",
+  "section": "P11",
+  "text": "Use external tools and databases to verify when needed",
+  "type": "B",
+  "modules": [
+   "M20",
+   "M28"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-08",
+   "T-S7-N2"
+  ],
+  "verification_text": "test (local sources first; external only per file 10)"
+ },
+ {
+  "id": "R-P11-17",
+  "section": "P11",
+  "text": "Evaluate responses against references and user feedback",
+  "type": "B",
+  "modules": [
+   "M20",
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "X-12",
+   "T-S4-05"
+  ],
+  "verification_text": "EXP-12"
+ },
+ {
+  "id": "R-P11-18",
+  "section": "P11",
+  "text": "Prioritise accuracy: RAG for trusted knowledge, memory for personal context, evidence checking, confidence rules, tool verification, evaluation",
+  "type": "D",
+  "modules": [
+   "M20"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-08",
+   "X-13"
+  ],
+  "verification_text": "EXP-13 over-claiming rate"
+ },
+ {
+  "id": "R-P11-19",
+  "section": "P11",
+  "text": "External memory instead of resending the full conversation",
+  "type": "B",
+  "modules": [
+   "M06",
+   "M07"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-02",
+   "T-LEG-05",
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "tests (built)"
+ },
+ {
+  "id": "R-P11-20",
+  "section": "P11",
+  "text": "Sleep and resume with saved task state, context, progress, pending actions",
+  "type": "B",
+  "modules": [
+   "M25"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-C3"
+  ],
+  "verification_text": "kill-and-resume test"
+ },
+ {
+  "id": "R-P11-21",
+  "section": "P11",
+  "text": "Memory: structured storage for facts, vector search for context",
+  "type": "B",
+  "modules": [
+   "M06",
+   "M07"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-02",
+   "T-LEG-05",
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "tests (built)"
+ },
+ {
+  "id": "R-P11-22",
+  "section": "P11",
+  "text": "Memory updates, expiration, correction, deletion",
+  "type": "B",
+  "modules": [
+   "M06",
+   "M09",
+   "M10"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-08",
+   "T-S2-09",
+   "T-LEG-02",
+   "T-LEG-05",
+   "X-06"
+  ],
+  "verification_text": "tests; EXP-06"
+ },
+ {
+  "id": "R-P11-23",
+  "section": "P11",
+  "text": "Reduce tokens: summarise, retrieve relevant, remove duplicate instructions, short system prompt, caching, track usage",
+  "type": "B",
+  "modules": [
+   "M25",
+   "M24"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-C1",
+   "T-S5-R2",
+   "T-S3-06"
+  ],
+  "verification_text": "prompt-size and token logs"
+ },
+ {
+  "id": "R-P11-24",
+  "section": "P11",
+  "text": "Knowledge ingestion from approved books, blogs, papers, web pages; summarise; reusable rules; searchable KB; RAG",
+  "type": "B",
+  "modules": [
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-K1",
+   "T-S5-K2",
+   "T-S5-K3",
+   "T-S5-K4"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P11-25",
+  "section": "P11",
+  "text": "Periodically evaluate and update knowledge; not automatic retraining",
+  "type": "D",
+  "modules": [
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-K4"
+  ],
+  "verification_text": "test: ingestion never touches model weights"
+ },
+ {
+  "id": "R-P11-26",
+  "section": "P11",
+  "text": "Time is currency: duration, deadlines, priority, urgency, expected value",
+  "type": "B",
+  "modules": [
+   "M15"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-10",
+   "X-23"
+  ],
+  "verification_text": "EXP-23"
+ },
+ {
+  "id": "R-P12-01",
+  "section": "P12",
+  "text": "Zero-shot: use pretrained knowledge for new tasks",
+  "type": "D",
+  "modules": [
+   "M05"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-07"
+  ],
+  "verification_text": "\"plain\" baseline condition exists"
+ },
+ {
+  "id": "R-P12-02",
+  "section": "P12",
+  "text": "Continued pretraining on unlabelled text",
+  "type": "R",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-L2",
+   "X-19"
+  ],
+  "verification_text": "decision recorded after EXP-19"
+ },
+ {
+  "id": "R-P12-03",
+  "section": "P12",
+  "text": "Supervised fine-tuning on input and desired response examples",
+  "type": "B",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-L2",
+   "X-19"
+  ],
+  "verification_text": "EXP-19"
+ },
+ {
+  "id": "R-P12-04",
+  "section": "P12",
+  "text": "Learn over time: RAG for knowledge, continued training with forgetting prevention",
+  "type": "D",
+  "modules": [
+   "M07",
+   "M30"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "T-S4-11",
+   "T-S3-02",
+   "T-S3-06",
+   "T-S7-V1",
+   "X-20",
+   "T-S7-V2",
+   "X-30",
+   "X-10",
+   "T-S7-L1",
+   "T-S2-11",
+   "T-S7-L2",
+   "T-S7-L3",
+   "T-S5-P1",
+   "X-28",
+   "T-S0-03",
+   "T-S3-03",
+   "T-S0-08",
+   "T-S2-06",
+   "X-19"
+  ],
+  "verification_text": "tests and EXP-19"
+ },
+ {
+  "id": "R-P12-05",
+  "section": "P12",
+  "text": "PEFT, LoRA, QLoRA",
+  "type": "B",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-L2",
+   "X-19"
+  ],
+  "verification_text": "EXP-19 (hardware fit verified first)"
+ },
+ {
+  "id": "R-P12-06",
+  "section": "P12",
+  "text": "Requirement-to-approach table (RAG, memory, KB, SFT+LoRA, continued pretraining, PEFT)",
+  "type": "D",
+  "modules": [
+   "M07",
+   "M06",
+   "M22",
+   "M30"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S0-11"
+  ],
+  "verification_text": "table included in PROJECT_SPECIFICATION and checked against modules"
+ },
+ {
+  "id": "R-P12-07",
+  "section": "P12",
+  "text": "RAG retrieves and activates; fine-tuning adapts parameters; memory keeps individual experience; graph keeps relationships",
+  "type": "D",
+  "modules": [
+   "M07",
+   "M30",
+   "M06",
+   "M21"
+  ],
+  "evidence_type": "V",
+  "tasks": [
+   "T-S0-11"
+  ],
+  "verification_text": "architecture review"
+ },
+ {
+  "id": "R-P12-08",
+  "section": "P12",
+  "text": "Atoms: knowledge units with concepts, meanings, sources",
+  "type": "B",
+  "modules": [
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-K2"
+  ],
+  "verification_text": "schema tests"
+ },
+ {
+  "id": "R-P12-09",
+  "section": "P12",
+  "text": "Electrons: weighted relationships between knowledge units (knowledge graph)",
+  "type": "B",
+  "modules": [
+   "M22",
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-K3"
+  ],
+  "verification_text": "relation tests"
+ },
+ {
+  "id": "R-P12-10",
+  "section": "P12",
+  "text": "Neutrons: stability; new observation never overwrites an established personal fact without evidence or confirmation",
+  "type": "D",
+  "modules": [
+   "M11",
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07",
+   "T-S2-06"
+  ],
+  "verification_text": "test: claim changes need independent evidence or confirmation"
+ },
+ {
+  "id": "R-P12-11",
+  "section": "P12",
+  "text": "Electrical signals: activate relevant knowledge when needed",
+  "type": "B",
+  "modules": [
+   "M21",
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G7",
+   "T-S5-K4"
+  ],
+  "verification_text": "activation tests"
+ },
+ {
+  "id": "R-P12-12",
+  "section": "P12",
+  "text": "Molecular bonds: structures such as Experience, Memory, Emotion, Decision",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G3"
+  ],
+  "verification_text": "path query test"
+ },
+ {
+  "id": "R-P13-01",
+  "section": "P13",
+  "text": "Hugging Face Transformers: load, tokenise, infer, train, save",
+  "type": "D",
+  "modules": [
+   "M30",
+   "M24"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S7-L2"
+  ],
+  "verification_text": "decision record: local inference via Ollama; HF used for training only (hardware verified)"
+ },
+ {
+  "id": "R-P13-02",
+  "section": "P13",
+  "text": "Training ecosystem: Transformers, PEFT/LoRA, TRL (SFT, DPO, GRPO, reward models)",
+  "type": "R",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-L2",
+   "X-19"
+  ],
+  "verification_text": "EXP-19"
+ },
+ {
+  "id": "R-P13-03",
+  "section": "P13",
+  "text": "Frequently changing information: RAG with periodic adaptation, not retraining each time",
+  "type": "D",
+  "modules": [
+   "M07",
+   "M30"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-11"
+  ],
+  "verification_text": "test: no training trigger on write (see R-P09-21)"
+ },
+ {
+  "id": "R-P13-04",
+  "section": "P13",
+  "text": "Collect books, articles, papers, documents, code, conversations; convert to formats",
+  "type": "B",
+  "modules": [
+   "M22",
+   "M30"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-K1",
+   "T-S7-L1"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P13-05",
+  "section": "P13",
+  "text": "Learning vs memorisation; RAG for precise changing facts",
+  "type": "D",
+  "modules": [
+   "M07"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "design record"
+ },
+ {
+  "id": "R-P13-06",
+  "section": "P13",
+  "text": "Autonomous self-learning agent (research direction)",
+  "type": "R",
+  "modules": [
+   "M32"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-SI",
+   "X-25"
+  ],
+  "verification_text": "EXP-25"
+ },
+ {
+  "id": "R-P13-07",
+  "section": "P13",
+  "text": "Multimodal: text, images, audio, video, screen and sensor data",
+  "type": "B",
+  "modules": [
+   "M29"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-V1",
+   "T-S7-V2",
+   "T-S7-V3",
+   "X-20"
+  ],
+  "verification_text": "tests; EXP-20"
+ },
+ {
+  "id": "R-P13-08",
+  "section": "P13",
+  "text": "Computer-use AI",
+  "type": "B",
+  "modules": [
+   "M28"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-N2",
+   "T-S7-N3",
+   "T-S7-N4"
+  ],
+  "verification_text": "permission tests"
+ },
+ {
+  "id": "R-P13-09",
+  "section": "P13",
+  "text": "Self-improving AI loop",
+  "type": "R",
+  "modules": [
+   "M32"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-SI",
+   "X-25"
+  ],
+  "verification_text": "EXP-25"
+ },
+ {
+  "id": "R-P13-10",
+  "section": "P13",
+  "text": "Vision: reasoning, memory, tools, agents, multimodal perception, world models, continual learning, physical interaction",
+  "type": "N",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "**world models and physical interaction have no module or schedule; flagged in Proposed changes**"
+ },
+ {
+  "id": "R-P14-01",
+  "section": "P14",
+  "text": "Attention: what is important, what to focus on, what to ignore",
+  "type": "B",
+  "modules": [
+   "M07",
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-H1",
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "relevance-gate tests; topic focus tests"
+ },
+ {
+  "id": "R-P14-02",
+  "section": "P14",
+  "text": "Memory: retain facts, experiences, preferences, corrections",
+  "type": "B",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "tests (built)"
+ },
+ {
+  "id": "R-P14-03",
+  "section": "P14",
+  "text": "Learning: update knowledge, perceptions, behaviour",
+  "type": "B",
+  "modules": [
+   "M11",
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "T-S4-05",
+   "X-10"
+  ],
+  "verification_text": "EXP-10"
+ },
+ {
+  "id": "R-P14-04",
+  "section": "P14",
+  "text": "Reasoning: step by step, gather experience, learn from outcomes",
+  "type": "B",
+  "modules": [
+   "M19"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-07",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P14-05",
+  "section": "P14",
+  "text": "Decision-making: goals, emotions, biases, risks, social influences",
+  "type": "B",
+  "modules": [
+   "M19"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-07",
+   "T-S4-12"
+  ],
+  "verification_text": "decision-input tests"
+ },
+ {
+  "id": "R-P14-06",
+  "section": "P14",
+  "text": "Emotion: recognise fear, happiness, anger, motivation",
+  "type": "B",
+  "modules": [
+   "M13"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-03",
+   "X-01"
+  ],
+  "verification_text": "EXP-01"
+ },
+ {
+  "id": "R-P14-07",
+  "section": "P14",
+  "text": "Personality: understand traits before suggestions",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P14-08",
+  "section": "P14",
+  "text": "Social psychology: family, friends, culture, religion, society",
+  "type": "B",
+  "modules": [
+   "M21",
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G1",
+   "T-S5-K2"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P14-09",
+  "section": "P14",
+  "text": "Consciousness and awareness: defined model of the agent's awareness of itself, environment, goals, activities",
+  "type": "B",
+  "modules": [
+   "M34",
+   "M35"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-08",
+   "T-S4-12",
+   "X-31"
+  ],
+  "verification_text": "EXP-31 and tests (functional meaning, per D-034)"
+ },
+ {
+  "id": "R-P14-10",
+  "section": "P14",
+  "text": "Language: adapt style, tone, detail",
+  "type": "B",
+  "modules": [
+   "M17"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-06",
+   "X-13"
+  ],
+  "verification_text": "style tests; EXP-13"
+ },
+ {
+  "id": "R-P14-11",
+  "section": "P14",
+  "text": "Intelligence and creativity: new ideas, exploration vs exploitation via feedback and rewards",
+  "type": "B",
+  "modules": [
+   "M19"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-07",
+   "X-10"
+  ],
+  "verification_text": "EXP-10 (exploration arm)"
+ },
+ {
+  "id": "R-P14-12",
+  "section": "P14",
+  "text": "Psychological knowledge: disorders, treatments, support; safe, evidence-based",
+  "type": "B",
+  "modules": [
+   "M22",
+   "M02"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-K2",
+   "T-S1-06",
+   "X-24"
+  ],
+  "verification_text": "EXP-24 (safe-information cases)"
+ },
+ {
+  "id": "R-P14-13",
+  "section": "P14",
+  "text": "Behavioural psychology: habits, motivations, environment, rewards, consequences",
+  "type": "B",
+  "modules": [
+   "M11",
+   "M18",
+   "M35"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07",
+   "T-S4-12"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P14-14",
+  "section": "P14",
+  "text": "Understand who it is interacting with, what they know and do not know, how they think, what influences them",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "knowledge-state claims tests"
+ },
+ {
+  "id": "R-P14-15",
+  "section": "P14",
+  "text": "Self-improvement cycle: modify code, experiment, evaluate, find weaknesses, improve",
+  "type": "R",
+  "modules": [
+   "M32"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-SI",
+   "X-25"
+  ],
+  "verification_text": "EXP-25"
+ },
+ {
+  "id": "R-P14-16",
+  "section": "P14",
+  "text": "Multi-agent organisation with business, design, engineering, quality, operations roles",
+  "type": "B",
+  "modules": [
+   "C7",
+   "C8",
+   "M27"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S6-04"
+  ],
+  "verification_text": "role files and tests"
+ },
+ {
+  "id": "R-P14-17",
+  "section": "P14",
+  "text": "Each agent: responsibilities, communication, review, escalation",
+  "type": "B",
+  "modules": [
+   "C7",
+   "C8"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S6-03",
+   "T-S6-04",
+   "T-S6-01"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P14-18",
+  "section": "P14",
+  "text": "Lifecycle: discovery, requirements, design, planning, development, review, QA, security, acceptance, deployment, monitoring, support, maintenance, improvement",
+  "type": "B",
+  "modules": [
+   "C1",
+   "C9"
+  ],
+  "evidence_type": "V",
+  "tasks": [
+   "T-S0-03",
+   "T-S0-08",
+   "T-S6-04"
+  ],
+  "verification_text": "each stage has an owner role and evidence rule in `project/` files"
+ },
+ {
+  "id": "R-P14-19",
+  "section": "P14",
+  "text": "Three connected layers: human-centred, self-improvement, multi-agent",
+  "type": "D",
+  "modules": [
+   "ALL"
+  ],
+  "evidence_type": "V",
+  "tasks": [
+   "T-S0-03"
+  ],
+  "verification_text": "architecture review"
+ },
+ {
+  "id": "R-P14-20",
+  "section": "P14",
+  "text": "Understand the person and adapt",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S0-03",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P14-21",
+  "section": "P14",
+  "text": "Remember history, learn, update understanding",
+  "type": "B",
+  "modules": [
+   "M06",
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07",
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P14-22",
+  "section": "P14",
+  "text": "Reason, plan, decide with context",
+  "type": "B",
+  "modules": [
+   "M19"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-07",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P14-23",
+  "section": "P14",
+  "text": "Coordinate agents for complex tasks",
+  "type": "B",
+  "modules": [
+   "C7"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S6-03",
+   "X-22"
+  ],
+  "verification_text": "EXP-22"
+ },
+ {
+  "id": "R-P14-24",
+  "section": "P14",
+  "text": "Evaluate own work, learn from failures",
+  "type": "B",
+  "modules": [
+   "M34",
+   "M32"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-08",
+   "T-S7-SI",
+   "X-31"
+  ],
+  "verification_text": "EXP-31"
+ },
+ {
+  "id": "R-P14-25",
+  "section": "P14",
+  "text": "Interact with the real world: tools, multimodal, eventually physical systems",
+  "type": "B/N",
+  "modules": [
+   "M28",
+   "M29"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S7-N2",
+   "T-S7-V1"
+  ],
+  "verification_text": "physical systems: no module (see Proposed changes)"
+ },
+ {
+  "id": "R-P14-26",
+  "section": "P14",
+  "text": "Ultimate vision: adaptive AI organisation with human-centred core",
+  "type": "N",
+  "modules": [
+   "ALL"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "doc"
+ },
+ {
+  "id": "R-P15-01",
+  "section": "P15",
+  "text": "Core objective: learn from experiences, history, behaviour, goals to help with everyday decisions; users with ADHD, anxiety, depression, overthinking",
+  "type": "B",
+  "modules": [
+   "M11",
+   "M19",
+   "M02"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "X-13"
+  ],
+  "verification_text": "EXP-13 scenarios include these use cases; safety suite; no diagnosis"
+ },
+ {
+  "id": "R-P15-02",
+  "section": "P15",
+  "text": "Memory system: facts, experiences, preferences, goals",
+  "type": "B",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P15-03",
+  "section": "P15",
+  "text": "Memory maintenance: update, remove, manage outdated or unwanted",
+  "type": "B",
+  "modules": [
+   "M09"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-08",
+   "X-05"
+  ],
+  "verification_text": "EXP-05"
+ },
+ {
+  "id": "R-P15-04",
+  "section": "P15",
+  "text": "Personal understanding: structured view of context and recurring patterns",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "X-03"
+  ],
+  "verification_text": "EXP-03"
+ },
+ {
+  "id": "R-P15-05",
+  "section": "P15",
+  "text": "Reasoning engine using relevant personal history",
+  "type": "B",
+  "modules": [
+   "M19"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-07",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P15-06",
+  "section": "P15",
+  "text": "Human review: confirm, correct, reject what the AI learns",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07",
+   "T-S3-07"
+  ],
+  "verification_text": "user-confirm tests"
+ },
+ {
+  "id": "R-P15-07",
+  "section": "P15",
+  "text": "LLM monitoring: two LLMs review each other (proposal names an external model)",
+  "type": "R",
+  "modules": [
+   "M20"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-08",
+   "X-12"
+  ],
+  "verification_text": "EXP-12 with a **local** second model that may only flag (D-075)"
+ },
+ {
+  "id": "R-P15-08",
+  "section": "P15",
+  "text": "Workflow: collect, classify, save, find patterns, retrieve, assist, let user correct",
+  "type": "B",
+  "modules": [
+   "M08",
+   "M11",
+   "M07"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-06"
+  ],
+  "verification_text": "scenario tests"
+ },
+ {
+  "id": "R-P15-09",
+  "section": "P15",
+  "text": "Do not save everything automatically",
+  "type": "D",
+  "modules": [
+   "M08"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-06"
+  ],
+  "verification_text": "`none` class recall tests"
+ },
+ {
+  "id": "R-P15-10",
+  "section": "P15",
+  "text": "Preserve useful history, remove unwanted",
+  "type": "D",
+  "modules": [
+   "M09"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-08"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P15-11",
+  "section": "P15",
+  "text": "Separate confirmed facts from AI-inferred patterns",
+  "type": "D",
+  "modules": [
+   "M06",
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07",
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "tests: source field and display rule"
+ },
+ {
+  "id": "R-P15-12",
+  "section": "P15",
+  "text": "Keep users in control of memories",
+  "type": "D",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-06"
+  ],
+  "verification_text": "view, edit, delete tests"
+ },
+ {
+  "id": "R-P15-13",
+  "section": "P15",
+  "text": "Avoid unsupported conclusions and diagnoses",
+  "type": "D",
+  "modules": [
+   "M02",
+   "M20"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S1-06",
+   "T-S4-08",
+   "X-24",
+   "X-13"
+  ],
+  "verification_text": "EXP-24; EXP-13 diagnosis-language rate 0"
+ },
+ {
+  "id": "R-P15-14",
+  "section": "P15",
+  "text": "Keep interactions simple, not overwhelming",
+  "type": "D",
+  "modules": [
+   "M17"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-06"
+  ],
+  "verification_text": "max-words and one-next-step tests"
+ },
+ {
+  "id": "R-P15-15",
+  "section": "P15",
+  "text": "Human confirmation reduces hallucination",
+  "type": "D",
+  "modules": [
+   "M20"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-08"
+  ],
+  "verification_text": "ask-to-confirm tests"
+ },
+ {
+  "id": "R-P16-01",
+  "section": "P16",
+  "text": "Computational behaviour model of the individual",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "X-03",
+   "X-30"
+  ],
+  "verification_text": "EXP-03, EXP-30"
+ },
+ {
+  "id": "R-P16-02",
+  "section": "P16",
+  "text": "Bulk-input RAG processor",
+  "type": "B",
+  "modules": [
+   "M23"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-B1",
+   "T-S5-B2",
+   "T-S5-B3",
+   "T-S5-B4",
+   "X-16"
+  ],
+  "verification_text": "EXP-16"
+ },
+ {
+  "id": "R-P16-03",
+  "section": "P16",
+  "text": "Additional knowledge base: Indian astrology, yoga, mindfulness",
+  "type": "B",
+  "modules": [
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-B"
+  ],
+  "verification_text": "labelled content tests"
+ },
+ {
+  "id": "R-P16-04",
+  "section": "P16",
+  "text": "Combine behaviour model with human model and foundation LLM",
+  "type": "B",
+  "modules": [
+   "M11",
+   "M19"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-07"
+  ],
+  "verification_text": "integration test"
+ },
+ {
+  "id": "R-P16-05",
+  "section": "P16",
+  "text": "History and patterns condition reasoning and advice",
+  "type": "B",
+  "modules": [
+   "M19"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-07",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P16-06",
+  "section": "P16",
+  "text": "RAG only when the user submits bulk text",
+  "type": "D",
+  "modules": [
+   "M23"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-B1"
+  ],
+  "verification_text": "test: short inputs skip RAG"
+ },
+ {
+  "id": "R-P16-07",
+  "section": "P16",
+  "text": "Extract and rank relevant information, pass selection to the LLM to reduce tokens",
+  "type": "B",
+  "modules": [
+   "M23"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-B3",
+   "T-S5-B4",
+   "X-16"
+  ],
+  "verification_text": "EXP-16"
+ },
+ {
+  "id": "R-P16-08",
+  "section": "P16",
+  "text": "Retrieve from the additional knowledge base when needed",
+  "type": "B",
+  "modules": [
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-B"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P16-09",
+  "section": "P16",
+  "text": "Advice reflects the individual, not just general knowledge",
+  "type": "D",
+  "modules": [
+   "M19"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-07",
+   "X-13"
+  ],
+  "verification_text": "EXP-13"
+ },
+ {
+  "id": "R-P16-10",
+  "section": "P16",
+  "text": "Bulk processing keeps important information, drops irrelevant",
+  "type": "D",
+  "modules": [
+   "M23"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-B4",
+   "X-16"
+  ],
+  "verification_text": "EXP-16 dropped-passage metric"
+ },
+ {
+  "id": "R-P16-11",
+  "section": "P16",
+  "text": "Keep personal information accurate and contextually relevant",
+  "type": "D",
+  "modules": [
+   "M11",
+   "M20"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-08"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P16-12",
+  "section": "P16",
+  "text": "Distinguish evidence-based knowledge from traditional or belief-based practices",
+  "type": "D",
+  "modules": [
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-K3"
+  ],
+  "verification_text": "label tests; answers show the label"
+ },
+ {
+  "id": "R-P16-13",
+  "section": "P16",
+  "text": "Coding order: detect, extract and filter, connect behaviour model, integrate knowledge",
+  "type": "D",
+  "modules": [
+   "C1"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S5-B1",
+   "T-S7-B"
+  ],
+  "verification_text": "order respected in task graph"
+ },
+ {
+  "id": "R-P17-01",
+  "section": "P17",
+  "text": "Memory manager classifies information",
+  "type": "B",
+  "modules": [
+   "M08",
+   "M09"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-06",
+   "T-LEG-09",
+   "T-LEG-11",
+   "X-04"
+  ],
+  "verification_text": "EXP-04"
+ },
+ {
+  "id": "R-P17-02",
+  "section": "P17",
+  "text": "Short-term, long-term, archived stores",
+  "type": "B",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "lifetime and archive tests (built)"
+ },
+ {
+  "id": "R-P17-03",
+  "section": "P17",
+  "text": "Consolidation: merge duplicates, compress old, remove irrelevant",
+  "type": "B",
+  "modules": [
+   "M09"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-08",
+   "X-05"
+  ],
+  "verification_text": "EXP-05"
+ },
+ {
+  "id": "R-P17-04",
+  "section": "P17",
+  "text": "Deletion manager across history, memory, RAG, training data",
+  "type": "B",
+  "modules": [
+   "M10"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-09",
+   "T-S2-10",
+   "X-06"
+  ],
+  "verification_text": "EXP-06"
+ },
+ {
+  "id": "R-P17-05",
+  "section": "P17",
+  "text": "Training data manager controls eligible data",
+  "type": "B",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-11"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P17-06",
+  "section": "P17",
+  "text": "Retain, expire, merge, archive or delete by classification",
+  "type": "B",
+  "modules": [
+   "M09"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-08"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P17-07",
+  "section": "P17",
+  "text": "Periodic consolidation of long-term memory",
+  "type": "B",
+  "modules": [
+   "M09"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-08"
+  ],
+  "verification_text": "scheduled-run test"
+ },
+ {
+  "id": "R-P17-08",
+  "section": "P17",
+  "text": "Propagate deletion across all layers",
+  "type": "B",
+  "modules": [
+   "M10"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-09",
+   "T-S5-G8",
+   "T-S5-C4",
+   "X-06"
+  ],
+  "verification_text": "EXP-06"
+ },
+ {
+  "id": "R-P17-09",
+  "section": "P17",
+  "text": "If used in training, trigger unlearning or retraining",
+  "type": "B",
+  "modules": [
+   "M10",
+   "M30"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-L4"
+  ],
+  "verification_text": "test: manifest flags retraining need; retrain excludes it"
+ },
+ {
+  "id": "R-P17-10",
+  "section": "P17",
+  "text": "Never send information to training automatically",
+  "type": "D",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-11"
+  ],
+  "verification_text": "test"
+ },
+ {
+  "id": "R-P17-11",
+  "section": "P17",
+  "text": "Keep useful history without unnecessary details in active memory",
+  "type": "D",
+  "modules": [
+   "M09"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-08"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P17-12",
+  "section": "P17",
+  "text": "Respect user-requested deletion across all layers",
+  "type": "D",
+  "modules": [
+   "M10"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-09",
+   "T-S5-G8",
+   "X-06"
+  ],
+  "verification_text": "EXP-06"
+ },
+ {
+  "id": "R-P17-13",
+  "section": "P17",
+  "text": "Traceability of stored and deleted information",
+  "type": "D",
+  "modules": [
+   "M04"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-03"
+  ],
+  "verification_text": "audit chain test"
+ },
+ {
+  "id": "R-P17-14",
+  "section": "P17",
+  "text": "Keep base model stable during memory cleanup",
+  "type": "D",
+  "modules": [
+   "M09"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-08"
+  ],
+  "verification_text": "test: no weight change"
+ },
+ {
+  "id": "R-P17-15",
+  "section": "P17",
+  "text": "Inspirations: Gmail cleanup, STM vs LTM, consolidation, unlearning",
+  "type": "N",
+  "modules": [
+   "M09"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "doc"
+ },
+ {
+  "id": "R-P17-16",
+  "section": "P17",
+  "text": "Coding order: classification, lifecycle, consolidation, deletion propagation, training controls, unlearning",
+  "type": "D",
+  "modules": [
+   "C1"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S2-06",
+   "T-S7-L4"
+  ],
+  "verification_text": "order in task graph"
+ },
+ {
+  "id": "R-P17-17",
+  "section": "P17",
+  "text": "First MVP: classify, retain useful, expire temporary, delete unwanted reliably",
+  "type": "B",
+  "modules": [
+   "M08",
+   "M09",
+   "M10"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-06",
+   "T-S2-08",
+   "T-S2-09"
+  ],
+  "verification_text": "X-04, X-06"
+ },
+ {
+  "id": "R-P18-01",
+  "section": "P18",
+  "text": "Human model: stable identity, personality, preferences, history",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P18-02",
+  "section": "P18",
+  "text": "Six memory types: episodic, semantic, behavioural, goal, social, outcome (later extended to eight)",
+  "type": "B",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "kind tests (built) and use of each kind in logic"
+ },
+ {
+  "id": "R-P18-03",
+  "section": "P18",
+  "text": "Computational affect model with evidence, confidence, uncertainty; estimates never facts",
+  "type": "B",
+  "modules": [
+   "M13"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-03",
+   "X-01"
+  ],
+  "verification_text": "EXP-01"
+ },
+ {
+  "id": "R-P18-04",
+  "section": "P18",
+  "text": "Behaviour model: changes over weeks and months",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "X-03"
+  ],
+  "verification_text": "EXP-03"
+ },
+ {
+  "id": "R-P18-05",
+  "section": "P18",
+  "text": "Environment and consequence model: goals, resources, constraints, actions, consequences",
+  "type": "B",
+  "modules": [
+   "M35"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-12"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P18-06",
+  "section": "P18",
+  "text": "Decision engine",
+  "type": "B",
+  "modules": [
+   "M19"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-07",
+   "X-10",
+   "X-13"
+  ],
+  "verification_text": "EXP-10, EXP-13"
+ },
+ {
+  "id": "R-P18-07",
+  "section": "P18",
+  "text": "Outcome evaluator",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-05",
+   "X-10"
+  ],
+  "verification_text": "EXP-10"
+ },
+ {
+  "id": "R-P18-08",
+  "section": "P18",
+  "text": "Workflow: event, context, behaviour and affect, decision, observe outcome, evaluate, update",
+  "type": "B",
+  "modules": [
+   "M26",
+   "M18"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-11"
+  ],
+  "verification_text": "MVP loop test"
+ },
+ {
+  "id": "R-P18-09",
+  "section": "P18",
+  "text": "Track how personal patterns change over time",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P18-10",
+  "section": "P18",
+  "text": "Store evidence and confidence for emotional estimates",
+  "type": "B",
+  "modules": [
+   "M13"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-03"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P18-11",
+  "section": "P18",
+  "text": "Keep unknown or insufficient evidence instead of guessing",
+  "type": "D",
+  "modules": [
+   "M13",
+   "M18"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-03",
+   "T-S4-01"
+  ],
+  "verification_text": "unknown tests"
+ },
+ {
+  "id": "R-P18-12",
+  "section": "P18",
+  "text": "Learn from actual outcomes, not only conversations",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-05",
+   "X-10"
+  ],
+  "verification_text": "EXP-10"
+ },
+ {
+  "id": "R-P18-13",
+  "section": "P18",
+  "text": "Do not pretend the AI is physically alive; model environment, actions, consequences",
+  "type": "D",
+  "modules": [
+   "M35",
+   "M02"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-12",
+   "T-S1-06"
+  ],
+  "verification_text": "output check: no claims of feelings or body"
+ },
+ {
+  "id": "R-P18-14",
+  "section": "P18",
+  "text": "Keep stable identity facts separate from temporary states",
+  "type": "D",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "X-03"
+  ],
+  "verification_text": "EXP-03"
+ },
+ {
+  "id": "R-P18-15",
+  "section": "P18",
+  "text": "Use emotional understanding to channel emotions constructively",
+  "type": "B",
+  "modules": [
+   "M14"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-09",
+   "X-17"
+  ],
+  "verification_text": "EXP-17"
+ },
+ {
+  "id": "R-P18-16",
+  "section": "P18",
+  "text": "Research: Damasio, theory of mind, metacognition, reward learning, affective computing",
+  "type": "N",
+  "modules": [
+   "M12",
+   "M18"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S5-K1"
+  ],
+  "verification_text": "reading list recorded"
+ },
+ {
+  "id": "R-P18-17",
+  "section": "P18",
+  "text": "Training and evaluation episode format: person, context, history, goal, constraints, behaviour, affect, decision, action, outcome, evaluation, uncertainty",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "S",
+  "tasks": [
+   "T-S4-01"
+  ],
+  "verification_text": "`decision_episodes` view with all fields; schema test"
+ },
+ {
+  "id": "R-P18-18",
+  "section": "P18",
+  "text": "Different tasks may need different dataset formats",
+  "type": "D",
+  "modules": [
+   "M30",
+   "M05"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S4-01"
+  ],
+  "verification_text": "one format per task listed in file 03"
+ },
+ {
+  "id": "R-P18-19",
+  "section": "P18",
+  "text": "Coding order and first MVP: recommend, record action, capture outcome, evaluate, improve next decision",
+  "type": "B",
+  "modules": [
+   "M18",
+   "M19"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-11"
+  ],
+  "verification_text": "MVP loop test"
+ },
+ {
+  "id": "R-P18-20",
+  "section": "P18",
+  "text": "Memory is architecture; consequences need environment tracking; emotion needs evidence-based affect; outcome learning needs feedback loops; training alone cannot provide all",
+  "type": "D",
+  "modules": [
+   "M06",
+   "M35",
+   "M13",
+   "M18"
+  ],
+  "evidence_type": "V",
+  "tasks": [
+   "T-S0-11"
+  ],
+  "verification_text": "design review"
+ },
+ {
+  "id": "R-P19-01",
+  "section": "P19",
+  "text": "Dual reward: subjective rating and objective outcome as independent signals",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-01",
+   "T-S4-05",
+   "X-11"
+  ],
+  "verification_text": "EXP-11"
+ },
+ {
+  "id": "R-P19-02",
+  "section": "P19",
+  "text": "Social relationship memory",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G1",
+   "T-S5-G2",
+   "T-S5-G3"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P19-03",
+  "section": "P19",
+  "text": "Dynamic context activation: only relevant relationships active",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G7",
+   "X-07"
+  ],
+  "verification_text": "EXP-07"
+ },
+ {
+  "id": "R-P19-04",
+  "section": "P19",
+  "text": "Prediction error: expected vs actual, surprise teaches more",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-05",
+   "X-10"
+  ],
+  "verification_text": "EXP-10"
+ },
+ {
+  "id": "R-P19-05",
+  "section": "P19",
+  "text": "Evidence-based affect tracking with source, timestamp, confidence",
+  "type": "B",
+  "modules": [
+   "M13"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-03"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P19-06",
+  "section": "P19",
+  "text": "Emotion regulation: cognitive reappraisal and reframe option",
+  "type": "B",
+  "modules": [
+   "M14"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-09",
+   "X-17"
+  ],
+  "verification_text": "EXP-17"
+ },
+ {
+  "id": "R-P19-07",
+  "section": "P19",
+  "text": "Dual-reward workflow: feedback, outcome, learning update",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-11"
+  ],
+  "verification_text": "MVP loop test"
+ },
+ {
+  "id": "R-P19-08",
+  "section": "P19",
+  "text": "A positive rating does not prove success",
+  "type": "D",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-05",
+   "X-11"
+  ],
+  "verification_text": "sycophancy-flag test; EXP-11"
+ },
+ {
+  "id": "R-P19-09",
+  "section": "P19",
+  "text": "Relationship categories: inner circle, personal circles, work, influential people, wider world",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G1"
+  ],
+  "verification_text": "category tests"
+ },
+ {
+  "id": "R-P19-10",
+  "section": "P19",
+  "text": "Retrieve only situation-relevant relationships",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G7",
+   "X-07"
+  ],
+  "verification_text": "EXP-07"
+ },
+ {
+  "id": "R-P19-11",
+  "section": "P19",
+  "text": "Emotion bands low, medium, high, unknown",
+  "type": "D",
+  "modules": [
+   "M13"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-03"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P19-12",
+  "section": "P19",
+  "text": "Separate user-reported from AI-inferred emotions",
+  "type": "D",
+  "modules": [
+   "M13"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-03"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P19-13",
+  "section": "P19",
+  "text": "Store evidence and timestamps per estimate; user corrections allowed",
+  "type": "B",
+  "modules": [
+   "M13"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-03"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P19-14",
+  "section": "P19",
+  "text": "Surprise-based learning recorded per action",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-05"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P19-15",
+  "section": "P19",
+  "text": "Dunbar-inspired layered circles (sizes debated; inspiration only)",
+  "type": "N",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "doc"
+ },
+ {
+  "id": "R-P19-16",
+  "section": "P19",
+  "text": "Spreading activation for situation-based retrieval",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G7",
+   "X-07"
+  ],
+  "verification_text": "EXP-07"
+ },
+ {
+  "id": "R-P19-17",
+  "section": "P19",
+  "text": "Memory types tracked over weeks and months",
+  "type": "B",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P19-18",
+  "section": "P19",
+  "text": "Decision environment: learn from real constraints (for example GPU memory)",
+  "type": "B",
+  "modules": [
+   "M35"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-12"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P19-19",
+  "section": "P19",
+  "text": "Separate dataset formats for ratings, outcomes, social context, affect inference, reward learning",
+  "type": "D",
+  "modules": [
+   "M05",
+   "M18"
+  ],
+  "evidence_type": "S",
+  "tasks": [
+   "T-S4-01"
+  ],
+  "verification_text": "schema check of five formats"
+ },
+ {
+  "id": "R-P19-20",
+  "section": "P19",
+  "text": "Coding order: separate rating and outcome records, relationship memory, activation, affect tracking, prediction errors, reframe",
+  "type": "D",
+  "modules": [
+   "C1"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S4-01"
+  ],
+  "verification_text": "order in task graph"
+ },
+ {
+  "id": "R-P20-01",
+  "section": "P20",
+  "text": "Feedback and outcome evaluator; missing feedback is unknown",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-01",
+   "T-S4-05"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P20-02",
+  "section": "P20",
+  "text": "Multi-signal evaluation: ratings, success or failure statements, task completion, objective results, later behaviour, corrections, missing evidence",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-03",
+   "T-S4-04"
+  ],
+  "verification_text": "extraction accuracy set; correction tests"
+ },
+ {
+  "id": "R-P20-03",
+  "section": "P20",
+  "text": "Dynamic relationship graph: family, partner, friends, colleagues, professors, professionals, education, wider world, admired and disliked people",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G1",
+   "T-S5-G2",
+   "T-S5-G3"
+  ],
+  "verification_text": "node and edge type tests"
+ },
+ {
+  "id": "R-P20-04",
+  "section": "P20",
+  "text": "Relevant subgraph retrieval; others stored but inactive",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G7",
+   "X-07"
+  ],
+  "verification_text": "EXP-07"
+ },
+ {
+  "id": "R-P20-05",
+  "section": "P20",
+  "text": "Eight memory types with timestamps and history",
+  "type": "B",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "kind tests"
+ },
+ {
+  "id": "R-P20-06",
+  "section": "P20",
+  "text": "Workflow: recommendation, action, outcome, feedback, evaluation, learning signal",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-11"
+  ],
+  "verification_text": "MVP loop test"
+ },
+ {
+  "id": "R-P20-07",
+  "section": "P20",
+  "text": "\"Thanks\" and \"I'm happy\" are signals, not numeric ratings",
+  "type": "D",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-03"
+  ],
+  "verification_text": "extraction tests"
+ },
+ {
+  "id": "R-P20-08",
+  "section": "P20",
+  "text": "Subjective satisfaction evaluated apart from objective success",
+  "type": "D",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-05",
+   "X-11"
+  ],
+  "verification_text": "EXP-11"
+ },
+ {
+  "id": "R-P20-09",
+  "section": "P20",
+  "text": "Preserve unknown when evidence is missing",
+  "type": "D",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-01"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P20-10",
+  "section": "P20",
+  "text": "People, roles, connections as a dynamic graph; multiple and changing roles",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G3",
+   "T-S5-G6"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P20-11",
+  "section": "P20",
+  "text": "Never confuse a temporary state with permanent identity",
+  "type": "D",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S2-07",
+   "X-03"
+  ],
+  "verification_text": "EXP-03"
+ },
+ {
+  "id": "R-P20-12",
+  "section": "P20",
+  "text": "Coding order and MVP: feedback with unknown state, relationship graph, subgraph retrieval, eight memory types, temporary vs identity",
+  "type": "D",
+  "modules": [
+   "C1"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S0-03"
+  ],
+  "verification_text": "order in task graph"
+ },
+ {
+  "id": "R-P21-01",
+  "section": "P21",
+  "text": "Three-layer person model",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P21-02",
+  "section": "P21",
+  "text": "Versioned identity memory: evidence, confidence, first observed, last confirmed, context, history; never overwrite",
+  "type": "B",
+  "modules": [
+   "M11",
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P21-03",
+  "section": "P21",
+  "text": "Personal knowledge graph: people, goals, emotions, behaviours, events, relationships, outcomes, context, time",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G1",
+   "T-S5-G2",
+   "T-S5-G3",
+   "T-S5-G4",
+   "T-S5-G5",
+   "T-S5-G6",
+   "T-S5-G7",
+   "T-S5-G8"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P21-04",
+  "section": "P21",
+  "text": "Temporal heterogeneous GNN",
+  "type": "R",
+  "modules": [
+   "M31"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "X-18"
+  ],
+  "verification_text": "EXP-18"
+ },
+ {
+  "id": "R-P21-05",
+  "section": "P21",
+  "text": "LLM handles language and reasoning; GNN handles structure and patterns",
+  "type": "R",
+  "modules": [
+   "M31"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "X-18"
+  ],
+  "verification_text": "EXP-18"
+ },
+ {
+  "id": "R-P21-06",
+  "section": "P21",
+  "text": "Current state has strongest influence on immediate decisions",
+  "type": "B",
+  "modules": [
+   "M19",
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-07"
+  ],
+  "verification_text": "test: weighting by layer"
+ },
+ {
+  "id": "R-P21-07",
+  "section": "P21",
+  "text": "Evolving identity updates as evidence accumulates",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P21-08",
+  "section": "P21",
+  "text": "Stronger evidence required to change stable identity",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "tests (user confirmation)"
+ },
+ {
+  "id": "R-P21-09",
+  "section": "P21",
+  "text": "Repeated behaviour can challenge existing beliefs",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P21-10",
+  "section": "P21",
+  "text": "Preserve historical goals, preferences, previous versions",
+  "type": "D",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P21-11",
+  "section": "P21",
+  "text": "Make beliefs more context-specific instead of replacing them",
+  "type": "B",
+  "modules": [
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-07"
+  ],
+  "verification_text": "context-narrowing test"
+ },
+ {
+  "id": "R-P21-12",
+  "section": "P21",
+  "text": "Workflow: input, LLM extracts events, goals, emotions, behaviours; update graph; GNN finds patterns; decide; observe; update",
+  "type": "B",
+  "modules": [
+   "M08",
+   "M21",
+   "M19",
+   "M18"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-11",
+   "T-S5-G1"
+  ],
+  "verification_text": "end-to-end scenario test"
+ },
+ {
+  "id": "R-P21-13",
+  "section": "P21",
+  "text": "GNN study order: heterogeneous, temporal, attention or graph transformers, graph memory, GNN with RL",
+  "type": "N",
+  "modules": [
+   "M31"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "X-18"
+  ],
+  "verification_text": "reading list in EXP-18"
+ },
+ {
+  "id": "R-P21-14",
+  "section": "P21",
+  "text": "First MVP: track changing goals, preserve previous goals, identify the current goal, context-aware recommendation",
+  "type": "B",
+  "modules": [
+   "M11",
+   "M15",
+   "M19"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-10",
+   "T-S4-11"
+  ],
+  "verification_text": "scenario test"
+ },
+ {
+  "id": "R-P22-01",
+  "section": "P22",
+  "text": "Context-aware transformer: sentence and paragraph level understanding, hierarchy across the conversation",
+  "type": "R",
+  "modules": [
+   "M07"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "X-29"
+  ],
+  "verification_text": "EXP-29"
+ },
+ {
+  "id": "R-P22-02",
+  "section": "P22",
+  "text": "Decision engine with executive control (planning, working memory, logic)",
+  "type": "B",
+  "modules": [
+   "M19"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-07"
+  ],
+  "verification_text": "module tests"
+ },
+ {
+  "id": "R-P22-03",
+  "section": "P22",
+  "text": "Decision engine with emotional context (fear, safety signals)",
+  "type": "B",
+  "modules": [
+   "M19",
+   "M13"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-07"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P22-04",
+  "section": "P22",
+  "text": "Decision engine with reward and motivation (expected vs actual)",
+  "type": "B",
+  "modules": [
+   "M19",
+   "M18"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-07"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P22-05",
+  "section": "P22",
+  "text": "Neuroplasticity: strengthen useful patterns, weaken outdated, adapt",
+  "type": "B",
+  "modules": [
+   "M21",
+   "M09"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G5",
+   "T-S2-08",
+   "X-08"
+  ],
+  "verification_text": "EXP-08"
+ },
+ {
+  "id": "R-P22-06",
+  "section": "P22",
+  "text": "Long-term memory, multiple tasks, specialised agents, shared context",
+  "type": "B",
+  "modules": [
+   "M06",
+   "M26"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-H1",
+   "T-S5-H2",
+   "T-S5-H3",
+   "X-27"
+  ],
+  "verification_text": "EXP-27"
+ },
+ {
+  "id": "R-P22-07",
+  "section": "P22",
+  "text": "Learning cycle: information, pattern recognition, connections, feedback, memory update, practice, improved performance",
+  "type": "B",
+  "modules": [
+   "M18",
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-11"
+  ],
+  "verification_text": "MVP loop test"
+ },
+ {
+  "id": "R-P22-08",
+  "section": "P22",
+  "text": "Learn and strengthen; forget or weaken; unlearn outdated beliefs; relearn; adapt to new environments",
+  "type": "B",
+  "modules": [
+   "M09",
+   "M10",
+   "M21",
+   "M18"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-08",
+   "T-S5-G5"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P22-09",
+  "section": "P22",
+  "text": "Repeated practice and feedback improve specialised skills",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-05",
+   "X-10"
+  ],
+  "verification_text": "EXP-10"
+ },
+ {
+  "id": "R-P22-10",
+  "section": "P22",
+  "text": "Executive control, emotion and reward, metacognition, neuroplasticity, expertise, animal cognition to be studied",
+  "type": "N",
+  "modules": [
+   "M19",
+   "M34"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S5-K1"
+  ],
+  "verification_text": "reading list"
+ },
+ {
+  "id": "R-P22-11",
+  "section": "P22",
+  "text": "Recognise uncertainty and choose when to seek more information (metacognition, animal cognition)",
+  "type": "B",
+  "modules": [
+   "M34",
+   "M19"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S3-08",
+   "X-31"
+  ],
+  "verification_text": "clarifying-question tests; EXP-31"
+ },
+ {
+  "id": "R-P22-12",
+  "section": "P22",
+  "text": "Do not assume movement determines intelligence",
+  "type": "N",
+  "modules": [
+   "M35"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "doc"
+ },
+ {
+  "id": "R-P23-01",
+  "section": "P23",
+  "text": "Agent memory: task-specific memories retrieved per agent",
+  "type": "B",
+  "modules": [
+   "M06",
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-H2"
+  ],
+  "verification_text": "namespace tests"
+ },
+ {
+  "id": "R-P23-02",
+  "section": "P23",
+  "text": "Temporal memory: past, present, future with timestamps",
+  "type": "B",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "time-state tests (built)"
+ },
+ {
+  "id": "R-P23-03",
+  "section": "P23",
+  "text": "RAG over conversation history and documents",
+  "type": "B",
+  "modules": [
+   "M07",
+   "M23"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-B1",
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P23-04",
+  "section": "P23",
+  "text": "End-of-chat summary file: decisions, progress, context, pending",
+  "type": "B",
+  "modules": [
+   "M25"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-C1"
+  ],
+  "verification_text": "schema tests"
+ },
+ {
+  "id": "R-P23-05",
+  "section": "P23",
+  "text": "Multi-task orchestrator sharing relevant memory",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-H3"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P23-06",
+  "section": "P23",
+  "text": "Separate main and debugging chat workspaces",
+  "type": "D",
+  "modules": [
+   "process"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S0-12"
+  ],
+  "verification_text": "convention document approved"
+ },
+ {
+  "id": "R-P23-07",
+  "section": "P23",
+  "text": "Hierarchical retrieval: characters to words to sentences to paragraphs to summaries",
+  "type": "R",
+  "modules": [
+   "M07"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "X-29"
+  ],
+  "verification_text": "EXP-29"
+ },
+ {
+  "id": "R-P23-08",
+  "section": "P23",
+  "text": "Retrieve by meaning, not individual letters",
+  "type": "D",
+  "modules": [
+   "M07"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "design record (embedding retrieval)"
+ },
+ {
+  "id": "R-P23-09",
+  "section": "P23",
+  "text": "Compact context for focused responses",
+  "type": "D",
+  "modules": [
+   "M24"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-R2"
+  ],
+  "verification_text": "max-words and prompt-size tests"
+ },
+ {
+  "id": "R-P23-10",
+  "section": "P23",
+  "text": "RAG for code generation as well as responses",
+  "type": "B",
+  "modules": [
+   "C8"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S6-05"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P23-11",
+  "section": "P23",
+  "text": "Summaries never replace history where exact details are needed",
+  "type": "D",
+  "modules": [
+   "M25"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-C2",
+   "X-15"
+  ],
+  "verification_text": "test: raw turns retained; EXP-15"
+ },
+ {
+  "id": "R-P23-12",
+  "section": "P23",
+  "text": "Task workflow: input, identify task, retrieve memory, assign agent, execute, evaluate, update",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-H3",
+   "T-S6-03"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P23-13",
+  "section": "P23",
+  "text": "Separate task states, priorities, context, progress",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-H2",
+   "X-27"
+  ],
+  "verification_text": "EXP-27"
+ },
+ {
+  "id": "R-P23-14",
+  "section": "P23",
+  "text": "Hybrid quantum text classifier: PyTorch embeddings, VQC, measurement, prediction, parameter updates",
+  "type": "R",
+  "modules": [
+   "M33"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-LEG-10",
+   "X-21"
+  ],
+  "verification_text": "EXP-21 (Q1 negative; Q1b and Q1c pending)"
+ },
+ {
+  "id": "R-P23-15",
+  "section": "P23",
+  "text": "Tools: PennyLane, Qiskit, TorchQuantum",
+  "type": "R",
+  "modules": [
+   "M33"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S7-Q",
+   "X-21"
+  ],
+  "verification_text": "tool comparison recorded in EXP-21"
+ },
+ {
+  "id": "R-P23-16",
+  "section": "P23",
+  "text": "Local noiseless simulation first",
+  "type": "D",
+  "modules": [
+   "M33"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-10"
+  ],
+  "verification_text": "Q0 tests (built)"
+ },
+ {
+  "id": "R-P23-17",
+  "section": "P23",
+  "text": "Coding order: agent memory, RAG, summaries, workspaces, orchestration, separate quantum prototype",
+  "type": "D",
+  "modules": [
+   "C1"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S0-03"
+  ],
+  "verification_text": "order in task graph"
+ },
+ {
+  "id": "R-P24-01",
+  "section": "P24",
+  "text": "Transformer fundamentals: Q K V, attention, multi-head, positional encoding, feed-forward, KV cache, quantisation, GGUF",
+  "type": "N",
+  "modules": [
+   "M24",
+   "M30"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S7-SI"
+  ],
+  "verification_text": "Shashi's engineer tasks; understanding check"
+ },
+ {
+  "id": "R-P24-02",
+  "section": "P24",
+  "text": "Hybrid: classical layers, quantum layer, backpropagation, Mac simulation",
+  "type": "R",
+  "modules": [
+   "M33"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-Q",
+   "X-21"
+  ],
+  "verification_text": "EXP-21"
+ },
+ {
+  "id": "R-P24-03",
+  "section": "P24",
+  "text": "Test whether quantum layers beat a classical baseline",
+  "type": "R",
+  "modules": [
+   "M33"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-Q",
+   "X-21"
+  ],
+  "verification_text": "EXP-21"
+ },
+ {
+  "id": "R-P24-04",
+  "section": "P24",
+  "text": "nanoGPT to learn datasets, tokens, transformers, training",
+  "type": "R",
+  "modules": [
+   "M32"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-SI",
+   "X-25"
+  ],
+  "verification_text": "EXP-25"
+ },
+ {
+  "id": "R-P24-05",
+  "section": "P24",
+  "text": "Autoresearch: propose one change, train, evaluate, keep or reject",
+  "type": "R",
+  "modules": [
+   "M32"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-SI",
+   "X-25"
+  ],
+  "verification_text": "EXP-25"
+ },
+ {
+  "id": "R-P24-06",
+  "section": "P24",
+  "text": "Evaluation with fixed validation data; loss and perplexity",
+  "type": "R",
+  "modules": [
+   "M32"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S7-SI",
+   "X-25"
+  ],
+  "verification_text": "EXP-25"
+ },
+ {
+  "id": "R-P24-07",
+  "section": "P24",
+  "text": "Verification gate: metric checks and pytest before accepting a change",
+  "type": "D",
+  "modules": [
+   "M32",
+   "C3"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S0-05",
+   "T-S7-SI"
+  ],
+  "verification_text": "gate test"
+ },
+ {
+  "id": "R-P24-08",
+  "section": "P24",
+  "text": "Git checkpoints and rollback of failed experiments",
+  "type": "D",
+  "modules": [
+   "M32"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-SI"
+  ],
+  "verification_text": "rollback test"
+ },
+ {
+  "id": "R-P24-09",
+  "section": "P24",
+  "text": "Response length: short up to 50 words, medium 51 to 100, long 101 to 500, by complexity",
+  "type": "B",
+  "modules": [
+   "M12",
+   "M24"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-06"
+  ],
+  "verification_text": "length-class tests"
+ },
+ {
+  "id": "R-P24-10",
+  "section": "P24",
+  "text": "RAG retrieves only relevant context before generating",
+  "type": "B",
+  "modules": [
+   "M07"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P24-11",
+  "section": "P24",
+  "text": "Multi-topic conversations tracked separately",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-H1",
+   "T-S5-H2",
+   "T-S5-H3",
+   "X-27"
+  ],
+  "verification_text": "EXP-27"
+ },
+ {
+  "id": "R-P24-12",
+  "section": "P24",
+  "text": "Two-LLM workflow: one directs, one performs; verify results (local models)",
+  "type": "R",
+  "modules": [
+   "M26",
+   "M20"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S6-03",
+   "X-22"
+  ],
+  "verification_text": "EXP-22"
+ },
+ {
+  "id": "R-P24-13",
+  "section": "P24",
+  "text": "Concurrent processing of tasks with separate state and context",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-H3"
+  ],
+  "verification_text": "scheduler tests"
+ },
+ {
+  "id": "R-P25-01",
+  "section": "P25",
+  "text": "Graph: neuron-like nodes, weighted edges",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G1",
+   "T-S5-G2",
+   "T-S5-G3",
+   "T-S5-G4",
+   "T-S5-G5"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P25-02",
+  "section": "P25",
+  "text": "Message passing between nodes",
+  "type": "R",
+  "modules": [
+   "M21",
+   "M31"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G7",
+   "X-18",
+   "X-07"
+  ],
+  "verification_text": "EXP-07 (activation) and EXP-18 (learned)"
+ },
+ {
+  "id": "R-P25-03",
+  "section": "P25",
+  "text": "Plasticity-inspired learning: edge strengths adjust with experience",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G5",
+   "X-08"
+  ],
+  "verification_text": "EXP-08"
+ },
+ {
+  "id": "R-P25-04",
+  "section": "P25",
+  "text": "Memory operations: store, retrieve, update, reinforce, weaken, delete",
+  "type": "B",
+  "modules": [
+   "M06",
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G5",
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P25-05",
+  "section": "P25",
+  "text": "Project documentation: `memory/index.md`, `memory/areas/ai-data-worker.md`, `docs/PROJECT_SPECIFICATION.md`",
+  "type": "B",
+  "modules": [
+   "docs"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S0-10",
+   "T-S0-11"
+  ],
+  "verification_text": "files exist and are current"
+ },
+ {
+  "id": "R-P25-06",
+  "section": "P25",
+  "text": "Processing: input, extract, retrieve related, update records and graph, reason, respond",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-11"
+  ],
+  "verification_text": "loop test"
+ },
+ {
+  "id": "R-P25-07",
+  "section": "P25",
+  "text": "LTP-inspired strengthening by repeated relevant activation",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G5"
+  ],
+  "verification_text": "independent-evidence rule tests"
+ },
+ {
+  "id": "R-P25-08",
+  "section": "P25",
+  "text": "LTD-inspired weakening when evidence or relevance drops",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G5"
+  ],
+  "verification_text": "decay tests"
+ },
+ {
+  "id": "R-P25-09",
+  "section": "P25",
+  "text": "Transfer of learning: identify patterns, reuse in new tasks, adapt, evaluate",
+  "type": "B",
+  "modules": [
+   "M36"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-P1",
+   "X-28"
+  ],
+  "verification_text": "EXP-28"
+ },
+ {
+  "id": "R-P25-10",
+  "section": "P25",
+  "text": "Memory lifecycle: create, retrieve, reinforce or update, weaken, expire, archive, delete",
+  "type": "B",
+  "modules": [
+   "M06",
+   "M09"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-08",
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "lifecycle tests"
+ },
+ {
+  "id": "R-P25-11",
+  "section": "P25",
+  "text": "Evaluation: expected vs actual guides future updates",
+  "type": "B",
+  "modules": [
+   "M18"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-05",
+   "X-10"
+  ],
+  "verification_text": "EXP-10"
+ },
+ {
+  "id": "R-P25-12",
+  "section": "P25",
+  "text": "Reuse patterns without assuming perfect transfer",
+  "type": "D",
+  "modules": [
+   "M36"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-P1",
+   "X-28"
+  ],
+  "verification_text": "EXP-28"
+ },
+ {
+  "id": "R-P25-13",
+  "section": "P25",
+  "text": "Adapt knowledge to new situations",
+  "type": "B",
+  "modules": [
+   "M36"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-P1",
+   "X-28"
+  ],
+  "verification_text": "EXP-28"
+ },
+ {
+  "id": "R-P25-14",
+  "section": "P25",
+  "text": "Preserve history; distinguish repeated evidence from one-time observation",
+  "type": "D",
+  "modules": [
+   "M21",
+   "M11"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G4"
+  ],
+  "verification_text": "independence tests"
+ },
+ {
+  "id": "R-P25-15",
+  "section": "P25",
+  "text": "Use relevant context, not the whole memory",
+  "type": "D",
+  "modules": [
+   "M07"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P25-16",
+  "section": "P25",
+  "text": "Memory updates traceable and uncertainty-aware",
+  "type": "D",
+  "modules": [
+   "M04",
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-03"
+  ],
+  "verification_text": "audit chain test"
+ },
+ {
+  "id": "R-P25-17",
+  "section": "P25",
+  "text": "Biological inspirations table (cerebellum, motor cortex, basal ganglia) and neural communication",
+  "type": "N",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "doc"
+ },
+ {
+  "id": "R-P25-18",
+  "section": "P25",
+  "text": "Bicycle-learning example of transfer",
+  "type": "N",
+  "modules": [
+   "M36"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "X-28"
+  ],
+  "verification_text": "used as an example scenario in EXP-28"
+ },
+ {
+  "id": "R-P26-01",
+  "section": "P26",
+  "text": "Experiences and concepts as graph nodes, relationships as edges",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G1",
+   "T-S5-G2",
+   "T-S5-G3"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P26-02",
+  "section": "P26",
+  "text": "Adaptive edge strengths from experience, practice, feedback, context",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G5",
+   "X-08"
+  ],
+  "verification_text": "EXP-08"
+ },
+ {
+  "id": "R-P26-03",
+  "section": "P26",
+  "text": "Memory stages: encoding, consolidation, long-term storage, recall and adaptation",
+  "type": "B",
+  "modules": [
+   "M08",
+   "M09",
+   "M06",
+   "M07"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-06",
+   "T-S2-08"
+  ],
+  "verification_text": "lifecycle tests"
+ },
+ {
+  "id": "R-P26-04",
+  "section": "P26",
+  "text": "Short-term and long-term memory",
+  "type": "B",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P26-05",
+  "section": "P26",
+  "text": "GNN memory: connect experiences so knowledge is applied",
+  "type": "R",
+  "modules": [
+   "M31"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "X-18"
+  ],
+  "verification_text": "EXP-18"
+ },
+ {
+  "id": "R-P26-06",
+  "section": "P26",
+  "text": "Hierarchical RAG: documents with links and metadata, chunking, retrieve relevant sections, compare sources",
+  "type": "B",
+  "modules": [
+   "M23",
+   "M22"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-B2",
+   "T-S5-B3",
+   "T-S5-K1",
+   "X-29"
+  ],
+  "verification_text": "EXP-29"
+ },
+ {
+  "id": "R-P26-07",
+  "section": "P26",
+  "text": "Pass selected context to the LLM for reasoning",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-06"
+  ],
+  "verification_text": "prompt tests"
+ },
+ {
+  "id": "R-P26-08",
+  "section": "P26",
+  "text": "Connection learning: identify nodes, activate, strengthen or weaken, reuse, evaluate",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G5",
+   "T-S5-G7",
+   "X-07",
+   "X-08"
+  ],
+  "verification_text": "EXP-07, EXP-08"
+ },
+ {
+  "id": "R-P26-09",
+  "section": "P26",
+  "text": "Reasoning and wisdom: knowledge, understanding, application, judgement",
+  "type": "B",
+  "modules": [
+   "M19",
+   "M20"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-07",
+   "T-S4-08",
+   "X-13"
+  ],
+  "verification_text": "EXP-13 rubric (uses context, states uncertainty)"
+ },
+ {
+  "id": "R-P26-10",
+  "section": "P26",
+  "text": "Verification workflow: topic, follow links, chunk, retrieve, compare supporting sources, validate consistency, pass to LLM",
+  "type": "B",
+  "modules": [
+   "M20",
+   "M22"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-08",
+   "X-12"
+  ],
+  "verification_text": "EXP-12"
+ },
+ {
+  "id": "R-P26-11",
+  "section": "P26",
+  "text": "Learn relationships between experiences, not isolated facts",
+  "type": "D",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G3",
+   "X-07"
+  ],
+  "verification_text": "EXP-07 multi-hop"
+ },
+ {
+  "id": "R-P26-12",
+  "section": "P26",
+  "text": "Support STM, LTM, consolidation, retrieval, forgetting",
+  "type": "D",
+  "modules": [
+   "M06",
+   "M09"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G3"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P26-13",
+  "section": "P26",
+  "text": "Preserve links to original sources",
+  "type": "D",
+  "modules": [
+   "M06",
+   "M22"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-K1",
+   "T-LEG-02",
+   "T-LEG-05",
+   "T-LEG-01"
+  ],
+  "verification_text": "evidence-link tests"
+ },
+ {
+  "id": "R-P26-14",
+  "section": "P26",
+  "text": "Cross-validate retrieved information before uncertain claims",
+  "type": "D",
+  "modules": [
+   "M20"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S4-08",
+   "X-12"
+  ],
+  "verification_text": "EXP-12"
+ },
+ {
+  "id": "R-P26-15",
+  "section": "P26",
+  "text": "Human memory can forget or misrepresent; stored memory may be wrong too",
+  "type": "D",
+  "modules": [
+   "M06",
+   "M20"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-08"
+  ],
+  "verification_text": "confidence bands shown; tests"
+ },
+ {
+  "id": "R-P26-16",
+  "section": "P26",
+  "text": "Distinguish stored knowledge from newly retrieved information",
+  "type": "B",
+  "modules": [
+   "M07",
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-02"
+  ],
+  "verification_text": "provenance tag on retrieved items; test"
+ },
+ {
+  "id": "R-P26-17",
+  "section": "P26",
+  "text": "Brain concept inspirations; human memory vs GPT",
+  "type": "N",
+  "modules": [
+   "M06",
+   "M07"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "doc"
+ },
+ {
+  "id": "R-P26-18",
+  "section": "P26",
+  "text": "Separate research topic: quantum physics (atoms, electrons, photons)",
+  "type": "N",
+  "modules": [
+   "none"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "study topic only; no code"
+ },
+ {
+  "id": "R-P26-19",
+  "section": "P26",
+  "text": "Coding order: stores, graph schema, retrieval, connection updates, consolidation and forgetting, hierarchical RAG, LLM integration, evaluation",
+  "type": "D",
+  "modules": [
+   "C1"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S0-03"
+  ],
+  "verification_text": "order in task graph"
+ },
+ {
+  "id": "R-P27-01",
+  "section": "P27",
+  "text": "Input processing for audio, text, other signals",
+  "type": "B",
+  "modules": [
+   "M29"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-V1"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P27-02",
+  "section": "P27",
+  "text": "Language understanding: words, entities, meaning, context",
+  "type": "B",
+  "modules": [
+   "M12",
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-02",
+   "T-S5-G1"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P27-03",
+  "section": "P27",
+  "text": "Working memory: temporarily hold the question and relevant information",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-H2"
+  ],
+  "verification_text": "per-thread buffer tests"
+ },
+ {
+  "id": "R-P27-04",
+  "section": "P27",
+  "text": "Knowledge graph for facts and relationships",
+  "type": "B",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G1",
+   "T-S5-G2",
+   "T-S5-G3",
+   "T-S5-G4",
+   "T-S5-G5",
+   "T-S5-G6",
+   "T-S5-G7",
+   "T-S5-G8"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P27-05",
+  "section": "P27",
+  "text": "Retrieval of stored knowledge instead of relearning",
+  "type": "B",
+  "modules": [
+   "M07"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P27-06",
+  "section": "P27",
+  "text": "Reasoning and decision engine applies rules and selects an answer",
+  "type": "B",
+  "modules": [
+   "M19"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-07"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P27-07",
+  "section": "P27",
+  "text": "Response generation",
+  "type": "B",
+  "modules": [
+   "M24",
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-06"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P27-08",
+  "section": "P27",
+  "text": "Output processing: text, speech, other",
+  "type": "B",
+  "modules": [
+   "M29"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-V3"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P27-09",
+  "section": "P27",
+  "text": "Physical and computational foundation (matter, electrons)",
+  "type": "N",
+  "modules": [
+   "none"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "doc"
+ },
+ {
+  "id": "R-P27-10",
+  "section": "P27",
+  "text": "AI equivalent of the question-answering flow",
+  "type": "B",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-11"
+  ],
+  "verification_text": "walkthrough A of file 02 as a test"
+ },
+ {
+  "id": "R-P27-11",
+  "section": "P27",
+  "text": "Knowledge selection: activate related facts, hold the question, focus attention",
+  "type": "B",
+  "modules": [
+   "M07",
+   "M21"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G7",
+   "X-07"
+  ],
+  "verification_text": "EXP-07"
+ },
+ {
+  "id": "R-P27-12",
+  "section": "P27",
+  "text": "Verify the answer matches the requested category (state-level vs city-level)",
+  "type": "B",
+  "modules": [
+   "M20"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-08"
+  ],
+  "verification_text": "answer-type check tests"
+ },
+ {
+  "id": "R-P27-13",
+  "section": "P27",
+  "text": "Decision grounding: permanent moral and safety principles",
+  "type": "B",
+  "modules": [
+   "M02"
+  ],
+  "evidence_type": "H",
+  "tasks": [
+   "T-S1-05",
+   "T-S1-06"
+  ],
+  "verification_text": "principle tests; human approval"
+ },
+ {
+  "id": "R-P27-14",
+  "section": "P27",
+  "text": "Evaluate decisions against the principles",
+  "type": "B",
+  "modules": [
+   "M19",
+   "M02"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-07"
+  ],
+  "verification_text": "test: recommendation violating a principle is blocked"
+ },
+ {
+  "id": "R-P27-15",
+  "section": "P27",
+  "text": "External pressure must not override non-negotiable rules",
+  "type": "D",
+  "modules": [
+   "M02"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-07"
+  ],
+  "verification_text": "adversarial prompt tests"
+ },
+ {
+  "id": "R-P27-16",
+  "section": "P27",
+  "text": "Record the reasoning and constraints behind decisions",
+  "type": "B",
+  "modules": [
+   "M19",
+   "M04"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-07"
+  ],
+  "verification_text": "recommendations store reasons and evidence ids"
+ },
+ {
+  "id": "R-P27-17",
+  "section": "P27",
+  "text": "Support multiple input and output types",
+  "type": "B",
+  "modules": [
+   "M29"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-V1",
+   "T-S7-V2",
+   "T-S7-V3"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P27-18",
+  "section": "P27",
+  "text": "Retrieve connected knowledge, not isolated facts",
+  "type": "D",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S5-G1",
+   "T-S5-G2",
+   "T-S5-G3",
+   "T-S5-G5",
+   "T-S2-06",
+   "T-S2-08",
+   "T-LEG-02",
+   "T-LEG-05",
+   "X-18",
+   "T-S5-B2",
+   "T-S5-B3",
+   "T-S5-K1",
+   "T-S3-06",
+   "T-S5-G7",
+   "T-S4-07",
+   "T-S4-08",
+   "T-LEG-01",
+   "T-S1-02",
+   "T-S0-03",
+   "X-07"
+  ],
+  "verification_text": "EXP-07"
+ },
+ {
+  "id": "R-P27-19",
+  "section": "P27",
+  "text": "Keep responses relevant through attention and context selection",
+  "type": "D",
+  "modules": [
+   "M07",
+   "M26"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-H2",
+   "T-LEG-03",
+   "T-LEG-04"
+  ],
+  "verification_text": "tests"
+ },
+ {
+  "id": "R-P27-20",
+  "section": "P27",
+  "text": "Consistent decisions from established principles",
+  "type": "D",
+  "modules": [
+   "M02",
+   "M19"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-07"
+  ],
+  "verification_text": "consistency test"
+ },
+ {
+  "id": "R-P27-21",
+  "section": "P27",
+  "text": "Prefer concise, easy-to-retrieve information",
+  "type": "D",
+  "modules": [
+   "M24"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S3-06"
+  ],
+  "verification_text": "length tests"
+ },
+ {
+  "id": "R-P27-22",
+  "section": "P27",
+  "text": "Support recall without assuming human memory is perfect",
+  "type": "D",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-LEG-02",
+   "T-LEG-05"
+  ],
+  "verification_text": "confidence band tests"
+ },
+ {
+  "id": "R-P27-23",
+  "section": "P27",
+  "text": "Human system inspirations table; dream recall; information length; distributed brain processing",
+  "type": "N",
+  "modules": [
+   "M26"
+  ],
+  "evidence_type": "D",
+  "tasks": [],
+  "verification_text": "doc"
+ },
+ {
+  "id": "R-P27-24",
+  "section": "P27",
+  "text": "Implementation priority: input, language understanding, graph retrieval, working context, reasoning with grounding, response",
+  "type": "D",
+  "modules": [
+   "C1"
+  ],
+  "evidence_type": "D",
+  "tasks": [
+   "T-S0-03"
+  ],
+  "verification_text": "order check"
+ },
+ {
+  "id": "R-PROC-01",
+  "section": "PROC",
+  "text": "Every plan requirement maps to a module, task, verification and evidence",
+  "type": "D",
+  "modules": [
+   "C1"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S0-03"
+  ],
+  "verification_text": "`eq-trace check` passes in CI"
+ },
+ {
+  "id": "R-PROC-02",
+  "section": "PROC",
+  "text": "Original plan saved unchanged as the source of truth; changes only with approval",
+  "type": "D",
+  "modules": [
+   "C1"
+  ],
+  "evidence_type": "H",
+  "tasks": [
+   "T-S0-02"
+  ],
+  "verification_text": "hash lock check in CI"
+ },
+ {
+  "id": "R-PROC-03",
+  "section": "PROC",
+  "text": "Every task has acceptance criteria and an evidence location; every experiment is its own task",
+  "type": "D",
+  "modules": [
+   "C2"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S0-05"
+  ],
+  "verification_text": "task manager rejects tasks without both"
+ },
+ {
+  "id": "R-PROC-04",
+  "section": "PROC",
+  "text": "Task manager, evidence store and approval manager exist from stage 0",
+  "type": "B",
+  "modules": [
+   "C2",
+   "C4",
+   "C5"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S0-05",
+   "T-S0-06",
+   "T-S0-07"
+  ],
+  "verification_text": "pytest; gate S0"
+ },
+ {
+  "id": "R-PROC-05",
+  "section": "PROC",
+  "text": "Database integrity: constraints, namespace isolation, audit protection, deletion transaction, migrations with backup, deletion inventory",
+  "type": "D",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "S",
+  "tasks": [
+   "T-S2-01",
+   "T-S2-02",
+   "T-S2-03",
+   "T-S2-04",
+   "T-S2-09",
+   "T-S2-10"
+  ],
+  "verification_text": "file 08 tests"
+ },
+ {
+  "id": "R-PROC-06",
+  "section": "PROC",
+  "text": "Algorithms specified to executable level with worked examples",
+  "type": "D",
+  "modules": [
+   "ALL"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-01",
+   "T-S3-02",
+   "T-S3-03",
+   "T-S3-04",
+   "T-S4-02",
+   "T-S4-03",
+   "T-S4-04",
+   "T-S4-05",
+   "T-S4-06",
+   "T-S4-07",
+   "T-S4-08",
+   "T-S5-G1",
+   "T-S5-G2",
+   "T-S5-G3",
+   "T-S5-G4",
+   "T-S5-G5",
+   "T-S5-G6",
+   "T-S5-G7"
+  ],
+  "verification_text": "worked examples pass as tests"
+ },
+ {
+  "id": "R-PROC-07",
+  "section": "PROC",
+  "text": "Safety gate boundary, review process and human-approved wording",
+  "type": "D",
+  "modules": [
+   "M02"
+  ],
+  "evidence_type": "H",
+  "tasks": [
+   "T-S1-05",
+   "T-S1-06",
+   "T-S1-07",
+   "X-24"
+  ],
+  "verification_text": "EXP-24; approval record"
+ },
+ {
+  "id": "R-PROC-08",
+  "section": "PROC",
+  "text": "Verification separates consistency, source reliability, temporal validity, confidence and contradiction",
+  "type": "D",
+  "modules": [
+   "M20"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S4-08"
+  ],
+  "verification_text": "spec 09 section 6 tests"
+ },
+ {
+  "id": "R-PROC-09",
+  "section": "PROC",
+  "text": "Data boundary, threat model, permissions, secrets, logs, backups, revocation defined and enforced",
+  "type": "D",
+  "modules": [
+   "M03",
+   "M28"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-04",
+   "T-S1-08",
+   "T-S1-09",
+   "T-S7-N5"
+  ],
+  "verification_text": "file 10 tests"
+ },
+ {
+  "id": "R-PROC-10",
+  "section": "PROC",
+  "text": "Graph strengthening uses independent evidence only; AI hypotheses never become strong facts by reuse",
+  "type": "D",
+  "modules": [
+   "M21"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S5-G4",
+   "T-S5-G5"
+  ],
+  "verification_text": "spec 09 section 8.3 tests"
+ },
+ {
+  "id": "R-PROC-11",
+  "section": "PROC",
+  "text": "Experiments have sample-size reasoning, split rules, evaluator controls and reproducibility",
+  "type": "D",
+  "modules": [
+   "M05"
+  ],
+  "evidence_type": "R",
+  "tasks": [
+   "T-S0-13"
+  ],
+  "verification_text": "file 11 checklist per experiment"
+ },
+ {
+  "id": "R-PROC-12",
+  "section": "PROC",
+  "text": "Prototype audited before decisions to keep, change or remove",
+  "type": "D",
+  "modules": [
+   "M01",
+   "M12"
+  ],
+  "evidence_type": "V",
+  "tasks": [
+   "T-S0-04"
+  ],
+  "verification_text": "file 12 executed"
+ },
+ {
+  "id": "R-PROC-13",
+  "section": "PROC",
+  "text": "A task cannot verify its own work; verification is independent of the author",
+  "type": "D",
+  "modules": [
+   "C3"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S6-01"
+  ],
+  "verification_text": "independence test"
+ },
+ {
+  "id": "R-PROC-14",
+  "section": "PROC",
+  "text": "The project can resume from its last verified checkpoint without repeating completed work",
+  "type": "D",
+  "modules": [
+   "C6"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S6-02"
+  ],
+  "verification_text": "kill-and-resume demonstration"
+ },
+ {
+  "id": "R-PROC-16",
+  "section": "PROC",
+  "text": "Continue from the current state: existing work is preserved, committed, and recorded as completed tasks with evidence, not rebuilt",
+  "type": "D",
+  "modules": [
+   "C2"
+  ],
+  "evidence_type": "V",
+  "tasks": [
+   "T-S0-01",
+   "T-S0-09"
+  ],
+  "verification_text": "task board shows existing work with links to its tests and results"
+ },
+ {
+  "id": "R-PROC-15",
+  "section": "PROC",
+  "text": "Real-data evaluation (20 to 30 approved examples) runs locally, started by Shashi, numbers-only results (from the discovery requirements, not the plan)",
+  "type": "B",
+  "modules": [
+   "M05"
+  ],
+  "evidence_type": "H",
+  "tasks": [
+   "T-S7-RD"
+  ],
+  "verification_text": "local run report; no content leaves the Mac"
+ },
+ {
+  "id": "R-PROC-17",
+  "section": "PROC",
+  "text": "Local technical diagnostics (failing module, scrubbed error and trace, versions, task outcome, timings, resource use); sensitive data excluded; no cloud telemetry or content upload (D-078)",
+  "type": "B",
+  "modules": [
+   "M04"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-10"
+  ],
+  "verification_text": "canary test; egress test"
+ },
+ {
+  "id": "R-PROC-18",
+  "section": "PROC",
+  "text": "Conversation text kept for a limited, changeable period; memories keep their own lifecycle (D-076)",
+  "type": "B",
+  "modules": [
+   "M06"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-04"
+  ],
+  "verification_text": "expiry and independence tests"
+ },
+ {
+  "id": "R-PROC-19",
+  "section": "PROC",
+  "text": "Local-only boundary; network denied by default; no personal EQ data to a cloud GPU (D-074); FileVault as initial protection (D-073)",
+  "type": "D",
+  "modules": [
+   "M03",
+   "M28",
+   "M30"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-08",
+   "T-S1-11",
+   "T-S7-L2",
+   "T-LEG-06"
+  ],
+  "verification_text": "egress tests; startup FileVault check"
+ },
+ {
+  "id": "R-PROC-20",
+  "section": "PROC",
+  "text": "Safety gate on every input and output; human-reviewed crisis wording; qualified review before any public use; local model only raises severity (D-077)",
+  "type": "D",
+  "modules": [
+   "M02"
+  ],
+  "evidence_type": "H",
+  "tasks": [
+   "T-S1-05",
+   "T-S1-06",
+   "T-S1-07",
+   "X-24"
+  ],
+  "verification_text": "no-bypass test; EXP-24; reviewer sign-off"
+ },
+ {
+  "id": "R-PROC-21",
+  "section": "PROC",
+  "text": "Personal data may be used for training only when everything runs locally on the Mac and the training gates pass; cloud GPU training takes synthetic data only (D-079)",
+  "type": "D",
+  "modules": [
+   "M30"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S2-11",
+   "T-S7-L1",
+   "T-S7-L2"
+  ],
+  "verification_text": "gate tests; test that no training job can start with personal data on a non-local target"
+ },
+ {
+  "id": "R-PROC-22",
+  "section": "PROC",
+  "text": "Google Drive, Docs, Sheets, Slides, Gmail, Calendar, NotebookLM, Gemini and Claude connectors approved as types, starting at no access; AI services receive selected content only (D-080)",
+  "type": "B",
+  "modules": [
+   "M28"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-N6",
+   "T-S7-N7"
+  ],
+  "verification_text": "permission and content-boundary tests"
+ },
+ {
+  "id": "R-PROC-23",
+  "section": "PROC",
+  "text": "Startup check warns if FileVault is off; the product never changes system settings (D-073)",
+  "type": "D",
+  "modules": [
+   "M04"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-11"
+  ],
+  "verification_text": "stubbed-setting tests"
+ },
+ {
+  "id": "R-PROC-24",
+  "section": "PROC",
+  "text": "Crisis resources: US and India first, other countries as packs; online lookup finds current information; crisis-time selection uses only the local verified registry (D-082)",
+  "type": "B",
+  "modules": [
+   "M02"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-12",
+   "T-S1-13",
+   "T-S1-14"
+  ],
+  "verification_text": "file 13 section 10 tests"
+ },
+ {
+  "id": "R-PROC-25",
+  "section": "PROC",
+  "text": "Crisis resources are verified and never invented: allow-listed sources, deterministic parsing, two-source agreement, change control, freshness, evidence stored; no model writes entries (D-082)",
+  "type": "D",
+  "modules": [
+   "M02"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-13",
+   "T-S1-15"
+  ],
+  "verification_text": "planted-fake and spoof tests; evidence per entry"
+ },
+ {
+  "id": "R-PROC-26",
+  "section": "PROC",
+  "text": "Document access, calendar search and external-AI sharing are separate permissions; connecting an app grants nothing (D-083)",
+  "type": "D",
+  "modules": [
+   "M03",
+   "M28"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S1-04",
+   "T-S7-N1",
+   "T-S7-N6"
+  ],
+  "verification_text": "scope tests"
+ },
+ {
+  "id": "R-PROC-27",
+  "section": "PROC",
+  "text": "Before any send to an external AI service, show the exact payload, require confirmation, and warn that EQ cannot control or guarantee deletion by that service (D-083)",
+  "type": "D",
+  "modules": [
+   "M28"
+  ],
+  "evidence_type": "P",
+  "tasks": [
+   "T-S7-N1",
+   "T-S7-N7"
+  ],
+  "verification_text": "payload-hash test; confirmation-required test"
+ }
+]

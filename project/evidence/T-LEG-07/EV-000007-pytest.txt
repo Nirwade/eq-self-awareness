@@ -1,0 +1,5 @@
+$ pytest tests/test_eval_harness.py tests/test_eval_logic.py
+(exit 0, 6.5s)
+
+..........................................                               [100%]
+42 passed in 6.11s

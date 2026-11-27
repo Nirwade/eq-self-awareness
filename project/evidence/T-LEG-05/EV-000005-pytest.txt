@@ -1,0 +1,5 @@
+$ pytest tests/test_lifecycle.py tests/test_lifecycle_store.py
+(exit 0, 3.9s)
+
+......................................................                   [100%]
+54 passed in 3.54s

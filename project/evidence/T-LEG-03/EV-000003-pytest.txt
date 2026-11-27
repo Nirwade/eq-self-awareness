@@ -1,0 +1,5 @@
+$ pytest tests/test_retrieval.py tests/test_semantic_search.py
+(exit 0, 5.4s)
+
+........................................                                 [100%]
+40 passed in 5.01s

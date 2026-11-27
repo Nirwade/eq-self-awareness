@@ -1,0 +1,5 @@
+$ pytest tests/test_pair_signals.py
+(exit 0, 2.3s)
+
+........                                                                 [100%]
+8 passed in 1.90s

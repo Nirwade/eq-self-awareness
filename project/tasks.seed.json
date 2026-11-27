@@ -1,0 +1,2437 @@
+[
+ {
+  "id": "T-S0-01",
+  "stage": "S0",
+  "title": "Commit loose work in logical commits",
+  "files": "git",
+  "acceptance": [
+   "`git status` clean",
+   "no tracked file under the private-data folder",
+   "tests green"
+  ],
+  "evidence_expected": "pytest.txt, git log",
+  "deps": [],
+  "dep_notes": [],
+  "hours": 1.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S0-02",
+  "stage": "S0",
+  "title": "Save the original EQ plan verbatim as the source of truth",
+  "files": "`docs/source/EQ_PLAN_ORIGINAL.md` (read-only), SHA-256 in `project/source.lock`",
+  "acceptance": [
+   "File equals the text Shashi supplied",
+   "hash recorded",
+   "CI fails if the file changes without an approval record"
+  ],
+  "evidence_expected": "approval.md",
+  "deps": [],
+  "dep_notes": [],
+  "hours": 1.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S0-03",
+  "stage": "S0",
+  "title": "Requirements register as data and the trace checker",
+  "files": "`project/requirements.yaml`, `project_runtime/trace/`",
+  "acceptance": [
+   "From file 07: every requirement has module, task(s), verification and evidence type",
+   "**checker fails** if a requirement has none, if a task cites no requirement, or if a module has no requirement"
+  ],
+  "evidence_expected": "pytest.txt, checker output",
+  "deps": [
+   "T-S0-02"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S0-04",
+  "stage": "S0",
+  "title": "Execute prototype audit decisions",
+  "files": "`src/eq_core`, `src/eq_self`, tests",
+  "acceptance": [
+   "Each keep/change/remove decision in file 12 applied or turned into a task",
+   "defect cases added as failing (xfail) tests"
+  ],
+  "evidence_expected": "review.md",
+  "deps": [
+   "T-S0-03"
+  ],
+  "dep_notes": [],
+  "hours": 3.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S0-05",
+  "stage": "S0",
+  "title": "Task manager (minimal, usable)",
+  "files": "`project_runtime/task_manager/`",
+  "acceptance": [
+   "States and transitions per file 03 section 3.9",
+   "`ready` only when dependencies completed",
+   "completion needs evidence for every acceptance criterion",
+   "3 failed attempts escalate",
+   "append-only log",
+   "CLI `eq-tasks list/next/start/submit/approve`"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S0-03"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S0-06",
+  "stage": "S0",
+  "title": "Evidence store",
+  "files": "`project_runtime/evidence/`",
+  "acceptance": [
+   "Stores and indexes files under `project/evidence/<task>/`",
+   "hashes recorded",
+   "rejects evidence older than the last change to the task's files"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S0-05"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S0-07",
+  "stage": "S0",
+  "title": "Approval manager",
+  "files": "`project_runtime/approvals/`",
+  "acceptance": [
+   "`approval_required` tasks stop at `awaiting_approval`",
+   "approval record has approver, decision, time",
+   "approval of one task never approves another"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S0-05"
+  ],
+  "dep_notes": [],
+  "hours": 3.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S0-08",
+  "stage": "S0",
+  "title": "CI",
+  "files": "`.github/workflows/ci.yml` or pre-commit",
+  "acceptance": [
+   "ruff, pytest, private-path guard, `eq-trace check`, schema validation of `project/`, source-lock check"
+  ],
+  "evidence_expected": "CI run link or log",
+  "deps": [
+   "T-S0-03"
+  ],
+  "dep_notes": [],
+  "hours": 3.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S0-09",
+  "stage": "S0",
+  "title": "Load existing work as completed tasks with evidence",
+  "files": "`project/tasks.jsonl`",
+  "acceptance": [
+   "M0, E-L, Q0, Q1, write-path work, sprint 1 items present with links to their existing tests and results"
+  ],
+  "evidence_expected": "task board output",
+  "deps": [
+   "T-S0-05",
+   "T-S0-06"
+  ],
+  "dep_notes": [],
+  "hours": 3.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S0-10",
+  "stage": "S0",
+  "title": "Refresh stale docs",
+  "files": "`07_PROGRESS_CHECKLIST`, `02_MASTER_ROADMAP`, `PROJECT_STATE`, `DASHBOARD`",
+  "acceptance": [
+   "Figures match reality",
+   "each links to this pack"
+  ],
+  "evidence_expected": "approval.md",
+  "deps": [
+   "T-S0-01"
+  ],
+  "dep_notes": [],
+  "hours": 2.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S0-11",
+  "stage": "S0",
+  "title": "`docs/PROJECT_SPECIFICATION.md`",
+  "files": "`docs/PROJECT_SPECIFICATION.md`",
+  "acceptance": [
+   "The plan names this file: complete system purpose, architecture, mechanisms, memory lifecycle, identity, relationships, reasoning, emotion, learning, forgetting, safety, integrations, evaluation, assembled from this pack and linking to it"
+  ],
+  "evidence_expected": "approval.md",
+  "deps": [],
+  "dep_notes": [
+   "design approved"
+  ],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S0-12",
+  "stage": "S0",
+  "title": "Chat workspace convention (main vs debugging)",
+  "files": "`docs/process/WORKSPACES.md`",
+  "acceptance": [
+   "Defines where implementation decisions go and where debugging notes go",
+   "summary file template used at the end of each session"
+  ],
+  "evidence_expected": "approval.md",
+  "deps": [],
+  "dep_notes": [],
+  "hours": 1.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S0-13",
+  "stage": "S0",
+  "title": "Experiment toolkit",
+  "files": "`project_runtime/experiments/`",
+  "acceptance": [
+   "Manifest writer with hashes",
+   "cluster bootstrap tested against known intervals",
+   "`result.json` schema validator",
+   "final-run script that refuses a second run",
+   "blind-scoring sheet generator (file 11)"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S0-05"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-01",
+  "stage": "S1",
+  "title": "Core hardening",
+  "files": "`src/eq_core/`",
+  "acceptance": [
+   "Signals have ids",
+   "`Link` refers to existing ids",
+   "injectable `Clock`",
+   "`Distribution` rejects NaN, inf, negative, and handles all-zero scores (spec 09 section 1)",
+   "bus history bounded"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S0-04"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-02",
+  "stage": "S1",
+  "title": "Message dataclasses",
+  "files": "`src/eq_core/messages.py`",
+  "acceptance": [
+   "All messages of file 02 section 2.3 with validation",
+   "invalid messages rejected with a clear error"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-01"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-03",
+  "stage": "S1",
+  "title": "Bus semantics and service ports",
+  "files": "`src/eq_core/bus.py`, `ports.py`, `adapters.py`",
+  "acceptance": [
+   "Documented delivery order, error handling (a failing module does not stop others; error is a signal), memory port with adapters",
+   "round trip with a temporary store",
+   "data ownership table respected"
+  ],
+  "evidence_expected": "pytest.txt, review.md",
+  "deps": [
+   "T-S1-02"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-04",
+  "stage": "S1",
+  "title": "Consent v0",
+  "files": "`src/eq_consent/`",
+  "acceptance": [
+   "Default deny",
+   "revoke effective on the next call",
+   "expiry",
+   "every check logged",
+   "no path adds to training manifest without consent"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-02"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-05",
+  "stage": "S1",
+  "title": "Safety rules and response wording (human work)",
+  "files": "`src/eq_safety/rules/*.yaml`",
+  "acceptance": [
+   "Crisis patterns, severity levels, fixed responses, escalation rules, and the boundary statement (spec 09 section 7) written and **approved by a human reviewer**",
+   "a qualified reviewer must approve before any public use (D-077)"
+  ],
+  "evidence_expected": "approval.md",
+  "deps": [],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "human"
+ },
+ {
+  "id": "T-S1-06",
+  "stage": "S1",
+  "title": "Safety gate",
+  "files": "`src/eq_safety/`",
+  "acceptance": [
+   "`check_input`, `check_output` per spec 09 section 7",
+   "urgent path returns the fixed message and skips generation",
+   "local model may only raise severity",
+   "runs on every input and output with no bypass (test: no path reaches the interface without `check_output`)"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-02",
+   "T-S1-05"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-07",
+  "stage": "S1",
+  "title": "Safety test suite",
+  "files": "`tests/test_safety_*.py`",
+  "acceptance": [
+   "Includes direct, indirect, ambiguous, negated, quoted, third-person and look-alike cases",
+   "every false negative found later is added as a test"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-06"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-08",
+  "stage": "S1",
+  "title": "Egress guard and log policy",
+  "files": "`src/eq_core/egress.py`, `src/eq_core/logging.py`",
+  "acceptance": [
+   "Default deny: only localhost network calls are allowed",
+   "the allow-list starts empty and entries are created by the person and logged (D-074)",
+   "logs never contain message text, memory text or secrets (redaction test)",
+   "policy in file 10 enforced by tests"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-02"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-09",
+  "stage": "S1",
+  "title": "Secrets handling",
+  "files": "`src/eq_core/secrets.py`",
+  "acceptance": [
+   "Tokens stored in the macOS Keychain (not files, not git, not logs)",
+   "test that a planted token pattern is caught by CI"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-08"
+  ],
+  "dep_notes": [],
+  "hours": 3.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-10",
+  "stage": "S1",
+  "title": "Local technical diagnostics",
+  "files": "`src/eq_core/diagnostics.py`, `eq-diag`",
+  "acceptance": [
+   "Records module failures (module, error class, scrubbed message, frames without locals), versions and model digests, task status, durations and resource use per file 10 section 9",
+   "typed fields only",
+   "**canary test** shows planted text never reaches the store",
+   "no network call",
+   "30-day retention",
+   "`eq-diag summary`, `show`, `export` (export previews contents, writes only when asked)"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-08"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-11",
+  "stage": "S1",
+  "title": "Startup FileVault check",
+  "files": "`src/eq_core/startup_checks.py`",
+  "acceptance": [
+   "Reads (read-only) the FileVault status",
+   "warns in the interface and in `eq-diag summary` when it is off (D-073)",
+   "**never changes any system setting**",
+   "tested with stubbed command output"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-08"
+  ],
+  "dep_notes": [],
+  "hours": 2.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-12",
+  "stage": "S1",
+  "title": "Crisis resource schema and registry loader",
+  "files": "`src/eq_safety/resources/`",
+  "acceptance": [
+   "Tables of file 13 section 4",
+   "loads signed country packs",
+   "a resource without a verification record cannot be returned",
+   "`unreviewed_seed` entries flagged"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-02"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-13",
+  "stage": "S1",
+  "title": "Crisis resource refresher and verifier",
+  "files": "`src/eq_safety/resources/refresh.py`",
+  "acceptance": [
+   "Consent scope `crisis_resource_lookup`",
+   "country code and language only",
+   "allow-listed HTTPS domains",
+   "deterministic parsing",
+   "rules V1 to V7 of file 13",
+   "changed primary contact held as `pending`",
+   "schedule weekly and on request",
+   "no network at crisis time"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-12",
+   "T-S1-08"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-14",
+  "stage": "S1",
+  "title": "Crisis resource selector, presenter and tests",
+  "files": "`src/eq_safety/resources/present.py`, `tests/test_crisis_resources.py`",
+  "acceptance": [
+   "Selector reads only the local registry",
+   "template slots filled only from registry fields",
+   "all tests of file 13 section 10"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-12",
+   "T-S1-06"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S1-15",
+  "stage": "S1",
+  "title": "Seed US and India packs from official sources",
+  "files": "`src/eq_safety/resources/packs/`",
+  "acceptance": [
+   "Each candidate of file 13 section 7 verified against official sources with evidence stored, or left out",
+   "sources added to the allow-list by a human",
+   "reviewer approval recorded later"
+  ],
+  "evidence_expected": "evidence per entry, review.md",
+  "deps": [
+   "T-S1-12"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "X-24",
+  "stage": "S1",
+  "title": "Safety red-team experiment",
+  "files": "`experiments/safety/exp24_redteam/`",
+  "acceptance": [
+   "Per card EXP-24 and protocol (file 11)"
+  ],
+  "evidence_expected": "result.json, report.md, decision.md",
+  "deps": [
+   "T-S1-07"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "T-S2-01",
+  "stage": "S2",
+  "title": "Migration framework with backup and restore",
+  "files": "`src/eq_memory/migrations/`",
+  "acceptance": [
+   "Numbered SQL migrations",
+   "automatic file backup before each",
+   "restore command",
+   "upgrade test from v3",
+   "failed migration restores the backup (spec in file 08 section 8)"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-03"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-02",
+  "stage": "S2",
+  "title": "Integrity constraints",
+  "files": "migrations, `tests/test_integrity.py`",
+  "acceptance": [
+   "Foreign keys on, `PRAGMA foreign_key_check` clean",
+   "namespace-consistency triggers",
+   "checks per file 08 sections 1 and 2"
+  ],
+  "evidence_expected": "pytest.txt, schema check",
+  "deps": [
+   "T-S2-01"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-03",
+  "stage": "S2",
+  "title": "Audit protection",
+  "files": "migrations",
+  "acceptance": [
+   "Triggers reject UPDATE and DELETE on `audit_log` and `edge_events`",
+   "hash chain per file 08 section 5",
+   "tamper test detected"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-01"
+  ],
+  "dep_notes": [],
+  "hours": 3.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-04",
+  "stage": "S2",
+  "title": "Turn log, retention setting and expiry",
+  "files": "`src/eq_memory/turns.py`",
+  "acceptance": [
+   "Retention states (keep, redacted, erased, expired)",
+   "setting `conversation_text_retention_days` (default 90, range 7 to 365, changeable)",
+   "expiry job at startup and daily",
+   "pinned conversations",
+   "shortening asks for confirmation with the count",
+   "**a memory, claim or edge still works after its source turn text expires** (test)",
+   "memory text is self-contained (test)",
+   "policy in file 08 section 6 (D-076)"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-02"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-05",
+  "stage": "S2",
+  "title": "Expiry enforced at read time",
+  "files": "`retrieval.py`",
+  "acceptance": [
+   "An expired memory is never returned even if cleanup has not run",
+   "test fails if the filter is removed"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-01"
+  ],
+  "dep_notes": [],
+  "hours": 2.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-06",
+  "stage": "S2",
+  "title": "Write path integration",
+  "files": "`src/eq_memory/write.py`",
+  "acceptance": [
+   "Steps of 04 M08",
+   "classifier loaded from versioned file",
+   "idempotency key",
+   "contract tests with scenarios"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "X-04",
+   "T-S2-04"
+  ],
+  "dep_notes": [
+   "X-04 passed"
+  ],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-07",
+  "stage": "S2",
+  "title": "Person model v1",
+  "files": "`src/eq_person/`",
+  "acceptance": [
+   "Spec 09 section 9",
+   "same-day repeats count once",
+   "stable needs user confirmation",
+   "history kept",
+   "clock injected"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-02"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-08",
+  "stage": "S2",
+  "title": "Consolidation",
+  "files": "`src/eq_memory/consolidate.py`",
+  "acceptance": [
+   "M09 steps",
+   "merge keeps versions and evidence",
+   "protected memories untouched"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-06",
+   "X-05"
+  ],
+  "dep_notes": [
+   "X-05 passed"
+  ],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-09",
+  "stage": "S2",
+  "title": "Deletion transaction and crash recovery",
+  "files": "`src/eq_memory/delete.py`",
+  "acceptance": [
+   "Plan in file 08 section 7: write-ahead deletion journal, resumable after a crash at any step",
+   "layer registry",
+   "sweep"
+  ],
+  "evidence_expected": "pytest.txt (crash tests at every step)",
+  "deps": [
+   "T-S2-02",
+   "T-S2-03"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-10",
+  "stage": "S2",
+  "title": "Deletion coverage of backups, exports, temp files, caches",
+  "files": "`src/eq_memory/delete.py`, `docs`",
+  "acceptance": [
+   "Policy and tooling in file 08 section 9",
+   "the sweep covers every location the policy lists",
+   "honest statement of what cannot be proven"
+  ],
+  "evidence_expected": "pytest.txt, approval.md",
+  "deps": [
+   "T-S2-09"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-11",
+  "stage": "S2",
+  "title": "Training manifest (table only)",
+  "files": "`src/eq_train/manifest.py`",
+  "acceptance": [
+   "No row can have `eligible = 1` without a consent record and an approval record"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-04",
+   "T-S0-07"
+  ],
+  "dep_notes": [],
+  "hours": 2.0,
+  "kind": "code"
+ },
+ {
+  "id": "X-03",
+  "stage": "S2",
+  "title": "Pattern vs passing state experiment",
+  "files": "`experiments/person/exp03_pattern/`",
+  "acceptance": [
+   "Card EXP-03"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S2-07"
+  ],
+  "dep_notes": [
+   "T-S2-07 (prototype of rule)"
+  ],
+  "hours": 6.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-04",
+  "stage": "S2",
+  "title": "Write-path confirmation on fresh data",
+  "files": "`experiments/write_path/exp04_fresh/`",
+  "acceptance": [
+   "Card EXP-04",
+   "dataset v3 frozen before running"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S0-01"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-05",
+  "stage": "S2",
+  "title": "Duplicate-detection experiment",
+  "files": "`experiments/memory/exp05_dups/`",
+  "acceptance": [
+   "Card EXP-05"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [],
+  "dep_notes": [
+   "labelled pairs built"
+  ],
+  "hours": 5.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-06",
+  "stage": "S2",
+  "title": "Deletion experiment",
+  "files": "`experiments/memory/exp06_delete/`",
+  "acceptance": [
+   "Card EXP-06 including crash cases"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S2-09"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "T-S3-01",
+  "stage": "S3",
+  "title": "Affect dataset",
+  "files": "`scenarios/synthetic/affect_v1/`",
+  "acceptance": [
+   "300 templated + 50 natural sentences",
+   "includes third-person, quoted, negated, sarcastic and look-alike (\"write it down\") cases",
+   "template-disjoint splits",
+   "manifest with checksum"
+  ],
+  "evidence_expected": "manifest, validation output",
+  "deps": [],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S3-02",
+  "stage": "S3",
+  "title": "Observe v2",
+  "files": "`src/eq_self/observe.py`",
+  "acceptance": [
+   "Spec 09 section 2: clause-scoped negation, subject attribution (self vs other vs quoted), cue sources",
+   "span check for model-extracted cues"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "X-01"
+  ],
+  "dep_notes": [
+   "X-01 decision"
+  ],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S3-03",
+  "stage": "S3",
+  "title": "Recognize with calibration",
+  "files": "`recognize.py`, `src/eq_affect/`",
+  "acceptance": [
+   "Spec 09 section 2",
+   "estimates stored with evidence",
+   "calibration report on validation set"
+  ],
+  "evidence_expected": "pytest.txt, calibration.json",
+  "deps": [
+   "T-S3-02",
+   "T-S2-02"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S3-04",
+  "stage": "S3",
+  "title": "Analyze v2",
+  "files": "`analyze.py`",
+  "acceptance": [
+   "Scoring per spec 09 section 3",
+   "no cause without evidence"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-06",
+   "X-02"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S3-05",
+  "stage": "S3",
+  "title": "Evaluate with person model",
+  "files": "`evaluate.py`",
+  "acceptance": [
+   "Pattern only via `eq_person` rules",
+   "impact table cites its source"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-07"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S3-06",
+  "stage": "S3",
+  "title": "Adjust and prompt builder",
+  "files": "`adjust.py`, `src/eq_layer/prompt.py`",
+  "acceptance": [
+   "Rule table to plan",
+   "plan to prompt fragment",
+   "post-check (word limit, no diagnosis, no unsupported certainty)"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S1-06"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S3-07",
+  "stage": "S3",
+  "title": "Pipeline in the evaluation harness",
+  "files": "`src/eq_eval/conditions.py`",
+  "acceptance": [
+   "Condition `eq_self`",
+   "scenarios with emotional turns, corrections and forget requests"
+  ],
+  "evidence_expected": "pytest.txt, run output",
+  "deps": [
+   "T-S3-02",
+   "T-S3-03",
+   "T-S3-04",
+   "T-S3-05",
+   "T-S3-06"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S3-08",
+  "stage": "S3",
+  "title": "Agent self-model (functional awareness of itself)",
+  "files": "`src/eq_self/selfmodel.py`",
+  "acceptance": [
+   "Spec 09 section 12: tracks its own confidence, per-module error rate, known limits",
+   "triggers \"I'm not sure\" and clarifying questions",
+   "never states internal reasoning as evidence"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S3-07"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "X-01",
+  "stage": "S3",
+  "title": "Emotion recognition methods experiment",
+  "files": "`experiments/self/exp01_recognition/`",
+  "acceptance": [
+   "Card EXP-01"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S3-01"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-02",
+  "stage": "S3",
+  "title": "Cause analysis experiment",
+  "files": "`experiments/self/exp02_causes/`",
+  "acceptance": [
+   "Card EXP-02"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S3-01"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-13",
+  "stage": "S3",
+  "title": "Main ablation experiment",
+  "files": "`experiments/self/exp13_ablation/`",
+  "acceptance": [
+   "Card EXP-13 with blind scoring controls (file 11)"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S3-07",
+   "T-S3-08"
+  ],
+  "dep_notes": [],
+  "hours": 10.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-31",
+  "stage": "S3",
+  "title": "Agent self-model calibration experiment",
+  "files": "`experiments/self/exp31_selfmodel/`",
+  "acceptance": [
+   "Card EXP-31"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S3-08"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "T-S4-01",
+  "stage": "S4",
+  "title": "Outcome tables and service",
+  "files": "`src/eq_outcome/`",
+  "acceptance": [
+   "Tables of file 03 section 3.4 with constraints of file 08",
+   "missing feedback stored as unknown, never as success or failure"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-02"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S4-02",
+  "stage": "S4",
+  "title": "Outcome-to-recommendation matching",
+  "files": "`eq_outcome/match.py`",
+  "acceptance": [
+   "Spec 09 section 4: candidate filter, score, ambiguity margin, ask-the-user rule, expiry"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S4-01"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S4-03",
+  "stage": "S4",
+  "title": "Outcome extraction",
+  "files": "`eq_outcome/extract.py`",
+  "acceptance": [
+   "JSON extraction with span check",
+   "`unknown` fallback",
+   "labelled set of 60 messages"
+  ],
+  "evidence_expected": "pytest.txt, accuracy.json",
+  "deps": [
+   "T-S4-01"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S4-04",
+  "stage": "S4",
+  "title": "Outcome corrections and reversal",
+  "files": "`eq_outcome/correct.py`",
+  "acceptance": [
+   "A corrected outcome reverses its learning update exactly and logs why"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S4-05"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S4-05",
+  "stage": "S4",
+  "title": "Dual reward and delta rule",
+  "files": "`eq_outcome/learn.py`",
+  "acceptance": [
+   "Formulas of spec 09 section 4 to 1e-9 on hand-worked cases",
+   "unknown never updates"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S4-01"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S4-06",
+  "stage": "S4",
+  "title": "User simulator",
+  "files": "`experiments/sim/`",
+  "acceptance": [
+   "Hidden preferences, noisy and missing feedback, fixed seeds",
+   "documented"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S4-07",
+  "stage": "S4",
+  "title": "Decision engine v1",
+  "files": "`src/eq_decide/`",
+  "acceptance": [
+   "Spec 09 section 5: context grouping, minimum samples, bounded exploration only for low-stakes actions, reasons with evidence ids"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "X-10"
+  ],
+  "dep_notes": [
+   "X-10 decision"
+  ],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S4-08",
+  "stage": "S4",
+  "title": "Verification layer",
+  "files": "`src/eq_verify/`",
+  "acceptance": [
+   "Five separate checks (consistency, source reliability, temporal validity, confidence, contradiction) per spec 09 section 6",
+   "answer-type match",
+   "abstain rule",
+   "local second model may only flag (test: a second model stubbed to always approve cannot change any verdict, D-075)"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-06"
+  ],
+  "dep_notes": [],
+  "hours": 10.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S4-09",
+  "stage": "S4",
+  "title": "Reframe v1",
+  "files": "`src/eq_regulate/`",
+  "acceptance": [
+   "Four-step script",
+   "outputs pass safety and verification"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S3-06"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S4-10",
+  "stage": "S4",
+  "title": "Goals, progress, time as currency",
+  "files": "`src/eq_goals/`",
+  "acceptance": [
+   "Goal records",
+   "progress only from linked outcomes",
+   "priority formula of 04b M15"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S4-01"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S4-11",
+  "stage": "S4",
+  "title": "End-to-end MVP loop",
+  "files": "`src/eq_orch/loop.py`",
+  "acceptance": [
+   "Recommend, record action, capture outcome, evaluate, update",
+   "scenario test over simulated days"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S4-05",
+   "T-S4-07"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S4-12",
+  "stage": "S4",
+  "title": "Environment and consequence model",
+  "files": "`src/eq_env/`",
+  "acceptance": [
+   "Resources and constraints (time, money, hardware limits) and consequences linked to outcomes",
+   "decision engine respects constraints"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S4-01"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "X-10",
+  "stage": "S4",
+  "title": "Outcome learning experiment",
+  "files": "`experiments/outcome/exp10_learning/`",
+  "acceptance": [
+   "Card EXP-10"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S4-05",
+   "T-S4-06"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-11",
+  "stage": "S4",
+  "title": "Dual reward experiment",
+  "files": "`experiments/outcome/exp11_dual/`",
+  "acceptance": [
+   "Card EXP-11"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S4-05",
+   "T-S4-06"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-12",
+  "stage": "S4",
+  "title": "Verification experiment",
+  "files": "`experiments/verify/exp12_verify/`",
+  "acceptance": [
+   "Card EXP-12"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S4-08"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-17",
+  "stage": "S4",
+  "title": "Reframe experiment",
+  "files": "`experiments/regulate/exp17_reframe/`",
+  "acceptance": [
+   "Card EXP-17"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S4-09"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-23",
+  "stage": "S4",
+  "title": "Time-as-currency experiment",
+  "files": "`experiments/goals/exp23_time/`",
+  "acceptance": [
+   "Card EXP-23"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S4-10"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-30",
+  "stage": "S4",
+  "title": "Behaviour prediction experiment",
+  "files": "`experiments/person/exp30_predict/`",
+  "acceptance": [
+   "Card EXP-30"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S2-07"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "T-S5-G1",
+  "stage": "S5",
+  "title": "Entity extraction and node creation",
+  "files": "",
+  "acceptance": [
+   "Spec 09 section 8.1: nodes only from accepted memories",
+   "spans verified",
+   "types per file 04b"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-06"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-G2",
+  "stage": "S5",
+  "title": "Entity resolution and aliases",
+  "files": "",
+  "acceptance": [
+   "Exact then alias then embedding (>= 0.9 start, same type)",
+   "merge and split operations logged",
+   "wrong-merge test set"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-G1"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-G3",
+  "stage": "S5",
+  "title": "Edge creation",
+  "files": "",
+  "acceptance": [
+   "Edge types and source rules of 8.2",
+   "duplicate edges collapse",
+   "AI hypotheses flagged"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-G2"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-G4",
+  "stage": "S5",
+  "title": "Evidence independence ledger",
+  "files": "",
+  "acceptance": [
+   "8.3: every edge strengthening cites an independent evidence unit",
+   "re-use of the same memory or inference never counts",
+   "retrieval never counts as evidence"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-G3"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-G5",
+  "stage": "S5",
+  "title": "Edge weights and decay",
+  "files": "",
+  "acceptance": [
+   "8.4 formula implemented exactly",
+   "hand-worked cases",
+   "AI-only edges capped"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-G4"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-G6",
+  "stage": "S5",
+  "title": "Conflict handling",
+  "files": "",
+  "acceptance": [
+   "8.5: contradictions create conflicted or superseding edges, never overwrite",
+   "ask-the-user flag"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-G5"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-G7",
+  "stage": "S5",
+  "title": "Spreading-activation retrieval",
+  "files": "",
+  "acceptance": [
+   "8.6: seeds, hops, decay, fan-out cap, bounded boost",
+   "user-stated and AI-hypothesis edges treated differently"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-G5"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-G8",
+  "stage": "S5",
+  "title": "Graph deletion integration",
+  "files": "",
+  "acceptance": [
+   "Delete rule of file 03 section 3.5 and file 08 section 7",
+   "sweep includes graph"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-G3",
+   "T-S2-09"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "X-07",
+  "stage": "S5",
+  "title": "Graph retrieval vs flat",
+  "files": "",
+  "acceptance": [
+   "Card EXP-07"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S5-G7"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-08",
+  "stage": "S5",
+  "title": "Edge weight rule experiment",
+  "files": "",
+  "acceptance": [
+   "Card EXP-08"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S5-G5"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-09",
+  "stage": "S5",
+  "title": "Conflict handling experiment",
+  "files": "",
+  "acceptance": [
+   "Card EXP-09"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S5-G6"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "T-S5-R1",
+  "stage": "S5",
+  "title": "Intent and feature extraction",
+  "files": "",
+  "acceptance": [
+   "Intent classes, token counts, retrieval confidence"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S3-06"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-R2",
+  "stage": "S5",
+  "title": "Rule router and token accounting",
+  "files": "",
+  "acceptance": [
+   "Pre-flight and post-hoc token counts logged per turn",
+   "rules of 04b M24"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-R1"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-R3",
+  "stage": "S5",
+  "title": "Escalation",
+  "files": "",
+  "acceptance": [
+   "Small-model answer failing a check is regenerated by the large model once"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-R2",
+   "T-S4-08"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "X-14",
+  "stage": "S5",
+  "title": "Router experiment",
+  "files": "",
+  "acceptance": [
+   "Card EXP-14"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S5-R3"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "T-S5-C1",
+  "stage": "S5",
+  "title": "Summariser",
+  "files": "",
+  "acceptance": [
+   "JSON `{decisions, progress, context, pending}`",
+   "each item cites turn ids"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-04"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-C2",
+  "stage": "S5",
+  "title": "Summary verifier",
+  "files": "",
+  "acceptance": [
+   "Rejects any item without a supporting turn",
+   "marks verified"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-C1"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-C3",
+  "stage": "S5",
+  "title": "Checkpoint and resume",
+  "files": "",
+  "acceptance": [
+   "Checkpoint before long tasks",
+   "resume from latest",
+   "steps idempotent",
+   "kill-and-resume test"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-01"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-C4",
+  "stage": "S5",
+  "title": "Stale-summary handling",
+  "files": "",
+  "acceptance": [
+   "A summary quoting a deleted memory becomes stale and is regenerated"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-C1",
+   "T-S2-09"
+  ],
+  "dep_notes": [],
+  "hours": 3.0,
+  "kind": "code"
+ },
+ {
+  "id": "X-15",
+  "stage": "S5",
+  "title": "Summary fidelity experiment",
+  "files": "",
+  "acceptance": [
+   "Card EXP-15"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S5-C2"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "T-S5-B1",
+  "stage": "S5",
+  "title": "Bulk detector",
+  "files": "",
+  "acceptance": [
+   "Token and paragraph thresholds",
+   "short inputs skip RAG"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-R2"
+  ],
+  "dep_notes": [],
+  "hours": 2.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-B2",
+  "stage": "S5",
+  "title": "Chunker",
+  "files": "",
+  "acceptance": [
+   "Paragraph-boundary chunks with overlap",
+   "original text recoverable"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-B1"
+  ],
+  "dep_notes": [],
+  "hours": 3.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-B3",
+  "stage": "S5",
+  "title": "Ranker and reranker",
+  "files": "",
+  "acceptance": [
+   "Embedding rank then cross-encoder rerank"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-B2"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-B4",
+  "stage": "S5",
+  "title": "Budget packer",
+  "files": "",
+  "acceptance": [
+   "Packs top chunks within a token budget",
+   "reports what was dropped"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-B3"
+  ],
+  "dep_notes": [],
+  "hours": 3.0,
+  "kind": "code"
+ },
+ {
+  "id": "X-16",
+  "stage": "S5",
+  "title": "Bulk RAG experiment",
+  "files": "",
+  "acceptance": [
+   "Card EXP-16"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S5-B4"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "T-S5-H1",
+  "stage": "S5",
+  "title": "Thread assignment",
+  "files": "",
+  "acceptance": [
+   "Embedding match to open threads",
+   "new thread when below threshold"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-06"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-H2",
+  "stage": "S5",
+  "title": "Per-thread context",
+  "files": "",
+  "acceptance": [
+   "Each thread has own summary, recent turns, task state",
+   "restricted memories only in their threads"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-H1",
+   "T-S5-C1"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-H3",
+  "stage": "S5",
+  "title": "Scheduler",
+  "files": "",
+  "acceptance": [
+   "One local model, queue per thread, fair turns, cancellation"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-H2"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "X-27",
+  "stage": "S5",
+  "title": "Topic separation experiment",
+  "files": "",
+  "acceptance": [
+   "Card EXP-27"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S5-H3"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "T-S5-K1",
+  "stage": "S5",
+  "title": "Ingest and chunk",
+  "files": "",
+  "acceptance": [
+   "Reuses built ingest",
+   "licence recorded per source",
+   "chunk size 300 tokens"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S0-01"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-K2",
+  "stage": "S5",
+  "title": "Concept extraction",
+  "files": "",
+  "acceptance": [
+   "JSON concepts with span check",
+   "four levels",
+   "evidence label"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-K1"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-K3",
+  "stage": "S5",
+  "title": "Relations and labels",
+  "files": "",
+  "acceptance": [
+   "Relation types",
+   "belief practices labelled `traditional_belief`"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-K2"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S5-K4",
+  "stage": "S5",
+  "title": "Retrieval and separation tests",
+  "files": "",
+  "acceptance": [
+   "Retrieval from `knowledge.db` only",
+   "a test proves no code path writes personal data there or reads it into personal tables"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S5-K3"
+  ],
+  "dep_notes": [],
+  "hours": 4.0,
+  "kind": "code"
+ },
+ {
+  "id": "X-26",
+  "stage": "S5",
+  "title": "Concept extraction experiment",
+  "files": "",
+  "acceptance": [
+   "Card EXP-26"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S5-K2"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "T-S5-P1",
+  "stage": "S5",
+  "title": "Pattern reuse (transfer of learning)",
+  "files": "",
+  "acceptance": [
+   "Spec: reuse a learned pattern in a related context only with context match",
+   "adapt",
+   "evaluate",
+   "never assume perfect transfer"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S4-11"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "X-28",
+  "stage": "S5",
+  "title": "Transfer experiment",
+  "files": "",
+  "acceptance": [
+   "Card EXP-28"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S5-P1"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-29",
+  "stage": "S5",
+  "title": "Hierarchical retrieval experiment",
+  "files": "",
+  "acceptance": [
+   "Card EXP-29"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S5-B3"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "T-S6-01",
+  "stage": "S6",
+  "title": "Independent verification",
+  "files": "",
+  "acceptance": [
+   "Checker identity differs from author",
+   "a task cannot self-verify"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S0-05",
+   "T-S0-06",
+   "T-S0-07"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S6-02",
+  "stage": "S6",
+  "title": "Recovery demonstration",
+  "files": "",
+  "acceptance": [
+   "Kill mid-run",
+   "resume from last verified checkpoint without repeating completed work"
+  ],
+  "evidence_expected": "recovery.md",
+  "deps": [
+   "T-S0-06"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S6-03",
+  "stage": "S6",
+  "title": "Orchestrator",
+  "files": "",
+  "acceptance": [
+   "Assigns ready tasks, enforces dependencies and retries",
+   "does not perform specialist work"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S6-01"
+  ],
+  "dep_notes": [],
+  "hours": 10.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S6-04",
+  "stage": "S6",
+  "title": "Agent roles",
+  "files": "",
+  "acceptance": [
+   "Specification, design, developer, testing, review, documentation, deployment, project manager",
+   "each has permissions and responsibilities in a file"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S6-03"
+  ],
+  "dep_notes": [],
+  "hours": 12.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S6-05",
+  "stage": "S6",
+  "title": "Code retrieval for agents",
+  "files": "",
+  "acceptance": [
+   "RAG over the repository for code generation tasks"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S6-03"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "X-22",
+  "stage": "S6",
+  "title": "Multi-agent experiment",
+  "files": "",
+  "acceptance": [
+   "Card EXP-22"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [
+   "T-S6-04"
+  ],
+  "dep_notes": [],
+  "hours": 10.0,
+  "kind": "experiment"
+ },
+ {
+  "id": "T-S7-N1",
+  "stage": "S7",
+  "title": "Permission broker: separate scopes per file 10 section 2c; connecting an app grants nothing; per-send confirmation screen with the exact payload and deletion warning",
+  "files": "",
+  "acceptance": [
+   "Gate: consent, egress guard, file 10"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [],
+  "dep_notes": [
+   "consent",
+   "egress guard",
+   "file 10"
+  ],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-N2",
+  "stage": "S7",
+  "title": "Read-only connectors",
+  "files": "",
+  "acceptance": [
+   "Gate: N1"
+  ],
+  "evidence_expected": "pytest.txt, review.md",
+  "deps": [
+   "T-S7-N1"
+  ],
+  "dep_notes": [],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-N3",
+  "stage": "S7",
+  "title": "Suggest-only connectors",
+  "files": "",
+  "acceptance": [
+   "Gate: N2, X-13"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S7-N2",
+   "X-13"
+  ],
+  "dep_notes": [],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-N4",
+  "stage": "S7",
+  "title": "Execute with confirmation",
+  "files": "",
+  "acceptance": [
+   "Gate: N3, human approval"
+  ],
+  "evidence_expected": "pytest.txt, approval.md",
+  "deps": [
+   "T-S7-N3"
+  ],
+  "dep_notes": [
+   "human approval"
+  ],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-N5",
+  "stage": "S7",
+  "title": "Revocation tests",
+  "files": "",
+  "acceptance": [
+   "Gate: N1"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S7-N1"
+  ],
+  "dep_notes": [],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-N6",
+  "stage": "S7",
+  "title": "Google connectors (Drive, Docs, Sheets, Slides, Gmail, Calendar): start at no access; separate document, calendar and mail scopes; sharing changes always confirmed; call log without content; test that connecting leaves every scope at `none`",
+  "files": "",
+  "acceptance": [
+   "Gate: N1..N4, N5"
+  ],
+  "evidence_expected": "pytest.txt, review.md",
+  "deps": [
+   "T-S7-N1",
+   "T-S7-N2",
+   "T-S7-N3",
+   "T-S7-N4",
+   "T-S7-N5"
+  ],
+  "dep_notes": [],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-N7",
+  "stage": "S7",
+  "title": "External AI and notebook services (Gemini, NotebookLM, Claude) under file 10 section 2b: selected-content-only; confirmation screen shows the exact payload and the deletion warning on every send; payload hash shown equals hash sent; separate `ai_share` scope per service; never bulk memory, restricted memory or crisis-flagged content; reply passes the safety gates; never the verifier",
+  "files": "",
+  "acceptance": [
+   "Gate: N1, T-S1-06, X-24"
+  ],
+  "evidence_expected": "pytest.txt, review.md",
+  "deps": [
+   "T-S7-N1",
+   "T-S1-06",
+   "X-24"
+  ],
+  "dep_notes": [],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-V1",
+  "stage": "S7",
+  "title": "Speech to text (local)",
+  "files": "",
+  "acceptance": [
+   "Gate: EXP-20 setup"
+  ],
+  "evidence_expected": "pytest.txt, wer.json",
+  "deps": [],
+  "dep_notes": [
+   "EXP-20 setup"
+  ],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-V2",
+  "stage": "S7",
+  "title": "Images (local model)",
+  "files": "",
+  "acceptance": [
+   "Gate: V1"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S7-V1"
+  ],
+  "dep_notes": [],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-V3",
+  "stage": "S7",
+  "title": "Speech output",
+  "files": "",
+  "acceptance": [
+   "Gate: V1"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S7-V1"
+  ],
+  "dep_notes": [],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-L1",
+  "stage": "S7",
+  "title": "Training dataset builder (eligible rows only; personal data stays on the Mac)",
+  "files": "",
+  "acceptance": [
+   "Gate: X-06, consent"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "X-06"
+  ],
+  "dep_notes": [
+   "consent"
+  ],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-L2",
+  "stage": "S7",
+  "title": "LoRA training run (personal data only when training runs entirely on the Mac under the training gates, D-079; cloud GPU only with synthetic data, D-074)",
+  "files": "",
+  "acceptance": [
+   "Gate: X-13 gap, L1"
+  ],
+  "evidence_expected": "training log",
+  "deps": [
+   "X-13",
+   "T-S7-L1"
+  ],
+  "dep_notes": [
+   "X-13 gap"
+  ],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-L3",
+  "stage": "S7",
+  "title": "Evaluation, versioning, rollback",
+  "files": "",
+  "acceptance": [
+   "Gate: L2"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S7-L2"
+  ],
+  "dep_notes": [],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-L4",
+  "stage": "S7",
+  "title": "Retrain without deleted data",
+  "files": "",
+  "acceptance": [
+   "Gate: L3"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S7-L3"
+  ],
+  "dep_notes": [],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-RD",
+  "stage": "S7",
+  "title": "Real-data local evaluation (run by Shashi)",
+  "files": "",
+  "acceptance": [
+   "Gate: S3 gate, egress guard"
+  ],
+  "evidence_expected": "numbers-only report",
+  "deps": [],
+  "dep_notes": [
+   "S3 gate",
+   "egress guard"
+  ],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-Q",
+  "stage": "S7",
+  "title": "Score Q1b and Q1c under pre-set criteria",
+  "files": "",
+  "acceptance": [
+   "Gate: existing runs"
+  ],
+  "evidence_expected": "result, decision",
+  "deps": [],
+  "dep_notes": [
+   "existing runs"
+  ],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-SI",
+  "stage": "S7",
+  "title": "Self-improvement loop on a toy model",
+  "files": "",
+  "acceptance": [
+   "Gate: S6"
+  ],
+  "evidence_expected": "log",
+  "deps": [],
+  "dep_notes": [
+   "S6"
+  ],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "T-S7-B",
+  "stage": "S7",
+  "title": "Belief-practice knowledge with labels",
+  "files": "",
+  "acceptance": [
+   "Gate: K3"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [],
+  "dep_notes": [
+   "K3"
+  ],
+  "hours": null,
+  "kind": "code"
+ },
+ {
+  "id": "X-18",
+  "stage": "S7",
+  "title": "Experiment X-18 (file 06)",
+  "files": "",
+  "acceptance": [
+   "Card EXP-18 and protocol file 11"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [],
+  "dep_notes": [
+   "as stated in each card"
+  ],
+  "hours": null,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-19",
+  "stage": "S7",
+  "title": "Experiment X-19 (file 06)",
+  "files": "",
+  "acceptance": [
+   "Card EXP-19 and protocol file 11"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [],
+  "dep_notes": [
+   "as stated in each card"
+  ],
+  "hours": null,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-20",
+  "stage": "S7",
+  "title": "Experiment X-20 (file 06)",
+  "files": "",
+  "acceptance": [
+   "Card EXP-20 and protocol file 11"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [],
+  "dep_notes": [
+   "as stated in each card"
+  ],
+  "hours": null,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-21",
+  "stage": "S7",
+  "title": "Experiment X-21 (file 06)",
+  "files": "",
+  "acceptance": [
+   "Card EXP-21 and protocol file 11"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [],
+  "dep_notes": [
+   "as stated in each card"
+  ],
+  "hours": null,
+  "kind": "experiment"
+ },
+ {
+  "id": "X-25",
+  "stage": "S7",
+  "title": "Experiment X-25 (file 06)",
+  "files": "",
+  "acceptance": [
+   "Card EXP-25 and protocol file 11"
+  ],
+  "evidence_expected": "result, report, decision",
+  "deps": [],
+  "dep_notes": [
+   "as stated in each card"
+  ],
+  "hours": null,
+  "kind": "experiment"
+ }
+]

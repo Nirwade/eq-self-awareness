@@ -1,0 +1,5 @@
+$ pytest tests/test_ranking.py tests/test_ranking_quality.py
+(exit 0, 5.6s)
+
+.............................                                            [100%]
+29 passed in 5.16s

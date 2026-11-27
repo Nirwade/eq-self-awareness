@@ -1,0 +1,5 @@
+{
+  "humans": ["shashi"],
+  "agents": ["claude-lead", "developer", "tester", "reviewer", "docs", "researcher", "legacy-import"],
+  "notes": "Only a human listed here can approve. The runner (runner:*) is not an agent: it produces evidence by running checks."
+}
