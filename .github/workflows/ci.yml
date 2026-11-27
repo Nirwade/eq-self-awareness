@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --group dev
+      - name: Lint
+        run: uv run ruff check src tests project_runtime
+      - name: Tests
+        run: uv run pytest -q
+      - name: Private-path guard
+        run: uv run python project_runtime/checks/private_path_guard.py
+      - name: Traceability check
+        run: uv run python project_runtime/checks/trace_check.py
+      - name: Original plan unchanged
+        run: uv run python project_runtime/checks/source_lock_check.py
+      - name: Project files valid
+        run: uv run python project_runtime/checks/validate_project.py

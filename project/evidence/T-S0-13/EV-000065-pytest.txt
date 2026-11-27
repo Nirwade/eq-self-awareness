@@ -1,0 +1,5 @@
+$ pytest tests/test_experiment_toolkit.py -k manifest
+(exit 0, 0.4s)
+
+.                                                                        [100%]
+1 passed, 8 deselected in 0.04s
