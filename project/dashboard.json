@@ -1,20 +1,20 @@
 {
- "generated_at": 1795754363485,
- "git_commit": "2e3a5e6",
+ "generated_at": 1795754609187,
+ "git_commit": "e53d487",
  "git_dirty_tracked": true,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
  "trace_violations": [],
  "totals": {
   "tasks": 151,
-  "completed": 11,
+  "completed": 12,
   "in_progress": 1,
   "blocked": 0,
-  "remaining": 139,
+  "remaining": 138,
   "cancelled": 0,
   "ready": 3,
   "awaiting_approval": 0,
-  "verified": 11
+  "verified": 12
  },
  "requirements_totals": {
   "total": 471,
@@ -31,9 +31,9 @@
   "plan_coverage_mapped": 444,
   "implementation": {
    "n/a": 22,
-   "not_started": 409,
+   "not_started": 408,
    "complete": 22,
-   "in_progress": 18
+   "in_progress": 19
   },
   "verification": {
    "n/a": 22,
@@ -58,12 +58,12 @@
    "name": "Requirements, audit, task system",
    "gate": "Every requirement mapped (`eq-trace check` passes); prototype audit decisions executed; task manager, evidence store and approval manager usable; original plan saved read-only",
    "total": 13,
-   "completed": 0,
+   "completed": 1,
    "in_progress": 1,
    "blocked": 0,
-   "remaining": 12,
-   "verified": 0,
-   "percent_verified": 0.0
+   "remaining": 11,
+   "verified": 1,
+   "percent_verified": 7.7
   },
   {
    "id": "S1",
@@ -162,10 +162,10 @@
  ],
  "next_actions": [
   {
-   "id": "T-S0-01",
-   "title": "Commit loose work in logical commits",
-   "owner_role": "developer",
-   "next_action": "Start (owner role: developer)"
+   "id": "T-S0-10",
+   "title": "Refresh stale docs",
+   "owner_role": "docs",
+   "next_action": "Start (owner role: docs)"
   },
   {
    "id": "T-S0-11",
@@ -193,9 +193,9 @@
    "stage": "S0",
    "title": "Commit loose work in logical commits",
    "kind": "code",
-   "status": "ready",
-   "effective_status": "ready",
-   "assigned_agent": null,
+   "status": "completed",
+   "effective_status": "completed",
+   "assigned_agent": "claude-lead",
    "owner_role": "developer",
    "requirements": [
     "R-PROC-16"
@@ -204,43 +204,112 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Start (owner role: developer)",
+   "next_action": "None (verified)",
    "coverage": [
     {
      "index": 0,
      "text": "`git status` clean",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-000027"
+     ]
     },
     {
      "index": 1,
      "text": "no tracked file under the private-data folder",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-000027"
+     ]
     },
     {
      "index": 2,
      "text": "tests green",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-000028"
+     ]
     }
    ],
-   "evidence": [],
-   "verified": false,
+   "evidence": [
+    {
+     "id": "EV-000027",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-01/EV-000027-script.txt",
+     "sha256": "cdfe4c75a90b",
+     "command": "script project_runtime/checks/git_clean.py",
+     "exit_code": 0,
+     "at": 1795754563757,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-000028",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-01/EV-000028-pytest.txt",
+     "sha256": "dc505c5488fd",
+     "command": "pytest tests",
+     "exit_code": 0,
+     "at": 1795754598677,
+     "covers": [
+      2
+     ]
+    }
+   ],
+   "verified": true,
    "files": "git",
    "hours_estimate": 1.0,
    "legacy": false,
-   "checks": [],
-   "checks_defined_by": null,
+   "checks": [
+    {
+     "tool": "script",
+     "args": [
+      "project_runtime/checks/git_clean.py"
+     ],
+     "covers": [
+      0,
+      1
+     ],
+     "inputs": [
+      "project_runtime/checks/git_clean.py"
+     ]
+    },
+    {
+     "tool": "pytest",
+     "args": [
+      "tests"
+     ],
+     "covers": [
+      2
+     ],
+     "inputs": [
+      "src",
+      "tests",
+      "project_runtime",
+      "pyproject.toml"
+     ]
+    }
+   ],
+   "checks_defined_by": "claude-lead",
    "escalated": false,
    "blocked_reason": "",
-   "artifacts": [],
-   "history_len": 2,
+   "artifacts": [
+    "git log: dbe491c, 0469c05, 2e3a5e6, d3a63f8, e53d487"
+   ],
+   "history_len": 6,
    "last_event": {
-    "event": "released",
-    "actor": "system",
-    "at": 1795754057943,
-    "note": "dependencies complete"
+    "event": "completed",
+    "actor": "runner",
+    "at": 1795754598683,
+    "note": "all criteria covered by independent evidence"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt, git log"
@@ -1232,7 +1301,7 @@
    "title": "Refresh stale docs",
    "kind": "code",
    "status": "not_started",
-   "effective_status": "not_started",
+   "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "docs",
    "requirements": [
@@ -1241,13 +1310,13 @@
    "deps": [
     {
      "id": "T-S0-01",
-     "status": "ready"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": true,
-   "next_action": "Waiting for: T-S0-01",
+   "next_action": "Start (owner role: docs)",
    "coverage": [
     {
      "index": 0,
@@ -3588,7 +3657,7 @@
    "deps": [
     {
      "id": "T-S0-01",
-     "status": "ready"
+     "status": "completed"
     },
     {
      "id": "gate:S1",
@@ -3598,7 +3667,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S0-01, gate:S1",
+   "next_action": "Waiting for: gate:S1",
    "coverage": [
     {
      "index": 0,
@@ -7701,7 +7770,7 @@
    "deps": [
     {
      "id": "T-S0-01",
-     "status": "ready"
+     "status": "completed"
     },
     {
      "id": "gate:S4",
@@ -7711,7 +7780,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S0-01, gate:S4",
+   "next_action": "Waiting for: gate:S4",
    "coverage": [
     {
      "index": 0,
@@ -20815,7 +20884,7 @@
    "tasks": [
     {
      "id": "T-S0-10",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     },
     {
@@ -22766,8 +22835,8 @@
    "tasks": [
     {
      "id": "T-S0-01",
-     "status": "ready",
-     "verified": false
+     "status": "completed",
+     "verified": true
     },
     {
      "id": "T-S0-09",
@@ -22778,7 +22847,7 @@
    "verification": "task board shows existing work with links to its tests and results",
    "evidence_type": "V",
    "covered": true,
-   "implementation": "not_started",
+   "implementation": "in_progress",
    "verification_status": "unverified"
   },
   {
@@ -23124,38 +23193,6 @@
   }
  ],
  "events": [
-  {
-   "id": "T-LEG-01",
-   "event": "completed",
-   "actor": "runner",
-   "at": 1795754059070,
-   "note": "all criteria covered by independent evidence",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-02",
-   "event": "started",
-   "actor": "legacy-import",
-   "at": 1795754059075,
-   "note": "",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-LEG-02",
-   "event": "submitted",
-   "actor": "legacy-import",
-   "at": 1795754059077,
-   "note": "adopting pre-existing work",
-   "status": "awaiting_verification"
-  },
-  {
-   "id": "T-LEG-02",
-   "event": "completed",
-   "actor": "runner",
-   "at": 1795754060033,
-   "note": "all criteria covered by independent evidence",
-   "status": "completed"
-  },
   {
    "id": "T-LEG-03",
    "event": "started",
@@ -23603,6 +23640,38 @@
    "at": 1795754255388,
    "note": "all criteria covered",
    "status": "not_started"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "checks_defined",
+   "actor": "claude-lead",
+   "at": 1795754563649,
+   "note": "2 check(s) defined by claude-lead",
+   "status": "ready"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "started",
+   "actor": "claude-lead",
+   "at": 1795754563670,
+   "note": "",
+   "status": "in_progress"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "submitted",
+   "actor": "claude-lead",
+   "at": 1795754563672,
+   "note": "three logical commits of loose work, then runtime and records",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "completed",
+   "actor": "runner",
+   "at": 1795754598683,
+   "note": "all criteria covered by independent evidence",
+   "status": "completed"
   }
  ],
  "people": {
