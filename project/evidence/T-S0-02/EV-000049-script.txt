@@ -1,0 +1,4 @@
+$ script project_runtime/checks/source_lock_check.py
+(exit 0, 0.0s)
+
+original plan matches its recorded hash
