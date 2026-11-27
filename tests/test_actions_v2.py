@@ -102,3 +102,14 @@ def test_repeatable_and_writes(examples, tmp_path):
     assert [e.text for e in build(1)] == [e.text for e in examples]
     manifest = write(examples, tmp_path)
     assert manifest["examples"] == len(examples)
+
+
+def test_v2_1_relabels_only_untargeted_elliptical_changes_as_add():
+    from eq_eval.actions_v2 import build_v2_1
+
+    old, new = build(1), build_v2_1(1)
+    assert [e.text for e in old] == [e.text for e in new]
+    assert [e.existing for e in old] == [e.existing for e in new]
+    changed = [(o, n) for o, n in zip(old, new, strict=True) if o.label != n.label]
+    assert changed and all("no_target" in o.tags and o.label == "none" and n.label == "add" for o, n in changed)
+    assert len(changed) == sum("no_target" in e.tags for e in old)

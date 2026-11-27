@@ -1,6 +1,6 @@
 """Q1 baseline B5: local Llama as a zero-shot and few-shot action classifier (test split only).
 
-Run: uv run python experiments/quantum/q1_llama.py [model] [v1|v2]
+Run: uv run python experiments/quantum/q1_llama.py [model] [v1|v2] [test|val]
 Few-shot examples come from the TRAIN split only. Temperature 0, fixed seed.
 """
 
@@ -66,9 +66,10 @@ def main():
     version = sys.argv[2] if len(sys.argv) > 2 else "v1"
     folder = Path(f"scenarios/synthetic/actions_{version}")
     client = OllamaClient(model=model, num_predict=10)
-    train, test = load("train", folder), load("test", folder)
+    split = sys.argv[3] if len(sys.argv) > 3 else "test"
+    train, test = load("train", folder), load(split, folder)
     truth = [e["label"] for e in test]
-    out = {"model": model, "dataset": version, "test_examples": len(test)}
+    out = {"model": model, "dataset": version, "split": split, "test_examples": len(test)}
     for name, shots in (("zero_shot", []), ("few_shot_12", few_shot_messages(train))):
         print(name, flush=True)
         predicted, unparsed = run(client, test, shots)
@@ -76,7 +77,7 @@ def main():
         out[name]["predictions"] = predicted
         print(f"  macro-F1 {out[name]['macro_f1']}  delete recall {out[name]['recall']['delete']}", flush=True)
     safe = model.replace(":", "_")
-    Path(f"experiments/quantum/q1_llama_{safe}_{version}.json").write_text(json.dumps(out, indent=1))
+    Path(f"experiments/quantum/q1_llama_{safe}_{version}{"" if split == "test" else "_" + split}.json").write_text(json.dumps(out, indent=1))
 
 
 main()

@@ -105,6 +105,7 @@ def main():
         r = results[name]
         print(f"  -> {name}: {r['test_macro_f1']}  params {r['trainable']}  {r['seconds']}s", flush=True)
 
+    (OUT / f"q1_circuit_{VERSION}.json").write_text(json.dumps(results, indent=1))  # save before scoring
     base = json.loads((OUT / f"q1_baselines_{VERSION}.json").read_text())
     ci = {k: interval([r["test"]["macro_f1"] for r in base[k]["runs"]])
           for k in ("B2_logistic_reduced", "B3_mlp_small", "B3_mlp_69")}

@@ -27,7 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     act = commands.add_parser("actions", help="write the labelled memory-action dataset (synthetic, seeded)")
     act.add_argument("--seed", type=int, default=1)
     act.add_argument("--out", type=Path, required=True, help="folder for train, val and test files")
-    act.add_argument("--version", type=int, choices=(1, 2), default=1, help="dataset version (2 is harder)")
+    act.add_argument("--version", choices=("1", "2", "2.1"), default="1", help="dataset version (2 is harder; 2.1 applies D-071)")
     go = commands.add_parser("run", help="run scenarios under one condition")
     go.add_argument("path", type=Path)
     go.add_argument("--condition", choices=sorted(CONDITIONS), default="plain")
@@ -41,8 +41,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"wrote {len(batch)} scenarios to {args.out}")
         return 0
     if args.command == "actions":
-        module = actions_v2 if args.version == 2 else actions
-        print(json.dumps(actions.write(module.build(args.seed), args.out), indent=1))
+        build = {"1": actions.build, "2": actions_v2.build, "2.1": actions_v2.build_v2_1}[args.version]
+        print(json.dumps(actions.write(build(args.seed), args.out), indent=1))
         return 0
     try:
         scenarios = load_scenarios(args.path)

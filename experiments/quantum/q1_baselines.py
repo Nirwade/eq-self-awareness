@@ -86,7 +86,8 @@ def run_seeds(make, x_tr, y_tr, x_val, x_te, truth_val, truth_te, **kw):
         torch.manual_seed(seed)
         model = train_model(make(), x_tr, y_tr, seed, **kw)
         runs.append({"seed": seed, "val": score(truth_val, predict(model, x_val)),
-                     "test": score(truth_te, predict(model, x_te)), "params": n_params(model)})
+                     "test": score(truth_te, predict(model, x_te)), "params": n_params(model),
+                     "pred_test": predict(model, x_te)})
     f1 = [r["test"]["macro_f1"] for r in runs]
     return {"params": runs[0]["params"], "test_macro_f1_mean": round(float(np.mean(f1)), 4),
             "test_macro_f1_std": round(float(np.std(f1, ddof=1)), 4),
@@ -97,7 +98,7 @@ def run_seeds(make, x_tr, y_tr, x_val, x_te, truth_val, truth_te, **kw):
             "runs": runs}
 
 
-def make_features(data, embedder):
+def make_features(data, embedder, n_features=N_REDUCED):
     """Full (B4) and reduced 8-feature (B2/B3/circuit) inputs, fitted on train only."""
     feats = {s: embed_all(embedder, data[s]) for s in data}
 
@@ -107,7 +108,7 @@ def make_features(data, embedder):
 
     mean = feats["train"][0].mean(0)
     _, _, vt = np.linalg.svd(feats["train"][0] - mean, full_matrices=False)
-    comps = vt[: N_REDUCED - 2]
+    comps = vt[: n_features - 2]
 
     def reduced(s):
         m, _, c, h = feats[s]

@@ -1,0 +1,35 @@
+{
+ "examples": 1956,
+ "splits": {
+  "train": {
+   "examples": 1241,
+   "labels": {
+    "add": 308,
+    "update": 378,
+    "none": 345,
+    "delete": 210
+   },
+   "templates": 71
+  },
+  "val": {
+   "examples": 371,
+   "labels": {
+    "add": 97,
+    "update": 125,
+    "none": 93,
+    "delete": 56
+   },
+   "templates": 21
+  },
+  "test": {
+   "examples": 344,
+   "labels": {
+    "add": 84,
+    "update": 112,
+    "none": 92,
+    "delete": 56
+   },
+   "templates": 19
+  }
+ }
+}

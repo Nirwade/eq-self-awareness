@@ -223,3 +223,74 @@ Criteria: (1) beats B2 and B3 with separated intervals: **failed** (below both).
 Diagnostic (one seed, train and validation only, not test): train macro-F1 0.625 at 600 epochs and 0.643 at 1,500; validation 0.539 and 0.536. A longer budget does not change the picture, so the result is not just under-training at this budget. It does not rule out a better design (different encoding, readout, learning rate, data re-uploading), which would be a new pre-registered experiment.
 
 Reading: on this task, with these 8 features, this circuit is no better than a linear model and the entangling gates did not help (they slightly hurt, and made seeds vary more). Add recall is near 0.1 for every 8-feature model except the large MLP: the 8-feature bottleneck, not the model family, looks like the main limit (the full-embedding model reaches 0.795). Not yet run: the secondary dataset v1 (about 50 minutes); amplitude encoding variant; more qubits.
+
+## 14. D-069 audit and what these results are (2026-11-04)
+
+**Audit of the v2 label rules** (sampled and counted from the data). Rule 1 (replace-style is an update): 70 examples, labels consistent, defensible. Rule 2 (forget-talk is none): 55 examples, defensible. **Rule 3 (elliptical change with no related stored memory is none) is the weak one:** "Can you make my landlord Tomas?" with nothing stored is labelled none, but D-068 says an uncued statement with no related memory is an add. A reasonable assistant would store it. 56 test and 28 per-wrapper-pair examples (the `no_target` tag) depend on this. Until you decide, results report an "excluding disputed" score alongside the full one. Options: (a) relabel those as add (consistent with D-068), (b) drop them as ambiguous, (c) keep none (the assistant should ask a clarifying question; needs a fifth label). Recommendation: (a). A second contested reading: Llama calls "Forget the old one: my manager is Omar" a delete (0 of 14), a defensible alternative reading of rule 1.
+
+**Scope of every result so far.** These results measure one component: classifying a message into add, update, delete or none, given the closest stored memory, on synthetic templated text. They do not measure the complete EQ layer: memory storage and retrieval working together end to end, emotional understanding, uncertainty, self-monitoring, outcome learning, or behaviour over a long conversation. The earlier 27/27 memory result used a perfect writer. A write path that works (this component plus the lifecycle code that exists) is the missing link between those two results, not the finished system.
+
+## 15. Next quantum experiments (Q1b): pre-registered design (written 2026-11-04, BEFORE any run)
+
+Data: action dataset v2 (primary). Same training protocol as section 12 (Adam, lr 0.03, 600 full-batch epochs, last epoch reported, seeds 0 to 4, test touched once per seed). Same 95% interval rule. Synthetic only, simulated, noiseless.
+
+| Experiment | Input | Circuit | Params | Comparators (same input) |
+|---|---|---|---|---|
+| Q1-v1 (secondary, running) | the 8 features on v1 | section 12 circuit | 68 | B2, B3 56 and 69 on v1 |
+| Q1b-A amplitude encoding | 32 features (30 PCA of the message embedding, cosine, has-memory flag), standardised; amplitude-embedded in 5 qubits (normalised, the vector length is lost) | 3 layers of RY, RZ plus CNOT ring; readout: Pauli-Z of 5 qubits to linear | 30 + 24 = 54 | B2 on 32 features (132 params); B3 with 2 hidden units (78) and 1 hidden unit (41) |
+| Q1b-B different readout | as Q1b-A | as Q1b-A; readout: Pauli-Z and Pauli-X of 5 qubits (10 numbers) to linear | 30 + 44 = 74 | as Q1b-A |
+| Q1b-C more qubits | 10 features (8 PCA, cosine, has-memory), angle encoding on 10 qubits | 2 layers as section 12; readout Pauli-Z of 10 qubits to linear | 40 + 44 = 84 | B2 on 10 features; B3 with 5 hidden units (79) |
+
+Ablations for each circuit: no entangling gates; untrained circuit (readout only).
+Criterion (per experiment, all required, on v2): (1) circuit mean test macro-F1 above B2 and above the larger B3, with its 95% lower bound above their upper bounds; (2) the no-entanglement ablation lower by at least 0.03 with separated intervals; (3) delete recall within 0.05 of the larger B3. Failing 2 while passing 1 = "gain not from entanglement". Context rows, not part of the criterion: B4 (full embedding), Llama 3.1 8B zero- and 12-shot, and the hybrid write path (section 16 when written).
+Known limits: amplitude encoding discards vector length; 32 features still drop most of the 768-number embedding; simulation cost grows 2x per qubit (Q1b-C is the slow one); several experiments on one dataset family raise the chance of a lucky pass, so a single pass is not conclusive without a second dataset (v3 or real data, run locally by Shashi).
+
+### 15.1 Amendment (2026-11-04, before any Q1b result): primary dataset is v2.1
+D-071 relabelled the disputed examples as add (dataset v2.1). Q1b-A, B and C, and a repeat of the section 12 circuit, now run on v2.1; design, criteria and parameter counts are unchanged. The v2 circuit result (section 13) remains on record unchanged. The v1 run (secondary) is unaffected.
+
+## 16. Q1 circuit on the easy dataset v1 (secondary), 2026-11-04
+
+Same circuit and protocol as section 12. The run crashed at the final criteria step (the v1 baseline file lacked the 69-parameter comparator); the four variant results below were taken from the run log, the per-seed file was not saved, and the script now saves before scoring. Delete recall for the circuit was not captured.
+
+| Model | Params | Test macro-F1 (95% interval) |
+|---|---|---|
+| Circuit | 68 | 0.757 [0.705, 0.809] |
+| Circuit, no entangling gates | 68 | 0.810 [0.810, 0.810] |
+| Circuit, 1 layer | 52 | 0.538 [0.452, 0.623] |
+| Circuit, untrained | 36 | 0.419 [0.354, 0.484] |
+| B2 logistic | 36 | 0.742 |
+| B3 MLP | 56 | 0.834 |
+| B3 MLP | 69 | 0.854 |
+
+Criterion 1 fails (below B3 56 and not separated from B2); criterion 2 fails (the no-entanglement version is better). Same negative pattern as v2: on this task the entangling gates did not help, and the circuit does not beat a small classical MLP on equal inputs. The circuit is repeated on v2.1 (primary) in the background.
+
+## 17. Q1c: do better inputs help the circuit? Pre-registered design (written 2026-11-04, BEFORE any run)
+
+Motivation: the add-versus-update distinction is the weak point of every model (about 0.45 on uncued adds for B4 and Llama). Two small local models give direct signals for it: a cross-encoder reranker (is the stored memory about the same thing?) and an NLI model (does the message contradict, repeat or sit apart from it?). Downloads approved by Shashi 2026-11-04: `Xenova/ms-marco-MiniLM-L-6-v2` (about 80 MB) and `cross-encoder/nli-deberta-v3-xsmall` int8 ONNX (about 87 MB), both Apache-2.0, stored in `data/models`, run locally. Code: `src/eq_eval/pair_signals.py`, `experiments/write_path/signals_v1.py`.
+
+Signals-only add versus update (done, before this design; test accuracy, majority class 0.571): cosine only 0.755, plus reranker 0.760, plus NLI 0.806, all 0.811. Validation did not improve (0.685 to 0.676), so the signals help less than hoped. Unseen fact types make the validation and test sets small and noisy (14 types between them).
+
+Q1c question: with the signals as inputs, does the circuit do better than small classical models on the same inputs?
+- Dataset: v2.1 (primary). Seeds 0 to 4. Same protocol as section 12.
+- Input, 8 standardised features (train-fitted): 2 PCA components of the message embedding, cosine to the best memory, has-memory flag, reranker score, NLI contradiction, entailment and neutral (best memory = highest reranker score).
+- Circuit: exactly the section 12 circuit (8 qubits, angle encoding, 2 layers, CNOT ring, Z readout, 68 parameters).
+- Comparators on the same 8 features: B2 (36), B3 with 4 hidden units (56) and 5 hidden units (69). Context: B4, B4 plus signals, Llama, the hybrid write path.
+- Ablations: no entangling gates; untrained circuit.
+- Criterion identical to section 12 (three parts, on v2.1). A pass also needs the circuit to beat its own section 12 score (inputs matter), and is not evidence for production use.
+
+## 18. Results on the primary dataset v2.1 (2026-11-04)
+
+Section 12 circuit repeated on v2.1 (`q1_circuit_v2_1.json`): circuit 0.499 [0.454, 0.544] (delete recall 0.78); no entangling gates 0.537 [0.516, 0.557]; 1 layer 0.312; untrained 0.251. Comparators: B2 0.541; B3 56 parameters 0.564 [0.503, 0.625]; B3 69 parameters 0.613. All three criteria fail. Same pattern as v2 and v1: no advantage, entanglement did not help.
+
+Q1b-A, amplitude encoding of 32 features in 5 qubits (`q1b_A_v2_1.json`):
+
+| Model | Params | Test macro-F1 | Delete recall |
+|---|---|---|---|
+| Circuit (amplitude, 3 layers) | 54 | 0.378 [0.333, 0.423] | 0.45 |
+| Circuit, no entangling gates | 54 | 0.261 | 0.13 |
+| Circuit, untrained | 24 | 0.245 | 0.23 |
+| B2 logistic, 32 features | 132 | **0.771** | 0.95 |
+| B3 MLP, 2 hidden units | 78 | 0.674 | 0.65 |
+| B3 MLP, 1 hidden unit | 41 | 0.496 | 0.66 |
+
+Criterion 1 fails and criterion 3 fails; criterion 2 passes (entangling gates matter for amplitude encoding, where without them the circuit cannot mix information across qubits), but a circuit that is far below the classical models passes it for a trivial reason, so the experiment is a negative result. Observation: a plain logistic regression on 32 features reaches 0.771 against 0.54 for the same model on 8 features. The input bottleneck matters much more than the model family. Q1b-B (Z and X readout) and Q1b-C (10 qubits) are still running; two earlier files from the pre-relabel run on v2 are kept in `experiments/quantum/pre_relabel_v2/` and are not part of the criteria.

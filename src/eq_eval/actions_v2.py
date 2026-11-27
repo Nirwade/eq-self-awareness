@@ -261,3 +261,27 @@ def build(seed: int = 1) -> list[Example]:
                   "none", f"generic-{i}", split, None, None, ["generic"])
     return [Example(e.example_id, fix_article(e.text), e.existing, e.label, e.template_id, e.split, e.fact_key,
                     e.value, e.tags) for e in b.examples]
+
+
+def memory_kind(memory: str) -> tuple[str | None, bool]:
+    """(fact type, is_other_person_form) of a stored sentence made by this generator."""
+    import re
+
+    memory = re.sub(r"\ban ([aeiouAEIOU])", r"a \1", memory)  # undo fix_article for matching
+    for spec in SPECS:
+        for form in (*spec.own, spec.other):
+            if re.fullmatch(re.escape(form).replace(r"\{v\}", ".+"), memory):
+                return spec.key, form == spec.other
+    return None, False
+
+
+def build_v2_1(seed: int = 1) -> list[Example]:
+    """v2.1: v2 with D-071 applied. An elliptical change with no related stored memory is an add
+    (consistent with D-068), not none. Everything else, including every text, is identical to v2."""
+    out = []
+    for e in build(seed):
+        if "no_target" in e.tags:
+            e = Example(e.example_id, e.text, e.existing, "add", e.template_id, e.split, e.fact_key, e.value,
+                        (*e.tags, "relabelled_d071"))
+        out.append(e)
+    return out
