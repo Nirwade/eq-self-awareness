@@ -1,0 +1,45 @@
+"""The five modules joined on the shared bus: input -> observed -> recognized -> analyzed -> evaluated -> adjusted."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+
+from eq_core import Bus, Module, Signal
+from eq_self import adjust, analyze, evaluate, observe, recognize
+from eq_self.record import PastEstimate, SelfRecord
+
+
+class _Stage(Module):
+    def __init__(self, name: str, accepts: str, emits: str, fn) -> None:
+        self.name, self.accepts, self._emits, self._fn = name, (accepts,), emits, fn
+
+    def handle(self, signal: Signal) -> list[Signal]:
+        record = self._fn(signal.payload["record"], signal.payload)
+        return [Signal(self._emits, {**signal.payload, "record": record}, source=self.name,
+                       timestamp=signal.timestamp)]
+
+
+class SelfAwarenessPipeline:
+    def __init__(self) -> None:
+        self.bus = Bus()
+        stages = [
+            ("observe", "input", "observed",
+             lambda r, p: observe.run(r, p["text"], p.get("context"), p.get("memories"), p.get("now", 0))),
+            ("recognize", "observed", "recognized", lambda r, p: recognize.run(r)),
+            ("analyze", "recognized", "analyzed", lambda r, p: analyze.run(r)),
+            ("evaluate", "analyzed", "evaluated", lambda r, p: evaluate.run(r, p.get("today"))),
+            ("adjust", "evaluated", "adjusted", lambda r, p: adjust.run(r)),
+        ]
+        for name, accepts, emits, fn in stages:
+            self.bus.register(_Stage(name, accepts, emits, fn))
+
+    def run(self, text: str, context: dict[str, str] | None = None, memories: list[str] | None = None,
+            history: list[PastEstimate] | None = None, now: int = 0, today: int | None = None) -> SelfRecord:
+        start = replace(SelfRecord(), history=tuple(history or ()))
+        payload = {"record": start, "text": text, "context": context, "memories": memories,
+                   "now": now, "today": today}
+        signals = self.bus.publish(Signal("input", payload, source="user", timestamp=now))
+        final = signals[-1]
+        if final.kind != "adjusted":
+            raise RuntimeError("pipeline stopped before the Adjust step")
+        return final.payload["record"]
