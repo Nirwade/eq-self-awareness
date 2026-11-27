@@ -22,11 +22,16 @@ Conventions
 | Public use | Any use beyond Shashi's own | **Qualified-reviewer sign-off** on safety wording, crisis handling and evaluation (D-077), plus privacy review; nothing is public before this |
 
 ---
+## Legacy tasks (work that existed before the task system)
+Adopted through the normal lifecycle: each becomes `completed` only if its tests pass now, with the runner's output as evidence. Defined in `project_runtime/legacy.py`; linked to requirements in the register.
+- T-LEG-01 Ingest and extract (MVP-0); T-LEG-02 Memory record store (MVP-1); T-LEG-03 Embeddings and retrieval (MVP-2); T-LEG-04 Staged ranking (MVP-3); T-LEG-05 Memory lifecycle schema v3.
+- T-LEG-06 Local Llama client and privacy guard; T-LEG-07 Evaluation harness and generator; T-LEG-08 Chat UI; T-LEG-09 Action datasets v1 and v2; T-LEG-10 Quantum Q0; T-LEG-11 Pair signals.
+
 ## S0 Requirements, audit, task system, CI
 | ID | Task | Files | Acceptance criteria | Evidence | Deps | h |
 |---|---|---|---|---|---|---|
 | T-S0-01 | Commit loose work in logical commits | git | `git status` clean; no tracked file under the private-data folder; tests green | pytest.txt, git log | none | 1 |
-| T-S0-02 | Save the original EQ plan verbatim as the source of truth | `docs/source/EQ_PLAN_ORIGINAL.md` (read-only), SHA-256 in `project/source.lock` | File equals the text Shashi supplied; hash recorded; CI fails if the file changes without an approval record | approval.md | none | 1 |
+| T-S0-02 | Save the original EQ plan verbatim as the source of truth | `docs/source/EQ_PLAN_ORIGINAL.md` (read-only), SHA-256 in `project/source.lock` | File equals the text Shashi supplied; hash recorded (the CI check that fails when the file changes is part of T-S0-08, not this task: moving it removes a circular dependency T-S0-02 to T-S0-08 to T-S0-03 to T-S0-02) | approval.md | none | 1 |
 | T-S0-03 | Requirements register as data and the trace checker | `project/requirements.yaml`, `project_runtime/trace/` | From file 07: every requirement has module, task(s), verification and evidence type; **checker fails** if a requirement has none, if a task cites no requirement, or if a module has no requirement | pytest.txt, checker output | T-S0-02 | 6 |
 | T-S0-04 | Execute prototype audit decisions | `src/eq_core`, `src/eq_self`, tests | Each keep/change/remove decision in file 12 applied or turned into a task; defect cases added as failing (xfail) tests | review.md | T-S0-03 | 3 |
 | T-S0-05 | Task manager (minimal, usable) | `project_runtime/task_manager/` | States and transitions per file 03 section 3.9; `ready` only when dependencies completed; completion needs evidence for every acceptance criterion; 3 failed attempts escalate; append-only log; CLI `eq-tasks list/next/start/submit/approve` | pytest.txt | T-S0-03 | 8 |

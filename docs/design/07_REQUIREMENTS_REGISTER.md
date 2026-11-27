@@ -115,7 +115,7 @@ Also added: a *provenance tag* on retrieved items (stored vs newly retrieved), a
 | R-P06-03 | Understand how signals influence internal decisions | B | M01, M19 | T-S4-07 | decision reasons cite signals; test | P |
 | R-P06-04 | Adapt responses when new information arrives | B | M11, M12 | T-S2-07, T-S3-06 | update tests | P |
 | R-P06-05 | Receive information from multiple sources | B | M26 | T-S3-07 | multi-source scenario | P |
-| R-P06-06 | Process incoming information | B | M12 | see P02 | | P |
+| R-P06-06 | Process incoming information | B | M12 | see P02 | pipeline tests (see R-P02-02) | P |
 | R-P06-07 | Exchange information with other modules | B | M01 | T-S1-03 | bus tests | P |
 | R-P06-08 | Update internal states when new information arrives | B | M11, M13 | T-S2-07 | update tests | P |
 | R-P06-09 | Identify relationships between signals | B | M21 | T-S5-G3 | edge tests | P |
@@ -128,7 +128,7 @@ Also added: a *provenance tag* on retrieved items (stored vs newly retrieved), a
 | R-P06-16 | Personalised guidance: emotional support and practical guidance | B | M19, M12 | T-S4-07 | EXP-13 | R |
 | R-P06-17 | Problem solving: alternative approaches when something goes wrong | B | M19 | T-S4-07, T-S4-11 | test: failed outcome leads to a different candidate action | P |
 | R-P06-18 | Adaptive learning from feedback | B | M18 | T-S4-05 | EXP-10 | R |
-| R-P06-19 | Personal AI assistance for everyday decisions and tasks | B | M19, M28 | T-S4-11 | EXP-13 | R |
+| R-P06-19 | Personal AI assistance for everyday decisions and tasks | B | M19, M28 | T-S4-11, T-LEG-08 | EXP-13 | R |
 
 ## P07 Human context and memory
 | ID | Requirement | Type | Module | Task | Verification | Ev |
@@ -147,8 +147,8 @@ Also added: a *provenance tag* on retrieved items (stored vs newly retrieved), a
 | R-P07-12 | Ability to revoke access | B | M03 | T-S1-04, T-S7-N5 | revocation test | P |
 | R-P07-13 | Explicit confirmation for sensitive or consequential actions | B | M28, M03 | T-S7-N4 | test: execute without confirmation impossible | P |
 | R-P07-14 | Modules must exchange information and influence each other, not operate in isolation | D | M01, M26 | T-S1-03 | integration test across at least three modules | P |
-| R-P07-15 | Relationship modelling | B | M21 | see R-P05-20 | | R |
-| R-P07-16 | Conflict and influence detection | B | M01, M21 | see R-P06-10 | | R |
+| R-P07-15 | Relationship modelling | B | M21 | see R-P05-20 | EXP-07 (see R-P05-20) | R |
+| R-P07-16 | Conflict and influence detection | B | M01, M21 | see R-P06-10 | conflict tests; EXP-09 (see R-P06-10) | R |
 | R-P07-17 | State propagation and updating | B | M01, M26 | T-S1-03 | propagation test | P |
 
 ## P08 Cost problems and memory management
@@ -264,7 +264,7 @@ Also added: a *provenance tag* on retrieved items (stored vs newly retrieved), a
 |---|---|---|---|---|---|---|
 | R-P13-01 | Hugging Face Transformers: load, tokenise, infer, train, save | D | M30, M24 | T-S7-L2 | decision record: local inference via Ollama; HF used for training only (hardware verified) | D |
 | R-P13-02 | Training ecosystem: Transformers, PEFT/LoRA, TRL (SFT, DPO, GRPO, reward models) | R | M30 | T-S7-L2 | EXP-19 | R |
-| R-P13-03 | Frequently changing information: RAG with periodic adaptation, not retraining each time | D | M07, M30 | see R-P09-21 | | P |
+| R-P13-03 | Frequently changing information: RAG with periodic adaptation, not retraining each time | D | M07, M30 | see R-P09-21 | test: no training trigger on write (see R-P09-21) | P |
 | R-P13-04 | Collect books, articles, papers, documents, code, conversations; convert to formats | B | M22, M30 | T-S5-K1, T-S7-L1 | tests | P |
 | R-P13-05 | Learning vs memorisation; RAG for precise changing facts | D | M07 | built | design record | D |
 | R-P13-06 | Autonomous self-learning agent (research direction) | R | M32 | T-S7-SI, X-25 | EXP-25 | R |
@@ -342,7 +342,7 @@ Also added: a *provenance tag* on retrieved items (stored vs newly retrieved), a
 ## P17 Consolidation and selective forgetting
 | ID | Requirement | Type | Module | Task | Verification | Ev |
 |---|---|---|---|---|---|---|
-| R-P17-01 | Memory manager classifies information | B | M08, M09 | T-S2-06 | EXP-04 | R |
+| R-P17-01 | Memory manager classifies information | B | M08, M09 | T-S2-06, T-LEG-09, T-LEG-11 | EXP-04 | R |
 | R-P17-02 | Short-term, long-term, archived stores | B | M06 | built | lifetime and archive tests (built) | P |
 | R-P17-03 | Consolidation: merge duplicates, compress old, remove irrelevant | B | M09 | T-S2-08 | EXP-05 | R |
 | R-P17-04 | Deletion manager across history, memory, RAG, training data | B | M10 | T-S2-09, T-S2-10 | EXP-06 | R |
@@ -592,7 +592,7 @@ These are **not** part of the original plan; they are requirements on how the pl
 | R-PROC-15 | Real-data evaluation (20 to 30 approved examples) runs locally, started by Shashi, numbers-only results (from the discovery requirements, not the plan) | B | M05 | T-S7-RD | local run report; no content leaves the Mac | H |
 | R-PROC-17 | Local technical diagnostics (failing module, scrubbed error and trace, versions, task outcome, timings, resource use); sensitive data excluded; no cloud telemetry or content upload (D-078) | B | M04 | T-S1-10 | canary test; egress test | P |
 | R-PROC-18 | Conversation text kept for a limited, changeable period; memories keep their own lifecycle (D-076) | B | M06 | T-S2-04 | expiry and independence tests | P |
-| R-PROC-19 | Local-only boundary; network denied by default; no personal EQ data to a cloud GPU (D-074); FileVault as initial protection (D-073) | D | M03, M28, M30 | T-S1-08, T-S1-11, T-S7-L2 | egress tests; startup FileVault check | P |
+| R-PROC-19 | Local-only boundary; network denied by default; no personal EQ data to a cloud GPU (D-074); FileVault as initial protection (D-073) | D | M03, M28, M30 | T-S1-08, T-S1-11, T-S7-L2, T-LEG-06 | egress tests; startup FileVault check | P |
 | R-PROC-20 | Safety gate on every input and output; human-reviewed crisis wording; qualified review before any public use; local model only raises severity (D-077) | D | M02 | T-S1-05, T-S1-06, T-S1-07 | no-bypass test; EXP-24; reviewer sign-off | H |
 | R-PROC-21 | Personal data may be used for training only when everything runs locally on the Mac and the training gates pass; cloud GPU training takes synthetic data only (D-079) | D | M30 | T-S2-11, T-S7-L1, T-S7-L2 | gate tests; test that no training job can start with personal data on a non-local target | P |
 | R-PROC-22 | Google Drive, Docs, Sheets, Slides, Gmail, Calendar, NotebookLM, Gemini and Claude connectors approved as types, starting at no access; AI services receive selected content only (D-080) | B | M28 | T-S7-N6, T-S7-N7 | permission and content-boundary tests | P |

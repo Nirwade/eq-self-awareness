@@ -1,0 +1,340 @@
+"""Task manager: the lifecycle, the rules, and the only way a task becomes completed.
+
+Rules enforced here (not by convention):
+  * A task is READY only when all its dependencies are COMPLETED and its prerequisite approvals exist.
+  * A task becomes COMPLETED only when every acceptance criterion is covered by fresh, passing evidence that
+    was not produced by the task's own assignee, and (if marked) a registered human has approved it.
+  * An agent's statement is never evidence. The runner (or a different reviewer) produces evidence.
+  * Three failed attempts escalate to a human (BLOCKED).
+  * Every change is appended to tasks.jsonl with who, when and why. Nothing is overwritten.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from pathlib import Path
+
+from project_runtime.approvals import ApprovalStore, load_people
+from project_runtime.evidence import EvidenceStore
+from project_runtime.model import (
+    MAX_ATTEMPTS,
+    STAGE_ORDER,
+    TRANSITIONS,
+    AuthorityError,
+    EvidenceError,
+    Status,
+    TransitionError,
+)
+from project_runtime.store import TaskStore, now_ms
+
+S = Status
+
+
+class TaskManager:
+    def __init__(self, root: Path, clock: Callable[[], int] = now_ms) -> None:
+        self.root = Path(root)
+        self.clock = clock
+        self.store = TaskStore(self.root / "project" / "tasks.jsonl", clock)
+        self.evidence = EvidenceStore(self.root, clock)
+        self.approvals = ApprovalStore(self.root, clock)
+
+    # ------------------------------------------------------------------ reading
+    def all(self) -> dict[str, dict]:
+        return self.store.latest()
+
+    def get(self, task_id: str) -> dict:
+        tasks = self.all()
+        if task_id not in tasks:
+            raise KeyError(f"no such task {task_id}")
+        return tasks[task_id]
+
+    def people(self) -> dict:
+        return load_people(self.root)
+
+    def deps_state(self, task: dict, tasks: dict[str, dict] | None = None) -> list[dict]:
+        tasks = tasks or self.all()
+        out = [{"id": d, "status": tasks[d]["status"] if d in tasks else "missing"} for d in task.get("deps", [])]
+        stage = task.get("stage")
+        if stage in STAGE_ORDER and STAGE_ORDER.index(stage) > 0:
+            prev = STAGE_ORDER[STAGE_ORDER.index(stage) - 1]
+            open_ = all(x["status"] in {"completed", "cancelled"} for x in tasks.values() if x.get("stage") == prev)
+            overridden = self.approvals.is_approved(f"gate-override:{stage}") or self.approvals.is_approved(f"gate-override:{task['id']}")
+            out.append({"id": f"gate:{prev}", "status": "completed" if open_ or overridden else "not_started"})
+        for scope in task.get("prerequisites", []):
+            out.append({"id": f"approval:{scope}", "status": "completed" if self.approvals.is_approved(scope) else "not_started"})
+        return out
+
+    def deps_met(self, task: dict, tasks: dict[str, dict] | None = None) -> bool:
+        return all(d["status"] == "completed" for d in self.deps_state(task, tasks))
+
+    # ------------------------------------------------------------------ evidence and coverage
+    def _current_evidence(self, task_id: str, assignee: str | None) -> list[dict]:
+        """Latest evidence per (kind, command, covers, producer); only passing, fresh, independent items."""
+        latest: dict[tuple, dict] = {}
+        for e in self.evidence.for_task(task_id):
+            latest[(e["kind"], e["command"], tuple(e["covers"]), e["produced_by"])] = e
+        out = []
+        for e in latest.values():
+            if not e["ok"] or not self.evidence.is_fresh(e):
+                continue
+            if assignee and e["produced_by"] == assignee:
+                continue  # the assignee cannot vouch for their own work
+            out.append(e)
+        return out
+
+    def coverage(self, task: dict) -> list[dict]:
+        evs = self._current_evidence(task["id"], task.get("assigned_agent"))
+        rows = []
+        for i, text in enumerate(task["acceptance"]):
+            by = [e for e in evs if i in e["covers"]]
+            rows.append({"index": i, "text": text, "covered": bool(by), "by": [e["evidence_id"] for e in by]})
+        return rows
+
+    def is_verified(self, task: dict) -> bool:
+        cov = self.coverage(task)
+        return task["status"] == S.COMPLETED and bool(cov) and all(c["covered"] for c in cov)
+
+    # ------------------------------------------------------------------ helpers
+    def _next_action(self, t: dict) -> str:
+        st = Status(t["status"])
+        if st == S.NOT_STARTED:
+            waiting = [d["id"] for d in self.deps_state(t) if d["status"] != "completed"]
+            return "Waiting for: " + ", ".join(waiting) if waiting else "Release to ready"
+        if st == S.READY:
+            return f"Start (owner role: {t.get('owner_role', 'unassigned')})"
+        if st == S.IN_PROGRESS:
+            return f"{t.get('assigned_agent')} to finish and submit for verification"
+        if st == S.AWAITING_VERIFICATION:
+            return "Run checks; every criterion needs independent passing evidence"
+        if st == S.AWAITING_APPROVAL:
+            return "Waiting for a human approval (Shashi)"
+        if st == S.FAILED:
+            return f"Retry (attempt {t.get('attempts', 0)} of {MAX_ATTEMPTS}) or escalate"
+        if st == S.BLOCKED:
+            return "Human decision needed: " + (t.get("blocked_reason") or "escalated")
+        if st == S.COMPLETED:
+            return "None (verified)"
+        return "None (cancelled)"
+
+    def _move(self, task: dict, new: Status, actor: str, event: str, note: str = "", **changes) -> dict:
+        cur = Status(task["status"])
+        if new not in TRANSITIONS[cur]:
+            raise TransitionError(f"{task['id']}: {cur.value} -> {new.value} is not allowed")
+        t = dict(task)
+        t.update(changes)
+        t["status"] = new.value
+        t["next_action"] = ""
+        t["next_action"] = self._next_action(t)
+        return self.store.put(t, event=event, actor=actor, note=note)
+
+    def _is_human(self, who: str) -> bool:
+        return who in self.people().get("humans", [])
+
+    def _is_known(self, who: str) -> bool:
+        p = self.people()
+        return who in p.get("humans", []) or who in p.get("agents", [])
+
+    # ------------------------------------------------------------------ creation
+    def create(self, task: dict, actor: str) -> dict:
+        if task["id"] in self.all():
+            raise ValueError(f"{task['id']} already exists")
+        t = {"status": S.NOT_STARTED.value, "attempts": 0, "assigned_agent": None, "artifacts": [], "checks": [],
+             "deps": [], "dep_notes": [], "prerequisites": [], "requirements": [], "approval_required": False,
+             "legacy": False, "escalated": False, "reopened": 0, "blocked_reason": "", "kind": "code",
+             "owner_role": "developer", "files": "", "evidence_expected": "", "hours": None, **task}
+        t["next_action"] = self._next_action(t)
+        return self.store.put(t, event="created", actor=actor)
+
+    def refresh(self, actor: str = "system") -> list[str]:
+        """Release tasks whose dependencies are complete (not_started -> ready)."""
+        tasks = self.all()
+        released = []
+        for t in tasks.values():
+            met = self.deps_met(t, tasks)
+            if t["status"] == S.NOT_STARTED and met:
+                self._move(t, S.READY, actor, "released", "dependencies and stage gate satisfied")
+                released.append(t["id"])
+            elif t["status"] == S.READY and not met:
+                waiting = [d["id"] for d in self.deps_state(t, tasks) if d["status"] != "completed"]
+                self._move(t, S.NOT_STARTED, actor, "held", "not ready: " + ", ".join(waiting))
+        return released
+
+    # ------------------------------------------------------------------ lifecycle
+    def set_checks(self, task_id: str, checks: list[dict], actor: str) -> dict:
+        t = self.get(task_id)
+        return self.store.put({**t, "checks": checks, "checks_defined_by": actor}, event="checks_defined", actor=actor,
+                              note=f"{len(checks)} check(s) defined by {actor}")
+
+    def amend_acceptance(self, task_id: str, acceptance: list[str], actor: str, reason: str) -> dict:
+        """Change a task's acceptance criteria. Always recorded with a reason; only allowed before the task completes."""
+        t = self.get(task_id)
+        if not reason:
+            raise ValueError("a reason is required")
+        if t["status"] == S.COMPLETED:
+            raise TransitionError("reopen the task before changing its criteria")
+        return self.store.put({**t, "acceptance": acceptance, "acceptance_before": t["acceptance"]}, event="acceptance_amended",
+                              actor=actor, note=reason)
+
+    def start(self, task_id: str, agent: str) -> dict:
+        if not self._is_known(agent):
+            raise AuthorityError(f"{agent!r} is not a registered agent or human")
+        self.refresh()
+        t = self.get(task_id)
+        if not self.deps_met(t):
+            waiting = [d["id"] for d in self.deps_state(t) if d["status"] != "completed"]
+            raise TransitionError(f"{task_id}: dependencies not complete: {', '.join(waiting)}")
+        if t["status"] == S.FAILED:
+            raise TransitionError(f"{task_id}: retry it first")
+        return self._move(t, S.IN_PROGRESS, agent, "started", assigned_agent=agent)
+
+    def submit(self, task_id: str, agent: str, artifacts: list[str] | None = None, note: str = "") -> dict:
+        t = self.get(task_id)
+        if agent != t.get("assigned_agent") and not self._is_human(agent):
+            raise AuthorityError(f"only {t.get('assigned_agent')} (or a human) can submit {task_id}")
+        return self._move(t, S.AWAITING_VERIFICATION, agent, "submitted", note,
+                          artifacts=sorted(set(t.get("artifacts", [])) | set(artifacts or [])))
+
+    def verify(self, task_id: str, actor: str, *, run_checks: bool = True) -> dict:
+        """Run the task's checks, then complete it only if every criterion is covered. Returns a report."""
+        t = self.get(task_id)
+        if t["status"] != S.AWAITING_VERIFICATION:
+            raise TransitionError(f"{task_id}: must be awaiting_verification, is {t['status']}")
+        failed = []
+        if run_checks:
+            for spec in t.get("checks", []):
+                rec = self.evidence.run_check(task_id, spec)
+                if not rec["ok"]:
+                    failed.append(rec["evidence_id"])
+        cov = self.coverage(t)
+        uncovered = [c for c in cov if not c["covered"]]
+        report = {"task": task_id, "coverage": cov, "failed_evidence": failed, "completed": False, "status": t["status"]}
+        if failed:
+            moved = self.fail(task_id, actor, f"check failed: {', '.join(failed)}")
+            report["status"] = moved["status"]
+            return report
+        if uncovered:
+            self.store.put({**t}, event="verify_incomplete", actor=actor,
+                           note="uncovered criteria: " + "; ".join(str(c["index"]) for c in uncovered))
+            return report
+        if t.get("approval_required") and not self.approvals.is_approved(f"task:{task_id}"):
+            moved = self._move(t, S.AWAITING_APPROVAL, actor, "verified", "all criteria covered; waiting for approval",
+                               verified_by=sorted({e for c in cov for e in c["by"]}))
+            report["status"] = moved["status"]
+            return report
+        moved = self._move(t, S.COMPLETED, actor, "completed", "all criteria covered by independent evidence",
+                           verified_by=sorted({e for c in cov for e in c["by"]}), completed_at=self.clock())
+        report.update(completed=True, status=moved["status"])
+        return report
+
+    def recheck(self, task_id: str, actor: str) -> dict:
+        """Re-run the checks of a completed task (e.g. after its inputs changed). The status does not change;
+        the dashboard shows the task as verified only while fresh passing evidence exists."""
+        t = self.get(task_id)
+        for spec in t.get("checks", []):
+            self.evidence.run_check(task_id, spec)
+        cov = self.coverage(t)
+        self.store.put({**t}, event="rechecked", actor=actor, note="all criteria covered" if all(c["covered"] for c in cov) else "criteria NOT covered")
+        return {"task": task_id, "coverage": cov}
+
+    def add_review(self, task_id: str, reviewer: str, criterion: int, ok: bool, note: str) -> dict:
+        t = self.get(task_id)
+        if reviewer == t.get("assigned_agent"):
+            raise EvidenceError("the assignee cannot review their own task")
+        if not self._is_known(reviewer):
+            raise AuthorityError(f"{reviewer!r} is not registered")
+        if not 0 <= criterion < len(t["acceptance"]):
+            raise EvidenceError("no such criterion")
+        return self.evidence.add(task_id, kind="review", produced_by=reviewer, ok=ok, name=f"review-{criterion}.txt",
+                                 data=f"reviewer: {reviewer}\ncriterion {criterion}: {t['acceptance'][criterion]}\nresult: {'ok' if ok else 'not ok'}\n\n{note}\n",
+                                 covers=[criterion], note=note)
+
+    def approve(self, task_id: str, approver: str, note: str = "", source: str = "chat") -> dict:
+        t = self.get(task_id)
+        if t["status"] != S.AWAITING_APPROVAL:
+            raise TransitionError(f"{task_id}: not awaiting approval")
+        self.approvals.record(f"task:{task_id}", approver, "approved", note=note, source=source)
+        if not all(c["covered"] for c in self.coverage(t)):
+            raise EvidenceError("criteria are no longer covered by fresh evidence; re-verify first")
+        return self._move(t, S.COMPLETED, approver, "approved", note, completed_at=self.clock())
+
+    def request_changes(self, task_id: str, approver: str, note: str, source: str = "chat") -> dict:
+        t = self.get(task_id)
+        self.approvals.record(f"task:{task_id}", approver, "changes_requested", note=note, source=source)
+        return self._move(t, S.IN_PROGRESS, approver, "changes_requested", note)
+
+    def fail(self, task_id: str, actor: str, reason: str) -> dict:
+        t = self.get(task_id)
+        attempts = t.get("attempts", 0) + 1
+        failed = self._move(t, S.FAILED, actor, "failed", reason, attempts=attempts)
+        if attempts >= MAX_ATTEMPTS:
+            return self._move(failed, S.BLOCKED, "system", "escalated", f"{attempts} failed attempts",
+                              escalated=True, blocked_reason=f"{attempts} failed attempts: {reason}")
+        return failed
+
+    def retry(self, task_id: str, actor: str) -> dict:
+        return self._move(self.get(task_id), S.READY, actor, "retry")
+
+    def block(self, task_id: str, actor: str, reason: str) -> dict:
+        return self._move(self.get(task_id), S.BLOCKED, actor, "blocked", reason, blocked_reason=reason)
+
+    def unblock(self, task_id: str, actor: str) -> dict:
+        t = self.get(task_id)
+        if t.get("escalated") and not self._is_human(actor):
+            raise AuthorityError("an escalated task can only be released by a human")
+        return self._move(t, S.READY, actor, "unblocked", escalated=False, blocked_reason="")
+
+    def cancel(self, task_id: str, actor: str, reason: str) -> dict:
+        if not reason:
+            raise ValueError("a reason is required")
+        return self._move(self.get(task_id), S.CANCELLED, actor, "cancelled", reason)
+
+    def reopen(self, task_id: str, actor: str, reason: str) -> dict:
+        if not reason:
+            raise ValueError("a reason is required")
+        t = self.get(task_id)
+        return self._move(t, S.IN_PROGRESS, actor, "reopened", reason, reopened=t.get("reopened", 0) + 1, verified_by=[])
+
+    def note(self, task_id: str, actor: str, text: str, source: str = "chat") -> dict:
+        t = self.get(task_id)
+        return self.store.put({**t}, event="note", actor=actor, note=f"[{source}] {text}")
+
+    def sync_requirements(self, actor: str = "system") -> list[str]:
+        """Re-link tasks to the requirements that cite them (after the register changes). Appends events only."""
+        reqs = json.loads((self.root / "project" / "requirements.json").read_text())
+        by_task: dict[str, list[str]] = {}
+        for r in reqs:
+            for t in r["tasks"]:
+                by_task.setdefault(t, []).append(r["id"])
+        changed = []
+        for t in self.all().values():
+            new = by_task.get(t["id"], [])
+            if new != t.get("requirements", []):
+                self.store.put({**t, "requirements": new}, event="requirements_synced", actor=actor, note=f"{len(new)} requirement(s)")
+                changed.append(t["id"])
+        return changed
+
+    # ------------------------------------------------------------------ seeding
+    def init_from_seed(self, actor: str = "system") -> int:
+        if self.all():
+            raise ValueError("tasks.jsonl already has tasks; refusing to re-seed")
+        seed = json.loads((self.root / "project" / "tasks.seed.json").read_text())
+        reqs = json.loads((self.root / "project" / "requirements.json").read_text())
+        by_task: dict[str, list[str]] = {}
+        for r in reqs:
+            for t in r["tasks"]:
+                by_task.setdefault(t, []).append(r["id"])
+        from project_runtime.legacy import LEGACY_TASKS
+        for t in seed + LEGACY_TASKS:
+            t = dict(t)
+            t["requirements"] = by_task.get(t["id"], [])
+            if t["id"].startswith("T-LEG"):
+                t["legacy"] = True
+            t["owner_role"] = ("researcher" if t["id"].startswith("X-") else
+                               "human reviewer" if t["id"] in {"T-S1-05"} else
+                               "docs" if t["id"] in {"T-S0-02", "T-S0-10", "T-S0-11", "T-S0-12"} else "developer")
+            t["approval_required"] = "approval" in t.get("evidence_expected", "").lower() or t["id"] in {"T-S7-N4", "T-S7-RD"}
+            if any("design approved" in n for n in t.get("dep_notes", [])):
+                t["prerequisites"] = ["design-pack"]
+            self.create(t, actor)
+        return len(seed) + len(LEGACY_TASKS)
