@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from project_runtime import dashboard, trace
+from project_runtime import board, dashboard, trace
 from project_runtime.manager import TaskManager
 from project_runtime.model import ProjectError
 
@@ -36,6 +36,13 @@ def main(argv: list[str] | None = None) -> int:
         p = sub.add_parser(name); p.add_argument("task"); p.add_argument("--actor", required=True)
     nt = sub.add_parser("note"); nt.add_argument("task"); nt.add_argument("--actor", required=True); nt.add_argument("--text", required=True); nt.add_argument("--source", default="chat")
     pa = sub.add_parser("approve-scope"); pa.add_argument("scope"); pa.add_argument("--approver", required=True); pa.add_argument("--note", default=""); pa.add_argument("--source", default="chat")
+    cr = sub.add_parser("create"); cr.add_argument("--actor", required=True); cr.add_argument("--title", required=True); cr.add_argument("--stage", default="S0")
+    cr.add_argument("--accept", action="append", required=True); cr.add_argument("--req", action="append", default=[]); cr.add_argument("--dep", action="append", default=[])
+    cr.add_argument("--assignee"); cr.add_argument("--approval", action="store_true")
+    asg = sub.add_parser("assign"); asg.add_argument("task"); asg.add_argument("--actor", required=True); asg.add_argument("--to", required=True)
+    mv = sub.add_parser("move"); mv.add_argument("task"); mv.add_argument("--to", required=True, choices=["new", "in_progress", "blocked", "in_review", "done"]); mv.add_argument("--actor", required=True); mv.add_argument("--note", default="")
+    ev = sub.add_parser("evidence"); ev.add_argument("task"); ev.add_argument("--actor", required=True); ev.add_argument("--kind", default="note", choices=["artifact", "result", "note"]); ev.add_argument("--ref", default=""); ev.add_argument("--text", default="")
+    ia = sub.add_parser("inbox-apply"); ia.add_argument("--file", required=True); ia.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     root = Path(a.root)
     m = TaskManager(root)
@@ -98,6 +105,23 @@ def main(argv: list[str] | None = None) -> int:
             print(m.unblock(a.task, a.actor)["status"])
         elif a.cmd == "note":
             m.note(a.task, a.actor, a.text, a.source); print("noted")
+        elif a.cmd == "create":
+            t = board.create_task(m, {"title": a.title, "stage": a.stage, "acceptance": a.accept, "requirements": a.req, "deps": a.dep,
+                                      "assignee": a.assignee, "approval_required": a.approval}, a.actor)
+            print(t["id"], t["status"])
+        elif a.cmd == "assign":
+            print(board.assign(m, a.task, a.actor, a.to)["assigned_agent"])
+        elif a.cmd == "move":
+            r = board.move(m, a.task, a.to, a.actor, a.note)
+            print(json.dumps(r))
+            return 0 if r["ok"] else 2
+        elif a.cmd == "evidence":
+            print(board.submit_evidence(m, a.task, a.actor, a.kind, a.ref, a.text)["evidence_id"])
+        elif a.cmd == "inbox-apply":
+            results = board.apply_inbox(m, json.loads(Path(a.file).read_text()))
+            Path(a.out).write_text(json.dumps(results, indent=1))
+            for r in results:
+                print(r["id"], r["status"], "-", r["reply"])
         elif a.cmd == "trace":
             r = trace.check(root)
             print(json.dumps({k: v for k, v in r.items() if k != "violations"}, indent=1))

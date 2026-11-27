@@ -1,5 +1,21 @@
 {
-  "humans": ["shashi"],
-  "agents": ["claude-lead", "developer", "tester", "reviewer", "docs", "researcher", "legacy-import"],
-  "notes": "Only a human listed here can approve. The runner (runner:*) is not an agent: it produces evidence by running checks."
+  "humans": [
+    "shashi"
+  ],
+  "agents": [
+    "claude-lead",
+    "developer",
+    "tester",
+    "reviewer",
+    "docs",
+    "researcher",
+    "legacy-import"
+  ],
+  "notes": "Only a human listed here can approve. The runner (runner:*) is not an agent: it produces evidence by running checks. dashboard_ids maps the dashboard account that Shashi uses to his name; rows written by the page from that account carry human authority.",
+  "leads": [
+    "claude-lead"
+  ],
+  "dashboard_ids": {
+    "u_QOZ0OmHv_SWxHehvB1byTw": "shashi"
+  }
 }

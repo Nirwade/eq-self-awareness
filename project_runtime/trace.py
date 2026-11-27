@@ -29,12 +29,15 @@ def source_lock_ok(root: Path) -> tuple[bool, str]:
 def check(root: Path) -> dict:
     root = Path(root)
     reqs = json.loads((root / "project" / "requirements.json").read_text())
-    task_ids = set()
+    latest: dict[str, dict] = {}
     tasks_file = root / "project" / "tasks.jsonl"
     if tasks_file.exists():
         for line in tasks_file.read_text().splitlines():
             if line.strip():
-                task_ids.add(json.loads(line)["id"])
+                rec = json.loads(line)
+                latest[rec["id"]] = rec
+    task_ids = set(latest)
+    adhoc = {i for i, rec in latest.items() if rec.get("adhoc")}
     violations: list[str] = []
     cited_tasks: set[str] = set()
     cited_modules: set[str] = set()
@@ -52,7 +55,9 @@ def check(root: Path) -> dict:
             cited_tasks.add(t)
             if task_ids and t not in task_ids:
                 violations.append(f"{r['id']}: cites unknown task {t}")
-    for t in sorted(task_ids - cited_tasks):
+    # tasks created later carry their own requirement links (validated when created)
+    cited_tasks |= {i for i, rec in latest.items() if rec.get("created_by") and rec.get("requirements")}
+    for t in sorted(task_ids - cited_tasks - adhoc):
         violations.append(f"{t}: task cites no requirement")
     for m in sorted(CATALOGUE - cited_modules):
         violations.append(f"{m}: module has no requirement")
@@ -61,4 +66,4 @@ def check(root: Path) -> dict:
         violations.append(f"source lock: {msg}")
     plan_rows = [r for r in reqs if not r["id"].startswith("R-PROC")]
     return {"ok": not violations, "violations": violations, "requirements": len(reqs), "plan_requirements": len(plan_rows),
-            "tasks": len(task_ids), "source_lock": msg}
+            "tasks": len(task_ids), "adhoc_tasks": sorted(adhoc), "source_lock": msg}

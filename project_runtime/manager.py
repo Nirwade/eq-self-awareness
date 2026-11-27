@@ -308,6 +308,8 @@ class TaskManager:
                 by_task.setdefault(t, []).append(r["id"])
         changed = []
         for t in self.all().values():
+            if t.get("created_by"):
+                continue  # created on the board: its own requirement links are authoritative
             new = by_task.get(t["id"], [])
             if new != t.get("requirements", []):
                 self.store.put({**t, "requirements": new}, event="requirements_synced", actor=actor, note=f"{len(new)} requirement(s)")

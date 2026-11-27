@@ -14,6 +14,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
+from project_runtime.board import COLUMNS, column_of
 from project_runtime.manager import TaskManager
 from project_runtime.model import ACTIVE, Status
 from project_runtime.trace import check as trace_check
@@ -79,13 +80,20 @@ def snapshot(root: Path) -> dict:
             "blocked_reason": t.get("blocked_reason", ""), "artifacts": t.get("artifacts", []), "history_len": len(hist),
             "last_event": {"event": last["event"], "actor": last["actor"], "at": last["at"], "note": last.get("note", "")},
             "dep_notes": t.get("dep_notes", []), "evidence_expected": t.get("evidence_expected", ""),
+            "column": column_of(eff), "created_by": t.get("created_by"), "adhoc": t.get("adhoc", False),
         })
 
     by_id = {t["id"]: t for t in t_out}
 
     # ---- requirements
+    extra: dict[str, list[str]] = {}
+    for x in t_out:
+        if x["created_by"]:
+            for rid in x["requirements"]:
+                extra.setdefault(rid, []).append(x["id"])
     r_out = []
     for r in reqs:
+        r = {**r, "tasks": list(dict.fromkeys(r["tasks"] + extra.get(r["id"], [])))}
         linked = [by_id[x] for x in r["tasks"] if x in by_id]
         statuses = [x["effective_status"] for x in linked]
         if r["type"] == "N":
@@ -168,6 +176,7 @@ def snapshot(root: Path) -> dict:
         "generated_at": mgr.clock(), "git_commit": _git(root, "rev-parse", "--short", "HEAD"),
         "git_dirty_tracked": bool(_git(root, "status", "--porcelain", "--untracked-files=no")),
         "source_lock": tr["source_lock"], "trace_ok": tr["ok"], "trace_violations": tr["violations"][:20],
+        "board": {c: sum(1 for x in t_out if x["column"] == c) for c in COLUMNS}, "adhoc_tasks": [x["id"] for x in t_out if x["adhoc"]],
         "totals": totals, "requirements_totals": req_totals, "phases": phases, "current_phase": current,
         "active_tasks": [{"id": x["id"], "title": x["title"], "assigned_agent": x["assigned_agent"], "status": x["effective_status"], "next_action": x["next_action"]} for x in active],
         "next_actions": next_actions, "needs_human": needs_human, "tasks": t_out, "requirements": r_out,

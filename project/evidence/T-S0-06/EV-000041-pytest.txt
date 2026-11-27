@@ -1,0 +1,5 @@
+$ pytest tests/test_project_runtime.py -k stale_evidence or recheck
+(exit 0, 0.5s)
+
+..                                                                       [100%]
+2 passed, 30 deselected in 0.14s

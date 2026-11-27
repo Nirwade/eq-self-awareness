@@ -1,0 +1,5 @@
+reviewer: shashi
+criterion 0: File equals the text Shashi supplied
+result: ok
+
+Shashi, chat 2026-11-26/27: 'Yes, confirmed' that docs/source/EQ_PLAN_ORIGINAL.md matches his text. Recorded by claude-lead on his instruction; source: chat.

@@ -392,3 +392,141 @@ def test_acceptance_changes_are_recorded_with_a_reason(mgr):
     t = mgr.amend_acceptance("A", ["one"], "dev", "criterion two belongs to another task")
     assert t["acceptance"] == ["one"] and t["acceptance_before"] == ["one", "two"]
     assert mgr.store.history("A")[-1]["event"] == "acceptance_amended"
+
+
+# ---------------------------------------------------------------- board: create, assign, move, evidence, inbox
+from project_runtime import board
+
+
+@pytest.fixture
+def bmgr(root, mgr):
+    (root / "project" / "people.json").write_text(json.dumps(
+        {"humans": ["shashi"], "agents": ["lead", "dev", "dev2", "rev"], "leads": ["lead"], "dashboard_ids": {"u_human": "shashi"}}))
+    write_reqs(root, [req("R-1", tasks=[])])
+    return mgr
+
+
+def spec(**kw):
+    base = {"title": "New thing", "stage": "S0", "acceptance": ["it works"]}
+    base.update(kw)
+    return base
+
+
+def test_create_task_needs_a_criterion_and_validates_links(bmgr):
+    with pytest.raises(ValueError):
+        board.create_task(bmgr, spec(acceptance=[]), "lead")
+    with pytest.raises(ValueError):
+        board.create_task(bmgr, spec(requirements=["R-NOPE"]), "lead")
+    with pytest.raises(ValueError):
+        board.create_task(bmgr, spec(deps=["NOPE"]), "lead")
+    with pytest.raises(AuthorityError):
+        board.create_task(bmgr, spec(), "stranger")
+    t = board.create_task(bmgr, spec(requirements=["R-1"]), "lead")
+    assert t["id"] == "T-A-001" and not t["adhoc"] and t["created_by"] == "lead"
+    assert board.create_task(bmgr, spec(), "shashi")["id"] == "T-A-002"
+    assert bmgr.get("T-A-002")["adhoc"]
+
+
+def test_who_can_assign_whom(bmgr):
+    bmgr.create(task("A"), "system")
+    with pytest.raises(AuthorityError):
+        board.assign(bmgr, "A", "dev", "dev2")  # an agent cannot hand work to another agent
+    assert board.assign(bmgr, "A", "dev", "dev")["assigned_agent"] == "dev"  # but can take unassigned work
+    with pytest.raises(AuthorityError):
+        board.assign(bmgr, "A", "dev2", "dev2")  # not if it is already taken
+    assert board.assign(bmgr, "A", "lead", "dev2")["assigned_agent"] == "dev2"  # the lead can
+    assert board.assign(bmgr, "A", "shashi", "shashi")["assigned_agent"] == "shashi"  # a human can
+
+
+def test_moves_follow_the_rules_and_done_needs_verification(bmgr):
+    bmgr.create(task("A", checks=[OK]), "system")
+    bmgr.refresh()
+    r = board.move(bmgr, "A", "in_progress", "dev")
+    assert not r["ok"] and "assign" in r["message"]
+    board.assign(bmgr, "A", "lead", "dev")
+    assert board.move(bmgr, "A", "in_progress", "dev2")["ok"] is False  # not the assignee
+    assert board.move(bmgr, "A", "in_progress", "dev")["column"] == "in_progress"
+    assert not board.move(bmgr, "A", "done", "dev")["ok"]  # cannot skip In Review
+    assert board.move(bmgr, "A", "in_review", "dev")["column"] == "in_review"
+    assert board.move(bmgr, "A", "done", "dev")["column"] == "done"  # the runner's evidence verifies it
+    assert bmgr.is_verified(bmgr.get("A"))
+
+
+def test_done_is_refused_without_evidence_and_with_reasons(bmgr):
+    bmgr.create(task("A"), "system")  # no checks defined
+    bmgr.refresh()
+    board.assign(bmgr, "A", "lead", "dev")
+    board.move(bmgr, "A", "in_progress", "dev")
+    board.move(bmgr, "A", "in_review", "dev")
+    r = board.move(bmgr, "A", "done", "shashi")
+    assert not r["ok"] and "without independent passing evidence" in r["message"]
+    assert bmgr.get("A")["status"] == "awaiting_verification"
+
+
+def test_only_a_human_moves_an_approval_task_to_done(bmgr):
+    bmgr.create(task("A", checks=[OK], approval_required=True), "system")
+    bmgr.refresh()
+    board.assign(bmgr, "A", "lead", "dev")
+    for col in ("in_progress", "in_review"):
+        board.move(bmgr, "A", col, "dev")
+    assert board.move(bmgr, "A", "done", "dev")["status"] == "awaiting_approval"
+    r = board.move(bmgr, "A", "done", "dev")
+    assert not r["ok"] and "human" in r["message"]
+    assert board.move(bmgr, "A", "done", "shashi")["column"] == "done"
+
+
+def test_blocking_needs_a_reason_and_unblocking_returns_to_new(bmgr):
+    bmgr.create(task("A"), "system")
+    bmgr.refresh()
+    assert not board.move(bmgr, "A", "blocked", "dev")["ok"]
+    assert board.move(bmgr, "A", "blocked", "dev", "waiting for a decision")["column"] == "blocked"
+    assert board.move(bmgr, "A", "new", "lead")["column"] == "new"
+    assert not board.move(bmgr, "A", "new", "lead")["ok"] is False  # already there is fine
+
+
+def test_submitted_evidence_is_visible_but_never_counts_by_itself(bmgr):
+    bmgr.create(task("A"), "system")
+    bmgr.refresh()
+    board.assign(bmgr, "A", "lead", "dev")
+    board.move(bmgr, "A", "in_progress", "dev")
+    with pytest.raises(AuthorityError):
+        board.submit_evidence(bmgr, "A", "dev2", "note", "x", "not my task")
+    out = board.submit_evidence(bmgr, "A", "dev", "result", "out.txt", "all green on my machine")
+    assert out["counts_toward_completion"] is False
+    assert bmgr.evidence.for_task("A") and not bmgr.coverage(bmgr.get("A"))[0]["covered"]
+
+
+def test_inbox_rows_are_applied_through_the_rules(bmgr):
+    rows = [
+        {"id": "r1", "status": "new", "kind": "create_task", "by": "u_human", "via": "page", "text": "",
+         "payload": {"title": "From the page", "stage": "S0", "acceptance": "first\nsecond", "assignee": "dev"}},
+        {"id": "r2", "status": "new", "kind": "approve", "task": "T-A-001", "by": "someone", "via": "tool", "actor": "dev", "text": "forged"},
+        {"id": "r3", "status": "new", "kind": "approve", "task": "T-A-001", "by": "u_human", "via": "page", "text": "ok"},
+        {"id": "r4", "status": "new", "kind": "move", "task": "T-A-001", "by": "u_human", "via": "page", "payload": {"column": "done"}},
+        {"id": "r5", "status": "new", "kind": "comment", "task": "T-A-001", "text": "hi"},
+        {"id": "r6", "status": "handled", "kind": "comment", "task": "T-A-001", "text": "already done"},
+    ]
+    res = {r["id"]: r for r in board.apply_inbox(bmgr, rows)}
+    assert res["r1"]["status"] == "handled" and "T-A-001" in res["r1"]["reply"]
+    assert res["r2"]["status"] == "refused" and "human-origin" in res["r2"]["reply"]
+    assert res["r3"]["status"] == "refused"  # not awaiting approval: the rules still apply to a human
+    assert res["r4"]["status"] == "refused" and "Done is reached only through" in res["r4"]["reply"]
+    assert res["r5"]["status"] == "refused" and "does not identify" in res["r5"]["reply"]
+    assert "r6" not in res  # handled rows are skipped
+    assert bmgr.get("T-A-001")["assigned_agent"] == "dev"
+
+
+def test_adhoc_tasks_are_not_trace_violations_but_are_reported(bmgr, root):
+    board.create_task(bmgr, spec(), "lead")
+    out = trace.check(root)
+    assert out["adhoc_tasks"] == ["T-A-001"]
+    assert not any("T-A-001" in v for v in out["violations"])
+
+
+def test_dashboard_shows_board_columns_and_task_requirement_links(bmgr, root):
+    board.create_task(bmgr, spec(requirements=["R-1"], assignee="dev"), "lead")
+    snap = dashboard.snapshot(root)
+    t = next(x for x in snap["tasks"] if x["id"] == "T-A-001")
+    assert t["column"] == "new" and t["created_by"] == "lead"
+    assert snap["board"]["new"] == 1
+    assert next(r for r in snap["requirements"] if r["id"] == "R-1")["tasks"][0]["id"] == "T-A-001"

@@ -1,0 +1,5 @@
+$ pytest tests/test_project_runtime.py -k append_only or every_change
+(exit 0, 0.4s)
+
+..                                                                       [100%]
+2 passed, 30 deselected in 0.06s
