@@ -1,7 +1,7 @@
 {
- "generated_at": 1796005124344,
- "git_commit": "d7f70a5",
- "git_dirty_tracked": false,
+ "generated_at": 1796005282558,
+ "git_commit": "b617920",
+ "git_dirty_tracked": true,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
  "trace_violations": [],
@@ -12,14 +12,16 @@
   "in_review": 2,
   "done": 19
  },
- "adhoc_tasks": [],
+ "adhoc_tasks": [
+  "T-A-002"
+ ],
  "totals": {
-  "tasks": 152,
+  "tasks": 153,
   "completed": 19,
   "in_progress": 2,
   "blocked": 0,
   "remaining": 131,
-  "cancelled": 0,
+  "cancelled": 1,
   "ready": 4,
   "awaiting_approval": 0,
   "verified": 19
@@ -151,7 +153,7 @@
    "id": "S7",
    "name": "Connectors, multimodal, training, research",
    "gate": "Each feature passes its own experiment, consent and safety gates; no personal data to cloud GPU (D-074); personal-data training only on the Mac under the training gates (D-079)",
-   "total": 23,
+   "total": 24,
    "completed": 0,
    "in_progress": 0,
    "blocked": 0,
@@ -12492,6 +12494,63 @@
    "column": "in_review",
    "created_by": "claude-lead",
    "adhoc": false
+  },
+  {
+   "id": "T-A-002",
+   "stage": "S7",
+   "title": "Board round-trip test (safe to cancel)",
+   "kind": "code",
+   "status": "cancelled",
+   "effective_status": "cancelled",
+   "assigned_agent": "researcher",
+   "owner_role": "developer",
+   "requirements": [],
+   "deps": [
+    {
+     "id": "gate:S6",
+     "status": "not_started"
+    }
+   ],
+   "prerequisites": [],
+   "attempts": 0,
+   "approval_required": false,
+   "next_action": "None (cancelled)",
+   "coverage": [
+    {
+     "index": 0,
+     "text": "Request appears in the inbox",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 1,
+     "text": "An agent applies it through the task manager and replies",
+     "covered": false,
+     "by": []
+    }
+   ],
+   "evidence": [],
+   "verified": false,
+   "files": "",
+   "hours_estimate": null,
+   "legacy": false,
+   "checks": [],
+   "checks_defined_by": null,
+   "escalated": false,
+   "blocked_reason": "",
+   "artifacts": [],
+   "history_len": 3,
+   "last_event": {
+    "event": "cancelled",
+    "actor": "claude-lead",
+    "at": 1796005271386,
+    "note": "round-trip test finished; task was only a test"
+   },
+   "dep_notes": [],
+   "evidence_expected": "evidence for every criterion",
+   "column": "cancelled",
+   "created_by": "claude-lead",
+   "adhoc": true
   }
  ],
  "requirements": [
@@ -24781,22 +24840,6 @@
  ],
  "events": [
   {
-   "id": "T-S0-05",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1795754252699,
-   "note": "all criteria covered",
-   "status": "not_started"
-  },
-  {
-   "id": "T-S0-06",
-   "event": "checks_defined",
-   "actor": "claude-lead",
-   "at": 1795754252701,
-   "note": "3 check(s) defined by claude-lead",
-   "status": "not_started"
-  },
-  {
    "id": "T-S0-06",
    "event": "rechecked",
    "actor": "runner",
@@ -25259,6 +25302,22 @@
    "at": 1795755679843,
    "note": "all criteria covered",
    "status": "completed"
+  },
+  {
+   "id": "T-A-002",
+   "event": "assigned",
+   "actor": "claude-lead",
+   "at": 1796005259238,
+   "note": "assigned to researcher",
+   "status": "not_started"
+  },
+  {
+   "id": "T-A-002",
+   "event": "cancelled",
+   "actor": "claude-lead",
+   "at": 1796005271386,
+   "note": "round-trip test finished; task was only a test",
+   "status": "cancelled"
   }
  ],
  "people": {
