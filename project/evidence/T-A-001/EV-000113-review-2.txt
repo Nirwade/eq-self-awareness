@@ -1,0 +1,5 @@
+reviewer: shashi
+criterion 2: The dashboard has a Board tab, a create-task form and per-task actions that write requests to the inbox
+result: ok
+
+chat 2026-11-30: created tasks from the Board form (rows arrived, T-A-003 created) and dragged a card (move applied, card shown in In Progress). Tasks-tab buttons not pressed.
