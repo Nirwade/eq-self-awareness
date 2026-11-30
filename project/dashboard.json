@@ -1,13 +1,13 @@
 {
- "generated_at": 1796012418282,
- "git_commit": "2ff99e0",
+ "generated_at": 1796016619655,
+ "git_commit": "e980163",
  "git_dirty_tracked": false,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
  "trace_violations": [],
  "board": {
-  "new": 128,
-  "in_progress": 0,
+  "new": 127,
+  "in_progress": 1,
   "blocked": 0,
   "in_review": 1,
   "done": 26
@@ -19,11 +19,11 @@
  "totals": {
   "tasks": 156,
   "completed": 26,
-  "in_progress": 1,
+  "in_progress": 2,
   "blocked": 0,
-  "remaining": 128,
+  "remaining": 127,
   "cancelled": 1,
-  "ready": 1,
+  "ready": 0,
   "awaiting_approval": 0,
   "verified": 26
  },
@@ -72,9 +72,9 @@
    "gate": "Every requirement mapped (`eq-trace check` passes); prototype audit decisions executed; task manager, evidence store and approval manager usable; original plan saved read-only",
    "total": 15,
    "completed": 13,
-   "in_progress": 1,
+   "in_progress": 2,
    "blocked": 0,
-   "remaining": 1,
+   "remaining": 0,
    "verified": 13,
    "percent_verified": 86.7
   },
@@ -171,16 +171,16 @@
    "assigned_agent": "claude-lead",
    "status": "awaiting_verification",
    "next_action": "Run checks; every criterion needs independent passing evidence"
-  }
- ],
- "next_actions": [
+  },
   {
    "id": "T-A-003",
    "title": "test",
-   "owner_role": "developer",
-   "next_action": "Start (owner role: developer)"
+   "assigned_agent": "claude-lead",
+   "status": "in_progress",
+   "next_action": "claude-lead to finish and submit for verification"
   }
  ],
+ "next_actions": [],
  "needs_human": [
   {
    "id": "T-A-001",
@@ -13173,8 +13173,8 @@
    "stage": "S0",
    "title": "test",
    "kind": "code",
-   "status": "ready",
-   "effective_status": "ready",
+   "status": "in_progress",
+   "effective_status": "in_progress",
    "assigned_agent": "claude-lead",
    "owner_role": "developer",
    "requirements": [],
@@ -13182,7 +13182,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Start (owner role: developer)",
+   "next_action": "claude-lead to finish and submit for verification",
    "coverage": [
     {
      "index": 0,
@@ -13201,16 +13201,16 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 3,
+   "history_len": 4,
    "last_event": {
-    "event": "released",
-    "actor": "system",
-    "at": 1796012411857,
-    "note": "dependencies and stage gate satisfied"
+    "event": "started",
+    "actor": "claude-lead",
+    "at": 1796016613064,
+    "note": ""
    },
    "dep_notes": [],
    "evidence_expected": "evidence for every criterion",
-   "column": "new",
+   "column": "in_progress",
    "created_by": "shashi",
    "adhoc": true
   }
@@ -25544,14 +25544,6 @@
  ],
  "events": [
   {
-   "id": "T-S0-07",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1795755441698,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
    "id": "T-S0-08",
    "event": "checks_defined",
    "actor": "claude-lead",
@@ -26022,6 +26014,14 @@
    "at": 1796012411857,
    "note": "dependencies and stage gate satisfied",
    "status": "ready"
+  },
+  {
+   "id": "T-A-003",
+   "event": "started",
+   "actor": "claude-lead",
+   "at": 1796016613064,
+   "note": "",
+   "status": "in_progress"
   }
  ],
  "people": {
