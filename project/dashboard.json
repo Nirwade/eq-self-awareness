@@ -1,7 +1,7 @@
 {
- "generated_at": 1796005487876,
- "git_commit": "fb1dfcf",
- "git_dirty_tracked": true,
+ "generated_at": 1796011939195,
+ "git_commit": "6de0129",
+ "git_dirty_tracked": false,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
  "trace_violations": [],
@@ -9,22 +9,22 @@
   "new": 127,
   "in_progress": 0,
   "blocked": 0,
-  "in_review": 5,
-  "done": 22
+  "in_review": 1,
+  "done": 26
  },
  "adhoc_tasks": [
   "T-A-002"
  ],
  "totals": {
   "tasks": 155,
-  "completed": 22,
-  "in_progress": 5,
+  "completed": 26,
+  "in_progress": 1,
   "blocked": 0,
   "remaining": 127,
   "cancelled": 1,
   "ready": 0,
-  "awaiting_approval": 2,
-  "verified": 22
+  "awaiting_approval": 0,
+  "verified": 26
  },
  "requirements_totals": {
   "total": 471,
@@ -42,26 +42,26 @@
   "implementation": {
    "n/a": 22,
    "not_started": 382,
-   "in_progress": 34,
-   "complete": 33
+   "complete": 40,
+   "in_progress": 27
   },
   "verification": {
    "n/a": 22,
-   "unverified": 416,
-   "legacy_verified": 22,
-   "verified": 11
+   "unverified": 409,
+   "verified": 18,
+   "legacy_verified": 22
   },
   "plan_implementation": {
    "n/a": 22,
    "not_started": 363,
-   "in_progress": 30,
-   "complete": 29
+   "complete": 35,
+   "in_progress": 24
   },
   "plan_verification": {
    "n/a": 22,
-   "unverified": 393,
-   "legacy_verified": 22,
-   "verified": 7
+   "unverified": 387,
+   "verified": 13,
+   "legacy_verified": 22
   }
  },
  "phases": [
@@ -70,12 +70,12 @@
    "name": "Requirements, audit, task system",
    "gate": "Every requirement mapped (`eq-trace check` passes); prototype audit decisions executed; task manager, evidence store and approval manager usable; original plan saved read-only",
    "total": 14,
-   "completed": 9,
-   "in_progress": 5,
+   "completed": 13,
+   "in_progress": 1,
    "blocked": 0,
    "remaining": 0,
-   "verified": 9,
-   "percent_verified": 64.3
+   "verified": 13,
+   "percent_verified": 92.9
   },
   {
    "id": "S1",
@@ -165,34 +165,6 @@
  "current_phase": "S0",
  "active_tasks": [
   {
-   "id": "T-S0-04",
-   "title": "Execute prototype audit decisions",
-   "assigned_agent": "claude-lead",
-   "status": "awaiting_verification",
-   "next_action": "Run checks; every criterion needs independent passing evidence"
-  },
-  {
-   "id": "T-S0-10",
-   "title": "Refresh stale docs",
-   "assigned_agent": "claude-lead",
-   "status": "awaiting_verification",
-   "next_action": "Run checks; every criterion needs independent passing evidence"
-  },
-  {
-   "id": "T-S0-11",
-   "title": "`docs/PROJECT_SPECIFICATION.md`",
-   "assigned_agent": "claude-lead",
-   "status": "awaiting_approval",
-   "next_action": "Waiting for a human approval (Shashi)"
-  },
-  {
-   "id": "T-S0-12",
-   "title": "Chat workspace convention (main vs debugging)",
-   "assigned_agent": "claude-lead",
-   "status": "awaiting_approval",
-   "next_action": "Waiting for a human approval (Shashi)"
-  },
-  {
    "id": "T-A-001",
    "title": "Dashboard task management: create, assign, move between columns, submit evidence",
    "assigned_agent": "claude-lead",
@@ -202,26 +174,6 @@
  ],
  "next_actions": [],
  "needs_human": [
-  {
-   "id": "T-S0-11",
-   "title": "`docs/PROJECT_SPECIFICATION.md`",
-   "why": "Waiting for a human approval (Shashi)"
-  },
-  {
-   "id": "T-S0-12",
-   "title": "Chat workspace convention (main vs debugging)",
-   "why": "Waiting for a human approval (Shashi)"
-  },
-  {
-   "id": "T-S0-04",
-   "title": "Execute prototype audit decisions",
-   "why": "Independent review needed for criterion 0 (no automatic check covers it)"
-  },
-  {
-   "id": "T-S0-10",
-   "title": "Refresh stale docs",
-   "why": "Independent review needed for criterion 0 (no automatic check covers it)"
-  },
   {
    "id": "T-A-001",
    "title": "Dashboard task management: create, assign, move between columns, submit evidence",
@@ -821,8 +773,8 @@
    "stage": "S0",
    "title": "Execute prototype audit decisions",
    "kind": "code",
-   "status": "awaiting_verification",
-   "effective_status": "awaiting_verification",
+   "status": "completed",
+   "effective_status": "completed",
    "assigned_agent": "claude-lead",
    "owner_role": "developer",
    "requirements": [
@@ -837,13 +789,15 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Run checks; every criterion needs independent passing evidence",
+   "next_action": "None (verified)",
    "coverage": [
     {
      "index": 0,
      "text": "Each keep/change/remove decision in file 12 applied or turned into a task",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-000111"
+     ]
     },
     {
      "index": 1,
@@ -869,9 +823,24 @@
      "covers": [
       1
      ]
+    },
+    {
+     "id": "EV-000111",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "shashi",
+     "path": "project/evidence/T-S0-04/EV-000111-review-0.txt",
+     "sha256": "07165e28d812",
+     "command": "",
+     "exit_code": null,
+     "at": 1796011902736,
+     "covers": [
+      0
+     ]
     }
    ],
-   "verified": false,
+   "verified": true,
    "files": "`src/eq_core`, `src/eq_self`, tests",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -898,16 +867,16 @@
     "docs/design/12_PROTOTYPE_AUDIT.md",
     "tests/test_prototype_defects.py"
    ],
-   "history_len": 6,
+   "history_len": 7,
    "last_event": {
-    "event": "verify_incomplete",
+    "event": "completed",
     "actor": "runner",
-    "at": 1795755636721,
-    "note": "uncovered criteria: 0"
+    "at": 1796011902820,
+    "note": "all criteria covered by independent evidence"
    },
    "dep_notes": [],
    "evidence_expected": "review.md",
-   "column": "in_review",
+   "column": "done",
    "created_by": null,
    "adhoc": false
   },
@@ -2446,8 +2415,8 @@
    "stage": "S0",
    "title": "Refresh stale docs",
    "kind": "code",
-   "status": "awaiting_verification",
-   "effective_status": "awaiting_verification",
+   "status": "completed",
+   "effective_status": "completed",
    "assigned_agent": "claude-lead",
    "owner_role": "docs",
    "requirements": [
@@ -2462,13 +2431,15 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": true,
-   "next_action": "Run checks; every criterion needs independent passing evidence",
+   "next_action": "None (verified)",
    "coverage": [
     {
      "index": 0,
      "text": "Figures match reality",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-000112"
+     ]
     },
     {
      "index": 1,
@@ -2494,9 +2465,24 @@
      "covers": [
       1
      ]
+    },
+    {
+     "id": "EV-000112",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "shashi",
+     "path": "project/evidence/T-S0-10/EV-000112-review-0.txt",
+     "sha256": "44eb76afe8bc",
+     "command": "",
+     "exit_code": null,
+     "at": 1796011902900,
+     "covers": [
+      0
+     ]
     }
    ],
-   "verified": false,
+   "verified": true,
    "files": "`07_PROGRESS_CHECKLIST`, `02_MASTER_ROADMAP`, `PROJECT_STATE`, `DASHBOARD`",
    "hours_estimate": 2.0,
    "legacy": false,
@@ -2523,16 +2509,16 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 6,
+   "history_len": 8,
    "last_event": {
-    "event": "verify_incomplete",
-    "actor": "runner",
-    "at": 1796005402521,
-    "note": "uncovered criteria: 0"
+    "event": "approved",
+    "actor": "shashi",
+    "at": 1796011931921,
+    "note": "chat 2026-11-29: Yes, approve T-S0-10"
    },
    "dep_notes": [],
    "evidence_expected": "approval.md",
-   "column": "in_review",
+   "column": "done",
    "created_by": null,
    "adhoc": false
   },
@@ -2541,8 +2527,8 @@
    "stage": "S0",
    "title": "`docs/PROJECT_SPECIFICATION.md`",
    "kind": "code",
-   "status": "awaiting_approval",
-   "effective_status": "awaiting_approval",
+   "status": "completed",
+   "effective_status": "completed",
    "assigned_agent": "claude-lead",
    "owner_role": "docs",
    "requirements": [
@@ -2563,7 +2549,7 @@
    ],
    "attempts": 0,
    "approval_required": true,
-   "next_action": "Waiting for a human approval (Shashi)",
+   "next_action": "None (verified)",
    "coverage": [
     {
      "index": 0,
@@ -2591,7 +2577,7 @@
      ]
     }
    ],
-   "verified": false,
+   "verified": true,
    "files": "`docs/PROJECT_SPECIFICATION.md`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -2615,18 +2601,18 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 6,
+   "history_len": 7,
    "last_event": {
-    "event": "verified",
-    "actor": "runner",
-    "at": 1796005402458,
-    "note": "all criteria covered; waiting for approval"
+    "event": "approved",
+    "actor": "shashi",
+    "at": 1796011902576,
+    "note": "chat 2026-11-29: I approve T-S0-11"
    },
    "dep_notes": [
     "design approved"
    ],
    "evidence_expected": "approval.md",
-   "column": "in_review",
+   "column": "done",
    "created_by": null,
    "adhoc": false
   },
@@ -2635,8 +2621,8 @@
    "stage": "S0",
    "title": "Chat workspace convention (main vs debugging)",
    "kind": "code",
-   "status": "awaiting_approval",
-   "effective_status": "awaiting_approval",
+   "status": "completed",
+   "effective_status": "completed",
    "assigned_agent": "claude-lead",
    "owner_role": "docs",
    "requirements": [
@@ -2646,7 +2632,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": true,
-   "next_action": "Waiting for a human approval (Shashi)",
+   "next_action": "None (verified)",
    "coverage": [
     {
      "index": 0,
@@ -2683,7 +2669,7 @@
      ]
     }
    ],
-   "verified": false,
+   "verified": true,
    "files": "`docs/process/WORKSPACES.md`",
    "hours_estimate": 1.0,
    "legacy": false,
@@ -2709,16 +2695,16 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 6,
+   "history_len": 7,
    "last_event": {
-    "event": "verified",
-    "actor": "runner",
-    "at": 1796005402392,
-    "note": "all criteria covered; waiting for approval"
+    "event": "approved",
+    "actor": "shashi",
+    "at": 1796011902659,
+    "note": "chat 2026-11-29: I approve T-S0-12"
    },
    "dep_notes": [],
    "evidence_expected": "approval.md",
-   "column": "in_review",
+   "column": "done",
    "created_by": null,
    "adhoc": false
   },
@@ -2990,7 +2976,7 @@
    "deps": [
     {
      "id": "T-S0-04",
-     "status": "awaiting_verification"
+     "status": "completed"
     },
     {
      "id": "gate:S0",
@@ -3000,7 +2986,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S0-04, gate:S0",
+   "next_action": "Waiting for: gate:S0",
    "coverage": [
     {
      "index": 0,
@@ -13494,15 +13480,15 @@
    "tasks": [
     {
      "id": "T-S0-11",
-     "status": "awaiting_approval",
-     "verified": false
+     "status": "completed",
+     "verified": true
     }
    ],
    "verification": "review: code uses plain names; analogy names only in docs",
    "evidence_type": "V",
    "covered": true,
-   "implementation": "in_progress",
-   "verification_status": "unverified"
+   "implementation": "complete",
+   "verification_status": "verified"
   },
   {
    "id": "R-P03-03",
@@ -18113,15 +18099,15 @@
    "tasks": [
     {
      "id": "T-S0-11",
-     "status": "awaiting_approval",
-     "verified": false
+     "status": "completed",
+     "verified": true
     }
    ],
    "verification": "table included in PROJECT_SPECIFICATION and checked against modules",
    "evidence_type": "D",
    "covered": true,
-   "implementation": "in_progress",
-   "verification_status": "unverified"
+   "implementation": "complete",
+   "verification_status": "verified"
   },
   {
    "id": "R-P12-07",
@@ -18137,15 +18123,15 @@
    "tasks": [
     {
      "id": "T-S0-11",
-     "status": "awaiting_approval",
-     "verified": false
+     "status": "completed",
+     "verified": true
     }
    ],
    "verification": "architecture review",
    "evidence_type": "V",
    "covered": true,
-   "implementation": "in_progress",
-   "verification_status": "unverified"
+   "implementation": "complete",
+   "verification_status": "verified"
   },
   {
    "id": "R-P12-08",
@@ -20841,15 +20827,15 @@
    "tasks": [
     {
      "id": "T-S0-11",
-     "status": "awaiting_approval",
-     "verified": false
+     "status": "completed",
+     "verified": true
     }
    ],
    "verification": "design review",
    "evidence_type": "V",
    "covered": true,
-   "implementation": "in_progress",
-   "verification_status": "unverified"
+   "implementation": "complete",
+   "verification_status": "verified"
   },
   {
    "id": "R-P19-01",
@@ -22393,15 +22379,15 @@
    "tasks": [
     {
      "id": "T-S0-12",
-     "status": "awaiting_approval",
-     "verified": false
+     "status": "completed",
+     "verified": true
     }
    ],
    "verification": "convention document approved",
    "evidence_type": "D",
    "covered": true,
-   "implementation": "in_progress",
-   "verification_status": "unverified"
+   "implementation": "complete",
+   "verification_status": "verified"
   },
   {
    "id": "R-P23-07",
@@ -23148,20 +23134,20 @@
    "tasks": [
     {
      "id": "T-S0-10",
-     "status": "awaiting_verification",
-     "verified": false
+     "status": "completed",
+     "verified": true
     },
     {
      "id": "T-S0-11",
-     "status": "awaiting_approval",
-     "verified": false
+     "status": "completed",
+     "verified": true
     }
    ],
    "verification": "files exist and are current",
    "evidence_type": "D",
    "covered": true,
-   "implementation": "in_progress",
-   "verification_status": "unverified"
+   "implementation": "complete",
+   "verification_status": "verified"
   },
   {
    "id": "R-P25-06",
@@ -25046,15 +25032,15 @@
    "tasks": [
     {
      "id": "T-S0-04",
-     "status": "awaiting_verification",
-     "verified": false
+     "status": "completed",
+     "verified": true
     }
    ],
    "verification": "file 12 executed",
    "evidence_type": "V",
    "covered": true,
-   "implementation": "in_progress",
-   "verification_status": "unverified"
+   "implementation": "complete",
+   "verification_status": "verified"
   },
   {
    "id": "R-PROC-13",
@@ -25473,49 +25459,36 @@
    "note": "Shashi, chat: 'I confirm that docs/source/EQ_PLAN_ORIGINAL.md matches the original EQ plan. You can proceed with completing S0.' (recorded by claude-lead)",
    "source": "chat",
    "at": 1795755207852
+  },
+  {
+   "approval_id": "AP-00003",
+   "scope": "task:T-S0-11",
+   "approver": "shashi",
+   "decision": "approved",
+   "note": "chat 2026-11-29: I approve T-S0-11",
+   "source": "chat",
+   "at": 1796011902573
+  },
+  {
+   "approval_id": "AP-00004",
+   "scope": "task:T-S0-12",
+   "approver": "shashi",
+   "decision": "approved",
+   "note": "chat 2026-11-29: I approve T-S0-12",
+   "source": "chat",
+   "at": 1796011902653
+  },
+  {
+   "approval_id": "AP-00005",
+   "scope": "task:T-S0-10",
+   "approver": "shashi",
+   "decision": "approved",
+   "note": "chat 2026-11-29: Yes, approve T-S0-10",
+   "source": "chat",
+   "at": 1796011931918
   }
  ],
  "events": [
-  {
-   "id": "T-A-001",
-   "event": "submitted",
-   "actor": "claude-lead",
-   "at": 1795755391451,
-   "note": "runtime side done and tested; page side published; criteria 2 and 3 need a human",
-   "status": "awaiting_verification"
-  },
-  {
-   "id": "T-A-001",
-   "event": "verify_incomplete",
-   "actor": "runner",
-   "at": 1795755392499,
-   "note": "uncovered criteria: 2; 3",
-   "status": "awaiting_verification"
-  },
-  {
-   "id": "T-S0-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1795755435021,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-02",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1795755435065,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-03",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1795755435589,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
   {
    "id": "T-S0-05",
    "event": "rechecked",
@@ -25954,6 +25927,46 @@
    "actor": "runner",
    "at": 1796005479476,
    "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-11",
+   "event": "approved",
+   "actor": "shashi",
+   "at": 1796011902576,
+   "note": "chat 2026-11-29: I approve T-S0-11",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-12",
+   "event": "approved",
+   "actor": "shashi",
+   "at": 1796011902659,
+   "note": "chat 2026-11-29: I approve T-S0-12",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-04",
+   "event": "completed",
+   "actor": "runner",
+   "at": 1796011902820,
+   "note": "all criteria covered by independent evidence",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-10",
+   "event": "verified",
+   "actor": "runner",
+   "at": 1796011902986,
+   "note": "all criteria covered; waiting for approval",
+   "status": "awaiting_approval"
+  },
+  {
+   "id": "T-S0-10",
+   "event": "approved",
+   "actor": "shashi",
+   "at": 1796011931921,
+   "note": "chat 2026-11-29: Yes, approve T-S0-10",
    "status": "completed"
   }
  ],
