@@ -1,2 +1,5 @@
 {"approval_id":"AP-00001","scope":"design-pack","approver":"shashi","decision":"approved","note":"Shashi, chat 2026-11-26: 'i approve the design pack as well start S0' (recorded by claude-lead on Shashi's instruction)","source":"chat","at":1795754057890}
 {"approval_id":"AP-00002","scope":"task:T-S0-02","approver":"shashi","decision":"approved","note":"Shashi, chat: 'I confirm that docs/source/EQ_PLAN_ORIGINAL.md matches the original EQ plan. You can proceed with completing S0.' (recorded by claude-lead)","source":"chat","at":1795755207852}
+{"approval_id":"AP-00003","scope":"task:T-S0-11","approver":"shashi","decision":"approved","note":"chat 2026-11-29: I approve T-S0-11","source":"chat","at":1796011902573}
+{"approval_id":"AP-00004","scope":"task:T-S0-12","approver":"shashi","decision":"approved","note":"chat 2026-11-29: I approve T-S0-12","source":"chat","at":1796011902653}
+{"approval_id":"AP-00005","scope":"task:T-S0-10","approver":"shashi","decision":"approved","note":"chat 2026-11-29: Yes, approve T-S0-10","source":"chat","at":1796011931918}

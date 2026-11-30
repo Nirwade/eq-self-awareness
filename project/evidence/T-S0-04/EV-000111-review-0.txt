@@ -1,0 +1,5 @@
+reviewer: shashi
+criterion 0: Each keep/change/remove decision in file 12 applied or turned into a task
+result: ok
+
+chat 2026-11-29: I approve T-S0-04 audit decisions

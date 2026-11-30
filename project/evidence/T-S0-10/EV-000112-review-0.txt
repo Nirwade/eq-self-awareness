@@ -1,0 +1,5 @@
+reviewer: shashi
+criterion 0: Figures match reality
+result: ok
+
+chat 2026-11-29: I approve my review of T-S0-10
