@@ -1,0 +1,5 @@
+$ pytest tests/test_project_runtime.py -k create_task or who_can_assign or moves_follow or blocking_needs or submitted_evidence or inbox_rows or adhoc_tasks or board_columns
+(exit 0, 0.5s)
+
+........                                                                 [100%]
+8 passed, 34 deselected in 0.16s
