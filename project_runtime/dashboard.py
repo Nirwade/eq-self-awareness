@@ -150,8 +150,9 @@ def snapshot(root: Path) -> dict:
         phases.append({"id": s, "name": STAGE_NAMES[s], "gate": gates.get(s, ""), "total": len(ts), "completed": done,
                        "in_progress": c["in_progress"] + c["awaiting_verification"] + c["awaiting_approval"],
                        "blocked": c["blocked"] + c["failed"], "remaining": c["not_started"] + c["ready"],
+                       "cancelled": c["cancelled"],
                        "verified": sum(1 for x in ts if x["verified"]), "percent_verified": round(100 * sum(1 for x in ts if x["verified"]) / len(ts), 1) if ts else 0})
-    current = next((p["id"] for p in phases if p["completed"] < p["total"]), "done")
+    current = next((p["id"] for p in phases if p["completed"] + p["cancelled"] < p["total"]), "done")  # cancelled tasks are closed, as in the stage gate
     cur_tasks = [x for x in t_out if x["stage"] == current]
     active = [x for x in t_out if x["effective_status"] in {a.value for a in ACTIVE}]
     next_actions = [{"id": x["id"], "title": x["title"], "owner_role": x["owner_role"], "next_action": x["next_action"]}
