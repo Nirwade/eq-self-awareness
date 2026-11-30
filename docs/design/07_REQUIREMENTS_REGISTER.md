@@ -313,7 +313,7 @@ Also added: a *provenance tag* on retrieved items (stored vs newly retrieved), a
 | R-P15-05 | Reasoning engine using relevant personal history | B | M19 | T-S4-07 | EXP-13 | R |
 | R-P15-06 | Human review: confirm, correct, reject what the AI learns | B | M11, interface | T-S2-07, T-S3-07 | user-confirm tests | P |
 | R-P15-07 | LLM monitoring: two LLMs review each other (proposal names an external model) | R | M20 | T-S4-08, X-12 | EXP-12 with a **local** second model that may only flag (D-075) | R |
-| R-P15-08 | Workflow: collect, classify, save, find patterns, retrieve, assist, let user correct | B | M08, M11, M07 | T-S2-06 | scenario tests | P |
+| R-P15-08 | Workflow: collect, classify, save, find patterns, retrieve, assist, let user correct | B | M08, M11, M07 | T-S2-06, T-LEG-13 | scenario tests | P |
 | R-P15-09 | Do not save everything automatically | D | M08 | T-S2-06 | `none` class recall tests | P |
 | R-P15-10 | Preserve useful history, remove unwanted | D | M09 | T-S2-08 | tests | P |
 | R-P15-11 | Separate confirmed facts from AI-inferred patterns | D | M06, M11 | built, T-S2-07 | tests: source field and display rule | P |
@@ -474,7 +474,7 @@ Also added: a *provenance tag* on retrieved items (stored vs newly retrieved), a
 | R-P23-11 | Summaries never replace history where exact details are needed | D | M25 | T-S5-C2 | test: raw turns retained; EXP-15 | R |
 | R-P23-12 | Task workflow: input, identify task, retrieve memory, assign agent, execute, evaluate, update | B | M26 | T-S5-H3, T-S6-03 | tests | P |
 | R-P23-13 | Separate task states, priorities, context, progress | B | M26 | T-S5-H2 | EXP-27 | R |
-| R-P23-14 | Hybrid quantum text classifier: PyTorch embeddings, VQC, measurement, prediction, parameter updates | R | M33 | built; T-S7-Q | EXP-21 (Q1 negative; Q1b and Q1c pending) | R |
+| R-P23-14 | Hybrid quantum text classifier: PyTorch embeddings, VQC, measurement, prediction, parameter updates | R | M33 | built; T-S7-Q, T-LEG-12 | EXP-21 (Q1 negative; Q1b and Q1c pending) | R |
 | R-P23-15 | Tools: PennyLane, Qiskit, TorchQuantum | R | M33 | T-S7-Q | tool comparison recorded in EXP-21 | D |
 | R-P23-16 | Local noiseless simulation first | D | M33 | built | Q0 tests (built) | P |
 | R-P23-17 | Coding order: agent memory, RAG, summaries, workspaces, orchestration, separate quantum prototype | D | stages | see tasks | order in task graph | D |
@@ -484,7 +484,7 @@ Also added: a *provenance tag* on retrieved items (stored vs newly retrieved), a
 |---|---|---|---|---|---|---|
 | R-P24-01 | Transformer fundamentals: Q K V, attention, multi-head, positional encoding, feed-forward, KV cache, quantisation, GGUF | N | informs M24, M30 | T-S7-SI (teaching exercise) | Shashi's engineer tasks; understanding check | D |
 | R-P24-02 | Hybrid: classical layers, quantum layer, backpropagation, Mac simulation | R | M33 | T-S7-Q | EXP-21 | R |
-| R-P24-03 | Test whether quantum layers beat a classical baseline | R | M33 | T-S7-Q | EXP-21 | R |
+| R-P24-03 | Test whether quantum layers beat a classical baseline | R | M33 | T-S7-Q, T-LEG-12 | EXP-21 | R |
 | R-P24-04 | nanoGPT to learn datasets, tokens, transformers, training | R | M32 | T-S7-SI | EXP-25 | R |
 | R-P24-05 | Autoresearch: propose one change, train, evaluate, keep or reject | R | M32 | T-S7-SI | EXP-25 | R |
 | R-P24-06 | Evaluation with fixed validation data; loss and perplexity | R | M32 | T-S7-SI | EXP-25 | R |

@@ -3656,7 +3656,8 @@
   ],
   "evidence_type": "P",
   "tasks": [
-   "T-S2-06"
+   "T-S2-06",
+   "T-LEG-13"
   ],
   "verification_text": "scenario tests"
  },
@@ -5580,6 +5581,7 @@
   ],
   "evidence_type": "R",
   "tasks": [
+   "T-LEG-12",
    "T-LEG-10",
    "X-21"
   ],
@@ -5669,6 +5671,7 @@
   "evidence_type": "R",
   "tasks": [
    "T-S7-Q",
+   "T-LEG-12",
    "X-21"
   ],
   "verification_text": "EXP-21"

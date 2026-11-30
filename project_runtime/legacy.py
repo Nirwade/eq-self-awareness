@@ -13,6 +13,15 @@ def _leg(n: int, title: str, tests: list[str], src: list[str], note: str) -> dic
     }
 
 
+def _res(n: int, title: str, which: str, inputs: list[str], note: str) -> dict:
+    return {
+        "id": f"T-LEG-{n:02d}", "stage": "LEG", "title": title, "kind": "code", "legacy": True, "files": ", ".join(inputs),
+        "acceptance": [f"Result files are present, well-formed and consistent with the record ({note}); experiments not re-run"],
+        "evidence_expected": "runner check of result files", "deps": [], "dep_notes": [], "hours": None,
+        "checks": [{"tool": "script", "args": ["project_runtime/checks/legacy_results.py", which], "inputs": inputs, "covers": [0]}],
+    }
+
+
 LEGACY_TASKS = [
     _leg(1, "Ingest and extract documents (MVP-0)", ["tests/test_ingest.py", "tests/test_extract.py", "tests/test_cli.py", "tests/test_environment.py"], ["src/ai_data_worker"], "module tests"),
     _leg(2, "Memory record store (MVP-1)", ["tests/test_memory.py"], ["src/eq_memory"], "module tests"),
@@ -25,4 +34,6 @@ LEGACY_TASKS = [
     _leg(9, "Labelled action datasets v1 and v2", ["tests/test_actions_dataset.py", "tests/test_actions_v2.py"], ["src/eq_eval"], "module tests"),
     _leg(10, "Quantum Q0 environment and fundamentals", ["tests/test_quantum_q0.py"], ["src/eq_quantum"], "module tests; skips count as not passing"),
     _leg(11, "Pair signals (reranker, NLI) for the write path", ["tests/test_pair_signals.py"], ["src/eq_eval"], "module tests"),
+    _res(12, "Quantum Q1 circuit experiment (negative result recorded)", "q1", ["experiments/quantum", "docs/context/project/QUANTUM_WORKSTREAM.md", "project_runtime/checks/legacy_results.py"], "negative result"),
+    _res(13, "Write-path evaluation (candidate classifier, not integrated)", "write_path", ["experiments/write_path", "docs/context/project/WRITE_PATH_EVAL.md", "project_runtime/checks/legacy_results.py"], "candidate, not integrated"),
 ]

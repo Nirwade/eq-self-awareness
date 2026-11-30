@@ -1,3 +1,6 @@
+> **Status note, 2026-11-30 (task T-S0-10):** this document is historical. Its figures below were true when it was written and are not kept up to date.
+> Current status is generated from the task records and shown on the shared dashboard (see `docs/process/DASHBOARD_SYNC.md`); the approved plan and design are in `docs/design/00_READ_ME_FIRST.md`.
+
 # Project state
 
 Written 2026-10-15 after reading every file in the repo. This file is a map and a status page. It does not replace any original document, and no original was edited to create it. Where this file and the decision log disagree, the decision log wins.

@@ -1,0 +1,4 @@
+$ script project_runtime/checks/legacy_results.py q1
+(exit 0, 0.0s)
+
+q1 result files and interpretation: present and consistent

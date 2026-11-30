@@ -172,7 +172,7 @@ def parse_tasks() -> list[dict]:
 def main() -> None:
     reqs = parse_requirements()
     tasks = parse_tasks()
-    known = {t["id"] for t in tasks} | {f"T-LEG-{i:02d}" for i in range(1, 12)}
+    known = {t["id"] for t in tasks} | {f"T-LEG-{i:02d}" for i in range(1, 14)}
     unknown = sorted({t for r in reqs for t in r["tasks"] if t not in known})
     dep_unknown = sorted({d for t in tasks for d in t["deps"] if d not in known})
     print(f"requirements: {len(reqs)}  tasks: {len(tasks)}")

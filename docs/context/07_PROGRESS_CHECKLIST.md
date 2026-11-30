@@ -1,3 +1,6 @@
+> **Status note, 2026-11-30 (task T-S0-10):** this document is historical. Its figures below were true when it was written and are not kept up to date.
+> Current status is generated from the task records and shown on the shared dashboard (see `docs/process/DASHBOARD_SYNC.md`); the approved plan and design are in `docs/design/00_READ_ME_FIRST.md`.
+
 # AI Data Worker — Progress Checklist
 
 This document tracks implementation progress.

@@ -22,8 +22,7 @@
   "files": "`docs/source/EQ_PLAN_ORIGINAL.md` (read-only), SHA-256 in `project/source.lock`",
   "acceptance": [
    "File equals the text Shashi supplied",
-   "hash recorded",
-   "CI fails if the file changes without an approval record"
+   "hash recorded (the CI check that fails when the file changes is part of T-S0-08, not this task: moving it removes a circular dependency T-S0-02 to T-S0-08 to T-S0-03 to T-S0-02)"
   ],
   "evidence_expected": "approval.md",
   "deps": [],

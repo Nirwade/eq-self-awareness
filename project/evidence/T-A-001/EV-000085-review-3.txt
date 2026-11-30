@@ -1,0 +1,5 @@
+reviewer: shashi
+criterion 3: Shashi confirms from the dashboard that the board works for him and for agents
+result: ok
+
+Shashi, chat: 'Both work' (asked what he sees on the Board and Inbox tabs). Recorded by claude-lead; source: chat. Scope: the Board and Inbox tabs. The create-task form and per-task action buttons were not separately confirmed, so criterion 2 stays open.

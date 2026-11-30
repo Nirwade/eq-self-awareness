@@ -1,0 +1,4 @@
+$ script project_runtime/checks/legacy_results.py write_path
+(exit 0, 0.0s)
+
+write_path result files and interpretation: present and consistent
