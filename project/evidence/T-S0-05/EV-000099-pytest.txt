@@ -1,0 +1,5 @@
+$ pytest tests/test_project_runtime.py -k not_ready_until or prerequisite or later_stage or human_override or held_back
+(exit 0, 0.6s)
+
+.....                                                                    [100%]
+5 passed, 37 deselected in 0.27s

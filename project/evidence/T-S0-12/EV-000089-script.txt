@@ -1,0 +1,4 @@
+$ script project_runtime/checks/docs_check.py workspaces
+(exit 0, 0.0s)
+
+workspaces problems: none

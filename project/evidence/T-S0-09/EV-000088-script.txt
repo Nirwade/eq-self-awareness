@@ -1,0 +1,4 @@
+$ script project_runtime/checks/legacy_adopted.py
+(exit 0, 0.1s)
+
+legacy tasks: 13; problems: none
