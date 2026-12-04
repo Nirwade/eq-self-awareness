@@ -16,9 +16,12 @@ from eq_core import (
     Module,
     Signal,
     SystemClock,
+    band_for,
     check_links,
 )
-from eq_self import SelfAwarenessPipeline
+from eq_core.signal import signal_exists
+from eq_self import SelfAwarenessPipeline, recognize
+from eq_self.record import Cue, Observation, PastEstimate
 
 
 # ---- signal ids
@@ -69,6 +72,21 @@ def test_link_survives_copies_that_share_an_id():
         Link("typed-copy", "typed-copy", 0.1)
 
 
+def test_link_registry_loses_nothing_when_garbage_collection_interrupts_it():
+    """Reviewer finding I1: copies sharing an id, freed by the cyclic collector while others are registered."""
+    base = Signal("x", id="typed-cyclic")
+    for _ in range(20_000):
+        box = {"copy": replace(base)}
+        box["self"] = box
+        del box
+    del base
+    for _ in range(5):
+        gc.collect()
+    with pytest.raises(LinkError):
+        Link("typed-cyclic", "typed-cyclic", 0.5)
+    assert not signal_exists("typed-cyclic")
+
+
 def test_link_check_against_a_given_set_still_applies():
     a, b = Signal("boss"), Signal("stress")
     with pytest.raises(LinkError):
@@ -90,6 +108,9 @@ def test_pipeline_takes_time_from_the_injected_clock():
     clock = FixedClock(5 * 86_400_000 + 7)
     p = SelfAwarenessPipeline(clock=clock)
     assert p.run("I feel stressed").observation.timestamp == clock.now_ms()
+    history = [PastEstimate("stress", 3, "user_reported"), PastEstimate("stress", 4, "user_reported")]
+    assert p.run("I feel stressed", history=history).impact.is_pattern  # today (day 5) came from the clock
+    assert not SelfAwarenessPipeline().run("I feel stressed", history=history).impact.is_pattern
     assert p.run("I feel stressed", now=3).observation.timestamp == 3
     assert SelfAwarenessPipeline().run("I feel stressed").observation.timestamp == 0
 
@@ -98,7 +119,7 @@ def test_pipeline_takes_time_from_the_injected_clock():
 @pytest.mark.parametrize("scores,u", [
     ({"a": math.nan}, 1.0), ({"a": math.inf}, 1.0), ({"a": -0.1}, 1.0), ({"a": 1.0}, 0.0), ({"a": 1.0}, -1.0),
     ({"a": 1.0}, math.nan), ({"a": 1.0}, math.inf), ({}, 0.0), ({"": 1.0}, 1.0), ({"unknown": 1.0}, 1.0),
-    ({"a": 1e308, "b": 1e308}, 1.0),
+    ({"a": 1e308, "b": 1e308}, 1.0), ({"a": 10**400}, 1.0), ({"a": None}, 1.0), ({"a": 1.0}, None),
 ])
 def test_distribution_rejects_invalid_input(scores, u):
     with pytest.raises(ValueError):
@@ -125,6 +146,13 @@ def test_distribution_worked_examples_from_the_spec():
 
 def test_distribution_breaks_ties_alphabetically():
     assert Distribution.from_scores({"stress": 1.0, "anger": 1.0}).top()[0] == "anger"
+
+
+def test_distribution_without_evidence_never_claims_a_band():
+    state = recognize.recognize(Observation("x", {}, (), (Cue("stress", "x", 0.0, "ai_inferred"),), 0))
+    assert state.label == "unknown" and state.band == "unknown"
+    with pytest.raises(ValueError):
+        band_for(math.nan)
 
 
 # ---- bounded bus history

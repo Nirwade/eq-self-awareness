@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from eq_core.uncertainty import UNKNOWN, Distribution, band_for
+from eq_core.uncertainty import UNKNOWN, Distribution
 from eq_self.record import Observation, SelfRecord, StateEstimate
 
 
@@ -16,10 +16,10 @@ def recognize(obs: Observation) -> StateEstimate:
         weight = cue.strength * (1.5 if cue.source == "user_reported" else 1.0)
         scores[cue.state] = scores.get(cue.state, 0.0) + weight
     dist = Distribution.from_scores(scores)
-    label, p = dist.top()
+    label, _ = dist.top()
     leading = [c for c in obs.cues if c.state == label]
     source = "user_reported" if any(c.source == "user_reported" for c in leading) else "ai_inferred"
-    return StateEstimate(dict(dist.probs), label, band_for(p), tuple(c.word for c in leading), source)
+    return StateEstimate(dict(dist.probs), label, dist.band(), tuple(c.word for c in leading), source)
 
 
 def run(record: SelfRecord) -> SelfRecord:

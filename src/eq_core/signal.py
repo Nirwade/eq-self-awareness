@@ -10,6 +10,7 @@ from __future__ import annotations
 import threading
 import uuid
 import weakref
+from collections import deque
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
@@ -24,13 +25,17 @@ def new_id() -> str:
 
 
 # Ids of the signals that exist right now (id -> how many live objects carry it; copies share an id).
-# Entries disappear when the signals are garbage collected, so this does not grow without bound.
+# A signal counts as existing until Python frees it. The finalizer only appends to `_dead` (one atomic step),
+# because it can interrupt code on the same thread; the counts are changed in `_drain` alone.
 _live: dict[str, int] = {}
-_lock = threading.RLock()
+_dead: deque[str] = deque()
+_lock = threading.Lock()
 
 
-def _forget(signal_id: str) -> None:
-    with _lock:
+def _drain() -> None:
+    """Apply queued deaths. Call with `_lock` held."""
+    while _dead:
+        signal_id = _dead.popleft()
         left = _live.get(signal_id, 0) - 1
         if left > 0:
             _live[signal_id] = left
@@ -40,12 +45,14 @@ def _forget(signal_id: str) -> None:
 
 def _register(signal: Signal) -> None:
     with _lock:
+        _drain()
         _live[signal.id] = _live.get(signal.id, 0) + 1
-    weakref.finalize(signal, _forget, signal.id)
+    weakref.finalize(signal, _dead.append, signal.id)
 
 
 def signal_exists(signal_id: str) -> bool:
     with _lock:
+        _drain()
         return signal_id in _live
 
 

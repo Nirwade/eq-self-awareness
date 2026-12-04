@@ -36,7 +36,8 @@ class EvidenceStore:
         h = hashlib.sha256()
         for rel in sorted(set(paths)):
             p = self.root / rel
-            files = sorted(q for q in p.rglob("*") if q.is_file() and q.suffix in {".py", ".json", ".jsonl", ".md", ".yaml"}) if p.is_dir() else [p]
+            files = sorted(q for q in p.rglob("*") if q.is_file() and "__pycache__" not in q.parts and q.suffix != ".pyc"
+                           and q.name != ".DS_Store") if p.is_dir() else [p]
             for f in files:
                 h.update(str(f.relative_to(self.root)).encode())
                 h.update(sha256_bytes(f.read_bytes()).encode() if f.exists() else b"MISSING")

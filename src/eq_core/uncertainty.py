@@ -10,6 +10,8 @@ UNKNOWN = "unknown"
 
 def band_for(p: float) -> str:
     """Plain bands, not false precision. p is the probability of the leading label."""
+    if not math.isfinite(p):
+        raise ValueError("a probability must be a finite number")
     if p <= 0:
         return "unknown"
     if p < 0.4:
@@ -17,6 +19,13 @@ def band_for(p: float) -> str:
     if p < 0.65:
         return "medium"
     return "high"
+
+
+def _is_finite_number(x: object) -> bool:
+    try:
+        return math.isfinite(x)  # type: ignore[arg-type]
+    except (TypeError, OverflowError):
+        return False
 
 
 @dataclass(frozen=True)
@@ -31,9 +40,9 @@ class Distribution:
         """
         if any(not isinstance(k, str) or not k or k == UNKNOWN for k in scores):
             raise ValueError(f"labels must be non-empty strings other than {UNKNOWN!r}")
-        if not math.isfinite(unknown_mass) or unknown_mass <= 0:
+        if not _is_finite_number(unknown_mass) or unknown_mass <= 0:
             raise ValueError("unknown_mass must be a finite number above 0")
-        if any(not math.isfinite(s) or s < 0 for s in scores.values()):
+        if any(not _is_finite_number(s) or s < 0 for s in scores.values()):
             raise ValueError("scores must be finite and not negative")
         total = sum(scores.values()) + unknown_mass
         if not math.isfinite(total):

@@ -4,7 +4,8 @@ import json
 
 import pytest
 
-from project_runtime.checks.dashboard_check import differences
+from project_runtime import board, dashboard
+from project_runtime.checks.dashboard_check import IGNORED, differences, recount
 from project_runtime.manager import TaskManager
 from project_runtime.model import AuthorityError, EvidenceError, TransitionError
 
@@ -40,14 +41,82 @@ def test_review_gate_code_task_cannot_complete_without_review(mgr):
     assert mgr.verify("T1", "runner", run_checks=False)["completed"] and mgr.is_verified(mgr.get("T1"))
 
 
-def test_review_gate_refuses_author_check_writer_and_empty_report(mgr):
+def test_review_gate_only_the_reviewer_or_a_human_may_review(mgr):
     ready(mgr, "T1")
     submitted(mgr, "T1")
-    for who in ("dev", "lead"):
-        with pytest.raises((AuthorityError, EvidenceError)):
+    for who in ("dev", "lead", "nobody"):
+        with pytest.raises(AuthorityError):
             mgr.add_code_review("T1", who, True, "fine")
-    with pytest.raises(EvidenceError):
+    with pytest.raises(EvidenceError, match="report"):
         mgr.add_code_review("T1", "reviewer", True, "  ")
+    assert mgr.add_code_review("T1", "shashi", True, "fine")["ok"]
+
+
+@pytest.mark.parametrize("who", ["reviewer", "shashi"])
+def test_review_gate_refuses_whoever_held_the_task_even_after_reassignment(mgr, who):
+    ready(mgr, "T1")
+    mgr.refresh()
+    mgr.start("T1", who)
+    mgr.store.put({**mgr.get("T1"), "assigned_agent": "dev"}, event="assigned", actor="lead")
+    mgr.submit("T1", "dev")
+    with pytest.raises(EvidenceError, match="written"):
+        mgr.add_code_review("T1", who, True, "fine")
+
+
+@pytest.mark.parametrize("who", ["reviewer", "shashi"])
+def test_review_gate_refuses_whoever_wrote_the_checks_even_if_resaved(mgr, who):
+    ready(mgr, "T1")
+    checks = mgr.get("T1")["checks"]
+    mgr.set_checks("T1", checks, who)
+    mgr.set_checks("T1", checks, "lead")
+    submitted(mgr, "T1")
+    with pytest.raises(EvidenceError, match="written"):
+        mgr.add_code_review("T1", who, True, "fine")
+
+
+def test_review_gate_covers_artifacts_added_files_and_every_file_type(mgr):
+    (mgr.root / "pkg").mkdir()
+    (mgr.root / "pkg" / "page.html").write_text("a")
+    (mgr.root / "other.py").write_text("a")
+    ready(mgr, "T1")
+    checks = [{"tool": "script", "args": ["ok.py"], "inputs": ["ok.py", "pkg"], "covers": [0]}]
+    mgr.set_checks("T1", checks, "lead")
+    mgr.refresh()
+    mgr.start("T1", "dev")
+    mgr.submit("T1", "dev", artifacts=["code.py"])
+    mgr.add_code_review("T1", "reviewer", True, "fine")
+    t = mgr.get("T1")
+    assert mgr.review_ok(t)
+    for path in ("code.py", "pkg/page.html"):
+        old = (mgr.root / path).read_text()
+        (mgr.root / path).write_text(old + "#")
+        assert not mgr.review_ok(t), path
+        (mgr.root / path).write_text(old)
+    (mgr.root / "pkg" / "new.js").write_text("a")
+    assert not mgr.review_ok(t)
+    (mgr.root / "pkg" / "new.js").unlink()
+    assert mgr.review_ok(t)
+    mgr.set_checks("T1", [*checks, {"tool": "script", "args": ["ok.py"], "inputs": ["other.py"], "covers": [0]}], "lead")
+    assert not mgr.review_ok(mgr.get("T1"))
+
+
+def test_review_gate_refused_approval_leaves_no_record(mgr):
+    ready(mgr, "T1", approval_required=True)
+    submitted(mgr, "T1")
+    mgr.add_code_review("T1", "reviewer", True, "fine")
+    assert mgr.verify("T1", "runner")["status"] == "awaiting_approval"
+    (mgr.root / "code.py").write_text("x = 3\n")
+    mgr.recheck("T1", "runner")
+    with pytest.raises(EvidenceError, match="review"):
+        mgr.approve("T1", "shashi")
+    assert not mgr.approvals.is_approved("task:T1")
+
+
+def test_review_gate_board_says_when_only_the_review_is_missing(mgr):
+    ready(mgr, "T1")
+    submitted(mgr, "T1")
+    reply = board.move(mgr, "T1", "done", "shashi")
+    assert not reply["ok"] and "code review" in reply["message"]
 
 
 def test_review_gate_failed_or_stale_review_does_not_count(mgr):
@@ -78,15 +147,62 @@ def test_added_dependency_holds_a_ready_task_and_refuses_cycles(mgr):
         mgr.add_dependency("A", "B", "lead", "no")
     ready(mgr, "C")
     mgr.refresh()
+    ready(mgr, "LATER", stage="S2")
+    with pytest.raises(ValueError, match="later stage"):
+        mgr.add_dependency("C", "LATER", "lead", "deadlock")
+    with pytest.raises(AuthorityError):
+        mgr.add_dependency("C", "B", "nobody", "x")
     mgr.start("A", "dev")
     with pytest.raises(TransitionError):
         mgr.add_dependency("A", "C", "lead", "too late")
 
 
-def test_dashboard_comparison_reports_every_kind_of_mismatch():
-    truth = {"totals": {"completed": 1}, "tasks": [{"id": "A", "effective_status": "completed", "verified": True}, {"id": "B"}]}
+def _leaves(x, path=()):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            yield from _leaves(v, (*path, k))
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from _leaves(v, (*path, i))
+    else:
+        yield path
+
+
+def test_dashboard_comparison_reports_a_change_to_any_value_of_a_real_snapshot(mgr):
+    ready(mgr, "T1", approval_required=True)
+    submitted(mgr, "T1")
+    mgr.add_code_review("T1", "reviewer", True, "fine")
+    mgr.verify("T1", "runner")
+    mgr.approve("T1", "shashi")
+    (mgr.root / "project" / "requirements.json").write_text(json.dumps([{
+        "id": "R-1", "section": "s", "text": "t", "type": "B", "modules": ["M01"], "tasks": ["T1"],
+        "verification_text": "v", "evidence_type": "e"}]))
+    truth = json.loads(json.dumps(dashboard.snapshot(mgr.root)))
     assert differences(json.loads(json.dumps(truth)), truth) == []
-    shown = {"totals": {"completed": 2}, "tasks": [{"id": "A", "effective_status": "ready", "verified": True}, {"id": "C"}]}
+    paths = [p for p in _leaves(truth) if p[0] not in IGNORED]
+    assert {p[0] for p in paths} >= {"totals", "board", "phases", "tasks", "requirements", "approvals", "events", "people"}
+    for path in paths:
+        forged = json.loads(json.dumps(truth))
+        node = forged
+        for step in path[:-1]:
+            node = node[step]
+        node[path[-1]] = ["forged", node[path[-1]]]
+        assert differences(forged, truth), path
+
+
+def test_dashboard_comparison_reports_missing_extra_and_duplicate_rows():
+    truth = {"totals": {"completed": 1}, "tasks": [{"id": "A", "status": "completed"}, {"id": "B"}], "approvals": [{"x": 1}]}
+    shown = {"totals": {"completed": 1}, "tasks": [{"id": "A", "status": "completed"}, {"id": "C"}], "approvals": [{"x": 1}, {"x": 2}]}
     found = "\n".join(differences(shown, truth))
-    for piece in ("totals", "missing from page: B", "not in records: C", "A.effective_status"):
+    for piece in ("missing from page: B", "not in records: C", "approvals: page has 2 rows"):
         assert piece in found
+    twice = {**truth, "tasks": [truth["tasks"][0], {"id": "A", "status": "ready"}, truth["tasks"][1]]}
+    assert "duplicate row on page: A" in "\n".join(differences(twice, truth))
+    assert differences({"tasks": [{"nothing": 1}]}, truth)  # malformed input is reported, not a crash
+    assert differences({k: v for k, v in truth.items() if k != "totals"}, truth) == ["totals: missing from page"]
+
+
+def test_dashboard_comparison_recounts_from_the_task_log(mgr):
+    ready(mgr, "T1")
+    snap = {"tasks": [{"id": "T1", "status": "completed"}]}
+    assert recount(snap, mgr.root / "project" / "tasks.jsonl")

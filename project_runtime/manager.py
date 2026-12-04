@@ -103,7 +103,21 @@ class TaskManager:
         return task.get("kind", "code") == "code" and task.get("stage") in STAGE_ORDER[1:] and not task.get("legacy")
 
     def _review_inputs(self, task: dict) -> list[str]:
-        return sorted({p for spec in task.get("checks", []) for p in spec.get("inputs", [])})
+        """Every file the review is tied to: what the checks read (stated or inferred) and the task's artifacts.
+        A file named in neither place is not covered."""
+        out: set[str] = set(task.get("artifacts", []))
+        for spec in task.get("checks", []):
+            out |= set(spec.get("inputs") or [a for a in map(str, spec.get("args", [])) if (self.root / a).exists() and not a.startswith("-")])
+        return sorted(out)
+
+    def authors(self, task_id: str) -> set[str]:
+        """Everyone who ever held the task, submitted it or wrote its checks. None of them may review it."""
+        who: set[str] = set()
+        for h in self.store.history(task_id):
+            who |= {h.get("assigned_agent"), h.get("checks_defined_by")}
+            if h.get("event") in {"started", "submitted", "checks_defined", "artifact_added"}:
+                who.add(h.get("actor"))
+        return who - {None}
 
     def code_review(self, task: dict) -> dict | None:
         """The latest code review that still applies: the files it read are unchanged."""
@@ -114,30 +128,39 @@ class TaskManager:
         if not self.needs_code_review(task):
             return True
         r = self.code_review(task)
-        return bool(r and r["ok"] and r["produced_by"] not in {task.get("assigned_agent"), task.get("checks_defined_by")})
+        return bool(r and r["ok"] and r["produced_by"] not in self.authors(task["id"])
+                    and set(self._review_inputs(task)) <= set(r["inputs"]))  # files added later were not reviewed
 
     def add_code_review(self, task_id: str, reviewer: str, ok: bool, report: str) -> dict:
         t = self.get(task_id)
         if not (reviewer == "reviewer" or self._is_human(reviewer)):
             raise AuthorityError("a code review comes from the reviewer agent or a human")
-        if reviewer in {t.get("assigned_agent"), t.get("checks_defined_by")}:
+        if reviewer in self.authors(task_id):
             raise EvidenceError("the reviewer must not have written the code or its checks")
         if not report.strip():
             raise EvidenceError("a review needs a written report")
         inputs = self._review_inputs(t)
         if not inputs:
             raise EvidenceError("define the task's checks first, so the review is tied to the files it covers")
+        missing = [p for p in inputs if not (self.root / p).exists()]
+        if missing:
+            raise EvidenceError("review inputs do not exist: " + ", ".join(missing))
         return self.evidence.add(task_id, kind="review", produced_by=reviewer, ok=ok, name="code-review.md", data=report,
                                  inputs=inputs, command="code-review", note="independent code review")
 
     def add_dependency(self, task_id: str, dep: str, actor: str, reason: str) -> dict:
         """Make a task wait for another one. Recorded with a reason."""
         t = self.get(task_id)
+        if not self._is_known(actor):
+            raise AuthorityError(f"{actor!r} is not a registered agent or human")
         if not reason:
             raise ValueError("a reason is required")
         tasks = self.all()
         if dep not in tasks:
             raise KeyError(f"no such task {dep}")
+        stages = (tasks[dep].get("stage"), t.get("stage"))
+        if all(s in STAGE_ORDER for s in stages) and STAGE_ORDER.index(stages[0]) > STAGE_ORDER.index(stages[1]):
+            raise ValueError(f"{task_id} cannot wait for a task in a later stage: it would never be released")
         seen, queue = set(), [dep]
         while queue:
             cur = queue.pop()
@@ -317,9 +340,14 @@ class TaskManager:
         t = self.get(task_id)
         if t["status"] != S.AWAITING_APPROVAL:
             raise TransitionError(f"{task_id}: not awaiting approval")
-        self.approvals.record(f"task:{task_id}", approver, "approved", note=note, source=source)
-        if not all(c["covered"] for c in self.coverage(t)) or not self.review_ok(t):
+        # check first: an approval that cannot be used must not stay on record and count later
+        if not all(c["covered"] for c in self.coverage(t)):
             raise EvidenceError("criteria are no longer covered by fresh evidence; re-verify first")
+        if not self.review_ok(t):
+            raise EvidenceError("the independent code review no longer covers the current files; review again first")
+        if not self._is_human(approver):
+            raise AuthorityError(f"only a registered human can approve, not {approver!r}")
+        self.approvals.record(f"task:{task_id}", approver, "approved", note=note, source=source)
         return self._move(t, S.COMPLETED, approver, "approved", note, completed_at=self.clock())
 
     def request_changes(self, task_id: str, approver: str, note: str, source: str = "chat") -> dict:
