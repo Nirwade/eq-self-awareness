@@ -42,6 +42,9 @@ def main(argv: list[str] | None = None) -> int:
     asg = sub.add_parser("assign"); asg.add_argument("task"); asg.add_argument("--actor", required=True); asg.add_argument("--to", required=True)
     mv = sub.add_parser("move"); mv.add_argument("task"); mv.add_argument("--to", required=True, choices=["new", "in_progress", "blocked", "in_review", "done"]); mv.add_argument("--actor", required=True); mv.add_argument("--note", default="")
     ev = sub.add_parser("evidence"); ev.add_argument("task"); ev.add_argument("--actor", required=True); ev.add_argument("--kind", default="note", choices=["artifact", "result", "note"]); ev.add_argument("--ref", default=""); ev.add_argument("--text", default="")
+    cr2 = sub.add_parser("code-review"); cr2.add_argument("task"); cr2.add_argument("--reviewer", required=True); cr2.add_argument("--ok", choices=["yes", "no"], required=True); cr2.add_argument("--report", required=True, help="file with the written review")
+    dp = sub.add_parser("add-dep"); dp.add_argument("task"); dp.add_argument("--on", required=True); dp.add_argument("--actor", required=True); dp.add_argument("--reason", required=True)
+    am = sub.add_parser("amend"); am.add_argument("task"); am.add_argument("--add", required=True, help="new acceptance criterion"); am.add_argument("--actor", required=True); am.add_argument("--reason", required=True)
     ia = sub.add_parser("inbox-apply"); ia.add_argument("--file", required=True); ia.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     root = Path(a.root)
@@ -83,6 +86,12 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if rep["completed"] or rep["status"] == "awaiting_approval" else 2
         elif a.cmd == "set-checks":
             print(len(m.set_checks(a.task, json.loads(Path(a.file).read_text()), a.actor)["checks"]), "checks set")
+        elif a.cmd == "code-review":
+            print(m.add_code_review(a.task, a.reviewer, a.ok == "yes", Path(a.report).read_text())["evidence_id"])
+        elif a.cmd == "add-dep":
+            print(m.add_dependency(a.task, a.on, a.actor, a.reason)["status"])
+        elif a.cmd == "amend":
+            print(len(m.amend_acceptance(a.task, [*m.get(a.task)["acceptance"], a.add], a.actor, a.reason)["acceptance"]), "criteria")
         elif a.cmd == "review":
             print(m.add_review(a.task, a.reviewer, a.criterion, a.ok == "yes", a.note)["evidence_id"])
         elif a.cmd == "approve":

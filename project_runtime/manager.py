@@ -93,7 +93,65 @@ class TaskManager:
 
     def is_verified(self, task: dict) -> bool:
         cov = self.coverage(task)
-        return task["status"] == S.COMPLETED and bool(cov) and all(c["covered"] for c in cov)
+        return task["status"] == S.COMPLETED and bool(cov) and all(c["covered"] for c in cov) and self.review_ok(task)
+
+    # ------------------------------------------------------------------ independent code review
+    def needs_code_review(self, task: dict) -> bool:
+        """Code written from S1 on must be read by someone who wrote neither the code nor its checks."""
+        if "review_required" in task:
+            return bool(task["review_required"])
+        return task.get("kind", "code") == "code" and task.get("stage") in STAGE_ORDER[1:] and not task.get("legacy")
+
+    def _review_inputs(self, task: dict) -> list[str]:
+        return sorted({p for spec in task.get("checks", []) for p in spec.get("inputs", [])})
+
+    def code_review(self, task: dict) -> dict | None:
+        """The latest code review that still applies: the files it read are unchanged."""
+        found = [e for e in self.evidence.for_task(task["id"]) if e["kind"] == "review" and e["command"] == "code-review"]
+        return found[-1] if found and self.evidence.is_fresh(found[-1]) else None
+
+    def review_ok(self, task: dict) -> bool:
+        if not self.needs_code_review(task):
+            return True
+        r = self.code_review(task)
+        return bool(r and r["ok"] and r["produced_by"] not in {task.get("assigned_agent"), task.get("checks_defined_by")})
+
+    def add_code_review(self, task_id: str, reviewer: str, ok: bool, report: str) -> dict:
+        t = self.get(task_id)
+        if not (reviewer == "reviewer" or self._is_human(reviewer)):
+            raise AuthorityError("a code review comes from the reviewer agent or a human")
+        if reviewer in {t.get("assigned_agent"), t.get("checks_defined_by")}:
+            raise EvidenceError("the reviewer must not have written the code or its checks")
+        if not report.strip():
+            raise EvidenceError("a review needs a written report")
+        inputs = self._review_inputs(t)
+        if not inputs:
+            raise EvidenceError("define the task's checks first, so the review is tied to the files it covers")
+        return self.evidence.add(task_id, kind="review", produced_by=reviewer, ok=ok, name="code-review.md", data=report,
+                                 inputs=inputs, command="code-review", note="independent code review")
+
+    def add_dependency(self, task_id: str, dep: str, actor: str, reason: str) -> dict:
+        """Make a task wait for another one. Recorded with a reason."""
+        t = self.get(task_id)
+        if not reason:
+            raise ValueError("a reason is required")
+        tasks = self.all()
+        if dep not in tasks:
+            raise KeyError(f"no such task {dep}")
+        seen, queue = set(), [dep]
+        while queue:
+            cur = queue.pop()
+            if cur == task_id:
+                raise ValueError(f"{task_id} -> {dep} would make a cycle")
+            if cur not in seen and cur in tasks:
+                seen.add(cur)
+                queue.extend(tasks[cur].get("deps", []))
+        if t["status"] not in {S.NOT_STARTED, S.READY}:
+            raise TransitionError(f"{task_id}: dependencies can only change before the task starts")
+        self.store.put({**t, "deps": sorted(set(t.get("deps", [])) | {dep})}, event="dependency_added", actor=actor,
+                       note=f"{dep}: {reason}")
+        self.refresh()
+        return self.get(task_id)
 
     # ------------------------------------------------------------------ helpers
     def _next_action(self, t: dict) -> str:
@@ -106,7 +164,8 @@ class TaskManager:
         if st == S.IN_PROGRESS:
             return f"{t.get('assigned_agent')} to finish and submit for verification"
         if st == S.AWAITING_VERIFICATION:
-            return "Run checks; every criterion needs independent passing evidence"
+            extra = ", and an independent code review" if self.needs_code_review(t) else ""
+            return "Run checks; every criterion needs independent passing evidence" + extra
         if st == S.AWAITING_APPROVAL:
             return "Waiting for a human approval (Shashi)"
         if st == S.FAILED:
@@ -217,6 +276,11 @@ class TaskManager:
             self.store.put({**t}, event="verify_incomplete", actor=actor,
                            note="uncovered criteria: " + "; ".join(str(c["index"]) for c in uncovered))
             return report
+        if not self.review_ok(t):
+            report["review_missing"] = True
+            self.store.put({**t}, event="verify_incomplete", actor=actor,
+                           note="waiting for a passing independent code review of the current files")
+            return report
         if t.get("approval_required") and not self.approvals.is_approved(f"task:{task_id}"):
             moved = self._move(t, S.AWAITING_APPROVAL, actor, "verified", "all criteria covered; waiting for approval",
                                verified_by=sorted({e for c in cov for e in c["by"]}))
@@ -254,7 +318,7 @@ class TaskManager:
         if t["status"] != S.AWAITING_APPROVAL:
             raise TransitionError(f"{task_id}: not awaiting approval")
         self.approvals.record(f"task:{task_id}", approver, "approved", note=note, source=source)
-        if not all(c["covered"] for c in self.coverage(t)):
+        if not all(c["covered"] for c in self.coverage(t)) or not self.review_ok(t):
             raise EvidenceError("criteria are no longer covered by fresh evidence; re-verify first")
         return self._move(t, S.COMPLETED, approver, "approved", note, completed_at=self.clock())
 

@@ -7,7 +7,9 @@ a positive weight attracts (supports), a negative weight repels (conflicts).
 
 from __future__ import annotations
 
+import threading
 import uuid
+import weakref
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
@@ -19,6 +21,32 @@ class LinkError(ValueError):
 
 def new_id() -> str:
     return uuid.uuid4().hex
+
+
+# Ids of the signals that exist right now (id -> how many live objects carry it; copies share an id).
+# Entries disappear when the signals are garbage collected, so this does not grow without bound.
+_live: dict[str, int] = {}
+_lock = threading.RLock()
+
+
+def _forget(signal_id: str) -> None:
+    with _lock:
+        left = _live.get(signal_id, 0) - 1
+        if left > 0:
+            _live[signal_id] = left
+        else:
+            _live.pop(signal_id, None)
+
+
+def _register(signal: Signal) -> None:
+    with _lock:
+        _live[signal.id] = _live.get(signal.id, 0) + 1
+    weakref.finalize(signal, _forget, signal.id)
+
+
+def signal_exists(signal_id: str) -> bool:
+    with _lock:
+        return signal_id in _live
 
 
 @dataclass(frozen=True)
@@ -40,10 +68,21 @@ class Signal:
             raise ValueError("strength must be between 0 and 1")
         if self.polarity not in (-1, 0, 1):
             raise ValueError("polarity must be -1, 0 or 1")
+        _register(self)
+
+    def __setstate__(self, state: dict[str, Any]) -> None:
+        """copy and pickle rebuild a signal without __post_init__; register the rebuilt object too."""
+        self.__dict__.update(state)
+        _register(self)
 
 
 @dataclass(frozen=True)
 class Link:
+    """Joins two signals by id. Both ids must belong to signals that exist when the link is made.
+
+    Links that are saved and loaded later belong to the graph store, which enforces its own references.
+    """
+
     src: str
     dst: str
     weight: float
@@ -52,6 +91,9 @@ class Link:
     def __post_init__(self) -> None:
         if not self.src or not self.dst:
             raise LinkError("a link needs the ids of both ends")
+        missing = [end for end in (self.src, self.dst) if not signal_exists(end)]
+        if missing:
+            raise LinkError("link refers to unknown signal id(s): " + ", ".join(missing))
         if not -1.0 <= self.weight <= 1.0:
             raise ValueError("link weight must be between -1 and 1")
 

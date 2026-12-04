@@ -1,6 +1,9 @@
 """T-S1-01 core hardening. One group per acceptance criterion; worked examples come from spec 09 section 1."""
 
+import copy
+import gc
 import math
+from dataclasses import replace
 
 import pytest
 
@@ -38,9 +41,38 @@ def test_link_between_signals_uses_their_ids():
 def test_link_to_an_unknown_id_is_rejected_and_named():
     a = Signal("boss")
     with pytest.raises(LinkError, match="ghost"):
-        check_links([Link(a.id, "ghost", 0.5)], [a])
+        Link(a.id, "ghost", 0.5)
+    with pytest.raises(LinkError, match="ghost"):
+        Link("ghost", a.id, 0.5)
     with pytest.raises(LinkError):
         Link("", a.id, 0.5)
+
+
+def test_link_with_typed_ids_is_validated_at_creation():
+    a, b = Signal("boss", id="typed-boss"), Signal("stress", id="typed-stress")
+    assert Link("typed-boss", "typed-stress", 0.5).dst == b.id and a.id
+    del b
+    gc.collect()
+    with pytest.raises(LinkError, match="typed-stress"):
+        Link("typed-boss", "typed-stress", 0.5)
+
+
+def test_link_survives_copies_that_share_an_id():
+    a = Signal("boss", id="typed-copy")
+    twin, deep = replace(a, strength=0.5), copy.deepcopy(a)
+    del a, twin
+    gc.collect()
+    assert Link(deep.id, deep.id, 0.1)
+    del deep
+    gc.collect()
+    with pytest.raises(LinkError):
+        Link("typed-copy", "typed-copy", 0.1)
+
+
+def test_link_check_against_a_given_set_still_applies():
+    a, b = Signal("boss"), Signal("stress")
+    with pytest.raises(LinkError):
+        check_links([Link.between(a, b, 0.5)], [a])
 
 
 # ---- clock

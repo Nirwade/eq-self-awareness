@@ -22,10 +22,11 @@ def test_signal_rejects_bad_values():
 
 
 def test_link_attracts_or_repels():
-    assert Link("a", "b", 0.5).attracts
-    assert Link("a", "b", -0.5).repels
+    a, b = Signal("a"), Signal("b")
+    assert Link.between(a, b, 0.5).attracts
+    assert Link.between(a, b, -0.5).repels
     with pytest.raises(ValueError):
-        Link("a", "b", 2)
+        Link.between(a, b, 2)
 
 
 class _Echo(Module):
