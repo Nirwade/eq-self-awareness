@@ -1,0 +1,5 @@
+$ pytest tests/test_project_runtime.py -k trace_flags or source_lock
+(exit 0, 0.7s)
+
+..                                                                       [100%]
+2 passed, 40 deselected in 0.32s
