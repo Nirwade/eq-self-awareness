@@ -1,0 +1,5 @@
+$ pytest tests/test_project_runtime.py -k illegal_transitions or unknown_agent or reopen or acceptance_changes
+(exit 0, 0.5s)
+
+....                                                                     [100%]
+4 passed, 38 deselected in 0.19s
