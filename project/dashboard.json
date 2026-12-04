@@ -1,7 +1,7 @@
 {
- "generated_at": 1796366049985,
- "git_commit": "fee4564",
- "git_dirty_tracked": true,
+ "generated_at": 1796366051572,
+ "git_commit": "1604ed9",
+ "git_dirty_tracked": false,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
  "trace_violations": [],
