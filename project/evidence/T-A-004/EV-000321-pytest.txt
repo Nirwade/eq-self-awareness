@@ -1,0 +1,5 @@
+$ pytest tests/test_review_and_dashboard_checks.py -k review_gate or added_dependency
+(exit 0, 0.7s)
+
+..............                                                           [100%]
+14 passed, 3 deselected in 0.40s
