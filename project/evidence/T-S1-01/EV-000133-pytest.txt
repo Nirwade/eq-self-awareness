@@ -1,0 +1,5 @@
+$ pytest tests/test_core_hardening.py tests/test_prototype_defects.py -k distribution
+(exit 0, 0.4s)
+
+...............                                                          [100%]
+15 passed, 16 deselected in 0.04s
