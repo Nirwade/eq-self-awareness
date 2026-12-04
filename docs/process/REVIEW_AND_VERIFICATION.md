@@ -8,20 +8,22 @@ Set by Shashi on 2026-12-04. Applies to all current and future tasks. The task m
    or write its tests: the `reviewer` agent or a registered human.
 2. **Serious findings are fixed and reviewed again.** A review with open serious findings cannot pass. After a
    rejection, a pass is refused until the files that were rejected change; editing the file list is not a fix. A later
-   change to those files, to the criteria, or a reopen voids the pass.
+   change to those files, to the criteria or to the task's checks, or a reopen, voids the pass.
 3. **Tested and verified.** At least one test run by the runner, every defined check passing on the current files,
    and passing evidence for every acceptance criterion. An assignee's own statement never counts. A written
    confirmation of a criterion counts only for the files, wording and reopen count it was given for.
 4. **UI and dashboard changes are looked at.** Work touching `project/page`, `project_runtime/dashboard.py` or
    `src/eq_ui` (or marked `ui`) needs an independent visual check that the change is visible and accurate.
 5. **Final check after the final sync.** A finished UI task counts as a satisfied dependency (and opens a phase
-   gate) only after the dashboard is synced and someone independent has looked at the published page.
+   gate) only after the dashboard is synced and someone independent has looked at the published page. A later change
+   to that task's files needs a new final check.
 6. **Nothing early.** A task cannot complete while a dependency is open or reopened, and dependents cannot start
    until all of the above is done for what they depend on, and still holds: if a later change to a shared file voids
    an earlier task's evidence or review, its dependents are held again until it is re-checked and re-reviewed.
    Only reopening moves a task out of completed, and checks cannot be redefined on a finished task.
 7. **Approvals cover only what was approved.** A task approval is tied to the criteria, the exact files and the
-   reopen count. A change or a reopen needs a new approval.
+   reopen count. A change or a reopen needs a new approval: a finished task whose approved files changed stops
+   counting until it is reopened and approved again.
 
 ## Commands (`uv run python -m project_runtime ...`)
 | Step | Command |
@@ -51,4 +53,9 @@ its checks fails. Nothing may be added to that list later (a rule for people: th
 - A reviewer's "not ok" on one criterion does not outvote a passing runner check; record it as a rejected code review.
 - Any passing runner check counts as the test run, including a lint run or a script.
 - UI work is detected by file path or the `ui` mark.
+- A phase gate looks at the previous phase only, not at every phase before it.
+- A former assignee can still confirm a criterion, and the assignee of a later-phase task can cancel an earlier
+  task, which opens a phase gate.
+- Adding an artifact to a finished task holds its dependents until it is reviewed again.
+- Naming a file that changes constantly (for example `project/tasks.jsonl`) means the task never stays verified.
 - A dashboard approval binds to the files as they are when an agent applies the inbox row.

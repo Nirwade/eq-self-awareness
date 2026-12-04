@@ -330,3 +330,68 @@ def test_dashboard_does_not_call_unverified_work_verified(mgr):
     ui_completed(mgr, "UI")
     row = next(t for t in dashboard.snapshot(mgr.root)["tasks"] if t["id"] == "UI")
     assert not row["verified"] and row["visual"] == "final check pending" and "None (verified)" not in row["next_action"]
+
+
+# ---------------------------------------------------------------- findings of the second independent review (EV-000233)
+@pytest.mark.parametrize("redefined", [[{**CHECK, "args": ["ok.py", "-x"]}], []])
+def test_redefining_the_checks_needs_a_new_review(mgr, redefined):
+    make(mgr, "T1")
+    submitted(mgr, "T1")
+    mgr.evidence.run_check("T1", CHECK)
+    mgr.add_code_review("T1", "reviewer", True, "fine")
+    mgr.set_checks("T1", redefined, "dev")
+    assert not mgr.review_ok(mgr.get("T1"))
+    assert not mgr.verify("T1", "runner")["completed"]
+
+
+def test_an_approval_does_not_count_again_for_changed_files(mgr):
+    approved_once(mgr)
+    make(mgr, "T2", deps=["T1"])
+    (mgr.root / "code.py").write_text("x = 9\n")
+    mgr.recheck("T1", "runner")
+    mgr.add_code_review("T1", "reviewer", True, "fine")
+    mgr.refresh()
+    t = mgr.get("T1")
+    assert not mgr.approval_ok(t) and not mgr.is_verified(t) and mgr.get("T2")["status"] == "not_started"
+    mgr.reopen("T1", "lead", "new files need a new approval")
+    mgr.submit("T1", "dev")
+    mgr.add_code_review("T1", "reviewer", True, "fine")
+    assert mgr.verify("T1", "runner")["status"] == "awaiting_approval"
+    mgr.approve("T1", "shashi")
+    mgr.refresh()
+    assert mgr.get("T2")["status"] == "ready"
+
+
+def test_a_later_ui_change_needs_a_new_final_dashboard_check(mgr):
+    ui_completed(mgr, "UI")
+    make(mgr, "T2", deps=["UI"])
+    visual.record_dashboard_check(mgr, "reviewer", True, "seen", publish(mgr))
+    mgr.refresh()
+    assert mgr.get("T2")["status"] == "ready"
+    (mgr.root / "project" / "page" / "index.html").write_text("<p>changed</p>")
+    mgr.recheck("UI", "runner")
+    mgr.add_code_review("UI", "reviewer", True, "fine")
+    mgr.add_visual_check("UI", "reviewer", True, "seen")
+    mgr.refresh()
+    assert mgr.final_check_pending(mgr.get("UI")) and mgr.get("T2")["status"] == "not_started"
+    visual.record_dashboard_check(mgr, "reviewer", True, "seen again", publish(mgr))
+    mgr.refresh()
+    assert mgr.get("T2")["status"] == "ready"
+
+
+def test_two_checks_cannot_share_a_command(mgr):
+    make(mgr, "T1", checks=())
+    with pytest.raises(EvidenceError, match="same command"):
+        mgr.set_checks("T1", [CHECK, {**CHECK, "no_skips": True}], "lead")
+
+
+def test_a_check_cannot_read_files_outside_the_project(mgr):
+    make(mgr, "T1", checks=())
+    with pytest.raises(EvidenceError, match="outside"):
+        mgr.set_checks("T1", [{**CHECK, "inputs": ["../elsewhere.py"]}], "lead")
+
+
+def test_a_human_can_request_changes_before_the_task_awaits_approval(mgr):
+    make(mgr, "T1")
+    submitted(mgr, "T1")
+    assert mgr.request_changes("T1", "shashi", "redo")["status"] == "in_progress"

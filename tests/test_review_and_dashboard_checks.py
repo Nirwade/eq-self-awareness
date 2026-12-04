@@ -96,7 +96,7 @@ def test_review_gate_covers_artifacts_added_files_and_every_file_type(mgr):
     assert not mgr.review_ok(t)
     (mgr.root / "pkg" / "new.js").unlink()
     assert mgr.review_ok(t)
-    mgr.set_checks("T1", [*checks, {"tool": "script", "args": ["ok.py"], "inputs": ["other.py"], "covers": [0]}], "lead")
+    mgr.set_checks("T1", [*checks, {"tool": "script", "args": ["ok.py", "second"], "inputs": ["other.py"], "covers": [0]}], "lead")
     assert not mgr.review_ok(mgr.get("T1"))
 
 

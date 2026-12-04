@@ -9,9 +9,11 @@ Rules enforced here (not by convention):
   * Every task also needs a passing test run and an independent review; UI changes need an independent visual
     check, and their dependents wait for a visual check of the finally synced dashboard (docs/process/
     REVIEW_AND_VERIFICATION.md). Only tasks listed in project/policy.json as finished earlier are exempt.
-  * Reviews and confirmations count only for the files, criteria text and reopen count they were given for.
+  * Reviews and confirmations count only for the files, criteria text and reopen count they were given for;
+    a review or visual check also lapses when the task's checks are redefined.
   * A file a task has ever named stays under review; leaving COMPLETED is possible only by reopening.
-  * A task approval counts only for the exact files, criteria and reopen count it was given for.
+  * A task approval counts only for the exact files, criteria and reopen count it was given for; if they change
+    after completion the task is no longer verified until it is reopened and approved again.
   * Three failed attempts escalate to a human (BLOCKED).
   * Every change is appended to tasks.jsonl with who, when and why. Nothing is overwritten.
 """
@@ -101,7 +103,7 @@ class TaskManager:
             return all(r is None or r["ok"] for r in self._check_results(task))
         cov = self.coverage(task)
         return (bool(cov) and all(c["covered"] for c in cov) and self.tested(task) and self.review_ok(task)
-                and self.visual_ok(task))
+                and self.visual_ok(task) and self._approval_holds(task))
 
     def deps_met(self, task: dict, tasks: dict[str, dict] | None = None, memo: dict[str, str] | None = None) -> bool:
         return all(d["status"] == "completed" for d in self.deps_state(task, tasks, memo))
@@ -137,7 +139,8 @@ class TaskManager:
     def is_verified(self, task: dict) -> bool:
         cov = self.coverage(task)
         return (task["status"] == S.COMPLETED and bool(cov) and all(c["covered"] for c in cov) and self.tested(task)
-                and self.review_ok(task) and self.visual_ok(task) and not self.final_check_pending(task))
+                and self.review_ok(task) and self.visual_ok(task) and self._approval_holds(task)
+                and not self.final_check_pending(task))
 
     # ------------------------------------------------------------------ review policy
     def exempt(self, task: dict) -> bool:
@@ -150,7 +153,12 @@ class TaskManager:
     def _check_results(self, task: dict) -> list[dict | None]:
         """The latest runner result of each defined check, or None if it was never run."""
         latest = {e["command"]: e for e in self.evidence.for_task(task["id"]) if e["kind"] == "check"}
-        return [latest.get(f"{s.get('tool')} {' '.join(map(str, s.get('args', [])))}") for s in task.get("checks", [])]
+        return [latest.get(self._command(s)) for s in task.get("checks", [])]
+
+    @staticmethod
+    def _command(spec: dict) -> str:
+        """The command string the runner records for a check."""
+        return f"{spec.get('tool')} {' '.join(map(str, spec.get('args', [])))}"
 
     def tested(self, task: dict) -> bool:
         """A test run by the runner (a written opinion is not a test), and every defined check currently passing."""
@@ -176,7 +184,12 @@ class TaskManager:
         if task["status"] != S.COMPLETED or not self.needs_visual(task):
             return False
         log = JsonlLog(self.root / "project" / DASHBOARD_CHECKS)
-        return not any(r["ok"] and r["completed"].get(task["id"]) == task.get("completed_at") for r in log.read())
+        key = self.final_key(task)
+        return not any(r["ok"] and r["completed"].get(task["id"]) == key for r in log.read())
+
+    def final_key(self, task: dict) -> str:
+        """What a final dashboard check was about: this completion with the files as they were then."""
+        return f"{task.get('completed_at')}:{self.evidence.inputs_hash(self._review_inputs(task))}"
 
     def blockers(self, task: dict) -> dict:
         """What still stands between a task with covered criteria and completion. Empty means nothing."""
@@ -255,9 +268,13 @@ class TaskManager:
         now = self._task_files(task)
         return sorted(now | {p for p in self._named_files(task) - now if (self.root / p).exists()})
 
-    def _context(self, task: dict, what: str | list[str]) -> str:
+    def _look_context(self, task: dict) -> str:
+        """A review or visual check also covers how the task is tested: redefined checks need a new look."""
+        return self._context(task, [task["acceptance"], task.get("checks", [])])
+
+    def _context(self, task: dict, what: str | list) -> str:
         """What a review or confirmation was about, besides the files: the criteria text and the reopen count."""
-        return hashlib.sha256(json.dumps([what, task.get("reopened", 0)]).encode()).hexdigest()
+        return hashlib.sha256(json.dumps([what, task.get("reopened", 0)], sort_keys=True).encode()).hexdigest()
 
     def authors(self, task_id: str) -> set[str]:
         """Everyone who ever held the task, submitted it or wrote its checks. None of them may review it."""
@@ -281,7 +298,7 @@ class TaskManager:
 
     def _passes(self, task: dict, record: dict | None) -> bool:
         return bool(record and record["ok"] and record["produced_by"] not in self.authors(task["id"])
-                    and record.get("context") == self._context(task, task["acceptance"])
+                    and record.get("context") == self._look_context(task)
                     and set(self._review_inputs(task)) <= set(record["inputs"]))  # files added later were not looked at
 
     def review_ok(self, task: dict) -> bool:
@@ -309,7 +326,7 @@ class TaskManager:
         other = [a[:120] for a in t.get("artifacts", []) if self._artifact_path(a) is None]
         note += "; not covered (not project files): " + "; ".join(other) if other else ""
         return self.evidence.add(task_id, kind="review", produced_by=who, ok=ok, name=name, data=report,
-                                 inputs=inputs, command=command, note=note, context=self._context(t, t["acceptance"]))
+                                 inputs=inputs, command=command, note=note, context=self._look_context(t))
 
     def add_code_review(self, task_id: str, reviewer: str, ok: bool, report: str, serious: int = 0) -> dict:
         """Record a review. A pass needs zero open serious findings; after a rejection the files must have changed."""
@@ -336,6 +353,10 @@ class TaskManager:
         inputs = self._review_inputs(task)
         what = [task["acceptance"], inputs, self.evidence.inputs_hash(inputs), sorted(task.get("artifacts", [])), task.get("reopened", 0)]
         return hashlib.sha256(json.dumps(what).encode()).hexdigest()
+
+    def _approval_holds(self, task: dict) -> bool:
+        """A finished task that needed an approval keeps counting only while that approval still matches it."""
+        return self.exempt(task) or not task.get("approval_required") or self.approval_ok(task)
 
     def approval_ok(self, task: dict) -> bool:
         last = self.approvals.latest(f"task:{task['id']}")
@@ -444,6 +465,14 @@ class TaskManager:
             raise AuthorityError(f"{actor!r} is not a registered agent or human")
         if t["status"] in {S.COMPLETED, S.CANCELLED}:
             raise TransitionError(f"{task_id} is {t['status']}: reopen it before changing its checks")
+        commands = [self._command(s) for s in checks]
+        if len(commands) != len(set(commands)):
+            raise EvidenceError("two checks have the same command: one result would hide the other")
+        root = self.root.resolve()
+        for path in sorted(self._spec_inputs(checks)):
+            full = (root / path).resolve()
+            if full != root and root not in full.parents:
+                raise EvidenceError(f"check input is outside the project: {path}")
         return self.store.put({**t, "checks": checks, "checks_defined_by": actor}, event="checks_defined", actor=actor,
                               note=f"{len(checks)} check(s) defined by {actor}")
 
@@ -553,8 +582,8 @@ class TaskManager:
 
     def request_changes(self, task_id: str, approver: str, note: str, source: str = "chat") -> dict:
         t = self.get(task_id)
-        if t["status"] != S.AWAITING_APPROVAL:
-            raise TransitionError(f"{task_id}: not awaiting approval")
+        if t["status"] not in {S.AWAITING_VERIFICATION, S.AWAITING_APPROVAL}:
+            raise TransitionError(f"{task_id}: only work submitted for verification or approval can be sent back")
         self.approvals.record(f"task:{task_id}", approver, "changes_requested", note=note, source=source)
         return self._move(t, S.IN_PROGRESS, approver, "changes_requested", note)
 
