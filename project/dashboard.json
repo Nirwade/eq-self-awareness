@@ -1,7 +1,7 @@
 {
- "generated_at": 1796365291807,
- "git_commit": "f1d1b54",
- "git_dirty_tracked": false,
+ "generated_at": 1796366049985,
+ "git_commit": "fee4564",
+ "git_dirty_tracked": true,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
  "trace_violations": [],
@@ -222,7 +222,7 @@
      "text": "`git status` clean",
      "covered": true,
      "by": [
-      "EV-000146"
+      "EV-000179"
      ]
     },
     {
@@ -230,7 +230,7 @@
      "text": "no tracked file under the private-data folder",
      "covered": true,
      "by": [
-      "EV-000146"
+      "EV-000179"
      ]
     },
     {
@@ -238,7 +238,7 @@
      "text": "tests green",
      "covered": true,
      "by": [
-      "EV-000147"
+      "EV-000180"
      ]
     }
    ],
@@ -449,13 +449,44 @@
      "id": "EV-000147",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-01/EV-000147-pytest.txt",
      "sha256": "ad3bddad7427",
      "command": "pytest tests",
      "exit_code": 0,
      "at": 1796365244941,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000179",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-01/EV-000179-script.txt",
+     "sha256": "cdfe4c75a90b",
+     "command": "script project_runtime/checks/git_clean.py",
+     "exit_code": 0,
+     "at": 1796366016773,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-000180",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-01/EV-000180-pytest.txt",
+     "sha256": "1719efa39402",
+     "command": "pytest tests",
+     "exit_code": 0,
+     "at": 1796366048370,
      "covers": [
       2
      ]
@@ -501,11 +532,11 @@
    "artifacts": [
     "git log: dbe491c, 0469c05, 2e3a5e6, d3a63f8, e53d487"
    ],
-   "history_len": 12,
+   "history_len": 13,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796365244948,
+    "at": 1796366048377,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -14398,6 +14429,73 @@
      "covers": [
       0
      ]
+    },
+    {
+     "id": "EV-000174",
+     "kind": "review",
+     "ok": false,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-005/EV-000174-review-1.txt",
+     "sha256": "16388dafd38e",
+     "command": "",
+     "exit_code": null,
+     "at": 1796365679956,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000175",
+     "kind": "result",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "developer",
+     "path": "project/evidence/T-A-005/EV-000175-submitted-6.txt",
+     "sha256": "d67f98ba7ece",
+     "command": "",
+     "exit_code": null,
+     "at": 1796365880137,
+     "covers": []
+    },
+    {
+     "id": "EV-000176",
+     "kind": "result",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "developer",
+     "path": "project/evidence/T-A-005/EV-000176-submitted-7.txt",
+     "sha256": "805d0f78aa3e",
+     "command": "",
+     "exit_code": null,
+     "at": 1796365880217,
+     "covers": []
+    },
+    {
+     "id": "EV-000177",
+     "kind": "result",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "developer",
+     "path": "project/evidence/T-A-005/EV-000177-submitted-8.txt",
+     "sha256": "e62e0678217a",
+     "command": "",
+     "exit_code": null,
+     "at": 1796365880298,
+     "covers": []
+    },
+    {
+     "id": "EV-000178",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-005/EV-000178-code-review.md",
+     "sha256": "ecac00c5cac4",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796366000222,
+     "covers": []
     }
    ],
    "verified": false,
@@ -14428,13 +14526,17 @@
    "checks_defined_by": "claude-lead",
    "escalated": false,
    "blocked_reason": "",
-   "artifacts": [],
-   "history_len": 8,
+   "artifacts": [
+    "docs/process/DASHBOARD_SYNC.md",
+    "project/page/index.html",
+    "tests/test_dashboard_page.py"
+   ],
+   "history_len": 11,
    "last_event": {
-    "event": "verify_incomplete",
-    "actor": "runner",
-    "at": 1796365288548,
-    "note": "uncovered criteria: 1"
+    "event": "artifact_added",
+    "actor": "developer",
+    "at": 1796365880299,
+    "note": "docs/process/DASHBOARD_SYNC.md"
    },
    "dep_notes": [],
    "evidence_expected": "evidence for every criterion",
@@ -26772,38 +26874,6 @@
  ],
  "events": [
   {
-   "id": "T-S0-06",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796005446792,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-07",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796005448171,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-08",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796005479476,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-11",
-   "event": "approved",
-   "actor": "shashi",
-   "at": 1796011902576,
-   "note": "chat 2026-11-29: I approve T-S0-11",
-   "status": "completed"
-  },
-  {
    "id": "T-S0-12",
    "event": "approved",
    "actor": "shashi",
@@ -27250,6 +27320,38 @@
    "at": 1796365288548,
    "note": "uncovered criteria: 1",
    "status": "awaiting_verification"
+  },
+  {
+   "id": "T-A-005",
+   "event": "artifact_added",
+   "actor": "developer",
+   "at": 1796365880138,
+   "note": "project/page/index.html",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-A-005",
+   "event": "artifact_added",
+   "actor": "developer",
+   "at": 1796365880217,
+   "note": "tests/test_dashboard_page.py",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-A-005",
+   "event": "artifact_added",
+   "actor": "developer",
+   "at": 1796365880299,
+   "note": "docs/process/DASHBOARD_SYNC.md",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796366048377,
+   "note": "all criteria covered",
+   "status": "completed"
   }
  ],
  "people": {
