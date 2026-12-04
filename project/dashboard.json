@@ -1,6 +1,6 @@
 {
- "generated_at": 1796366051572,
- "git_commit": "1604ed9",
+ "generated_at": 1796366304149,
+ "git_commit": "16d0a9e",
  "git_dirty_tracked": false,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
@@ -9,8 +9,8 @@
   "new": 126,
   "in_progress": 0,
   "blocked": 0,
-  "in_review": 1,
-  "done": 29
+  "in_review": 0,
+  "done": 30
  },
  "adhoc_tasks": [
   "T-A-002",
@@ -20,14 +20,14 @@
  ],
  "totals": {
   "tasks": 158,
-  "completed": 29,
-  "in_progress": 1,
+  "completed": 30,
+  "in_progress": 0,
   "blocked": 0,
   "remaining": 126,
   "cancelled": 2,
-  "ready": 1,
+  "ready": 2,
   "awaiting_approval": 0,
-  "verified": 29
+  "verified": 30
  },
  "requirements_totals": {
   "total": 471,
@@ -86,13 +86,13 @@
    "name": "Core, safety, consent, crisis resources",
    "gate": "Interfaces validated; safety test suite passes; **human approval** of safety wording; egress guard test passes; crisis-resource tests pass (offline fallback, verification, no invented entries)",
    "total": 18,
-   "completed": 2,
-   "in_progress": 1,
+   "completed": 3,
+   "in_progress": 0,
    "blocked": 0,
    "remaining": 15,
    "cancelled": 0,
-   "verified": 2,
-   "percent_verified": 11.1
+   "verified": 3,
+   "percent_verified": 16.7
   },
   {
    "id": "S2",
@@ -174,16 +174,14 @@
   }
  ],
  "current_phase": "S1",
- "active_tasks": [
-  {
-   "id": "T-A-005",
-   "title": "Verify the dashboard independently: accurate figures and visible updates",
-   "assigned_agent": "developer",
-   "status": "awaiting_verification",
-   "next_action": "Run checks; every criterion needs independent passing evidence, and an independent code review"
-  }
- ],
+ "active_tasks": [],
  "next_actions": [
+  {
+   "id": "T-S1-02",
+   "title": "Message dataclasses",
+   "owner_role": "developer",
+   "next_action": "Start (owner role: developer)"
+  },
   {
    "id": "T-S1-05",
    "title": "Safety rules and response wording (human work)",
@@ -191,13 +189,7 @@
    "next_action": "Start (owner role: human reviewer)"
   }
  ],
- "needs_human": [
-  {
-   "id": "T-A-005",
-   "title": "Verify the dashboard independently: accurate figures and visible updates",
-   "why": "Independent review needed for criterion 1 (no automatic check covers it)"
-  }
- ],
+ "needs_human": [],
  "tasks": [
   {
    "id": "T-S0-01",
@@ -3934,8 +3926,8 @@
    "stage": "S1",
    "title": "Message dataclasses",
    "kind": "code",
-   "status": "not_started",
-   "effective_status": "not_started",
+   "status": "ready",
+   "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "developer",
    "requirements": [
@@ -3950,7 +3942,7 @@
     },
     {
      "id": "T-A-005",
-     "status": "awaiting_verification"
+     "status": "completed"
     },
     {
      "id": "T-S1-01",
@@ -3964,7 +3956,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-A-005",
+   "next_action": "Start (owner role: developer)",
    "coverage": [
     {
      "index": 0,
@@ -3989,12 +3981,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 5,
+   "history_len": 6,
    "last_event": {
-    "event": "dependency_added",
-    "actor": "claude-lead",
-    "at": 1796364387353,
-    "note": "T-A-005: Shashi (chat 2026-12-04): independent review, link validation at creation and dashboard verification before moving on"
+    "event": "released",
+    "actor": "system",
+    "at": 1796366302282,
+    "note": "dependencies and stage gate satisfied"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -4031,7 +4023,7 @@
    "deps": [
     {
      "id": "T-S1-02",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "gate:S0",
@@ -4104,7 +4096,7 @@
    "deps": [
     {
      "id": "T-S1-02",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "gate:S0",
@@ -4251,7 +4243,7 @@
    "deps": [
     {
      "id": "T-S1-02",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "T-S1-05",
@@ -4397,7 +4389,7 @@
    "deps": [
     {
      "id": "T-S1-02",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "gate:S0",
@@ -4698,7 +4690,7 @@
    "deps": [
     {
      "id": "T-S1-02",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "gate:S0",
@@ -14344,8 +14336,8 @@
    "stage": "S1",
    "title": "Verify the dashboard independently: accurate figures and visible updates",
    "kind": "code",
-   "status": "awaiting_verification",
-   "effective_status": "awaiting_verification",
+   "status": "completed",
+   "effective_status": "completed",
    "assigned_agent": "developer",
    "owner_role": "developer",
    "requirements": [],
@@ -14358,21 +14350,23 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Run checks; every criterion needs independent passing evidence, and an independent code review",
+   "next_action": "None (verified)",
    "coverage": [
     {
      "index": 0,
      "text": "A script compares a dashboard snapshot with the task records and reports every mismatch",
      "covered": true,
      "by": [
-      "EV-000173"
+      "EV-000182"
      ]
     },
     {
      "index": 1,
      "text": "Someone other than the publisher confirms the live page's data and what is visible on it match the records",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-000181"
+     ]
     }
    ],
    "evidence": [
@@ -14496,9 +14490,39 @@
      "exit_code": null,
      "at": 1796366000222,
      "covers": []
+    },
+    {
+     "id": "EV-000181",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-005/EV-000181-review-1.txt",
+     "sha256": "76a293c70917",
+     "command": "",
+     "exit_code": null,
+     "at": 1796366285378,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000182",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-005/EV-000182-pytest.txt",
+     "sha256": "32bc54d3a8c7",
+     "command": "pytest tests/test_review_and_dashboard_checks.py -k dashboard_comparison",
+     "exit_code": 0,
+     "at": 1796366302184,
+     "covers": [
+      0
+     ]
     }
    ],
-   "verified": false,
+   "verified": true,
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -14531,16 +14555,16 @@
     "project/page/index.html",
     "tests/test_dashboard_page.py"
    ],
-   "history_len": 11,
+   "history_len": 12,
    "last_event": {
-    "event": "artifact_added",
-    "actor": "developer",
-    "at": 1796365880299,
-    "note": "docs/process/DASHBOARD_SYNC.md"
+    "event": "completed",
+    "actor": "runner",
+    "at": 1796366302192,
+    "note": "all criteria covered by independent evidence"
    },
    "dep_notes": [],
    "evidence_expected": "evidence for every criterion",
-   "column": "in_review",
+   "column": "done",
    "created_by": "claude-lead",
    "adhoc": true
   }
@@ -15827,7 +15851,7 @@
    "tasks": [
     {
      "id": "T-S1-02",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -25269,7 +25293,7 @@
    "tasks": [
     {
      "id": "T-S1-02",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -25848,7 +25872,7 @@
     },
     {
      "id": "T-S1-02",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     },
     {
@@ -26874,22 +26898,6 @@
  ],
  "events": [
   {
-   "id": "T-S0-12",
-   "event": "approved",
-   "actor": "shashi",
-   "at": 1796011902659,
-   "note": "chat 2026-11-29: I approve T-S0-12",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-04",
-   "event": "completed",
-   "actor": "runner",
-   "at": 1796011902820,
-   "note": "all criteria covered by independent evidence",
-   "status": "completed"
-  },
-  {
    "id": "T-S0-10",
    "event": "verified",
    "actor": "runner",
@@ -27352,6 +27360,22 @@
    "at": 1796366048377,
    "note": "all criteria covered",
    "status": "completed"
+  },
+  {
+   "id": "T-A-005",
+   "event": "completed",
+   "actor": "runner",
+   "at": 1796366302192,
+   "note": "all criteria covered by independent evidence",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-02",
+   "event": "released",
+   "actor": "system",
+   "at": 1796366302282,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
   }
  ],
  "people": {
