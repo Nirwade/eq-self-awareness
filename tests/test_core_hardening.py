@@ -1,0 +1,115 @@
+"""T-S1-01 core hardening. One group per acceptance criterion; worked examples come from spec 09 section 1."""
+
+import math
+
+import pytest
+
+from eq_core import (
+    Bus,
+    Distribution,
+    FixedClock,
+    Link,
+    LinkError,
+    Module,
+    Signal,
+    SystemClock,
+    check_links,
+)
+from eq_self import SelfAwarenessPipeline
+
+
+# ---- signal ids
+def test_signal_ids_are_unique_and_not_empty():
+    ids = {Signal("x").id for _ in range(200)}
+    assert len(ids) == 200 and all(ids)
+    assert Signal("x", id="fixed").id == "fixed"
+    with pytest.raises(ValueError):
+        Signal("x", id="")
+
+
+# ---- links
+def test_link_between_signals_uses_their_ids():
+    a, b = Signal("boss"), Signal("stress")
+    link = Link.between(a, b, 0.5, "causes")
+    assert (link.src, link.dst, link.kind) == (a.id, b.id, "causes")
+    check_links([link], [a, b])
+
+
+def test_link_to_an_unknown_id_is_rejected_and_named():
+    a = Signal("boss")
+    with pytest.raises(LinkError, match="ghost"):
+        check_links([Link(a.id, "ghost", 0.5)], [a])
+    with pytest.raises(LinkError):
+        Link("", a.id, 0.5)
+
+
+# ---- clock
+def test_fixed_clock_moves_only_when_told():
+    c = FixedClock(1_000)
+    assert (c.now_ms(), c.today()) == (1_000, 0)
+    c.advance(days=2)
+    assert c.today() == 2
+    with pytest.raises(ValueError):
+        c.advance(ms=-1)
+    assert SystemClock().now_ms() > 1_700_000_000_000
+
+
+def test_pipeline_takes_time_from_the_injected_clock():
+    clock = FixedClock(5 * 86_400_000 + 7)
+    p = SelfAwarenessPipeline(clock=clock)
+    assert p.run("I feel stressed").observation.timestamp == clock.now_ms()
+    assert p.run("I feel stressed", now=3).observation.timestamp == 3
+    assert SelfAwarenessPipeline().run("I feel stressed").observation.timestamp == 0
+
+
+# ---- distribution
+@pytest.mark.parametrize("scores,u", [
+    ({"a": math.nan}, 1.0), ({"a": math.inf}, 1.0), ({"a": -0.1}, 1.0), ({"a": 1.0}, 0.0), ({"a": 1.0}, -1.0),
+    ({"a": 1.0}, math.nan), ({"a": 1.0}, math.inf), ({}, 0.0), ({"": 1.0}, 1.0), ({"unknown": 1.0}, 1.0),
+    ({"a": 1e308, "b": 1e308}, 1.0),
+])
+def test_distribution_rejects_invalid_input(scores, u):
+    with pytest.raises(ValueError):
+        Distribution.from_scores(scores, unknown_mass=u)
+
+
+def test_distribution_empty_or_all_zero_is_unknown():
+    for scores in ({}, {"stress": 0.0, "joy": 0.0}):
+        d = Distribution.from_scores(scores)
+        assert d.probs == {"unknown": 1.0} and d.top() == ("unknown", 1.0) and d.band() == "unknown"
+
+
+def test_distribution_worked_examples_from_the_spec():
+    one = Distribution.from_scores({"stress": 0.7})
+    assert one.probs["stress"] == pytest.approx(0.4118, abs=5e-5)
+    assert one.probs["unknown"] == pytest.approx(0.5882, abs=5e-5)
+    assert one.band() == "medium"
+    two = Distribution.from_scores({"stress": 2.0, "anxiety": 0.5})
+    assert two.probs["stress"] == pytest.approx(0.5714, abs=5e-5)
+    assert two.probs["anxiety"] == pytest.approx(0.1429, abs=5e-5)
+    assert two.probs["unknown"] == pytest.approx(0.2857, abs=5e-5)
+    assert abs(sum(two.probs.values()) - 1.0) < 1e-12
+
+
+def test_distribution_breaks_ties_alphabetically():
+    assert Distribution.from_scores({"stress": 1.0, "anger": 1.0}).top()[0] == "anger"
+
+
+# ---- bounded bus history
+class _Echo(Module):
+    name, accepts = "echo", ("ping",)
+
+    def handle(self, signal):
+        return [Signal("pong")]
+
+
+def test_bus_history_is_bounded_and_keeps_the_newest():
+    bus = Bus(history_limit=5)
+    bus.register(_Echo())
+    sent = [Signal("ping") for _ in range(20)]
+    for s in sent:
+        bus.publish(s)
+    assert len(bus.history) == 5
+    assert bus.history[-2][1].id == sent[-1].id and bus.history[-1][1].kind == "pong"
+    with pytest.raises(ValueError):
+        Bus(history_limit=0)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from eq_core import Bus, Module, Signal
+from eq_core import Bus, Clock, Module, Signal
 from eq_self import adjust, analyze, evaluate, observe, recognize
 from eq_self.record import PastEstimate, SelfRecord
 
@@ -20,7 +20,8 @@ class _Stage(Module):
 
 
 class SelfAwarenessPipeline:
-    def __init__(self) -> None:
+    def __init__(self, clock: Clock | None = None) -> None:
+        self.clock = clock
         self.bus = Bus()
         stages = [
             ("observe", "input", "observed",
@@ -34,7 +35,13 @@ class SelfAwarenessPipeline:
             self.bus.register(_Stage(name, accepts, emits, fn))
 
     def run(self, text: str, context: dict[str, str] | None = None, memories: list[str] | None = None,
-            history: list[PastEstimate] | None = None, now: int = 0, today: int | None = None) -> SelfRecord:
+            history: list[PastEstimate] | None = None, now: int | None = None,
+            today: int | None = None) -> SelfRecord:
+        """`now` and `today` come from the injected clock unless given. Without a clock: now 0, no today."""
+        if now is None:
+            now = self.clock.now_ms() if self.clock else 0
+        if today is None and self.clock:
+            today = self.clock.today()
         start = replace(SelfRecord(), history=tuple(history or ()))
         payload = {"record": start, "text": text, "context": context, "memories": memories,
                    "now": now, "today": today}

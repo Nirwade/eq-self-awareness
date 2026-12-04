@@ -46,7 +46,6 @@ def test_masking_words_do_not_make_a_confident_calm():
     assert s.label == "unknown" or s.band == "low"
 
 
-@pytest.mark.xfail(strict=True, reason="D8: Distribution accepts NaN and crashes on empty input with zero unknown mass (spec 09 section 1, T-S1-01)")
 def test_distribution_rejects_invalid_input_with_a_clear_error():
     with pytest.raises(ValueError):
         Distribution.from_scores({"a": math.nan})
@@ -54,12 +53,10 @@ def test_distribution_rejects_invalid_input_with_a_clear_error():
         Distribution.from_scores({}, unknown_mass=0.0)
 
 
-@pytest.mark.xfail(strict=True, reason="D9: signals have no id, so links cannot refer to them (T-S1-01)")
 def test_signals_have_ids():
     assert hasattr(Signal("x"), "id")
 
 
-@pytest.mark.xfail(strict=True, reason="D10: bus history grows without bound (T-S1-03)")
 def test_bus_history_is_bounded():
     p = SelfAwarenessPipeline()
     for _ in range(40):

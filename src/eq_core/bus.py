@@ -23,10 +23,17 @@ class Module(ABC):
 
 
 class Bus:
-    def __init__(self, max_hops: int = 32) -> None:
+    def __init__(self, max_hops: int = 32, history_limit: int = 100) -> None:
+        if history_limit < 1:
+            raise ValueError("history_limit must be at least 1")
         self._modules: list[Module] = []
         self._max_hops = max_hops
-        self.history: list[tuple[str, Signal]] = []  # (module name or "bus", signal)
+        self._history: deque[tuple[str, Signal]] = deque(maxlen=history_limit)
+
+    @property
+    def history(self) -> list[tuple[str, Signal]]:
+        """The most recent (module name or "bus", signal) pairs, oldest first. Older ones are dropped."""
+        return list(self._history)
 
     def register(self, module: Module) -> None:
         if any(m.name == module.name for m in self._modules):
@@ -36,7 +43,7 @@ class Bus:
     def publish(self, signal: Signal) -> list[Signal]:
         """Deliver a signal and everything it causes. Returns every signal in the order it appeared."""
         seen: list[Signal] = [signal]
-        self.history.append(("bus", signal))
+        self._history.append(("bus", signal))
         queue: deque[tuple[Signal, int]] = deque([(signal, 0)])
         while queue:
             current, hops = queue.popleft()
@@ -47,6 +54,6 @@ class Bus:
                     raise BusError("signal chain too long; possible loop")
                 for out in module.handle(current):
                     seen.append(out)
-                    self.history.append((module.name, out))
+                    self._history.append((module.name, out))
                     queue.append((out, hops + 1))
         return seen
