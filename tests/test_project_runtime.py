@@ -6,6 +6,7 @@ import json
 import pytest
 
 from project_runtime import dashboard, trace
+from project_runtime.evidence import spec_digest
 from project_runtime.manager import TaskManager
 from project_runtime.model import AuthorityError, EvidenceError, TransitionError
 from project_runtime.store import JsonlLog
@@ -195,7 +196,7 @@ def test_a_later_failing_run_overrides_an_earlier_pass(mgr, root):
     run_to_verification(mgr, "A")
     mgr.verify("A", "runner")
     mgr.evidence.add("A", kind="check", produced_by="runner:script", ok=False, name="s.txt", data="x", covers=[0],
-                     command=OK_COMMAND, inputs=["ok.py", "code.py"])
+                     command=OK_COMMAND, inputs=["ok.py", "code.py"], context=spec_digest(OK))
     assert not mgr.coverage(mgr.get("A"))[0]["covered"]
 
 

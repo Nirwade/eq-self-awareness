@@ -40,7 +40,7 @@ def record_dashboard_check(m: TaskManager, reviewer: str, ok: bool, report: str,
     if ok and found:
         raise EvidenceError("the published snapshot does not match the records: " + "; ".join(found[:3]))
     record = {"reviewer": reviewer, "ok": bool(ok), "report": report, "snapshot": _digest(truth),
-              "completed": {t["id"]: m.final_key(t) for t in waiting}, "at": m.clock()}
+              "completed": {t["id"]: m.final_key(t) for t in waiting if m.review_ok(t) and m.visual_ok(t)}, "at": m.clock()}
     JsonlLog(m.root / "project" / DASHBOARD_CHECKS).append(record)
     return record
 

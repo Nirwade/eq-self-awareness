@@ -7,6 +7,7 @@ check (tests, lint, a script) with no shell, saves the full output, hashes it, a
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import subprocess
 import sys
@@ -22,6 +23,11 @@ TOOLS = {"pytest", "ruff", "script"}
 
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def spec_digest(spec: dict) -> str:
+    """Identifies one exact check definition, so a result counts only for the definition that produced it."""
+    return sha256_bytes(json.dumps(spec, sort_keys=True).encode())
 
 
 class EvidenceStore:
@@ -106,4 +112,5 @@ class EvidenceStore:
             text += "\nNOT OK: some tests were skipped and this check does not accept skips.\n"
         return self.add(task_id, kind="check", produced_by=f"runner:{tool}", ok=ok,
                         name=f"{tool}.txt", data=text, covers=spec.get("covers", []), inputs=inputs,
-                        command=f"{tool} {' '.join(args)}", exit_code=proc.returncode, duration_s=round(dur, 2))
+                        command=f"{tool} {' '.join(args)}", exit_code=proc.returncode, duration_s=round(dur, 2),
+                        context=spec_digest(spec))

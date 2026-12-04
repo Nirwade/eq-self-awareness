@@ -9,14 +9,16 @@ Set by Shashi on 2026-12-04. Applies to all current and future tasks. The task m
 2. **Serious findings are fixed and reviewed again.** A review with open serious findings cannot pass. After a
    rejection, a pass is refused until the files that were rejected change; editing the file list is not a fix. A later
    change to those files, to the criteria or to the task's checks, or a reopen, voids the pass.
-3. **Tested and verified.** At least one test run by the runner, every defined check passing on the current files,
+3. **Tested and verified.** At least one test run by the runner, every defined check passing on the current files
+   (a result counts only for the exact check definition that produced it),
    and passing evidence for every acceptance criterion. An assignee's own statement never counts. A written
    confirmation of a criterion counts only for the files, wording and reopen count it was given for.
 4. **UI and dashboard changes are looked at.** Work touching `project/page`, `project_runtime/dashboard.py` or
    `src/eq_ui` (or marked `ui`) needs an independent visual check that the change is visible and accurate.
 5. **Final check after the final sync.** A finished UI task counts as a satisfied dependency (and opens a phase
    gate) only after the dashboard is synced and someone independent has looked at the published page. A later change
-   to that task's files needs a new final check.
+   to that task's files needs a new final check. Only the last final check counts, and one made before the task's
+   current review and visual check does not.
 6. **Nothing early.** A task cannot complete while a dependency is open or reopened, and dependents cannot start
    until all of the above is done for what they depend on, and still holds: if a later change to a shared file voids
    an earlier task's evidence or review, its dependents are held again until it is re-checked and re-reviewed.

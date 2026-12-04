@@ -10,7 +10,8 @@ Rules enforced here (not by convention):
     check, and their dependents wait for a visual check of the finally synced dashboard (docs/process/
     REVIEW_AND_VERIFICATION.md). Only tasks listed in project/policy.json as finished earlier are exempt.
   * Reviews and confirmations count only for the files, criteria text and reopen count they were given for;
-    a review or visual check also lapses when the task's checks are redefined.
+    a review or visual check also lapses when the task's checks are redefined, and a test result counts only
+    for the exact check definition that produced it.
   * A file a task has ever named stays under review; leaving COMPLETED is possible only by reopening.
   * A task approval counts only for the exact files, criteria and reopen count it was given for; if they change
     after completion the task is no longer verified until it is reopened and approved again.
@@ -26,7 +27,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from project_runtime.approvals import ApprovalStore, load_people
-from project_runtime.evidence import EvidenceStore
+from project_runtime.evidence import EvidenceStore, spec_digest
 from project_runtime.model import (
     MAX_ATTEMPTS,
     STAGE_ORDER,
@@ -109,11 +110,15 @@ class TaskManager:
         return all(d["status"] == "completed" for d in self.deps_state(task, tasks, memo))
 
     # ------------------------------------------------------------------ evidence and coverage
-    def _current_evidence(self, task_id: str, assignee: str | None) -> list[dict]:
+    def _current_evidence(self, task: dict) -> list[dict]:
         """Latest evidence per (kind, command, covers, producer); only passing, fresh, independent items."""
+        assignee = task.get("assigned_agent")
+        defined = None if self.exempt(task) else {spec_digest(s) for s in task.get("checks", [])}
         latest: dict[tuple, dict] = {}
-        for e in self.evidence.for_task(task_id):
-            latest[(e["kind"], e["command"], tuple(e["covers"]), e["produced_by"])] = e
+        for e in self.evidence.for_task(task["id"]):
+            if e["kind"] == "check" and defined is not None and e.get("context") not in defined:
+                continue  # run under a definition the task does not have
+            latest[(e["kind"], e["command"], tuple(e["covers"]), e["produced_by"], e.get("context", "") if e["kind"] == "check" else "")] = e
         out = []
         for e in latest.values():
             if not e["ok"] or not self.evidence.is_fresh(e):
@@ -124,7 +129,7 @@ class TaskManager:
         return out
 
     def coverage(self, task: dict) -> list[dict]:
-        evs = self._current_evidence(task["id"], task.get("assigned_agent"))
+        evs = self._current_evidence(task)
         exempt = self.exempt(task)
         files = set() if exempt else set(self._review_inputs(task))
         rows = []
@@ -151,9 +156,12 @@ class TaskManager:
         return task.get("status") == S.COMPLETED and done.get(task["id"]) == task.get("reopened", 0)
 
     def _check_results(self, task: dict) -> list[dict | None]:
-        """The latest runner result of each defined check, or None if it was never run."""
-        latest = {e["command"]: e for e in self.evidence.for_task(task["id"]) if e["kind"] == "check"}
-        return [latest.get(self._command(s)) for s in task.get("checks", [])]
+        """The latest runner result of each defined check, or None if that exact definition was never run.
+        (Exempt tasks have older results that record only the command.)"""
+        old = self.exempt(task)
+        latest = {e["command" if old else "context"]: e for e in self.evidence.for_task(task["id"])
+                  if e["kind"] == "check" and (old or e.get("context"))}
+        return [latest.get(self._command(s) if old else spec_digest(s)) for s in task.get("checks", [])]
 
     @staticmethod
     def _command(spec: dict) -> str:
@@ -166,7 +174,7 @@ class TaskManager:
             return True
         if not all(r and r["ok"] and self.evidence.is_fresh(r) for r in self._check_results(task)):
             return False
-        return any(e["kind"] == "check" for e in self._current_evidence(task["id"], task.get("assigned_agent")))
+        return any(e["kind"] == "check" for e in self._current_evidence(task))
 
     def needs_code_review(self, task: dict) -> bool:
         """Every task is read by someone who neither did the work nor wrote its tests."""
@@ -184,8 +192,8 @@ class TaskManager:
         if task["status"] != S.COMPLETED or not self.needs_visual(task):
             return False
         log = JsonlLog(self.root / "project" / DASHBOARD_CHECKS)
-        key = self.final_key(task)
-        return not any(r["ok"] and r["completed"].get(task["id"]) == key for r in log.read())
+        seen = [r["completed"][task["id"]] for r in log.read() if r["ok"] and task["id"] in r["completed"]]
+        return not seen or seen[-1] != self.final_key(task)  # only the last look counts
 
     def final_key(self, task: dict) -> str:
         """What a final dashboard check was about: this completion with the files as they were then."""
@@ -465,9 +473,6 @@ class TaskManager:
             raise AuthorityError(f"{actor!r} is not a registered agent or human")
         if t["status"] in {S.COMPLETED, S.CANCELLED}:
             raise TransitionError(f"{task_id} is {t['status']}: reopen it before changing its checks")
-        commands = [self._command(s) for s in checks]
-        if len(commands) != len(set(commands)):
-            raise EvidenceError("two checks have the same command: one result would hide the other")
         root = self.root.resolve()
         for path in sorted(self._spec_inputs(checks)):
             full = (root / path).resolve()

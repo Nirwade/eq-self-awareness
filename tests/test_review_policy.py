@@ -379,12 +379,6 @@ def test_a_later_ui_change_needs_a_new_final_dashboard_check(mgr):
     assert mgr.get("T2")["status"] == "ready"
 
 
-def test_two_checks_cannot_share_a_command(mgr):
-    make(mgr, "T1", checks=())
-    with pytest.raises(EvidenceError, match="same command"):
-        mgr.set_checks("T1", [CHECK, {**CHECK, "no_skips": True}], "lead")
-
-
 def test_a_check_cannot_read_files_outside_the_project(mgr):
     make(mgr, "T1", checks=())
     with pytest.raises(EvidenceError, match="outside"):
@@ -395,3 +389,85 @@ def test_a_human_can_request_changes_before_the_task_awaits_approval(mgr):
     make(mgr, "T1")
     submitted(mgr, "T1")
     assert mgr.request_changes("T1", "shashi", "redo")["status"] == "in_progress"
+
+
+# ---------------------------------------------------------------- findings of the third independent review (EV-000265)
+def swap_run_restore(m, loosened, original=CHECK):
+    for checks in ([loosened], [original]):
+        m.set_checks("T1", checks, "dev")
+        report = m.verify("T1", "runner")
+        if m.get("T1")["status"] == "failed":
+            m.retry("T1", "dev")
+            m.start("T1", "dev")
+            m.submit("T1", "dev")
+    return report
+
+
+@pytest.mark.parametrize("review_first", [True, False])
+def test_results_from_another_check_definition_do_not_count(mgr, review_first):
+    mgr.create({"id": "T1", "stage": "S0", "title": "T1", "acceptance": ["works", "also"], "requirements": []}, "system")
+    mgr.set_checks("T1", [CHECK], "lead")
+    submitted(mgr, "T1")
+    if review_first:
+        mgr.add_code_review("T1", "reviewer", True, "fine")
+    swap_run_restore(mgr, {**CHECK, "covers": [0, 1]})
+    if not review_first:
+        mgr.add_code_review("T1", "reviewer", True, "fine")
+    report = mgr.verify("T1", "runner")
+    assert not report["completed"] and not mgr.coverage(mgr.get("T1"))[1]["covered"]
+
+
+def test_a_check_that_never_passed_cannot_borrow_a_loosened_run(mgr):
+    (mgr.root / "test_skip.py").write_text("import pytest\n\ndef test_a():\n    pytest.skip('x')\n")
+    strict = {"tool": "pytest", "args": ["test_skip.py"], "covers": [0], "no_skips": True}
+    make(mgr, "T1", checks=(strict,))
+    submitted(mgr, "T1")
+    mgr.add_code_review("T1", "reviewer", True, "fine")
+    assert mgr.verify("T1", "runner")["status"] == "failed"
+    mgr.retry("T1", "dev")
+    mgr.start("T1", "dev")
+    mgr.submit("T1", "dev")
+    mgr.set_checks("T1", [{**strict, "no_skips": False}], "dev")
+    mgr.evidence.run_check("T1", mgr.get("T1")["checks"][0])
+    mgr.set_checks("T1", [strict], "dev")
+    report = mgr.verify("T1", "runner", run_checks=False)
+    assert not report["completed"]
+
+
+def test_two_checks_with_one_command_cannot_hide_each_other(mgr):
+    (mgr.root / "test_skip.py").write_text("import pytest\n\ndef test_a():\n    pytest.skip('x')\n")
+    loose = {"tool": "pytest", "args": ["test_skip.py"], "covers": [0]}
+    make(mgr, "T1", checks=({**loose, "no_skips": True}, loose))
+    submitted(mgr, "T1")
+    mgr.add_code_review("T1", "reviewer", True, "fine")
+    assert mgr.verify("T1", "runner")["status"] == "failed"
+    mgr.retry("T1", "dev")
+    mgr.start("T1", "dev")
+    mgr.submit("T1", "dev")
+    assert not mgr.verify("T1", "runner", run_checks=False)["completed"]
+
+
+def changed_and_rechecked(m, text, review=True):
+    (m.root / "project" / "page" / "index.html").write_text(text)
+    m.recheck("UI", "runner")
+    if review:
+        m.add_code_review("UI", "reviewer", True, "fine")
+        m.add_visual_check("UI", "reviewer", True, "seen")
+
+
+def test_only_the_last_final_check_counts(mgr):
+    ui_completed(mgr, "UI")
+    visual.record_dashboard_check(mgr, "reviewer", True, "saw A", publish(mgr))
+    changed_and_rechecked(mgr, "<p>B</p>")
+    visual.record_dashboard_check(mgr, "reviewer", True, "saw B", publish(mgr))
+    changed_and_rechecked(mgr, "<p>a</p>")
+    assert mgr.final_check_pending(mgr.get("UI"))
+
+
+def test_a_final_check_made_before_the_re_review_does_not_count(mgr):
+    ui_completed(mgr, "UI")
+    visual.record_dashboard_check(mgr, "reviewer", True, "saw A", publish(mgr))
+    changed_and_rechecked(mgr, "<p>B</p>", review=False)
+    visual.record_dashboard_check(mgr, "reviewer", True, "saw B early", publish(mgr))
+    changed_and_rechecked(mgr, "<p>B</p>")
+    assert mgr.final_check_pending(mgr.get("UI"))
