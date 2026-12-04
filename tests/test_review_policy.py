@@ -471,3 +471,32 @@ def test_a_final_check_made_before_the_re_review_does_not_count(mgr):
     visual.record_dashboard_check(mgr, "reviewer", True, "saw B early", publish(mgr))
     changed_and_rechecked(mgr, "<p>B</p>")
     assert mgr.final_check_pending(mgr.get("UI"))
+
+
+# ---------------------------------------------------------------- findings of the fourth independent review (EV-000299)
+def released(m, tid="T2"):
+    m.refresh()
+    return m.get(tid)["status"] == "ready"
+
+
+def test_a_later_rejected_final_check_holds_dependents_again(mgr):
+    ui_completed(mgr, "UI")
+    make(mgr, "T2", deps=["UI"])
+    visual.record_dashboard_check(mgr, "reviewer", True, "seen", publish(mgr))
+    assert released(mgr)
+    visual.record_dashboard_check(mgr, "reviewer", False, "the figures are wrong", publish(mgr))
+    assert mgr.final_check_pending(mgr.get("UI")) and not mgr.is_verified(mgr.get("UI")) and not released(mgr)
+    visual.record_dashboard_check(mgr, "reviewer", True, "fixed", publish(mgr))
+    assert released(mgr)
+
+
+def test_a_new_visual_check_needs_a_new_final_check(mgr):
+    ui_completed(mgr, "UI")
+    make(mgr, "T2", deps=["UI"])
+    visual.record_dashboard_check(mgr, "reviewer", True, "seen", publish(mgr))
+    mgr.add_visual_check("UI", "reviewer", False, "button missing")
+    assert not released(mgr)
+    mgr.add_visual_check("UI", "reviewer", True, "second look")
+    assert mgr.final_check_pending(mgr.get("UI")) and not released(mgr)
+    visual.record_dashboard_check(mgr, "reviewer", True, "seen again", publish(mgr))
+    assert released(mgr)

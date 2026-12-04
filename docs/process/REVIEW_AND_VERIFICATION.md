@@ -17,8 +17,8 @@ Set by Shashi on 2026-12-04. Applies to all current and future tasks. The task m
    `src/eq_ui` (or marked `ui`) needs an independent visual check that the change is visible and accurate.
 5. **Final check after the final sync.** A finished UI task counts as a satisfied dependency (and opens a phase
    gate) only after the dashboard is synced and someone independent has looked at the published page. A later change
-   to that task's files needs a new final check. Only the last final check counts, and one made before the task's
-   current review and visual check does not.
+   to that task's files needs a new final check. Only the last final check counts, pass or fail: a rejection holds
+   every finished UI task again. A new review or visual check of a task needs a new final check.
 6. **Nothing early.** A task cannot complete while a dependency is open or reopened, and dependents cannot start
    until all of the above is done for what they depend on, and still holds: if a later change to a shared file voids
    an earlier task's evidence or review, its dependents are held again until it is re-checked and re-reviewed.

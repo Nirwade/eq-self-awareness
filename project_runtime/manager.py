@@ -192,12 +192,15 @@ class TaskManager:
         if task["status"] != S.COMPLETED or not self.needs_visual(task):
             return False
         log = JsonlLog(self.root / "project" / DASHBOARD_CHECKS)
-        seen = [r["completed"][task["id"]] for r in log.read() if r["ok"] and task["id"] in r["completed"]]
-        return not seen or seen[-1] != self.final_key(task)  # only the last look counts
+        seen = [r for r in log.read() if task["id"] in r["completed"]]
+        last = seen[-1] if seen else None  # only the last look counts, pass or fail
+        return not (last and last["ok"] and last["completed"][task["id"]] == self.final_key(task))
 
     def final_key(self, task: dict) -> str:
-        """What a final dashboard check was about: this completion with the files as they were then."""
-        return f"{task.get('completed_at')}:{self.evidence.inputs_hash(self._review_inputs(task))}"
+        """What a final dashboard check was about: this completion, the files as they were then, and the review
+        and visual check that were current."""
+        looks = [(r or {}).get("evidence_id") for r in (self.code_review(task), self.visual_check(task))]
+        return f"{task.get('completed_at')}:{self.evidence.inputs_hash(self._review_inputs(task))}:{looks[0]}:{looks[1]}"
 
     def blockers(self, task: dict) -> dict:
         """What still stands between a task with covered criteria and completion. Empty means nothing."""
