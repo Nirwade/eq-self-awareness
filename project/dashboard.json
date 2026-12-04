@@ -1,6 +1,6 @@
 {
- "generated_at": 1796366304149,
- "git_commit": "16d0a9e",
+ "generated_at": 1796367105995,
+ "git_commit": "a91121e",
  "git_dirty_tracked": false,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
@@ -9,25 +9,26 @@
   "new": 126,
   "in_progress": 0,
   "blocked": 0,
-  "in_review": 0,
+  "in_review": 1,
   "done": 30
  },
  "adhoc_tasks": [
   "T-A-002",
   "T-A-003",
   "T-A-004",
-  "T-A-005"
+  "T-A-005",
+  "T-A-006"
  ],
  "totals": {
-  "tasks": 158,
+  "tasks": 159,
   "completed": 30,
-  "in_progress": 0,
+  "in_progress": 1,
   "blocked": 0,
   "remaining": 126,
   "cancelled": 2,
-  "ready": 2,
+  "ready": 1,
   "awaiting_approval": 0,
-  "verified": 30
+  "verified": 28
  },
  "requirements_totals": {
   "total": 471,
@@ -85,14 +86,14 @@
    "id": "S1",
    "name": "Core, safety, consent, crisis resources",
    "gate": "Interfaces validated; safety test suite passes; **human approval** of safety wording; egress guard test passes; crisis-resource tests pass (offline fallback, verification, no invented entries)",
-   "total": 18,
+   "total": 19,
    "completed": 3,
-   "in_progress": 0,
+   "in_progress": 1,
    "blocked": 0,
    "remaining": 15,
    "cancelled": 0,
-   "verified": 3,
-   "percent_verified": 16.7
+   "verified": 1,
+   "percent_verified": 5.3
   },
   {
    "id": "S2",
@@ -174,14 +175,16 @@
   }
  ],
  "current_phase": "S1",
- "active_tasks": [],
- "next_actions": [
+ "active_tasks": [
   {
-   "id": "T-S1-02",
-   "title": "Message dataclasses",
-   "owner_role": "developer",
-   "next_action": "Start (owner role: developer)"
-  },
+   "id": "T-A-006",
+   "title": "Project-wide review and verification rule; approvals tied to the approved files",
+   "assigned_agent": "developer",
+   "status": "awaiting_verification",
+   "next_action": "Run checks; every criterion needs independent passing evidence, a test run and an independent review"
+  }
+ ],
+ "next_actions": [
   {
    "id": "T-S1-05",
    "title": "Safety rules and response wording (human work)",
@@ -214,7 +217,7 @@
      "text": "`git status` clean",
      "covered": true,
      "by": [
-      "EV-000179"
+      "EV-000184"
      ]
     },
     {
@@ -222,7 +225,7 @@
      "text": "no tracked file under the private-data folder",
      "covered": true,
      "by": [
-      "EV-000179"
+      "EV-000184"
      ]
     },
     {
@@ -230,7 +233,7 @@
      "text": "tests green",
      "covered": true,
      "by": [
-      "EV-000180"
+      "EV-000185"
      ]
     }
    ],
@@ -472,7 +475,7 @@
      "id": "EV-000180",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-01/EV-000180-pytest.txt",
      "sha256": "1719efa39402",
@@ -482,9 +485,42 @@
      "covers": [
       2
      ]
+    },
+    {
+     "id": "EV-000184",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-01/EV-000184-script.txt",
+     "sha256": "cdfe4c75a90b",
+     "command": "script project_runtime/checks/git_clean.py",
+     "exit_code": 0,
+     "at": 1796367061295,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-000185",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-01/EV-000185-pytest.txt",
+     "sha256": "bcf7025c4f6f",
+     "command": "pytest tests",
+     "exit_code": 0,
+     "at": 1796367095023,
+     "covers": [
+      2
+     ]
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "git",
    "hours_estimate": 1.0,
    "legacy": false,
@@ -524,11 +560,11 @@
    "artifacts": [
     "git log: dbe491c, 0469c05, 2e3a5e6, d3a63f8, e53d487"
    ],
-   "history_len": 13,
+   "history_len": 14,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796366048377,
+    "at": 1796367095031,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -635,6 +671,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "`docs/source/EQ_PLAN_ORIGINAL.md` (read-only), SHA-256 in `project/source.lock`",
    "hours_estimate": 1.0,
    "legacy": false,
@@ -714,7 +752,7 @@
      "text": "From file 07: every requirement has module, task(s), verification and evidence type",
      "covered": true,
      "by": [
-      "EV-000096"
+      "EV-000186"
      ]
     },
     {
@@ -722,7 +760,7 @@
      "text": "**checker fails** if a requirement has none, if a task cites no requirement, or if a module has no requirement",
      "covered": true,
      "by": [
-      "EV-000097"
+      "EV-000187"
      ]
     }
    ],
@@ -806,7 +844,7 @@
      "id": "EV-000051",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-03/EV-000051-pytest.txt",
      "sha256": "a0232e2c4242",
@@ -836,7 +874,7 @@
      "id": "EV-000097",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-03/EV-000097-pytest.txt",
      "sha256": "a0232e2c4242",
@@ -846,9 +884,41 @@
      "covers": [
       1
      ]
+    },
+    {
+     "id": "EV-000186",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-03/EV-000186-script.txt",
+     "sha256": "848c58db3cb8",
+     "command": "script project_runtime/checks/trace_check.py",
+     "exit_code": 0,
+     "at": 1796367095086,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000187",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-03/EV-000187-pytest.txt",
+     "sha256": "da3510000875",
+     "command": "pytest tests/test_project_runtime.py -k trace_flags or source_lock",
+     "exit_code": 0,
+     "at": 1796367095739,
+     "covers": [
+      1
+     ]
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "`project/requirements.yaml`, `project_runtime/trace/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -889,11 +959,11 @@
    "artifacts": [
     "project_runtime/"
    ],
-   "history_len": 10,
+   "history_len": 11,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796005442232,
+    "at": 1796367095740,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -1005,6 +1075,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "`src/eq_core`, `src/eq_self`, tests",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -1074,7 +1146,7 @@
      "text": "States and transitions per file 03 section 3.9",
      "covered": true,
      "by": [
-      "EV-000149"
+      "EV-000188"
      ]
     },
     {
@@ -1082,7 +1154,7 @@
      "text": "`ready` only when dependencies completed",
      "covered": true,
      "by": [
-      "EV-000150"
+      "EV-000189"
      ]
     },
     {
@@ -1090,7 +1162,7 @@
      "text": "completion needs evidence for every acceptance criterion",
      "covered": true,
      "by": [
-      "EV-000151"
+      "EV-000190"
      ]
     },
     {
@@ -1098,7 +1170,7 @@
      "text": "3 failed attempts escalate",
      "covered": true,
      "by": [
-      "EV-000152"
+      "EV-000191"
      ]
     },
     {
@@ -1106,7 +1178,7 @@
      "text": "append-only log",
      "covered": true,
      "by": [
-      "EV-000153"
+      "EV-000192"
      ]
     },
     {
@@ -1114,7 +1186,7 @@
      "text": "CLI `eq-tasks list/next/start/submit/approve`",
      "covered": true,
      "by": [
-      "EV-000154"
+      "EV-000193"
      ]
     }
    ],
@@ -1663,7 +1735,7 @@
      "id": "EV-000149",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-05/EV-000149-pytest.txt",
      "sha256": "fda1944a895c",
@@ -1678,7 +1750,7 @@
      "id": "EV-000150",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-05/EV-000150-pytest.txt",
      "sha256": "585bcba26b74",
@@ -1693,7 +1765,7 @@
      "id": "EV-000151",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-05/EV-000151-pytest.txt",
      "sha256": "2728bd2d9528",
@@ -1708,7 +1780,7 @@
      "id": "EV-000152",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-05/EV-000152-pytest.txt",
      "sha256": "3704d91e60b1",
@@ -1723,7 +1795,7 @@
      "id": "EV-000153",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-05/EV-000153-pytest.txt",
      "sha256": "82f1ae321927",
@@ -1738,7 +1810,7 @@
      "id": "EV-000154",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-05/EV-000154-pytest.txt",
      "sha256": "457851178a81",
@@ -1748,9 +1820,101 @@
      "covers": [
       5
      ]
+    },
+    {
+     "id": "EV-000188",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-05/EV-000188-pytest.txt",
+     "sha256": "e5c46f2dc78f",
+     "command": "pytest tests/test_project_runtime.py -k illegal_transitions or unknown_agent or reopen or acceptance_changes",
+     "exit_code": 0,
+     "at": 1796367096312,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000189",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-05/EV-000189-pytest.txt",
+     "sha256": "651749e2af2b",
+     "command": "pytest tests/test_project_runtime.py -k not_ready_until or prerequisite or later_stage or human_override or held_back",
+     "exit_code": 0,
+     "at": 1796367096966,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000190",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-05/EV-000190-pytest.txt",
+     "sha256": "67fbc554f2a7",
+     "command": "pytest tests/test_project_runtime.py -k no_completion_without or every_criterion or runner_evidence or stale_evidence or tampered or assignee_cannot",
+     "exit_code": 0,
+     "at": 1796367097547,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000191",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-05/EV-000191-pytest.txt",
+     "sha256": "b1257c093d78",
+     "command": "pytest tests/test_project_runtime.py -k three_failures",
+     "exit_code": 0,
+     "at": 1796367098050,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000192",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-05/EV-000192-pytest.txt",
+     "sha256": "82f1ae321927",
+     "command": "pytest tests/test_project_runtime.py -k append_only or every_change",
+     "exit_code": 0,
+     "at": 1796367098479,
+     "covers": [
+      4
+     ]
+    },
+    {
+     "id": "EV-000193",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-05/EV-000193-pytest.txt",
+     "sha256": "3b0e6b6ff70c",
+     "command": "pytest tests/test_project_runtime.py -k command_line",
+     "exit_code": 0,
+     "at": 1796367099034,
+     "covers": [
+      5
+     ]
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "`project_runtime/task_manager/`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -1852,11 +2016,11 @@
    "artifacts": [
     "project_runtime/"
    ],
-   "history_len": 12,
+   "history_len": 13,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796365248550,
+    "at": 1796367099044,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -1893,7 +2057,7 @@
      "text": "Stores and indexes files under `project/evidence/<task>/`",
      "covered": true,
      "by": [
-      "EV-000155"
+      "EV-000194"
      ]
     },
     {
@@ -1901,8 +2065,8 @@
      "text": "hashes recorded",
      "covered": true,
      "by": [
-      "EV-000155",
-      "EV-000156"
+      "EV-000194",
+      "EV-000195"
      ]
     },
     {
@@ -1910,7 +2074,7 @@
      "text": "rejects evidence older than the last change to the task's files",
      "covered": true,
      "by": [
-      "EV-000157"
+      "EV-000196"
      ]
     }
    ],
@@ -2195,7 +2359,7 @@
      "id": "EV-000155",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-06/EV-000155-pytest.txt",
      "sha256": "45680ac69818",
@@ -2211,7 +2375,7 @@
      "id": "EV-000156",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-06/EV-000156-pytest.txt",
      "sha256": "081979907107",
@@ -2226,7 +2390,7 @@
      "id": "EV-000157",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-06/EV-000157-pytest.txt",
      "sha256": "4dc5f6fa3abd",
@@ -2236,9 +2400,57 @@
      "covers": [
       2
      ]
+    },
+    {
+     "id": "EV-000194",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-06/EV-000194-pytest.txt",
+     "sha256": "034967855a9f",
+     "command": "pytest tests/test_project_runtime.py -k runner_evidence_completes",
+     "exit_code": 0,
+     "at": 1796367099510,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-000195",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-06/EV-000195-pytest.txt",
+     "sha256": "a38844266584",
+     "command": "pytest tests/test_project_runtime.py -k tampered",
+     "exit_code": 0,
+     "at": 1796367099963,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000196",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-06/EV-000196-pytest.txt",
+     "sha256": "4b3f5691dc27",
+     "command": "pytest tests/test_project_runtime.py -k stale_evidence or recheck",
+     "exit_code": 0,
+     "at": 1796367100481,
+     "covers": [
+      2
+     ]
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "`project_runtime/evidence/`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -2296,11 +2508,11 @@
    "artifacts": [
     "project_runtime/"
    ],
-   "history_len": 12,
+   "history_len": 13,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796365249959,
+    "at": 1796367100487,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -2337,7 +2549,7 @@
      "text": "`approval_required` tasks stop at `awaiting_approval`",
      "covered": true,
      "by": [
-      "EV-000158"
+      "EV-000197"
      ]
     },
     {
@@ -2345,7 +2557,7 @@
      "text": "approval record has approver, decision, time",
      "covered": true,
      "by": [
-      "EV-000159"
+      "EV-000198"
      ]
     },
     {
@@ -2353,7 +2565,7 @@
      "text": "approval of one task never approves another",
      "covered": true,
      "by": [
-      "EV-000160"
+      "EV-000199"
      ]
     }
    ],
@@ -2632,7 +2844,7 @@
      "id": "EV-000158",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-07/EV-000158-pytest.txt",
      "sha256": "7a0b092ebcec",
@@ -2647,7 +2859,7 @@
      "id": "EV-000159",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-07/EV-000159-pytest.txt",
      "sha256": "a96af4f71ec2",
@@ -2662,7 +2874,7 @@
      "id": "EV-000160",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-07/EV-000160-pytest.txt",
      "sha256": "10e35468a855",
@@ -2672,9 +2884,56 @@
      "covers": [
       2
      ]
+    },
+    {
+     "id": "EV-000197",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-07/EV-000197-pytest.txt",
+     "sha256": "7a0b092ebcec",
+     "command": "pytest tests/test_project_runtime.py -k human_can_approve",
+     "exit_code": 0,
+     "at": 1796367100940,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000198",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-07/EV-000198-pytest.txt",
+     "sha256": "c4db20b4368e",
+     "command": "pytest tests/test_project_runtime.py -k approval_record_has",
+     "exit_code": 0,
+     "at": 1796367101360,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000199",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-07/EV-000199-pytest.txt",
+     "sha256": "40d8bb7d8272",
+     "command": "pytest tests/test_project_runtime.py -k never_approves_another",
+     "exit_code": 0,
+     "at": 1796367101833,
+     "covers": [
+      2
+     ]
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "`project_runtime/approvals/`",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -2731,11 +2990,11 @@
    "artifacts": [
     "project_runtime/"
    ],
-   "history_len": 12,
+   "history_len": 13,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796365251300,
+    "at": 1796367101839,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -2826,6 +3085,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "`.github/workflows/ci.yml` or pre-commit",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -2917,6 +3178,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "`project/tasks.jsonl`",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -3024,6 +3287,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "`07_PROGRESS_CHECKLIST`, `02_MASTER_ROADMAP`, `PROJECT_STATE`, `DASHBOARD`",
    "hours_estimate": 2.0,
    "legacy": false,
@@ -3119,6 +3384,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "`docs/PROJECT_SPECIFICATION.md`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -3211,6 +3478,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "`docs/process/WORKSPACES.md`",
    "hours_estimate": 1.0,
    "legacy": false,
@@ -3391,6 +3660,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "`project_runtime/experiments/`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -3772,6 +4043,8 @@
     }
    ],
    "verified": true,
+   "review": "passed",
+   "visual": "not needed",
    "files": "`src/eq_core/`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -3926,8 +4199,8 @@
    "stage": "S1",
    "title": "Message dataclasses",
    "kind": "code",
-   "status": "ready",
-   "effective_status": "ready",
+   "status": "not_started",
+   "effective_status": "not_started",
    "assigned_agent": null,
    "owner_role": "developer",
    "requirements": [
@@ -3942,7 +4215,11 @@
     },
     {
      "id": "T-A-005",
-     "status": "completed"
+     "status": "awaiting_final_check"
+    },
+    {
+     "id": "T-A-006",
+     "status": "awaiting_verification"
     },
     {
      "id": "T-S1-01",
@@ -3956,7 +4233,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Start (owner role: developer)",
+   "next_action": "Waiting for: T-A-005, T-A-006",
    "coverage": [
     {
      "index": 0,
@@ -3973,6 +4250,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_core/messages.py`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -3981,12 +4260,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 6,
+   "history_len": 8,
    "last_event": {
-    "event": "released",
+    "event": "held",
     "actor": "system",
-    "at": 1796366302282,
-    "note": "dependencies and stage gate satisfied"
+    "at": 1796367050458,
+    "note": "not ready: T-A-005, T-A-006"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -4023,7 +4302,7 @@
    "deps": [
     {
      "id": "T-S1-02",
-     "status": "ready"
+     "status": "not_started"
     },
     {
      "id": "gate:S0",
@@ -4056,6 +4335,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_core/bus.py`, `ports.py`, `adapters.py`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -4096,7 +4377,7 @@
    "deps": [
     {
      "id": "T-S1-02",
-     "status": "ready"
+     "status": "not_started"
     },
     {
      "id": "gate:S0",
@@ -4141,6 +4422,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_consent/`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -4202,6 +4485,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_safety/rules/*.yaml`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -4243,7 +4528,7 @@
    "deps": [
     {
      "id": "T-S1-02",
-     "status": "ready"
+     "status": "not_started"
     },
     {
      "id": "T-S1-05",
@@ -4286,6 +4571,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_safety/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -4351,6 +4638,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`tests/test_safety_*.py`",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -4389,7 +4678,7 @@
    "deps": [
     {
      "id": "T-S1-02",
-     "status": "ready"
+     "status": "not_started"
     },
     {
      "id": "gate:S0",
@@ -4428,6 +4717,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_core/egress.py`, `src/eq_core/logging.py`",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -4491,6 +4782,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_core/secrets.py`",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -4578,6 +4871,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_core/diagnostics.py`, `eq-diag`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -4654,6 +4949,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_core/startup_checks.py`",
    "hours_estimate": 2.0,
    "legacy": false,
@@ -4690,7 +4987,7 @@
    "deps": [
     {
      "id": "T-S1-02",
-     "status": "ready"
+     "status": "not_started"
     },
     {
      "id": "gate:S0",
@@ -4729,6 +5026,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_safety/resources/`",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -4833,6 +5132,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_safety/resources/refresh.py`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -4906,6 +5207,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_safety/resources/present.py`, `tests/test_crisis_resources.py`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -4975,6 +5278,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_safety/resources/packs/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -5035,6 +5340,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/safety/exp24_redteam/`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -5119,6 +5426,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_memory/migrations/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -5191,6 +5500,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "migrations, `tests/test_integrity.py`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -5262,6 +5573,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "migrations",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -5362,6 +5675,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_memory/turns.py`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -5426,6 +5741,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`retrieval.py`",
    "hours_estimate": 2.0,
    "legacy": false,
@@ -5516,6 +5833,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_memory/write.py`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -5634,6 +5953,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_person/`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -5721,6 +6042,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_memory/consolidate.py`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -5801,6 +6124,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_memory/delete.py`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -5871,6 +6196,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_memory/delete.py`, `docs`",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -5940,6 +6267,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_train/manifest.py`",
    "hours_estimate": 2.0,
    "legacy": false,
@@ -6006,6 +6335,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/person/exp03_pattern/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -6071,6 +6402,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/write_path/exp04_fresh/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -6125,6 +6458,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/memory/exp05_dups/`",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -6187,6 +6522,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/memory/exp06_delete/`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -6261,6 +6598,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`scenarios/synthetic/affect_v1/`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -6334,6 +6673,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_self/observe.py`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -6429,6 +6770,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`recognize.py`, `src/eq_affect/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -6502,6 +6845,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`analyze.py`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -6572,6 +6917,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`evaluate.py`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -6660,6 +7007,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`adjust.py`, `src/eq_layer/prompt.py`",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -6749,6 +7098,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_eval/conditions.py`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -6822,6 +7173,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_self/selfmodel.py`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -6886,6 +7239,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/self/exp01_recognition/`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -6946,6 +7301,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/self/exp02_causes/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -7033,6 +7390,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/self/exp13_ablation/`",
    "hours_estimate": 10.0,
    "legacy": false,
@@ -7092,6 +7451,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/self/exp31_selfmodel/`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -7162,6 +7523,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_outcome/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -7219,6 +7582,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`eq_outcome/match.py`",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -7290,6 +7655,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`eq_outcome/extract.py`",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -7348,6 +7715,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`eq_outcome/correct.py`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -7428,6 +7797,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`eq_outcome/learn.py`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -7488,6 +7859,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/sim/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -7569,6 +7942,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_decide/`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -7668,6 +8043,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_verify/`",
    "hours_estimate": 10.0,
    "legacy": false,
@@ -7734,6 +8111,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_regulate/`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -7806,6 +8185,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_goals/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -7888,6 +8269,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_orch/loop.py`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -7956,6 +8339,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`src/eq_env/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -8031,6 +8416,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/outcome/exp10_learning/`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -8094,6 +8481,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/outcome/exp11_dual/`",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -8157,6 +8546,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/verify/exp12_verify/`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -8216,6 +8607,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/regulate/exp17_reframe/`",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -8274,6 +8667,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/goals/exp23_time/`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -8334,6 +8729,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "`experiments/person/exp30_predict/`",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -8415,6 +8812,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -8492,6 +8891,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -8579,6 +8980,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -8653,6 +9056,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -8736,6 +9141,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -8805,6 +9212,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -8882,6 +9291,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -8952,6 +9363,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -9019,6 +9432,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -9079,6 +9494,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -9137,6 +9554,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -9194,6 +9613,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -9269,6 +9690,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -9330,6 +9753,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -9389,6 +9814,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -9456,6 +9883,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -9519,6 +9948,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -9597,6 +10028,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -9658,6 +10091,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -9716,6 +10151,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -9784,6 +10221,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 2.0,
    "legacy": false,
@@ -9850,6 +10289,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -9911,6 +10352,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -9977,6 +10420,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -10037,6 +10482,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -10103,6 +10550,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -10176,6 +10625,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -10239,6 +10690,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -10298,6 +10751,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -10376,6 +10831,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -10452,6 +10909,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -10519,6 +10978,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -10587,6 +11048,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -10644,6 +11107,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -10723,6 +11188,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -10786,6 +11253,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -10845,6 +11314,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -10917,6 +11388,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -10980,6 +11453,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 5.0,
    "legacy": false,
@@ -11046,6 +11521,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 10.0,
    "legacy": false,
@@ -11111,6 +11588,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 12.0,
    "legacy": false,
@@ -11168,6 +11647,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -11226,6 +11707,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": 10.0,
    "legacy": false,
@@ -11281,6 +11764,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -11349,6 +11834,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -11413,6 +11900,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -11475,6 +11964,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -11536,6 +12027,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -11610,6 +12103,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -11676,6 +12171,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -11735,6 +12232,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -11798,6 +12297,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -11857,6 +12358,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -11920,6 +12423,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -11992,6 +12497,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -12054,6 +12561,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -12112,6 +12621,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -12165,6 +12676,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -12223,6 +12736,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -12287,6 +12802,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -12344,6 +12861,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -12404,6 +12923,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -12465,6 +12986,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -12524,6 +13047,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -12582,6 +13107,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -12642,6 +13169,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -12711,6 +13240,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "src/ai_data_worker",
    "hours_estimate": null,
    "legacy": true,
@@ -12817,6 +13348,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "src/eq_memory",
    "hours_estimate": null,
    "legacy": true,
@@ -12912,6 +13445,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "src/eq_memory",
    "hours_estimate": null,
    "legacy": true,
@@ -13009,6 +13544,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "src/eq_memory",
    "hours_estimate": null,
    "legacy": true,
@@ -13111,6 +13648,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "src/eq_memory",
    "hours_estimate": null,
    "legacy": true,
@@ -13194,6 +13733,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "src/eq_layer",
    "hours_estimate": null,
    "legacy": true,
@@ -13277,6 +13818,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "src/eq_eval",
    "hours_estimate": null,
    "legacy": true,
@@ -13375,6 +13918,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "src/eq_ui",
    "hours_estimate": null,
    "legacy": true,
@@ -13456,6 +14001,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "src/eq_eval",
    "hours_estimate": null,
    "legacy": true,
@@ -13540,6 +14087,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "src/eq_quantum",
    "hours_estimate": null,
    "legacy": true,
@@ -13621,6 +14170,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "src/eq_eval",
    "hours_estimate": null,
    "legacy": true,
@@ -13681,7 +14232,7 @@
      "text": "Create, assign, move (New, In Progress, Blocked, In Review, Done) and evidence-submission requests are applied through the task manager rules",
      "covered": true,
      "by": [
-      "EV-000163"
+      "EV-000200"
      ]
     },
     {
@@ -13689,7 +14240,7 @@
      "text": "Done is refused without independent passing evidence, and only a human can approve",
      "covered": true,
      "by": [
-      "EV-000164"
+      "EV-000201"
      ]
     },
     {
@@ -13834,7 +14385,7 @@
      "id": "EV-000163",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-A-001/EV-000163-pytest.txt",
      "sha256": "c9200fe4501d",
@@ -13849,7 +14400,7 @@
      "id": "EV-000164",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-A-001/EV-000164-pytest.txt",
      "sha256": "935d0be81d55",
@@ -13859,9 +14410,41 @@
      "covers": [
       1
      ]
+    },
+    {
+     "id": "EV-000200",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-001/EV-000200-pytest.txt",
+     "sha256": "676f4da20f4c",
+     "command": "pytest tests/test_project_runtime.py -k create_task or who_can_assign or moves_follow or blocking_needs or submitted_evidence or inbox_rows or adhoc_tasks or board_columns",
+     "exit_code": 0,
+     "at": 1796367102376,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000201",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-001/EV-000201-pytest.txt",
+     "sha256": "a4a4f7ca928c",
+     "command": "pytest tests/test_project_runtime.py -k done_is_refused or only_a_human_moves or inbox_rows",
+     "exit_code": 0,
+     "at": 1796367102835,
+     "covers": [
+      1
+     ]
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -13904,11 +14487,11 @@
     "docs/process/DASHBOARD_SYNC.md",
     "project_runtime/board.py"
    ],
-   "history_len": 12,
+   "history_len": 13,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796365284580,
+    "at": 1796367102839,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -13953,6 +14536,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -14020,6 +14605,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "experiments/quantum, docs/context/project/QUANTUM_WORKSTREAM.md, project_runtime/checks/legacy_results.py",
    "hours_estimate": null,
    "legacy": true,
@@ -14117,6 +14704,8 @@
     }
    ],
    "verified": true,
+   "review": "exempt",
+   "visual": "not needed",
    "files": "experiments/write_path, docs/context/project/WRITE_PATH_EVAL.md, project_runtime/checks/legacy_results.py",
    "hours_estimate": null,
    "legacy": true,
@@ -14179,6 +14768,8 @@
    ],
    "evidence": [],
    "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -14226,7 +14817,7 @@
      "text": "A code task from S1 on cannot complete without a passing review by someone who wrote neither the code nor its checks, and the review goes stale when the code changes",
      "covered": true,
      "by": [
-      "EV-000172"
+      "EV-000202"
      ]
     }
    ],
@@ -14261,7 +14852,7 @@
      "id": "EV-000144",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-A-004/EV-000144-code-review.md",
      "sha256": "c61a8795c50d",
@@ -14274,7 +14865,7 @@
      "id": "EV-000172",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-A-004/EV-000172-pytest.txt",
      "sha256": "1ec1b085e5eb",
@@ -14284,9 +14875,26 @@
      "covers": [
       0
      ]
+    },
+    {
+     "id": "EV-000202",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-004/EV-000202-pytest.txt",
+     "sha256": "74f6b338db18",
+     "command": "pytest tests/test_review_and_dashboard_checks.py -k review_gate or added_dependency",
+     "exit_code": 0,
+     "at": 1796367103507,
+     "covers": [
+      0
+     ]
     }
    ],
-   "verified": true,
+   "verified": false,
+   "review": "missing",
+   "visual": "not needed",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -14318,12 +14926,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 8,
+   "history_len": 9,
    "last_event": {
-    "event": "completed",
+    "event": "rechecked",
     "actor": "runner",
-    "at": 1796365287934,
-    "note": "all criteria covered by independent evidence"
+    "at": 1796367103510,
+    "note": "all criteria covered"
    },
    "dep_notes": [],
    "evidence_expected": "evidence for every criterion",
@@ -14357,7 +14965,7 @@
      "text": "A script compares a dashboard snapshot with the task records and reports every mismatch",
      "covered": true,
      "by": [
-      "EV-000182"
+      "EV-000203"
      ]
     },
     {
@@ -14400,7 +15008,7 @@
      "id": "EV-000145",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-A-005/EV-000145-code-review.md",
      "sha256": "a12ecee55d44",
@@ -14413,7 +15021,7 @@
      "id": "EV-000173",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-A-005/EV-000173-pytest.txt",
      "sha256": "ec318cdb5813",
@@ -14482,7 +15090,7 @@
      "id": "EV-000178",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-A-005/EV-000178-code-review.md",
      "sha256": "ecac00c5cac4",
@@ -14510,7 +15118,7 @@
      "id": "EV-000182",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-A-005/EV-000182-pytest.txt",
      "sha256": "32bc54d3a8c7",
@@ -14520,9 +15128,26 @@
      "covers": [
       0
      ]
+    },
+    {
+     "id": "EV-000203",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-005/EV-000203-pytest.txt",
+     "sha256": "90240c780b8a",
+     "command": "pytest tests/test_review_and_dashboard_checks.py -k dashboard_comparison",
+     "exit_code": 0,
+     "at": 1796367104041,
+     "covers": [
+      0
+     ]
     }
    ],
-   "verified": true,
+   "verified": false,
+   "review": "missing",
+   "visual": "missing",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -14555,16 +15180,162 @@
     "project/page/index.html",
     "tests/test_dashboard_page.py"
    ],
-   "history_len": 12,
+   "history_len": 13,
    "last_event": {
-    "event": "completed",
+    "event": "rechecked",
     "actor": "runner",
-    "at": 1796366302192,
-    "note": "all criteria covered by independent evidence"
+    "at": 1796367104044,
+    "note": "all criteria covered"
    },
    "dep_notes": [],
    "evidence_expected": "evidence for every criterion",
    "column": "done",
+   "created_by": "claude-lead",
+   "adhoc": true
+  },
+  {
+   "id": "T-A-006",
+   "stage": "S1",
+   "title": "Project-wide review and verification rule; approvals tied to the approved files",
+   "kind": "code",
+   "status": "awaiting_verification",
+   "effective_status": "awaiting_verification",
+   "assigned_agent": "developer",
+   "owner_role": "developer",
+   "requirements": [],
+   "deps": [
+    {
+     "id": "gate:S0",
+     "status": "completed"
+    }
+   ],
+   "prerequisites": [],
+   "attempts": 0,
+   "approval_required": false,
+   "next_action": "Run checks; every criterion needs independent passing evidence, a test run and an independent review",
+   "coverage": [
+    {
+     "index": 0,
+     "text": "Every task not finished before the rule needs a passing test run and an independent review by someone who neither did the work nor wrote its tests",
+     "covered": true,
+     "by": [
+      "EV-000183"
+     ]
+    },
+    {
+     "index": 1,
+     "text": "Open serious findings block a pass, and after a rejection a pass needs changed files and a new independent review",
+     "covered": true,
+     "by": [
+      "EV-000183"
+     ]
+    },
+    {
+     "index": 2,
+     "text": "A task cannot complete and dependents cannot start until dependencies are fully verified, including a visual check of UI changes after the final dashboard sync",
+     "covered": true,
+     "by": [
+      "EV-000183"
+     ]
+    },
+    {
+     "index": 3,
+     "text": "A task approval counts only for the exact criteria, files and reopen count it was given for",
+     "covered": true,
+     "by": [
+      "EV-000183"
+     ]
+    },
+    {
+     "index": 4,
+     "text": "The rule is documented as project-wide and the task tracking shows review and visual-check status",
+     "covered": true,
+     "by": [
+      "EV-000183"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "id": "EV-000183",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-006/EV-000183-pytest.txt",
+     "sha256": "c11ea5bb32be",
+     "command": "pytest tests/test_review_policy.py tests/test_project_runtime.py tests/test_review_and_dashboard_checks.py tests/test_dashboard_page.py",
+     "exit_code": 0,
+     "at": 1796367054621,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "verified": false,
+   "review": "missing",
+   "visual": "missing",
+   "files": "",
+   "hours_estimate": null,
+   "legacy": false,
+   "checks": [
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_review_policy.py",
+      "tests/test_project_runtime.py",
+      "tests/test_review_and_dashboard_checks.py",
+      "tests/test_dashboard_page.py"
+     ],
+     "inputs": [
+      "project_runtime/manager.py",
+      "project_runtime/approvals.py",
+      "project_runtime/board.py",
+      "project_runtime/dashboard.py",
+      "project_runtime/visual.py",
+      "project_runtime/__main__.py",
+      "project_runtime/checks/dashboard_check.py",
+      "project_runtime/evidence.py",
+      "project/policy.json",
+      "project/page/index.html",
+      "docs/process/REVIEW_AND_VERIFICATION.md",
+      "tests/test_review_policy.py",
+      "tests/test_project_runtime.py",
+      "tests/test_review_and_dashboard_checks.py",
+      "tests/test_dashboard_page.py"
+     ],
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "no_skips": true
+    }
+   ],
+   "checks_defined_by": "claude-lead",
+   "escalated": false,
+   "blocked_reason": "",
+   "artifacts": [
+    "CLAUDE.md",
+    "docs/context/claude/DECISION_LOG.md",
+    "docs/process/DASHBOARD_SYNC.md"
+   ],
+   "history_len": 7,
+   "last_event": {
+    "event": "verify_incomplete",
+    "actor": "runner",
+    "at": 1796367054630,
+    "note": "waiting for a passing independent code review of the current files; an independent visual check of the UI change"
+   },
+   "dep_notes": [],
+   "evidence_expected": "evidence for every criterion",
+   "column": "in_review",
    "created_by": "claude-lead",
    "adhoc": true
   }
@@ -15851,7 +16622,7 @@
    "tasks": [
     {
      "id": "T-S1-02",
-     "status": "ready",
+     "status": "not_started",
      "verified": false
     }
    ],
@@ -25293,7 +26064,7 @@
    "tasks": [
     {
      "id": "T-S1-02",
-     "status": "ready",
+     "status": "not_started",
      "verified": false
     }
    ],
@@ -25872,7 +26643,7 @@
     },
     {
      "id": "T-S1-02",
-     "status": "ready",
+     "status": "not_started",
      "verified": false
     },
     {
@@ -26898,134 +27669,6 @@
  ],
  "events": [
   {
-   "id": "T-S0-10",
-   "event": "verified",
-   "actor": "runner",
-   "at": 1796011902986,
-   "note": "all criteria covered; waiting for approval",
-   "status": "awaiting_approval"
-  },
-  {
-   "id": "T-S0-10",
-   "event": "approved",
-   "actor": "shashi",
-   "at": 1796011931921,
-   "note": "chat 2026-11-29: Yes, approve T-S0-10",
-   "status": "completed"
-  },
-  {
-   "id": "T-A-003",
-   "event": "assigned",
-   "actor": "shashi",
-   "at": 1796012406939,
-   "note": "assigned to claude-lead",
-   "status": "not_started"
-  },
-  {
-   "id": "T-A-003",
-   "event": "released",
-   "actor": "system",
-   "at": 1796012411857,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-A-003",
-   "event": "started",
-   "actor": "claude-lead",
-   "at": 1796016613064,
-   "note": "",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-A-001",
-   "event": "completed",
-   "actor": "runner",
-   "at": 1796016779521,
-   "note": "all criteria covered by independent evidence",
-   "status": "completed"
-  },
-  {
-   "id": "T-A-003",
-   "event": "cancelled",
-   "actor": "claude-lead",
-   "at": 1796016783922,
-   "note": "Board test task; test finished (chat 2026-11-30)",
-   "status": "cancelled"
-  },
-  {
-   "id": "T-S1-01",
-   "event": "released",
-   "actor": "system",
-   "at": 1796016784001,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-05",
-   "event": "released",
-   "actor": "system",
-   "at": 1796016784002,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S0-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796016852034,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-05",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796016855477,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-06",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796016857346,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-07",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796016858712,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-A-001",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796016859668,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-01",
-   "event": "checks_defined",
-   "actor": "claude-lead",
-   "at": 1796363500418,
-   "note": "5 check(s) defined by claude-lead",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-01",
-   "event": "started",
-   "actor": "developer",
-   "at": 1796363500522,
-   "note": "",
-   "status": "in_progress"
-  },
-  {
    "id": "T-S1-01",
    "event": "submitted",
    "actor": "developer",
@@ -27376,6 +28019,134 @@
    "at": 1796366302282,
    "note": "dependencies and stage gate satisfied",
    "status": "ready"
+  },
+  {
+   "id": "T-A-006",
+   "event": "assigned",
+   "actor": "claude-lead",
+   "at": 1796367050271,
+   "note": "assigned to developer",
+   "status": "not_started"
+  },
+  {
+   "id": "T-A-006",
+   "event": "checks_defined",
+   "actor": "claude-lead",
+   "at": 1796367050362,
+   "note": "1 check(s) defined by claude-lead",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S1-02",
+   "event": "dependency_added",
+   "actor": "claude-lead",
+   "at": 1796367050448,
+   "note": "T-A-006: Shashi: fix the review process and old-approval bug first",
+   "status": "ready"
+  },
+  {
+   "id": "T-S1-02",
+   "event": "held",
+   "actor": "system",
+   "at": 1796367050458,
+   "note": "not ready: T-A-005, T-A-006",
+   "status": "not_started"
+  },
+  {
+   "id": "T-A-006",
+   "event": "released",
+   "actor": "system",
+   "at": 1796367050479,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "T-A-006",
+   "event": "started",
+   "actor": "developer",
+   "at": 1796367050696,
+   "note": "",
+   "status": "in_progress"
+  },
+  {
+   "id": "T-A-006",
+   "event": "submitted",
+   "actor": "developer",
+   "at": 1796367050780,
+   "note": "rules enforced, documented, page updated (live version 23)",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-A-006",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796367054630,
+   "note": "waiting for a passing independent code review of the current files; an independent visual check of the UI change",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367095031,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-03",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367095740,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-05",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367099044,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-06",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367100487,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-07",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367101839,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-A-001",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367102839,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-A-004",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367103510,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-A-005",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367104044,
+   "note": "all criteria covered",
+   "status": "completed"
   }
  ],
  "people": {
