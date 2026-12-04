@@ -1,6 +1,6 @@
 {
- "generated_at": 1796369841257,
- "git_commit": "b3ad5a2",
+ "generated_at": 1796370275728,
+ "git_commit": "2e049a2",
  "git_dirty_tracked": true,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
@@ -9,8 +9,8 @@
   "new": 126,
   "in_progress": 0,
   "blocked": 0,
-  "in_review": 1,
-  "done": 30
+  "in_review": 0,
+  "done": 31
  },
  "adhoc_tasks": [
   "T-A-002",
@@ -21,14 +21,14 @@
  ],
  "totals": {
   "tasks": 159,
-  "completed": 30,
-  "in_progress": 1,
+  "completed": 31,
+  "in_progress": 0,
   "blocked": 0,
   "remaining": 126,
   "cancelled": 2,
   "ready": 1,
   "awaiting_approval": 0,
-  "verified": 28
+  "verified": 29
  },
  "requirements_totals": {
   "total": 471,
@@ -87,13 +87,13 @@
    "name": "Core, safety, consent, crisis resources",
    "gate": "Interfaces validated; safety test suite passes; **human approval** of safety wording; egress guard test passes; crisis-resource tests pass (offline fallback, verification, no invented entries)",
    "total": 19,
-   "completed": 3,
-   "in_progress": 1,
+   "completed": 4,
+   "in_progress": 0,
    "blocked": 0,
    "remaining": 15,
    "cancelled": 0,
-   "verified": 1,
-   "percent_verified": 5.3
+   "verified": 2,
+   "percent_verified": 10.5
   },
   {
    "id": "S2",
@@ -175,15 +175,7 @@
   }
  ],
  "current_phase": "S1",
- "active_tasks": [
-  {
-   "id": "T-A-006",
-   "title": "Project-wide review and verification rule; approvals tied to the approved files",
-   "assigned_agent": "developer",
-   "status": "awaiting_verification",
-   "next_action": "Run checks; every criterion needs independent passing evidence, a test run and an independent review"
-  }
- ],
+ "active_tasks": [],
  "next_actions": [
   {
    "id": "T-S1-05",
@@ -5388,7 +5380,7 @@
    "deps": [
     {
      "id": "T-A-004",
-     "status": "completed_not_verified"
+     "status": "completed"
     },
     {
      "id": "T-A-005",
@@ -5396,7 +5388,7 @@
     },
     {
      "id": "T-A-006",
-     "status": "awaiting_verification"
+     "status": "awaiting_final_check"
     },
     {
      "id": "T-S1-01",
@@ -5410,7 +5402,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-A-004, T-A-005, T-A-006",
+   "next_action": "Waiting for: T-A-005, T-A-006",
    "coverage": [
     {
      "index": 0,
@@ -16107,7 +16099,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Completed earlier, but not verified for the current files",
+   "next_action": "None (verified)",
    "coverage": [
     {
      "index": 0,
@@ -16299,10 +16291,23 @@
      "covers": [
       0
      ]
+    },
+    {
+     "id": "EV-000325",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-004/EV-000325-code-review.md",
+     "sha256": "26ae72324ba4",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796370117095,
+     "covers": []
     }
    ],
-   "verified": false,
-   "review": "missing",
+   "verified": true,
+   "review": "passed",
    "visual": "not needed",
    "files": "",
    "hours_estimate": null,
@@ -16380,8 +16385,10 @@
     {
      "index": 1,
      "text": "Someone other than the publisher confirms the live page's data and what is visible on it match the records",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-000327"
+     ]
     }
    ],
    "evidence": [
@@ -16759,11 +16766,52 @@
      "covers": [
       0
      ]
+    },
+    {
+     "id": "EV-000326",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-005/EV-000326-code-review.md",
+     "sha256": "de7438c0d89b",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796370117198,
+     "covers": []
+    },
+    {
+     "id": "EV-000327",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-005/EV-000327-review-1.txt",
+     "sha256": "6eeae76f693c",
+     "command": "",
+     "exit_code": null,
+     "at": 1796370241129,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000328",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-005/EV-000328-visual-check.md",
+     "sha256": "a021abb0d325",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1796370241234,
+     "covers": []
     }
    ],
    "verified": false,
-   "review": "missing",
-   "visual": "missing",
+   "review": "passed",
+   "visual": "final check pending",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -16814,8 +16862,8 @@
    "stage": "S1",
    "title": "Project-wide review and verification rule; approvals tied to the approved files",
    "kind": "code",
-   "status": "awaiting_verification",
-   "effective_status": "awaiting_verification",
+   "status": "completed",
+   "effective_status": "completed",
    "assigned_agent": "developer",
    "owner_role": "developer",
    "requirements": [],
@@ -16828,14 +16876,14 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Run checks; every criterion needs independent passing evidence, a test run and an independent review",
+   "next_action": "Waiting for a visual check of the synced dashboard",
    "coverage": [
     {
      "index": 0,
      "text": "Every task not finished before the rule needs a passing test run and an independent review by someone who neither did the work nor wrote its tests",
      "covered": true,
      "by": [
-      "EV-000323"
+      "EV-000330"
      ]
     },
     {
@@ -16843,7 +16891,7 @@
      "text": "Open serious findings block a pass, and after a rejection a pass needs changed files and a new independent review",
      "covered": true,
      "by": [
-      "EV-000323"
+      "EV-000330"
      ]
     },
     {
@@ -16851,7 +16899,7 @@
      "text": "A task cannot complete and dependents cannot start until dependencies are fully verified, including a visual check of UI changes after the final dashboard sync",
      "covered": true,
      "by": [
-      "EV-000323"
+      "EV-000330"
      ]
     },
     {
@@ -16859,7 +16907,7 @@
      "text": "A task approval counts only for the exact criteria, files and reopen count it was given for",
      "covered": true,
      "by": [
-      "EV-000323"
+      "EV-000330"
      ]
     },
     {
@@ -16867,7 +16915,7 @@
      "text": "The rule is documented as project-wide and the task tracking shows review and visual-check status",
      "covered": true,
      "by": [
-      "EV-000323"
+      "EV-000330"
      ]
     }
    ],
@@ -17057,11 +17105,56 @@
       3,
       4
      ]
+    },
+    {
+     "id": "EV-000324",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-006/EV-000324-code-review.md",
+     "sha256": "b4ff2d3ec2fb",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796370116992,
+     "covers": []
+    },
+    {
+     "id": "EV-000329",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-006/EV-000329-visual-check.md",
+     "sha256": "a021abb0d325",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1796370241344,
+     "covers": []
+    },
+    {
+     "id": "EV-000330",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-006/EV-000330-pytest.txt",
+     "sha256": "f02d6833276b",
+     "command": "pytest tests/test_review_policy.py tests/test_project_runtime.py tests/test_review_and_dashboard_checks.py tests/test_dashboard_page.py",
+     "exit_code": 0,
+     "at": 1796370269657,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
     }
    ],
    "verified": false,
-   "review": "missing",
-   "visual": "missing",
+   "review": "passed",
+   "visual": "final check pending",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -17109,16 +17202,16 @@
     "docs/context/claude/DECISION_LOG.md",
     "docs/process/DASHBOARD_SYNC.md"
    ],
-   "history_len": 11,
+   "history_len": 12,
    "last_event": {
-    "event": "verify_incomplete",
+    "event": "completed",
     "actor": "runner",
-    "at": 1796369836182,
-    "note": "waiting for a passing independent code review of the current files; an independent visual check of the UI change"
+    "at": 1796370269764,
+    "note": "all criteria covered by independent evidence"
    },
    "dep_notes": [],
    "evidence_expected": "evidence for every criterion",
-   "column": "in_review",
+   "column": "done",
    "created_by": "claude-lead",
    "adhoc": true
   }
@@ -29452,14 +29545,6 @@
  ],
  "events": [
   {
-   "id": "T-A-004",
-   "event": "completed",
-   "actor": "runner",
-   "at": 1796365287934,
-   "note": "all criteria covered by independent evidence",
-   "status": "completed"
-  },
-  {
    "id": "T-A-005",
    "event": "verify_incomplete",
    "actor": "runner",
@@ -29930,6 +30015,14 @@
    "at": 1796369836182,
    "note": "waiting for a passing independent code review of the current files; an independent visual check of the UI change",
    "status": "awaiting_verification"
+  },
+  {
+   "id": "T-A-006",
+   "event": "completed",
+   "actor": "runner",
+   "at": 1796370269764,
+   "note": "all criteria covered by independent evidence",
+   "status": "completed"
   }
  ],
  "people": {
