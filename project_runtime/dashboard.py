@@ -55,9 +55,10 @@ def snapshot(root: Path) -> dict:
 
     # ---- tasks
     t_out = []
+    memo: dict[str, str] = {}
     verified_ids: set[str] = set()
     for t in tasks.values():
-        deps = mgr.deps_state(t, tasks)
+        deps = mgr.deps_state(t, tasks, memo)
         eff = t["status"]
         if eff == Status.NOT_STARTED and all(d["status"] == "completed" for d in deps):
             eff = Status.READY.value
@@ -73,13 +74,19 @@ def snapshot(root: Path) -> dict:
         looked = mgr.code_review(t)
         review = ("exempt" if mgr.exempt(t) else "passed" if mgr.review_ok(t)
                   else "rejected" if looked and not looked["ok"] else "missing")
-        seen = ("not needed" if not mgr.needs_visual(t) else "missing" if not mgr.visual_ok(t)
+        sighted = mgr.visual_check(t)
+        seen = ("exempt" if mgr.exempt(t) else "not needed" if not mgr.needs_visual(t)
+                else ("rejected" if sighted and not sighted["ok"] else "missing") if not mgr.visual_ok(t)
                 else "final check pending" if mgr.final_check_pending(t) else "passed")
+        todo = mgr._next_action({**t, "status": eff})
+        if eff == Status.COMPLETED and not verified:
+            todo = ("Waiting for a visual check of the synced dashboard" if mgr.final_check_pending(t)
+                    else "Completed earlier, but not verified for the current files")
         t_out.append({
             "id": t["id"], "stage": t["stage"], "title": t["title"], "kind": t["kind"], "status": t["status"], "effective_status": eff,
             "assigned_agent": t.get("assigned_agent"), "owner_role": t.get("owner_role"), "requirements": t["requirements"],
             "deps": deps, "prerequisites": t.get("prerequisites", []), "attempts": t.get("attempts", 0), "approval_required": t.get("approval_required", False),
-            "next_action": mgr._next_action({**t, "status": eff}), "coverage": cov, "evidence": evs, "verified": verified,
+            "next_action": todo, "coverage": cov, "evidence": evs, "verified": verified,
             "review": review, "visual": seen,
             "files": t.get("files", ""), "hours_estimate": t.get("hours"), "legacy": t.get("legacy", False),
             "checks": t.get("checks", []), "checks_defined_by": t.get("checks_defined_by"), "escalated": t.get("escalated", False),

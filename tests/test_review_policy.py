@@ -218,3 +218,115 @@ def test_an_approval_recorded_without_a_snapshot_does_not_count(mgr):
     submitted(mgr, "T1")
     mgr.add_code_review("T1", "reviewer", True, "fine")
     assert mgr.verify("T1", "runner")["status"] == "awaiting_approval"
+
+
+# ---------------------------------------------------------------- findings of the independent review (EV-000204)
+@pytest.mark.parametrize("trick", ["add_artifact", "add_input", "drop_input"])
+def test_s1_changing_the_file_list_is_not_a_fix(mgr, trick):
+    (mgr.root / "extra.py").write_text("y = 1\n")
+    make(mgr, "T1")
+    submitted(mgr, "T1")
+    mgr.add_code_review("T1", "reviewer", False, "bad", serious=1)
+    if trick == "add_artifact":
+        mgr.store.put({**mgr.get("T1"), "artifacts": ["notes.md"]}, event="artifact_added", actor="dev")
+    else:
+        inputs = ["ok.py", "code.py", "extra.py"] if trick == "add_input" else ["ok.py"]
+        mgr.set_checks("T1", [{**CHECK, "inputs": inputs}], "lead")
+    with pytest.raises(EvidenceError, match="unchanged"):
+        mgr.add_code_review("T1", "reviewer", True, "fine now")
+
+
+def test_s2_checks_cannot_be_redefined_on_a_finished_task_or_by_strangers(mgr):
+    ui_completed(mgr, "UI")
+    with pytest.raises(TransitionError, match="reopen"):
+        mgr.set_checks("UI", [CHECK], "lead")
+    make(mgr, "T2")
+    with pytest.raises(AuthorityError):
+        mgr.set_checks("T2", [], "stranger")
+
+
+def test_s2_a_ui_file_once_named_keeps_needing_a_visual_check(mgr):
+    make(mgr, "T1", checks=({**CHECK, "inputs": ["ok.py", "project/page/index.html"]},))
+    mgr.set_checks("T1", [CHECK], "lead")
+    assert mgr.needs_visual(mgr.get("T1"))
+    assert "project/page/index.html" in mgr._review_inputs(mgr.get("T1"))
+
+
+def test_s3_only_reopen_leaves_completed(mgr):
+    approved_once(mgr)
+    with pytest.raises(TransitionError):
+        mgr.start("T1", "dev")
+    with pytest.raises(TransitionError):
+        mgr.request_changes("T1", "shashi", "again")
+    assert mgr.approvals.latest("task:T1")["decision"] == "approved" and mgr.get("T1")["status"] == "completed"
+
+
+@pytest.mark.parametrize("how", ["files_changed", "recheck_failed", "grand_dependency_reopened"])
+def test_s4_a_dependency_counts_only_while_it_is_verified(mgr, how):
+    completed(mgr, "A")
+    completed(mgr, "B", deps=["A"])
+    make(mgr, "C", deps=["B"])
+    if how == "files_changed":
+        (mgr.root / "code.py").write_text("x = 7\n")
+    elif how == "recheck_failed":
+        (mgr.root / "ok.py").write_text("import sys\nsys.exit(1)\n")
+        mgr.recheck("A", "runner")
+    else:
+        mgr.reopen("A", "lead", "bug")
+    mgr.refresh()
+    assert mgr.get("C")["status"] == "not_started"
+
+
+@pytest.mark.parametrize("spelling", ["./project/page/index.html", "project//page/index.html",
+                                      "project/Page/index.html", "ABSOLUTE", "."])
+def test_s5_ui_files_are_recognised_however_the_path_is_written(mgr, spelling):
+    path = str(mgr.root / "project" / "page" / "index.html") if spelling == "ABSOLUTE" else spelling
+    make(mgr, "T1", checks=({**CHECK, "inputs": ["ok.py", path]},))
+    assert mgr.needs_visual(mgr.get("T1"))
+
+
+def test_s6_every_defined_check_must_pass_even_when_results_are_reused(mgr):
+    (mgr.root / "bad.py").write_text("import sys\nsys.exit(1)\n")
+    make(mgr, "T1", checks=(CHECK, {"tool": "script", "args": ["bad.py"], "inputs": ["bad.py"], "covers": [0]}))
+    submitted(mgr, "T1")
+    mgr.add_code_review("T1", "reviewer", True, "fine")
+    assert mgr.verify("T1", "runner")["status"] == "failed"
+    mgr.retry("T1", "dev")
+    mgr.start("T1", "dev")
+    mgr.submit("T1", "dev")
+    report = mgr.verify("T1", "runner", run_checks=False)
+    assert not report["completed"] and report["test_missing"]
+
+
+@pytest.mark.parametrize("change", ["reopen", "files", "criterion"])
+def test_s7_a_criterion_confirmation_covers_only_what_was_confirmed(mgr, change):
+    mgr.create({"id": "T1", "stage": "S0", "title": "T1", "acceptance": ["works", "looks right"], "requirements": []}, "system")
+    mgr.set_checks("T1", [CHECK], "lead")
+    submitted(mgr, "T1")
+    mgr.add_review("T1", "reviewer", 1, True, "saw it")
+    if change == "reopen":
+        mgr.reopen("T1", "lead", "again")
+        mgr.submit("T1", "dev")
+    elif change == "files":
+        (mgr.root / "code.py").write_text("x = 8\n")
+    else:
+        mgr.amend_acceptance("T1", ["works", "does something else"], "lead", "changed")
+    assert not mgr.coverage(mgr.get("T1"))[1]["covered"]
+
+
+@pytest.mark.parametrize("change", ["reopen", "criterion"])
+def test_a_code_review_does_not_survive_a_reopen_or_new_criteria(mgr, change):
+    make(mgr, "T1")
+    submitted(mgr, "T1")
+    mgr.add_code_review("T1", "reviewer", True, "fine")
+    if change == "reopen":
+        mgr.reopen("T1", "lead", "again")
+    else:
+        mgr.amend_acceptance("T1", ["works", "more"], "lead", "added")
+    assert not mgr.review_ok(mgr.get("T1"))
+
+
+def test_dashboard_does_not_call_unverified_work_verified(mgr):
+    ui_completed(mgr, "UI")
+    row = next(t for t in dashboard.snapshot(mgr.root)["tasks"] if t["id"] == "UI")
+    assert not row["verified"] and row["visual"] == "final check pending" and "None (verified)" not in row["next_action"]

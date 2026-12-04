@@ -48,7 +48,7 @@ class EvidenceStore:
 
     def add(self, task_id: str, *, kind: str, produced_by: str, ok: bool, name: str, data: bytes | str,
             covers: list[int] | None = None, inputs: list[str] | None = None, command: str = "",
-            exit_code: int | None = None, duration_s: float | None = None, note: str = "") -> dict:
+            exit_code: int | None = None, duration_s: float | None = None, note: str = "", context: str = "") -> dict:
         if kind not in {"check", "review", "result", "decision", "approval"}:
             raise EvidenceError(f"unknown evidence kind {kind!r}")
         raw = data.encode() if isinstance(data, str) else data
@@ -61,7 +61,7 @@ class EvidenceStore:
             "evidence_id": ev_id, "task_id": task_id, "kind": kind, "produced_by": produced_by, "ok": bool(ok),
             "path": rel, "sha256": sha256_bytes(raw), "covers": covers or [], "inputs": inputs or [],
             "inputs_hash": self.inputs_hash(inputs or []) if inputs else "", "command": command,
-            "exit_code": exit_code, "duration_s": duration_s, "note": note, "at": self.clock(),
+            "exit_code": exit_code, "duration_s": duration_s, "note": note, "context": context, "at": self.clock(),
         }
         self.index.append(rec)
         return rec
