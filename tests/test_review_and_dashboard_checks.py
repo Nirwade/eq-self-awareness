@@ -100,6 +100,41 @@ def test_review_gate_covers_artifacts_added_files_and_every_file_type(mgr):
     assert not mgr.review_ok(mgr.get("T1"))
 
 
+def test_review_gate_links_and_descriptions_as_artifacts_never_block_a_review(mgr):
+    ready(mgr, "T1")
+    mgr.refresh()
+    mgr.start("T1", "dev")
+    free = ["https://example.test/pull/12", "git log: five commits", "d" * 400, "/etc/hosts", "../outside.py", "two\nlines"]
+    mgr.submit("T1", "dev", artifacts=[*free, "code.py", "gone/removed.py", str(mgr.root / "ok.py")])
+    rec = mgr.add_code_review("T1", "reviewer", True, "fine")
+    assert {"code.py", "ok.py", "gone/removed.py"} <= set(rec["inputs"]) and not set(free) & set(rec["inputs"])
+    assert "not covered" in rec["note"] and "pull/12" in rec["note"]
+    assert mgr.verify("T1", "runner")["completed"]
+    board.submit_evidence(mgr, "T1", "dev", "artifact", "https://example.test/pull/13")
+    assert mgr.is_verified(mgr.get("T1"))  # a link added later changes no reviewed file
+
+
+def test_review_gate_a_deleted_artifact_stales_the_review_and_can_be_reviewed_again(mgr):
+    (mgr.root / "extra.py").write_text("a")
+    ready(mgr, "T1")
+    mgr.refresh()
+    mgr.start("T1", "dev")
+    mgr.submit("T1", "dev", artifacts=["extra.py"])
+    mgr.add_code_review("T1", "reviewer", True, "fine")
+    (mgr.root / "extra.py").unlink()
+    assert not mgr.review_ok(mgr.get("T1"))
+    mgr.add_code_review("T1", "reviewer", True, "the file was removed on purpose")
+    assert mgr.review_ok(mgr.get("T1"))
+
+
+def test_review_gate_still_refuses_a_missing_check_input(mgr):
+    ready(mgr, "T1")
+    mgr.set_checks("T1", [{"tool": "script", "args": ["ok.py"], "inputs": ["ok.py", "typo.py"], "covers": [0]}], "lead")
+    submitted(mgr, "T1")
+    with pytest.raises(EvidenceError, match=r"typo\.py"):
+        mgr.add_code_review("T1", "reviewer", True, "fine")
+
+
 def test_review_gate_refused_approval_leaves_no_record(mgr):
     ready(mgr, "T1", approval_required=True)
     submitted(mgr, "T1")

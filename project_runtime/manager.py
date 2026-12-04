@@ -102,13 +102,34 @@ class TaskManager:
             return bool(task["review_required"])
         return task.get("kind", "code") == "code" and task.get("stage") in STAGE_ORDER[1:] and not task.get("legacy")
 
-    def _review_inputs(self, task: dict) -> list[str]:
-        """Every file the review is tied to: what the checks read (stated or inferred) and the task's artifacts.
-        A file named in neither place is not covered."""
-        out: set[str] = set(task.get("artifacts", []))
+    def _check_inputs(self, task: dict) -> set[str]:
+        out: set[str] = set()
         for spec in task.get("checks", []):
             out |= set(spec.get("inputs") or [a for a in map(str, spec.get("args", [])) if (self.root / a).exists() and not a.startswith("-")])
-        return sorted(out)
+        return out
+
+    def _artifact_path(self, artifact: str) -> str | None:
+        """The artifact as a project-relative path, or None if it is a link, a description or outside the project.
+        A path that no longer exists still counts, so deleting a file is a change the review must see."""
+        if not artifact or len(artifact) > 1024 or "\n" in artifact or "://" in artifact:
+            return None
+        try:
+            root = self.root.resolve()
+            full = (root / artifact).resolve()
+            if full == root or root not in full.parents:
+                return None
+            looks_like_path = not any(c.isspace() for c in artifact) and ("/" in artifact or "." in artifact)
+            if not full.exists() and not looks_like_path:
+                return None
+        except (OSError, ValueError):
+            return None
+        return str(full.relative_to(root))
+
+    def _review_inputs(self, task: dict) -> list[str]:
+        """Every file the review is tied to: what the checks read (stated or inferred) and the artifacts that
+        are files in the project. A file named in neither place is not covered."""
+        paths = {self._artifact_path(a) for a in task.get("artifacts", [])} - {None}
+        return sorted(self._check_inputs(task) | paths)
 
     def authors(self, task_id: str) -> set[str]:
         """Everyone who ever held the task, submitted it or wrote its checks. None of them may review it."""
@@ -142,11 +163,13 @@ class TaskManager:
         inputs = self._review_inputs(t)
         if not inputs:
             raise EvidenceError("define the task's checks first, so the review is tied to the files it covers")
-        missing = [p for p in inputs if not (self.root / p).exists()]
+        missing = sorted(p for p in self._check_inputs(t) if not (self.root / p).exists())
         if missing:
-            raise EvidenceError("review inputs do not exist: " + ", ".join(missing))
+            raise EvidenceError("check inputs do not exist: " + ", ".join(missing))
+        other = [a[:120] for a in t.get("artifacts", []) if self._artifact_path(a) is None]
+        note = "independent code review" + ("; not covered (not project files): " + "; ".join(other) if other else "")
         return self.evidence.add(task_id, kind="review", produced_by=reviewer, ok=ok, name="code-review.md", data=report,
-                                 inputs=inputs, command="code-review", note="independent code review")
+                                 inputs=inputs, command="code-review", note=note)
 
     def add_dependency(self, task_id: str, dep: str, actor: str, reason: str) -> dict:
         """Make a task wait for another one. Recorded with a reason."""
