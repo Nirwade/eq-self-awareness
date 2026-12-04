@@ -1,0 +1,5 @@
+reviewer: reviewer
+criterion 1: Someone other than the publisher confirms the live page's data and what is visible on it match the records
+result: ok
+
+Checked the live page synced 2026-12-04T07:37:21Z: the datasets point at a blob with the same size and sha256 as project/dashboard.json (bytes not fetched), dashboard_check matched the whole snapshot to the records, and header, totals, roadmap, recent activity, board, sampled task panels, inbox and approvals seen in Chrome matched. No page health record existed. Not checked: every panel, requirement rows this round, narrow width, dark theme, console.
