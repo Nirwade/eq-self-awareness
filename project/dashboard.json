@@ -1,6 +1,6 @@
 {
- "generated_at": 1796367105995,
- "git_commit": "a91121e",
+ "generated_at": 1796367918869,
+ "git_commit": "f6ace51",
  "git_dirty_tracked": false,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
@@ -28,7 +28,7 @@
   "cancelled": 2,
   "ready": 1,
   "awaiting_approval": 0,
-  "verified": 28
+  "verified": 27
  },
  "requirements_totals": {
   "total": 471,
@@ -51,8 +51,8 @@
   },
   "verification": {
    "n/a": 22,
-   "unverified": 403,
-   "verified": 24,
+   "unverified": 407,
+   "verified": 20,
    "legacy_verified": 22
   },
   "plan_implementation": {
@@ -63,8 +63,8 @@
   },
   "plan_verification": {
    "n/a": 22,
-   "unverified": 383,
-   "verified": 17,
+   "unverified": 387,
+   "verified": 13,
    "legacy_verified": 22
   }
  },
@@ -92,8 +92,8 @@
    "blocked": 0,
    "remaining": 15,
    "cancelled": 0,
-   "verified": 1,
-   "percent_verified": 5.3
+   "verified": 0,
+   "percent_verified": 0.0
   },
   {
    "id": "S2",
@@ -217,7 +217,7 @@
      "text": "`git status` clean",
      "covered": true,
      "by": [
-      "EV-000184"
+      "EV-000208"
      ]
     },
     {
@@ -225,7 +225,7 @@
      "text": "no tracked file under the private-data folder",
      "covered": true,
      "by": [
-      "EV-000184"
+      "EV-000208"
      ]
     },
     {
@@ -233,7 +233,7 @@
      "text": "tests green",
      "covered": true,
      "by": [
-      "EV-000185"
+      "EV-000209"
      ]
     }
    ],
@@ -506,7 +506,7 @@
      "id": "EV-000185",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-01/EV-000185-pytest.txt",
      "sha256": "bcf7025c4f6f",
@@ -516,11 +516,42 @@
      "covers": [
       2
      ]
+    },
+    {
+     "id": "EV-000208",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-01/EV-000208-script.txt",
+     "sha256": "cdfe4c75a90b",
+     "command": "script project_runtime/checks/git_clean.py",
+     "exit_code": 0,
+     "at": 1796367857576,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-000209",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-01/EV-000209-pytest.txt",
+     "sha256": "4f1c7859c315",
+     "command": "pytest tests",
+     "exit_code": 0,
+     "at": 1796367892541,
+     "covers": [
+      2
+     ]
     }
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "git",
    "hours_estimate": 1.0,
    "legacy": false,
@@ -560,11 +591,11 @@
    "artifacts": [
     "git log: dbe491c, 0469c05, 2e3a5e6, d3a63f8, e53d487"
    ],
-   "history_len": 14,
+   "history_len": 15,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796367095031,
+    "at": 1796367892549,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -672,7 +703,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "`docs/source/EQ_PLAN_ORIGINAL.md` (read-only), SHA-256 in `project/source.lock`",
    "hours_estimate": 1.0,
    "legacy": false,
@@ -918,7 +949,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "`project/requirements.yaml`, `project_runtime/trace/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -1076,7 +1107,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "`src/eq_core`, `src/eq_self`, tests",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -1146,7 +1177,7 @@
      "text": "States and transitions per file 03 section 3.9",
      "covered": true,
      "by": [
-      "EV-000188"
+      "EV-000210"
      ]
     },
     {
@@ -1154,7 +1185,7 @@
      "text": "`ready` only when dependencies completed",
      "covered": true,
      "by": [
-      "EV-000189"
+      "EV-000211"
      ]
     },
     {
@@ -1162,7 +1193,7 @@
      "text": "completion needs evidence for every acceptance criterion",
      "covered": true,
      "by": [
-      "EV-000190"
+      "EV-000212"
      ]
     },
     {
@@ -1170,7 +1201,7 @@
      "text": "3 failed attempts escalate",
      "covered": true,
      "by": [
-      "EV-000191"
+      "EV-000213"
      ]
     },
     {
@@ -1178,7 +1209,7 @@
      "text": "append-only log",
      "covered": true,
      "by": [
-      "EV-000192"
+      "EV-000214"
      ]
     },
     {
@@ -1186,7 +1217,7 @@
      "text": "CLI `eq-tasks list/next/start/submit/approve`",
      "covered": true,
      "by": [
-      "EV-000193"
+      "EV-000215"
      ]
     }
    ],
@@ -1825,7 +1856,7 @@
      "id": "EV-000188",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-05/EV-000188-pytest.txt",
      "sha256": "e5c46f2dc78f",
@@ -1840,7 +1871,7 @@
      "id": "EV-000189",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-05/EV-000189-pytest.txt",
      "sha256": "651749e2af2b",
@@ -1855,7 +1886,7 @@
      "id": "EV-000190",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-05/EV-000190-pytest.txt",
      "sha256": "67fbc554f2a7",
@@ -1870,7 +1901,7 @@
      "id": "EV-000191",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-05/EV-000191-pytest.txt",
      "sha256": "b1257c093d78",
@@ -1885,7 +1916,7 @@
      "id": "EV-000192",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-05/EV-000192-pytest.txt",
      "sha256": "82f1ae321927",
@@ -1900,7 +1931,7 @@
      "id": "EV-000193",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-05/EV-000193-pytest.txt",
      "sha256": "3b0e6b6ff70c",
@@ -1910,11 +1941,101 @@
      "covers": [
       5
      ]
+    },
+    {
+     "id": "EV-000210",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-05/EV-000210-pytest.txt",
+     "sha256": "02b0c8990232",
+     "command": "pytest tests/test_project_runtime.py -k illegal_transitions or unknown_agent or reopen or acceptance_changes",
+     "exit_code": 0,
+     "at": 1796367893449,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000211",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-05/EV-000211-pytest.txt",
+     "sha256": "a02610edd96e",
+     "command": "pytest tests/test_project_runtime.py -k not_ready_until or prerequisite or later_stage or human_override or held_back",
+     "exit_code": 0,
+     "at": 1796367894281,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000212",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-05/EV-000212-pytest.txt",
+     "sha256": "94054a69bc2f",
+     "command": "pytest tests/test_project_runtime.py -k no_completion_without or every_criterion or runner_evidence or stale_evidence or tampered or assignee_cannot",
+     "exit_code": 0,
+     "at": 1796367895202,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000213",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-05/EV-000213-pytest.txt",
+     "sha256": "c78550d4b82b",
+     "command": "pytest tests/test_project_runtime.py -k three_failures",
+     "exit_code": 0,
+     "at": 1796367895837,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000214",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-05/EV-000214-pytest.txt",
+     "sha256": "82f1ae321927",
+     "command": "pytest tests/test_project_runtime.py -k append_only or every_change",
+     "exit_code": 0,
+     "at": 1796367896258,
+     "covers": [
+      4
+     ]
+    },
+    {
+     "id": "EV-000215",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-05/EV-000215-pytest.txt",
+     "sha256": "c47e37c8e8c0",
+     "command": "pytest tests/test_project_runtime.py -k command_line",
+     "exit_code": 0,
+     "at": 1796367896835,
+     "covers": [
+      5
+     ]
     }
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "`project_runtime/task_manager/`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -2016,11 +2137,11 @@
    "artifacts": [
     "project_runtime/"
    ],
-   "history_len": 13,
+   "history_len": 14,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796367099044,
+    "at": 1796367896846,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -2057,7 +2178,7 @@
      "text": "Stores and indexes files under `project/evidence/<task>/`",
      "covered": true,
      "by": [
-      "EV-000194"
+      "EV-000216"
      ]
     },
     {
@@ -2065,8 +2186,8 @@
      "text": "hashes recorded",
      "covered": true,
      "by": [
-      "EV-000194",
-      "EV-000195"
+      "EV-000216",
+      "EV-000217"
      ]
     },
     {
@@ -2074,7 +2195,7 @@
      "text": "rejects evidence older than the last change to the task's files",
      "covered": true,
      "by": [
-      "EV-000196"
+      "EV-000218"
      ]
     }
    ],
@@ -2405,7 +2526,7 @@
      "id": "EV-000194",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-06/EV-000194-pytest.txt",
      "sha256": "034967855a9f",
@@ -2421,7 +2542,7 @@
      "id": "EV-000195",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-06/EV-000195-pytest.txt",
      "sha256": "a38844266584",
@@ -2436,7 +2557,7 @@
      "id": "EV-000196",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-06/EV-000196-pytest.txt",
      "sha256": "4b3f5691dc27",
@@ -2446,11 +2567,57 @@
      "covers": [
       2
      ]
+    },
+    {
+     "id": "EV-000216",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-06/EV-000216-pytest.txt",
+     "sha256": "3756a0b778bf",
+     "command": "pytest tests/test_project_runtime.py -k runner_evidence_completes",
+     "exit_code": 0,
+     "at": 1796367897309,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-000217",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-06/EV-000217-pytest.txt",
+     "sha256": "4258c21ad8af",
+     "command": "pytest tests/test_project_runtime.py -k tampered",
+     "exit_code": 0,
+     "at": 1796367897760,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000218",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-06/EV-000218-pytest.txt",
+     "sha256": "d6cc9caf2a73",
+     "command": "pytest tests/test_project_runtime.py -k stale_evidence or recheck",
+     "exit_code": 0,
+     "at": 1796367898283,
+     "covers": [
+      2
+     ]
     }
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "`project_runtime/evidence/`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -2508,11 +2675,11 @@
    "artifacts": [
     "project_runtime/"
    ],
-   "history_len": 13,
+   "history_len": 14,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796367100487,
+    "at": 1796367898289,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -2549,7 +2716,7 @@
      "text": "`approval_required` tasks stop at `awaiting_approval`",
      "covered": true,
      "by": [
-      "EV-000197"
+      "EV-000219"
      ]
     },
     {
@@ -2557,7 +2724,7 @@
      "text": "approval record has approver, decision, time",
      "covered": true,
      "by": [
-      "EV-000198"
+      "EV-000220"
      ]
     },
     {
@@ -2565,7 +2732,7 @@
      "text": "approval of one task never approves another",
      "covered": true,
      "by": [
-      "EV-000199"
+      "EV-000221"
      ]
     }
    ],
@@ -2889,7 +3056,7 @@
      "id": "EV-000197",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-07/EV-000197-pytest.txt",
      "sha256": "7a0b092ebcec",
@@ -2904,7 +3071,7 @@
      "id": "EV-000198",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-07/EV-000198-pytest.txt",
      "sha256": "c4db20b4368e",
@@ -2919,7 +3086,7 @@
      "id": "EV-000199",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-07/EV-000199-pytest.txt",
      "sha256": "40d8bb7d8272",
@@ -2929,11 +3096,56 @@
      "covers": [
       2
      ]
+    },
+    {
+     "id": "EV-000219",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-07/EV-000219-pytest.txt",
+     "sha256": "d19e9e6a1a88",
+     "command": "pytest tests/test_project_runtime.py -k human_can_approve",
+     "exit_code": 0,
+     "at": 1796367898752,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000220",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-07/EV-000220-pytest.txt",
+     "sha256": "c4db20b4368e",
+     "command": "pytest tests/test_project_runtime.py -k approval_record_has",
+     "exit_code": 0,
+     "at": 1796367899161,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000221",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-07/EV-000221-pytest.txt",
+     "sha256": "0469359cdc54",
+     "command": "pytest tests/test_project_runtime.py -k never_approves_another",
+     "exit_code": 0,
+     "at": 1796367899649,
+     "covers": [
+      2
+     ]
     }
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "`project_runtime/approvals/`",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -2990,11 +3202,11 @@
    "artifacts": [
     "project_runtime/"
    ],
-   "history_len": 13,
+   "history_len": 14,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796367101839,
+    "at": 1796367899655,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -3086,7 +3298,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "`.github/workflows/ci.yml` or pre-commit",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -3179,7 +3391,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "`project/tasks.jsonl`",
    "hours_estimate": 3.0,
    "legacy": false,
@@ -3288,7 +3500,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "`07_PROGRESS_CHECKLIST`, `02_MASTER_ROADMAP`, `PROJECT_STATE`, `DASHBOARD`",
    "hours_estimate": 2.0,
    "legacy": false,
@@ -3385,7 +3597,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "`docs/PROJECT_SPECIFICATION.md`",
    "hours_estimate": 4.0,
    "legacy": false,
@@ -3479,7 +3691,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "`docs/process/WORKSPACES.md`",
    "hours_estimate": 1.0,
    "legacy": false,
@@ -3661,7 +3873,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "`project_runtime/experiments/`",
    "hours_estimate": 8.0,
    "legacy": false,
@@ -3798,14 +4010,14 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "None (verified)",
+   "next_action": "Completed earlier, but not verified for the current files",
    "coverage": [
     {
      "index": 0,
      "text": "Signals have ids",
      "covered": true,
      "by": [
-      "EV-000166"
+      "EV-000222"
      ]
     },
     {
@@ -3813,7 +4025,7 @@
      "text": "`Link` refers to existing ids",
      "covered": true,
      "by": [
-      "EV-000167"
+      "EV-000223"
      ]
     },
     {
@@ -3821,7 +4033,7 @@
      "text": "injectable `Clock`",
      "covered": true,
      "by": [
-      "EV-000168"
+      "EV-000224"
      ]
     },
     {
@@ -3829,7 +4041,7 @@
      "text": "`Distribution` rejects NaN, inf, negative, and handles all-zero scores (spec 09 section 1)",
      "covered": true,
      "by": [
-      "EV-000169"
+      "EV-000225"
      ]
     },
     {
@@ -3837,7 +4049,7 @@
      "text": "bus history bounded",
      "covered": true,
      "by": [
-      "EV-000170"
+      "EV-000226"
      ]
     },
     {
@@ -3845,7 +4057,7 @@
      "text": "A link made with typed ids is validated automatically when it is created",
      "covered": true,
      "by": [
-      "EV-000171"
+      "EV-000227"
      ]
     }
    ],
@@ -4040,10 +4252,100 @@
      "covers": [
       5
      ]
+    },
+    {
+     "id": "EV-000222",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-01/EV-000222-pytest.txt",
+     "sha256": "535c1d85482f",
+     "command": "pytest tests/test_core_hardening.py tests/test_prototype_defects.py -k signal_ids or signals_have_ids",
+     "exit_code": 0,
+     "at": 1796367900039,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000223",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-01/EV-000223-pytest.txt",
+     "sha256": "9aafc327f1f7",
+     "command": "pytest tests/test_core_hardening.py -k link_",
+     "exit_code": 0,
+     "at": 1796367900487,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000224",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-01/EV-000224-pytest.txt",
+     "sha256": "516e81c1c838",
+     "command": "pytest tests/test_core_hardening.py -k clock",
+     "exit_code": 0,
+     "at": 1796367900849,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000225",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-01/EV-000225-pytest.txt",
+     "sha256": "aa47344c79a4",
+     "command": "pytest tests/test_core_hardening.py tests/test_prototype_defects.py -k distribution",
+     "exit_code": 0,
+     "at": 1796367901221,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000226",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-01/EV-000226-pytest.txt",
+     "sha256": "cc51270e7754",
+     "command": "pytest tests/test_core_hardening.py tests/test_prototype_defects.py -k bus_history",
+     "exit_code": 0,
+     "at": 1796367901595,
+     "covers": [
+      4
+     ]
+    },
+    {
+     "id": "EV-000227",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-01/EV-000227-pytest.txt",
+     "sha256": "9aafc327f1f7",
+     "command": "pytest tests/test_core_hardening.py -k link_",
+     "exit_code": 0,
+     "at": 1796367902047,
+     "covers": [
+      5
+     ]
     }
    ],
-   "verified": true,
-   "review": "passed",
+   "verified": false,
+   "review": "missing",
    "visual": "not needed",
    "files": "`src/eq_core/`",
    "hours_estimate": 4.0,
@@ -4181,12 +4483,12 @@
     "src/eq_core/signal.py",
     "tests/test_core_hardening.py"
    ],
-   "history_len": 12,
+   "history_len": 13,
    "last_event": {
-    "event": "completed",
+    "event": "rechecked",
     "actor": "runner",
-    "at": 1796365287197,
-    "note": "all criteria covered by independent evidence"
+    "at": 1796367902083,
+    "note": "all criteria covered"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -4211,7 +4513,7 @@
    "deps": [
     {
      "id": "T-A-004",
-     "status": "completed"
+     "status": "completed_not_verified"
     },
     {
      "id": "T-A-005",
@@ -4223,7 +4525,7 @@
     },
     {
      "id": "T-S1-01",
-     "status": "completed"
+     "status": "completed_not_verified"
     },
     {
      "id": "gate:S0",
@@ -4233,7 +4535,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-A-005, T-A-006",
+   "next_action": "Waiting for: T-A-004, T-A-005, T-A-006, T-S1-01",
    "coverage": [
     {
      "index": 0,
@@ -13241,7 +13543,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "src/ai_data_worker",
    "hours_estimate": null,
    "legacy": true,
@@ -13349,7 +13651,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "src/eq_memory",
    "hours_estimate": null,
    "legacy": true,
@@ -13446,7 +13748,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "src/eq_memory",
    "hours_estimate": null,
    "legacy": true,
@@ -13545,7 +13847,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "src/eq_memory",
    "hours_estimate": null,
    "legacy": true,
@@ -13649,7 +13951,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "src/eq_memory",
    "hours_estimate": null,
    "legacy": true,
@@ -13734,7 +14036,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "src/eq_layer",
    "hours_estimate": null,
    "legacy": true,
@@ -13819,7 +14121,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "src/eq_eval",
    "hours_estimate": null,
    "legacy": true,
@@ -13919,7 +14221,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "src/eq_ui",
    "hours_estimate": null,
    "legacy": true,
@@ -14002,7 +14304,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "src/eq_eval",
    "hours_estimate": null,
    "legacy": true,
@@ -14088,7 +14390,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "src/eq_quantum",
    "hours_estimate": null,
    "legacy": true,
@@ -14171,7 +14473,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "src/eq_eval",
    "hours_estimate": null,
    "legacy": true,
@@ -14232,7 +14534,7 @@
      "text": "Create, assign, move (New, In Progress, Blocked, In Review, Done) and evidence-submission requests are applied through the task manager rules",
      "covered": true,
      "by": [
-      "EV-000200"
+      "EV-000228"
      ]
     },
     {
@@ -14240,7 +14542,7 @@
      "text": "Done is refused without independent passing evidence, and only a human can approve",
      "covered": true,
      "by": [
-      "EV-000201"
+      "EV-000229"
      ]
     },
     {
@@ -14415,7 +14717,7 @@
      "id": "EV-000200",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-A-001/EV-000200-pytest.txt",
      "sha256": "676f4da20f4c",
@@ -14430,7 +14732,7 @@
      "id": "EV-000201",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-A-001/EV-000201-pytest.txt",
      "sha256": "a4a4f7ca928c",
@@ -14440,11 +14742,41 @@
      "covers": [
       1
      ]
+    },
+    {
+     "id": "EV-000228",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-001/EV-000228-pytest.txt",
+     "sha256": "506e4643c467",
+     "command": "pytest tests/test_project_runtime.py -k create_task or who_can_assign or moves_follow or blocking_needs or submitted_evidence or inbox_rows or adhoc_tasks or board_columns",
+     "exit_code": 0,
+     "at": 1796367902624,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000229",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-001/EV-000229-pytest.txt",
+     "sha256": "20e1bf95c47b",
+     "command": "pytest tests/test_project_runtime.py -k done_is_refused or only_a_human_moves or inbox_rows",
+     "exit_code": 0,
+     "at": 1796367903104,
+     "covers": [
+      1
+     ]
     }
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -14487,11 +14819,11 @@
     "docs/process/DASHBOARD_SYNC.md",
     "project_runtime/board.py"
    ],
-   "history_len": 13,
+   "history_len": 14,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796367102839,
+    "at": 1796367903108,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -14606,7 +14938,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "experiments/quantum, docs/context/project/QUANTUM_WORKSTREAM.md, project_runtime/checks/legacy_results.py",
    "hours_estimate": null,
    "legacy": true,
@@ -14705,7 +15037,7 @@
    ],
    "verified": true,
    "review": "exempt",
-   "visual": "not needed",
+   "visual": "exempt",
    "files": "experiments/write_path, docs/context/project/WRITE_PATH_EVAL.md, project_runtime/checks/legacy_results.py",
    "hours_estimate": null,
    "legacy": true,
@@ -14810,14 +15142,14 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "None (verified)",
+   "next_action": "Completed earlier, but not verified for the current files",
    "coverage": [
     {
      "index": 0,
      "text": "A code task from S1 on cannot complete without a passing review by someone who wrote neither the code nor its checks, and the review goes stale when the code changes",
      "covered": true,
      "by": [
-      "EV-000202"
+      "EV-000230"
      ]
     }
    ],
@@ -14880,13 +15212,41 @@
      "id": "EV-000202",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-A-004/EV-000202-pytest.txt",
      "sha256": "74f6b338db18",
      "command": "pytest tests/test_review_and_dashboard_checks.py -k review_gate or added_dependency",
      "exit_code": 0,
      "at": 1796367103507,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000205",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-004/EV-000205-code-review.md",
+     "sha256": "132bd5f35227",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796367501934,
+     "covers": []
+    },
+    {
+     "id": "EV-000230",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-004/EV-000230-pytest.txt",
+     "sha256": "332f8cf474dc",
+     "command": "pytest tests/test_review_and_dashboard_checks.py -k review_gate or added_dependency",
+     "exit_code": 0,
+     "at": 1796367903870,
      "covers": [
       0
      ]
@@ -14926,11 +15286,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 9,
+   "history_len": 10,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796367103510,
+    "at": 1796367903880,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -14958,23 +15318,21 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "None (verified)",
+   "next_action": "Waiting for a visual check of the synced dashboard",
    "coverage": [
     {
      "index": 0,
      "text": "A script compares a dashboard snapshot with the task records and reports every mismatch",
      "covered": true,
      "by": [
-      "EV-000203"
+      "EV-000231"
      ]
     },
     {
      "index": 1,
      "text": "Someone other than the publisher confirms the live page's data and what is visible on it match the records",
-     "covered": true,
-     "by": [
-      "EV-000181"
-     ]
+     "covered": false,
+     "by": []
     }
    ],
    "evidence": [
@@ -15133,13 +15491,54 @@
      "id": "EV-000203",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-A-005/EV-000203-pytest.txt",
      "sha256": "90240c780b8a",
      "command": "pytest tests/test_review_and_dashboard_checks.py -k dashboard_comparison",
      "exit_code": 0,
      "at": 1796367104041,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000206",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-005/EV-000206-code-review.md",
+     "sha256": "b74cee838b8c",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796367502028,
+     "covers": []
+    },
+    {
+     "id": "EV-000207",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-005/EV-000207-visual-check.md",
+     "sha256": "1b50ee0a0899",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1796367505855,
+     "covers": []
+    },
+    {
+     "id": "EV-000231",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-005/EV-000231-pytest.txt",
+     "sha256": "948a34274544",
+     "command": "pytest tests/test_review_and_dashboard_checks.py -k dashboard_comparison",
+     "exit_code": 0,
+     "at": 1796367904415,
      "covers": [
       0
      ]
@@ -15180,12 +15579,12 @@
     "project/page/index.html",
     "tests/test_dashboard_page.py"
    ],
-   "history_len": 13,
+   "history_len": 14,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796367104044,
-    "note": "all criteria covered"
+    "at": 1796367904430,
+    "note": "criteria NOT covered"
    },
    "dep_notes": [],
    "evidence_expected": "evidence for every criterion",
@@ -15219,7 +15618,7 @@
      "text": "Every task not finished before the rule needs a passing test run and an independent review by someone who neither did the work nor wrote its tests",
      "covered": true,
      "by": [
-      "EV-000183"
+      "EV-000232"
      ]
     },
     {
@@ -15227,7 +15626,7 @@
      "text": "Open serious findings block a pass, and after a rejection a pass needs changed files and a new independent review",
      "covered": true,
      "by": [
-      "EV-000183"
+      "EV-000232"
      ]
     },
     {
@@ -15235,7 +15634,7 @@
      "text": "A task cannot complete and dependents cannot start until dependencies are fully verified, including a visual check of UI changes after the final dashboard sync",
      "covered": true,
      "by": [
-      "EV-000183"
+      "EV-000232"
      ]
     },
     {
@@ -15243,7 +15642,7 @@
      "text": "A task approval counts only for the exact criteria, files and reopen count it was given for",
      "covered": true,
      "by": [
-      "EV-000183"
+      "EV-000232"
      ]
     },
     {
@@ -15251,7 +15650,7 @@
      "text": "The rule is documented as project-wide and the task tracking shows review and visual-check status",
      "covered": true,
      "by": [
-      "EV-000183"
+      "EV-000232"
      ]
     }
    ],
@@ -15260,13 +15659,45 @@
      "id": "EV-000183",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-A-006/EV-000183-pytest.txt",
      "sha256": "c11ea5bb32be",
      "command": "pytest tests/test_review_policy.py tests/test_project_runtime.py tests/test_review_and_dashboard_checks.py tests/test_dashboard_page.py",
      "exit_code": 0,
      "at": 1796367054621,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "EV-000204",
+     "kind": "review",
+     "ok": false,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-006/EV-000204-code-review.md",
+     "sha256": "d9d88ac1459d",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796367501842,
+     "covers": []
+    },
+    {
+     "id": "EV-000232",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-006/EV-000232-pytest.txt",
+     "sha256": "400152d74361",
+     "command": "pytest tests/test_review_policy.py tests/test_project_runtime.py tests/test_review_and_dashboard_checks.py tests/test_dashboard_page.py",
+     "exit_code": 0,
+     "at": 1796367909347,
      "covers": [
       0,
       1,
@@ -15326,11 +15757,11 @@
     "docs/context/claude/DECISION_LOG.md",
     "docs/process/DASHBOARD_SYNC.md"
    ],
-   "history_len": 7,
+   "history_len": 8,
    "last_event": {
     "event": "verify_incomplete",
     "actor": "runner",
-    "at": 1796367054630,
+    "at": 1796367909392,
     "note": "waiting for a passing independent code review of the current files; an independent visual check of the UI change"
    },
    "dep_notes": [],
@@ -15681,14 +16112,14 @@
     {
      "id": "T-S1-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     }
    ],
    "verification": "Signal tests",
    "evidence_type": "P",
    "covered": true,
    "implementation": "complete",
-   "verification_status": "verified"
+   "verification_status": "unverified"
   },
   {
    "id": "R-P03-04",
@@ -15703,7 +16134,7 @@
     {
      "id": "T-S1-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     },
     {
      "id": "T-S5-G3",
@@ -15893,14 +16324,14 @@
     {
      "id": "T-S1-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     }
    ],
    "verification": "polarity tests",
    "evidence_type": "P",
    "covered": true,
    "implementation": "complete",
-   "verification_status": "verified"
+   "verification_status": "unverified"
   },
   {
    "id": "R-P03-13",
@@ -15936,7 +16367,7 @@
     {
      "id": "T-S1-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     },
     {
      "id": "T-S5-G6",
@@ -16521,7 +16952,7 @@
     {
      "id": "T-S1-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     },
     {
      "id": "T-S3-03",
@@ -16548,7 +16979,7 @@
     {
      "id": "T-S1-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     },
     {
      "id": "T-S5-G7",
@@ -16665,14 +17096,14 @@
     {
      "id": "T-S1-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     }
    ],
    "verification": "strength range tests",
    "evidence_type": "P",
    "covered": true,
    "implementation": "complete",
-   "verification_status": "verified"
+   "verification_status": "unverified"
   },
   {
    "id": "R-P05-12",
@@ -16772,14 +17203,14 @@
     {
      "id": "T-S1-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     }
    ],
    "verification": "Distribution with unknown share",
    "evidence_type": "P",
    "covered": true,
    "implementation": "complete",
-   "verification_status": "verified"
+   "verification_status": "unverified"
   },
   {
    "id": "R-P05-17",
@@ -16884,7 +17315,7 @@
     {
      "id": "T-S1-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     },
     {
      "id": "T-S4-08",
@@ -17397,7 +17828,7 @@
     {
      "id": "T-S1-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     },
     {
      "id": "T-S5-G6",
@@ -18070,7 +18501,7 @@
     {
      "id": "T-S1-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     },
     {
      "id": "T-S5-G6",
@@ -26964,7 +27395,7 @@
     {
      "id": "T-S1-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     },
     {
      "id": "T-S3-02",
@@ -27669,78 +28100,6 @@
  ],
  "events": [
   {
-   "id": "T-S1-01",
-   "event": "submitted",
-   "actor": "developer",
-   "at": 1796363503724,
-   "note": "core hardening implemented; submitted for runner verification",
-   "status": "awaiting_verification"
-  },
-  {
-   "id": "T-S1-01",
-   "event": "completed",
-   "actor": "runner",
-   "at": 1796363505792,
-   "note": "all criteria covered by independent evidence",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796363540958,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-04",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796363541404,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-02",
-   "event": "released",
-   "actor": "system",
-   "at": 1796363541499,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-01",
-   "event": "reopened",
-   "actor": "claude-lead",
-   "at": 1796364387218,
-   "note": "Shashi (chat 2026-12-04): independent review, link validation at creation and dashboard verification before moving on",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S1-01",
-   "event": "acceptance_amended",
-   "actor": "claude-lead",
-   "at": 1796364387224,
-   "note": "Shashi (chat 2026-12-04): independent review, link validation at creation and dashboard verification before moving on",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S1-01",
-   "event": "checks_defined",
-   "actor": "claude-lead",
-   "at": 1796364387229,
-   "note": "6 check(s) defined by claude-lead",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S1-01",
-   "event": "submitted",
-   "actor": "developer",
-   "at": 1796364387232,
-   "note": "link validation added; waiting for independent code review",
-   "status": "awaiting_verification"
-  },
-  {
    "id": "T-A-004",
    "event": "assigned",
    "actor": "claude-lead",
@@ -28147,6 +28506,78 @@
    "at": 1796367104044,
    "note": "all criteria covered",
    "status": "completed"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367892549,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-05",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367896846,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-06",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367898289,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-07",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367899655,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-01",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367902083,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-A-001",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367903108,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-A-004",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367903880,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-A-005",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796367904430,
+   "note": "criteria NOT covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-A-006",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796367909392,
+   "note": "waiting for a passing independent code review of the current files; an independent visual check of the UI change",
+   "status": "awaiting_verification"
   }
  ],
  "people": {
