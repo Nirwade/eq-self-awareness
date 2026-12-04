@@ -1,0 +1,5 @@
+$ pytest tests/test_project_runtime.py -k done_is_refused or only_a_human_moves or inbox_rows
+(exit 0, 0.5s)
+
+...                                                                      [100%]
+3 passed, 39 deselected in 0.13s
