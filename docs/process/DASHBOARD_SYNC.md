@@ -11,6 +11,8 @@ The repository, not the dashboard. `project/tasks.jsonl` (append-only task event
 3. Point the 16 file datasets at it: one `db_write` of `update` ops on `datasets/<id>` for `people, info, totals, reqtotals, phases, tasks, criteria, evidence, deps, events, requirements, req_tasks, needs_human, next_actions, active, approvals`, each with `data: {source: {url: "/_blob/<id>"}, updated: {at: <now>, by: <agent>}}` and `ifVersion` set to that document's current version (read it first). Take `<now>` from `date -u +%Y-%m-%dT%H:%M:%SZ`; never type a time by hand.
 4. Page health: read `data/users/<id>/check` and `runs`, where `<id>` is what `db_whoami` returns (not the word `me`). `check` is written when a page file changes while someone has the page open, and then only on failure between turns, so a missing `check` is not a pass. `runs` must not exist.
 
+5. Visual check (required): someone independent opens the published page and records `dashboard-visual-check` (see `docs/process/REVIEW_AND_VERIFICATION.md`). If it or the following `refresh` changes anything, sync and check again until `dashboard-status` exits 0.
+
 ## Changing the page itself
 The page source is `project/page/index.html`; the live copy is the dashboard document `files/index.html`. Change the repository copy first, run `uv run pytest tests/test_dashboard_page.py`, apply the same replacement to the live copy (`db_str_replace`), and get an independent code review. One runtime rule has bitten us: a drawing never runs while it is under the `hidden` attribute, so no drawing may show itself or its container.
 

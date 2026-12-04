@@ -1,0 +1,33 @@
+{
+ "adopted": "2026-12-04",
+ "why": "Tasks completed before the project-wide review rule. Shown as exempt, not as reviewed. Never add to this list.",
+ "exempt_completed": {
+  "T-A-001": 0,
+  "T-LEG-01": 0,
+  "T-LEG-02": 0,
+  "T-LEG-03": 0,
+  "T-LEG-04": 0,
+  "T-LEG-05": 0,
+  "T-LEG-06": 0,
+  "T-LEG-07": 0,
+  "T-LEG-08": 0,
+  "T-LEG-09": 0,
+  "T-LEG-10": 0,
+  "T-LEG-11": 0,
+  "T-LEG-12": 0,
+  "T-LEG-13": 0,
+  "T-S0-01": 0,
+  "T-S0-02": 0,
+  "T-S0-03": 0,
+  "T-S0-04": 0,
+  "T-S0-05": 0,
+  "T-S0-06": 0,
+  "T-S0-07": 0,
+  "T-S0-08": 0,
+  "T-S0-09": 0,
+  "T-S0-10": 0,
+  "T-S0-11": 0,
+  "T-S0-12": 0,
+  "T-S0-13": 0
+ }
+}

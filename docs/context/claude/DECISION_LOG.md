@@ -1158,3 +1158,6 @@ Start with the United States and India; the architecture supports other countrie
 ### D-083: Cloud AI sharing needs an exact preview and confirmation; permissions are separate (ACCEPTED, Shashi 2026-11-26; refines D-080)
 1. Selected-content-only is agreed. Before anything goes to Gemini, Claude or any other external AI service, EQ shows exactly what will be shared and waits for the person's confirmation, and warns that EQ cannot control or guarantee deletion of copies held by that service. The warning appears on every confirmation.
 2. Document access, calendar search and sending content to external AI are separate permissions. Connecting an app grants nothing and never allows external sharing. Detail: `docs/design/10_SECURITY_PRIVACY.md` sections 2b and 2c.
+
+### D-084: Project-wide review and verification rule (ACCEPTED, Shashi 2026-12-04)
+Every task needs a passing test run and an independent review; serious findings are fixed and reviewed again; UI changes need an independent visual check, including one after the final dashboard sync, before dependents start; task approvals are tied to the exact approved files. Tasks completed earlier are listed in `project/policy.json` as exempt (Claude's choice, to be confirmed by Shashi). Detail: `docs/process/REVIEW_AND_VERIFICATION.md`.

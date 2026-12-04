@@ -573,3 +573,14 @@ Never skip verification simply to move faster
 Before making changes, review the relevant context files in docs/context/, along with the existing docs/research/, README.md, and docs/DECISION_LOG.md.
 
 Treat these documents as project background,
+
+
+# REVIEW AND VERIFICATION RULE (project-wide, set 2026-12-04)
+
+Applies to all current and future tasks. Full text: docs/process/REVIEW_AND_VERIFICATION.md.
+
+1. Every task needs an independent review by someone who did not implement it or write its tests.
+2. Serious findings must be fixed, and the changes reviewed independently again.
+3. Every task must be tested and its acceptance criteria verified. Dashboard or UI changes must also be checked visually.
+4. No task is marked complete, and no dependent task begins, until reviews, fixes, tests and verification are finished.
+5. After the final dashboard sync, a visual check is required before dashboard verification counts as complete.

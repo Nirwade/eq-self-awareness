@@ -159,18 +159,12 @@ def test_review_gate_failed_or_stale_review_does_not_count(mgr):
     submitted(mgr, "T1")
     mgr.add_code_review("T1", "reviewer", False, "a bug")
     assert not mgr.verify("T1", "runner")["completed"]
+    (mgr.root / "code.py").write_text("x = 10\n")  # the fix
     mgr.add_code_review("T1", "reviewer", True, "fixed")
     assert mgr.verify("T1", "runner")["completed"]
     (mgr.root / "code.py").write_text("x = 2\n")
     mgr.recheck("T1", "runner")
     assert not mgr.is_verified(mgr.get("T1"))  # the code changed after it was reviewed
-
-
-def test_review_gate_does_not_apply_to_s0_or_non_code(mgr):
-    assert not mgr.needs_code_review({"stage": "S0", "kind": "code"})
-    assert not mgr.needs_code_review({"stage": "S1", "kind": "doc"})
-    assert not mgr.needs_code_review({"stage": "S2", "kind": "code", "legacy": True})
-    assert mgr.needs_code_review({"stage": "S2", "kind": "code"})
 
 
 def test_added_dependency_holds_a_ready_task_and_refuses_cycles(mgr):

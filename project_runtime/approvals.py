@@ -23,13 +23,16 @@ class ApprovalStore:
         self.log = JsonlLog(self.root / "project" / "approvals.jsonl")
         self.clock = clock
 
-    def record(self, scope: str, approver: str, decision: str, *, note: str = "", source: str = "chat") -> dict:
+    def record(self, scope: str, approver: str, decision: str, *, note: str = "", source: str = "chat",
+               snapshot: str = "") -> dict:
         if decision not in {"approved", "rejected", "changes_requested"}:
             raise ValueError("decision must be approved, rejected or changes_requested")
         if approver not in load_people(self.root).get("humans", []):
             raise AuthorityError(f"{approver!r} is not a registered human; only humans can approve")
         rec = {"approval_id": f"AP-{len(self.log.read()) + 1:05d}", "scope": scope, "approver": approver,
                "decision": decision, "note": note, "source": source, "at": self.clock()}
+        if snapshot:
+            rec["snapshot"] = snapshot  # the exact work that was approved
         self.log.append(rec)
         return rec
 

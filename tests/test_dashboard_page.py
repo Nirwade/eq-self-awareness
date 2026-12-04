@@ -54,3 +54,8 @@ def test_panels_are_opened_before_their_drawing_is_requested():
         assert line.index("openPanels()") < line.index(f"dash.draw('{drawing}')")
     show = _body("function show(tab)")
     assert show.index("openPanels()") < show.index("dash.draw(n)")
+
+
+def test_task_details_show_review_and_visual_check_status():
+    assert "review: t.review, visual: t.visual" in PAGE
+    assert "'Independent review: ' + t.review + ' · Visual check: ' + t.visual" in PAGE

@@ -147,8 +147,9 @@ def move(m: TaskManager, task_id: str, column: str, actor: str, note: str = "") 
                 rep = m.verify(task_id, actor if human else "runner")
                 if not rep["completed"] and rep["status"] != S.AWAITING_APPROVAL:
                     unc = [str(c["index"]) for c in rep["coverage"] if not c["covered"]]
-                    if not unc and rep.get("review_missing"):
-                        raise TransitionError("not done: waiting for a passing independent code review of the current files")
+                    blockers = {k: v for k, v in rep.items() if k in ("deps_open", "test_missing", "review_missing", "visual_missing")}
+                    if not unc and blockers:
+                        raise TransitionError("not done: " + m.describe_blockers(blockers))
                     raise TransitionError("not done: criteria without independent passing evidence: " + (", ".join(unc) or "a check failed"))
             elif t["status"] == S.AWAITING_APPROVAL:
                 if not human:

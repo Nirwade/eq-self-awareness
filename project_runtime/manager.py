@@ -5,12 +5,17 @@ Rules enforced here (not by convention):
   * A task becomes COMPLETED only when every acceptance criterion is covered by fresh, passing evidence that
     was not produced by the task's own assignee, and (if marked) a registered human has approved it.
   * An agent's statement is never evidence. The runner (or a different reviewer) produces evidence.
+  * Every task also needs a passing test run and an independent review; UI changes need an independent visual
+    check, and their dependents wait for a visual check of the finally synced dashboard (docs/process/
+    REVIEW_AND_VERIFICATION.md). Only tasks listed in project/policy.json as finished earlier are exempt.
+  * A task approval counts only for the exact files, criteria and reopen count it was given for.
   * Three failed attempts escalate to a human (BLOCKED).
   * Every change is appended to tasks.jsonl with who, when and why. Nothing is overwritten.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Callable
 from pathlib import Path
@@ -26,9 +31,13 @@ from project_runtime.model import (
     Status,
     TransitionError,
 )
-from project_runtime.store import TaskStore, now_ms
+from project_runtime.store import JsonlLog, TaskStore, now_ms
 
 S = Status
+
+# A change under one of these paths is something a person sees, so someone must look at it.
+UI_PATHS = ("project/page", "project_runtime/dashboard.py", "src/eq_ui")
+DASHBOARD_CHECKS = "dashboard_checks.jsonl"
 
 
 class TaskManager:
@@ -54,16 +63,19 @@ class TaskManager:
 
     def deps_state(self, task: dict, tasks: dict[str, dict] | None = None) -> list[dict]:
         tasks = tasks or self.all()
-        out = [{"id": d, "status": tasks[d]["status"] if d in tasks else "missing"} for d in task.get("deps", [])]
+        out = [{"id": d, "status": self._dependency_status(tasks[d]) if d in tasks else "missing"} for d in task.get("deps", [])]
         stage = task.get("stage")
         if stage in STAGE_ORDER and STAGE_ORDER.index(stage) > 0:
             prev = STAGE_ORDER[STAGE_ORDER.index(stage) - 1]
-            open_ = all(x["status"] in {"completed", "cancelled"} for x in tasks.values() if x.get("stage") == prev)
+            open_ = all(self._dependency_status(x) in {"completed", "cancelled"} for x in tasks.values() if x.get("stage") == prev)
             overridden = self.approvals.is_approved(f"gate-override:{stage}") or self.approvals.is_approved(f"gate-override:{task['id']}")
             out.append({"id": f"gate:{prev}", "status": "completed" if open_ or overridden else "not_started"})
         for scope in task.get("prerequisites", []):
             out.append({"id": f"approval:{scope}", "status": "completed" if self.approvals.is_approved(scope) else "not_started"})
         return out
+
+    def _dependency_status(self, task: dict) -> str:
+        return "awaiting_final_check" if self.final_check_pending(task) else task["status"]
 
     def deps_met(self, task: dict, tasks: dict[str, dict] | None = None) -> bool:
         return all(d["status"] == "completed" for d in self.deps_state(task, tasks))
@@ -93,14 +105,60 @@ class TaskManager:
 
     def is_verified(self, task: dict) -> bool:
         cov = self.coverage(task)
-        return task["status"] == S.COMPLETED and bool(cov) and all(c["covered"] for c in cov) and self.review_ok(task)
+        return (task["status"] == S.COMPLETED and bool(cov) and all(c["covered"] for c in cov) and self.tested(task)
+                and self.review_ok(task) and self.visual_ok(task))
 
-    # ------------------------------------------------------------------ independent code review
+    # ------------------------------------------------------------------ review policy
+    def exempt(self, task: dict) -> bool:
+        """True only for a task that was already finished when the review policy was adopted and has not been
+        reopened since. Every other task is under the full policy."""
+        path = self.root / "project" / "policy.json"
+        done = json.loads(path.read_text()).get("exempt_completed", {}) if path.exists() else {}
+        return task.get("status") == S.COMPLETED and done.get(task["id"]) == task.get("reopened", 0)
+
+    def tested(self, task: dict) -> bool:
+        """At least one fresh, passing test run by the runner (a written opinion is not a test)."""
+        return self.exempt(task) or any(e["kind"] == "check" for e in self._current_evidence(task["id"], task.get("assigned_agent")))
+
     def needs_code_review(self, task: dict) -> bool:
-        """Code written from S1 on must be read by someone who wrote neither the code nor its checks."""
-        if "review_required" in task:
-            return bool(task["review_required"])
-        return task.get("kind", "code") == "code" and task.get("stage") in STAGE_ORDER[1:] and not task.get("legacy")
+        """Every task is read by someone who neither did the work nor wrote its tests."""
+        return not self.exempt(task)
+
+    def needs_visual(self, task: dict) -> bool:
+        if self.exempt(task):
+            return False
+        touched = self._review_inputs(task)
+        return bool(task.get("ui")) or any(p == u or p.startswith(u + "/") or u.startswith(p + "/") for p in touched for u in UI_PATHS)
+
+    def final_check_pending(self, task: dict) -> bool:
+        """A finished UI task is fully verified only once someone has seen the dashboard synced after it finished."""
+        if task["status"] != S.COMPLETED or not self.needs_visual(task):
+            return False
+        log = JsonlLog(self.root / "project" / DASHBOARD_CHECKS)
+        return not any(r["ok"] and r["completed"].get(task["id"]) == task.get("completed_at") for r in log.read())
+
+    def blockers(self, task: dict) -> dict:
+        """What still stands between a task with covered criteria and completion. Empty means nothing."""
+        out: dict = {}
+        open_deps = [d["id"] for d in self.deps_state(task) if d["status"] != "completed"]
+        if open_deps:
+            out["deps_open"] = open_deps
+        if not self.tested(task):
+            out["test_missing"] = True
+        if not self.review_ok(task):
+            out["review_missing"] = True
+        if not self.visual_ok(task):
+            out["visual_missing"] = True
+        return out
+
+    @staticmethod
+    def describe_blockers(blockers: dict) -> str:
+        words = {"test_missing": "a passing test run", "review_missing": "a passing independent code review of the current files",
+                 "visual_missing": "an independent visual check of the UI change"}
+        parts = [words[k] for k in blockers if k in words]
+        if "deps_open" in blockers:
+            parts.append("dependencies: " + ", ".join(blockers["deps_open"]))
+        return "waiting for " + "; ".join(parts)
 
     def _check_inputs(self, task: dict) -> set[str]:
         out: set[str] = set()
@@ -140,24 +198,32 @@ class TaskManager:
                 who.add(h.get("actor"))
         return who - {None}
 
-    def code_review(self, task: dict) -> dict | None:
-        """The latest code review that still applies: the files it read are unchanged."""
-        found = [e for e in self.evidence.for_task(task["id"]) if e["kind"] == "review" and e["command"] == "code-review"]
+    def _latest_look(self, task: dict, command: str) -> dict | None:
+        """The latest review or visual check that still applies: the files it covered are unchanged."""
+        found = [e for e in self.evidence.for_task(task["id"]) if e["kind"] == "review" and e["command"] == command]
         return found[-1] if found and self.evidence.is_fresh(found[-1]) else None
 
-    def review_ok(self, task: dict) -> bool:
-        if not self.needs_code_review(task):
-            return True
-        r = self.code_review(task)
-        return bool(r and r["ok"] and r["produced_by"] not in self.authors(task["id"])
-                    and set(self._review_inputs(task)) <= set(r["inputs"]))  # files added later were not reviewed
+    def code_review(self, task: dict) -> dict | None:
+        return self._latest_look(task, "code-review")
 
-    def add_code_review(self, task_id: str, reviewer: str, ok: bool, report: str) -> dict:
-        t = self.get(task_id)
-        if not (reviewer == "reviewer" or self._is_human(reviewer)):
-            raise AuthorityError("a code review comes from the reviewer agent or a human")
-        if reviewer in self.authors(task_id):
+    def _passes(self, task: dict, record: dict | None) -> bool:
+        return bool(record and record["ok"] and record["produced_by"] not in self.authors(task["id"])
+                    and set(self._review_inputs(task)) <= set(record["inputs"]))  # files added later were not looked at
+
+    def review_ok(self, task: dict) -> bool:
+        return not self.needs_code_review(task) or self._passes(task, self.code_review(task))
+
+    def visual_ok(self, task: dict) -> bool:
+        return not self.needs_visual(task) or self._passes(task, self._latest_look(task, "visual-check"))
+
+    def require_independent(self, task_id: str, who: str, what: str) -> None:
+        if not (who == "reviewer" or self._is_human(who)):
+            raise AuthorityError(f"a {what} comes from the reviewer agent or a human")
+        if who in self.authors(task_id):
             raise EvidenceError("the reviewer must not have written the code or its checks")
+
+    def _add_look(self, task_id: str, who: str, ok: bool, report: str, command: str, name: str, note: str) -> dict:
+        t = self.get(task_id)
         if not report.strip():
             raise EvidenceError("a review needs a written report")
         inputs = self._review_inputs(t)
@@ -167,9 +233,41 @@ class TaskManager:
         if missing:
             raise EvidenceError("check inputs do not exist: " + ", ".join(missing))
         other = [a[:120] for a in t.get("artifacts", []) if self._artifact_path(a) is None]
-        note = "independent code review" + ("; not covered (not project files): " + "; ".join(other) if other else "")
-        return self.evidence.add(task_id, kind="review", produced_by=reviewer, ok=ok, name="code-review.md", data=report,
-                                 inputs=inputs, command="code-review", note=note)
+        note += "; not covered (not project files): " + "; ".join(other) if other else ""
+        return self.evidence.add(task_id, kind="review", produced_by=who, ok=ok, name=name, data=report,
+                                 inputs=inputs, command=command, note=note)
+
+    def add_code_review(self, task_id: str, reviewer: str, ok: bool, report: str, serious: int = 0) -> dict:
+        """Record a review. A pass needs zero open serious findings; after a rejection the files must have changed."""
+        self.require_independent(task_id, reviewer, "code review")
+        if serious < 0:
+            raise ValueError("serious findings cannot be negative")
+        if ok and serious:
+            raise EvidenceError(f"a review with {serious} open serious finding(s) cannot pass: fix them, then review again")
+        if ok:
+            inputs = self._review_inputs(self.get(task_id))
+            now = self.evidence.inputs_hash(inputs)
+            for e in self.evidence.for_task(task_id):
+                if e["command"] == "code-review" and not e["ok"] and e["inputs"] == inputs and e["inputs_hash"] == now:
+                    raise EvidenceError(f"the files are unchanged since the rejection {e['evidence_id']}: fix the findings first")
+        return self._add_look(task_id, reviewer, ok, report, "code-review", "code-review.md",
+                              f"independent code review; open serious findings: {serious}")
+
+    def add_visual_check(self, task_id: str, reviewer: str, ok: bool, report: str) -> dict:
+        """Record that someone independent looked at the UI change and what they saw."""
+        self.require_independent(task_id, reviewer, "visual check")
+        return self._add_look(task_id, reviewer, ok, report, "visual-check", "visual-check.md", "independent visual check")
+
+    # ------------------------------------------------------------------ approvals
+    def approval_digest(self, task: dict) -> str:
+        """What a task approval is given for: its criteria, its files as they are now, and its reopen count."""
+        inputs = self._review_inputs(task)
+        what = [task["acceptance"], inputs, self.evidence.inputs_hash(inputs), sorted(task.get("artifacts", [])), task.get("reopened", 0)]
+        return hashlib.sha256(json.dumps(what).encode()).hexdigest()
+
+    def approval_ok(self, task: dict) -> bool:
+        last = self.approvals.latest(f"task:{task['id']}")
+        return bool(last and last["decision"] == "approved" and last.get("snapshot") == self.approval_digest(task))
 
     def add_dependency(self, task_id: str, dep: str, actor: str, reason: str) -> dict:
         """Make a task wait for another one. Recorded with a reason."""
@@ -210,8 +308,7 @@ class TaskManager:
         if st == S.IN_PROGRESS:
             return f"{t.get('assigned_agent')} to finish and submit for verification"
         if st == S.AWAITING_VERIFICATION:
-            extra = ", and an independent code review" if self.needs_code_review(t) else ""
-            return "Run checks; every criterion needs independent passing evidence" + extra
+            return "Run checks; every criterion needs independent passing evidence, a test run and an independent review"
         if st == S.AWAITING_APPROVAL:
             return "Waiting for a human approval (Shashi)"
         if st == S.FAILED:
@@ -322,12 +419,12 @@ class TaskManager:
             self.store.put({**t}, event="verify_incomplete", actor=actor,
                            note="uncovered criteria: " + "; ".join(str(c["index"]) for c in uncovered))
             return report
-        if not self.review_ok(t):
-            report["review_missing"] = True
-            self.store.put({**t}, event="verify_incomplete", actor=actor,
-                           note="waiting for a passing independent code review of the current files")
+        blockers = self.blockers(t)
+        if blockers:
+            report.update(blockers)
+            self.store.put({**t}, event="verify_incomplete", actor=actor, note=self.describe_blockers(blockers))
             return report
-        if t.get("approval_required") and not self.approvals.is_approved(f"task:{task_id}"):
+        if t.get("approval_required") and not self.approval_ok(t):
             moved = self._move(t, S.AWAITING_APPROVAL, actor, "verified", "all criteria covered; waiting for approval",
                                verified_by=sorted({e for c in cov for e in c["by"]}))
             report["status"] = moved["status"]
@@ -366,11 +463,12 @@ class TaskManager:
         # check first: an approval that cannot be used must not stay on record and count later
         if not all(c["covered"] for c in self.coverage(t)):
             raise EvidenceError("criteria are no longer covered by fresh evidence; re-verify first")
-        if not self.review_ok(t):
-            raise EvidenceError("the independent code review no longer covers the current files; review again first")
+        blockers = self.blockers(t)
+        if blockers:
+            raise EvidenceError("cannot approve yet: " + self.describe_blockers(blockers))
         if not self._is_human(approver):
             raise AuthorityError(f"only a registered human can approve, not {approver!r}")
-        self.approvals.record(f"task:{task_id}", approver, "approved", note=note, source=source)
+        self.approvals.record(f"task:{task_id}", approver, "approved", note=note, source=source, snapshot=self.approval_digest(t))
         return self._move(t, S.COMPLETED, approver, "approved", note, completed_at=self.clock())
 
     def request_changes(self, task_id: str, approver: str, note: str, source: str = "chat") -> dict:

@@ -70,11 +70,17 @@ def snapshot(root: Path) -> dict:
                 "exit_code": e["exit_code"], "at": e["at"], "covers": e["covers"]} for e in evidence_all if e["task_id"] == t["id"]]
         hist = mgr.store.history(t["id"])
         last = hist[-1]
+        looked = mgr.code_review(t)
+        review = ("exempt" if mgr.exempt(t) else "passed" if mgr.review_ok(t)
+                  else "rejected" if looked and not looked["ok"] else "missing")
+        seen = ("not needed" if not mgr.needs_visual(t) else "missing" if not mgr.visual_ok(t)
+                else "final check pending" if mgr.final_check_pending(t) else "passed")
         t_out.append({
             "id": t["id"], "stage": t["stage"], "title": t["title"], "kind": t["kind"], "status": t["status"], "effective_status": eff,
             "assigned_agent": t.get("assigned_agent"), "owner_role": t.get("owner_role"), "requirements": t["requirements"],
             "deps": deps, "prerequisites": t.get("prerequisites", []), "attempts": t.get("attempts", 0), "approval_required": t.get("approval_required", False),
             "next_action": mgr._next_action({**t, "status": eff}), "coverage": cov, "evidence": evs, "verified": verified,
+            "review": review, "visual": seen,
             "files": t.get("files", ""), "hours_estimate": t.get("hours"), "legacy": t.get("legacy", False),
             "checks": t.get("checks", []), "checks_defined_by": t.get("checks_defined_by"), "escalated": t.get("escalated", False),
             "blocked_reason": t.get("blocked_reason", ""), "artifacts": t.get("artifacts", []), "history_len": len(hist),

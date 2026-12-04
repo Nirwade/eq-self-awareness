@@ -1,0 +1,6 @@
+$ pytest tests/test_review_policy.py tests/test_project_runtime.py tests/test_review_and_dashboard_checks.py tests/test_dashboard_page.py
+(exit 0, 3.8s)
+
+........................................................................ [ 87%]
+..........                                                               [100%]
+82 passed in 3.34s

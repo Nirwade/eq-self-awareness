@@ -24,7 +24,7 @@ class Clock:
 def root(tmp_path):
     (tmp_path / "project").mkdir()
     (tmp_path / "project" / "people.json").write_text(json.dumps(
-        {"humans": ["shashi"], "agents": ["dev", "rev", "dev2"]}))
+        {"humans": ["shashi"], "agents": ["dev", "rev", "dev2", "reviewer"]}))
     (tmp_path / "ok.py").write_text("import sys\nsys.exit(0)\n")
     (tmp_path / "bad.py").write_text("import sys\nsys.exit(1)\n")
     (tmp_path / "code.py").write_text("x = 1\n")
@@ -50,6 +50,12 @@ def run_to_verification(m, tid, agent="dev"):
     m.refresh()
     m.start(tid, agent)
     m.submit(tid, agent)
+    if m.get(tid).get("checks"):
+        review(m, tid)
+
+
+def review(m, tid):
+    m.add_code_review(tid, "reviewer", True, "read it; fine")
 
 
 # ---------------------------------------------------------------- storage
@@ -125,7 +131,7 @@ def test_runner_evidence_completes_and_is_recorded(mgr, root):
     run_to_verification(mgr, "A")
     rep = mgr.verify("A", "runner")
     assert rep["completed"]
-    ev = mgr.evidence.for_task("A")[0]
+    ev = next(e for e in mgr.evidence.for_task("A") if e["kind"] == "check")
     assert ev["produced_by"] == "runner:script" and ev["exit_code"] == 0 and ev["ok"]
     assert hashlib.sha256((root / ev["path"]).read_bytes()).hexdigest() == ev["sha256"]
     assert mgr.is_verified(mgr.get("A"))
@@ -167,14 +173,15 @@ def test_tampered_evidence_file_does_not_count(mgr, root):
     mgr.create(task("A", checks=[OK]), "system")
     run_to_verification(mgr, "A")
     mgr.verify("A", "runner")
-    ev = mgr.evidence.for_task("A")[0]
+    ev = next(e for e in mgr.evidence.for_task("A") if e["kind"] == "check")
     (root / ev["path"]).write_text("forged\n")
     assert not mgr.is_verified(mgr.get("A"))
 
 
 def test_assignee_cannot_vouch_for_own_work(mgr):
-    mgr.create(task("A"), "system")
+    mgr.create(task("A", checks=[{**OK, "covers": []}]), "system")  # a test run that covers no criterion
     run_to_verification(mgr, "A", "dev")
+    mgr.evidence.run_check("A", mgr.get("A")["checks"][0])
     with pytest.raises(EvidenceError):
         mgr.add_review("A", "dev", 0, True, "looks fine to me")
     mgr.evidence.add("A", kind="review", produced_by="dev", ok=True, name="self.txt", data="done", covers=[0])
@@ -367,6 +374,9 @@ def test_command_line_runs_the_lifecycle(root, mgr, capsys):
     main([*base, "refresh"])
     assert main([*base, "start", "A", "--agent", "dev"]) == 0
     assert main([*base, "submit", "A", "--agent", "dev"]) == 0
+    assert main([*base, "verify", "A"]) == 2  # no independent review yet
+    (root / "review.md").write_text("read it; fine")
+    assert main([*base, "code-review", "A", "--reviewer", "reviewer", "--ok", "yes", "--report", str(root / "review.md")]) == 0
     assert main([*base, "verify", "A"]) == 0
     assert main([*base, "approve", "A", "--approver", "dev"]) == 3  # refused: not a human
     assert main([*base, "approve", "A", "--approver", "shashi"]) == 0
@@ -382,6 +392,8 @@ def test_recheck_refreshes_evidence_without_changing_status(mgr, root):
     (root / "code.py").write_text("x = 5\n")
     assert not mgr.is_verified(mgr.get("A"))
     mgr.recheck("A", "runner")
+    assert not mgr.is_verified(mgr.get("A"))  # tests rerun, but the changed code has not been reviewed
+    review(mgr, "A")
     assert mgr.is_verified(mgr.get("A")) and mgr.get("A")["status"] == "completed"
 
 
@@ -448,6 +460,9 @@ def test_moves_follow_the_rules_and_done_needs_verification(bmgr):
     assert board.move(bmgr, "A", "in_progress", "dev")["column"] == "in_progress"
     assert not board.move(bmgr, "A", "done", "dev")["ok"]  # cannot skip In Review
     assert board.move(bmgr, "A", "in_review", "dev")["column"] == "in_review"
+    refused = board.move(bmgr, "A", "done", "dev")
+    assert not refused["ok"] and "review" in refused["message"]
+    review(bmgr, "A")
     assert board.move(bmgr, "A", "done", "dev")["column"] == "done"  # the runner's evidence verifies it
     assert bmgr.is_verified(bmgr.get("A"))
 
@@ -469,6 +484,7 @@ def test_only_a_human_moves_an_approval_task_to_done(bmgr):
     board.assign(bmgr, "A", "lead", "dev")
     for col in ("in_progress", "in_review"):
         board.move(bmgr, "A", col, "dev")
+    review(bmgr, "A")
     assert board.move(bmgr, "A", "done", "dev")["status"] == "awaiting_approval"
     r = board.move(bmgr, "A", "done", "dev")
     assert not r["ok"] and "human" in r["message"]
