@@ -1,0 +1,4 @@
+$ script project_runtime/checks/trace_check.py
+(exit 0, 0.0s)
+
+requirements=471 (plan 444) tasks=159 source_lock=original plan matches its recorded hash
