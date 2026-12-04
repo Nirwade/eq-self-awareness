@@ -1,0 +1,5 @@
+submitted by developer
+kind: artifact
+ref: tests/test_dashboard_page.py
+
+Fix for details panels never opening (EV-000174)

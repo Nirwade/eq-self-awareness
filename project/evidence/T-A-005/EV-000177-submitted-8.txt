@@ -1,0 +1,5 @@
+submitted by developer
+kind: artifact
+ref: docs/process/DASHBOARD_SYNC.md
+
+Fix for details panels never opening (EV-000174)

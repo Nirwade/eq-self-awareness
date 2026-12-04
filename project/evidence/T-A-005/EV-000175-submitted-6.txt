@@ -1,0 +1,5 @@
+submitted by developer
+kind: artifact
+ref: project/page/index.html
+
+Fix for details panels never opening (EV-000174)

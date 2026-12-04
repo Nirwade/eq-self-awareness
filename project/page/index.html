@@ -1,0 +1,502 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+#dash-root { --dash-gutter: 0 }
+.eqd { max-width: 1180px; margin: 0 auto; padding: var(--cds-pad-md); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.eqd h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.eqd h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-lg) 0 var(--cds-gap-sm); }
+.eqd h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 var(--cds-gap-xs); }
+.eqd p { margin: var(--cds-gap-xs) 0; line-height: 1.5; }
+.eqd .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.eqd b { font-variant-numeric: tabular-nums; }
+.eqd .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); }
+.eqd .grid { display: grid; gap: var(--cds-gap-sm); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.eqd .grid2 { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.eqd .stat .v { font-family: var(--font-anthropic-serif); font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.eqd .stat .l { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.eqd .tabs { display: flex; gap: var(--cds-gap-xs); flex-wrap: wrap; margin: var(--cds-gap-md) 0; border-bottom: 1px solid var(--color-border-line); }
+.eqd .tabs button { background: none; border: 0; padding: var(--cds-pad-sm) var(--cds-pad-md); cursor: pointer; color: var(--color-fg-muted); font: inherit; border-bottom: 2px solid transparent; }
+.eqd .tabs button[aria-current="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.eqd .wrap { overflow-x: auto; }
+.eqd table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
+.eqd th { text-align: left; color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.eqd td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.eqd tbody tr[data-click="1"] { cursor: pointer; }
+.eqd tbody tr[data-click="1"]:hover { background: var(--color-panel); }
+.eqd tr.sel td { background: var(--color-panel); }
+.eqd td.w { max-width: 420px; }
+.eqd .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--color-border-line); white-space: nowrap; }
+.eqd .pill.completed, .eqd .pill.yes, .eqd .pill.verified, .eqd .pill.legacy_verified, .eqd .pill.complete, .eqd .pill.approved { border-color: var(--color-ok); color: var(--color-ok); }
+.eqd .pill.in_progress, .eqd .pill.awaiting_verification, .eqd .pill.awaiting_approval, .eqd .pill.ready, .eqd .pill.new { border-color: var(--color-warn); color: var(--color-warn); }
+.eqd .pill.blocked, .eqd .pill.failed, .eqd .pill.no, .eqd .pill.rejected { border-color: var(--color-bad); color: var(--color-bad); }
+.eqd .bar { display: flex; height: 10px; min-width: 140px; border-radius: 5px; overflow: hidden; background: var(--color-border-line); }
+.eqd .bar i { display: block; height: 100%; }
+.eqd .bar .ok { background: var(--color-ok); } .eqd .bar .part { background: var(--color-fg-muted); } .eqd .bar .warn { background: var(--color-warn); } .eqd .bar .bad { background: var(--color-bad); }
+.eqd .meter { height: 12px; border-radius: 6px; background: var(--color-border-line); overflow: hidden; margin: 4px 0; }
+.eqd .meter i { display: block; height: 100%; background: var(--color-ok); width: 0; }
+.eqd .meter.cov i { background: var(--color-fg-muted); }
+.eqd tr.current td { background: var(--color-panel); font-weight: var(--cds-font-weight-medium); }
+.eqd .filters { display: flex; gap: var(--cds-gap-sm); flex-wrap: wrap; margin-bottom: var(--cds-gap-sm); align-items: center; }
+.eqd input[type="search"], .eqd input[type="text"], .eqd textarea { font: inherit; padding: 6px 8px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); }
+.eqd textarea { width: 100%; min-height: 90px; box-sizing: border-box; }
+.eqd button.act { font: inherit; padding: 6px 14px; border-radius: var(--cds-radius); border: 1px solid var(--color-fg); background: var(--color-fg); color: var(--color-bg); cursor: pointer; }
+.eqd button.small { font: inherit; font-size: 11px; padding: 2px 8px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); cursor: pointer; }
+.eqd .notice { border-left: 3px solid var(--color-warn); padding: var(--cds-pad-xs) var(--cds-pad-md); background: var(--color-panel); }
+.eqd .drawer { margin-top: var(--cds-gap-md); }
+.eqd .drawer ul { margin: 4px 0 4px 18px; padding: 0; } .eqd .drawer li { margin: 2px 0; }
+.eqd code { font-size: 11px; }
+.eqd .board { display: grid; gap: var(--cds-gap-sm); grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); align-items: start; }
+.eqd .col { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); min-height: 120px; }
+.eqd .col h3 { margin: 0 0 var(--cds-gap-xs); }
+.eqd .kcard { background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 8px; margin: 6px 0; cursor: pointer; }
+.eqd .kcard:hover { border-color: var(--color-fg-muted); }
+.eqd .kcard.sel { border-color: var(--color-fg); }
+.eqd .kcard .t { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); }
+.eqd .kcard .m { color: var(--color-fg-muted); font-size: 11px; margin-top: 4px; }
+.eqd .kcard[draggable="true"] { cursor: grab; }
+.eqd .gcard { background: var(--color-bg); border: 1px dashed var(--color-fg-muted); border-radius: var(--cds-radius); padding: 8px; margin: 6px 0; }
+.eqd .gcard .t { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); }
+.eqd .gcard .m { color: var(--color-fg-muted); font-size: 11px; margin-top: 4px; }
+.eqd .kcard .pend { color: var(--color-warn); font-size: 11px; margin-top: 4px; }
+.eqd .col.over { border-color: var(--color-fg); background: var(--color-bg); }
+.eqd .formgrid { display: grid; gap: var(--cds-gap-sm); grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.eqd .formgrid label { display: block; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.eqd .formgrid input[type="text"], .eqd .formgrid textarea, .eqd .formgrid select { width: 100%; box-sizing: border-box; }
+.eqd .actions { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+@media print { .eqd section[hidden] { display: block !important; } .eqd .tabs, .eqd .filters { display: none; } }
+</style>
+
+<div class="eqd">
+  <h1>EQ Project Dashboard</h1>
+  <p>Phase <b data-draw="num" data-source="info" data-field="current_phase" data-row="0">—</b> is the current phase.
+     <b data-draw="num" data-source="totals" data-field="completed" data-row="0">—</b> of
+     <b data-draw="num" data-source="totals" data-field="tasks" data-row="0">—</b> tasks are completed, and
+     <b data-draw="num" data-source="totals" data-field="verified" data-row="0">—</b> of those are verified by fresh evidence.
+     Requirements coverage and verified implementation are counted separately: <b data-draw="num" data-source="reqtotals" data-field="plan_mapped" data-row="0">—</b> of
+     <b data-draw="num" data-source="reqtotals" data-field="plan" data-row="0">—</b> plan requirements are covered by a task, and
+     <b data-draw="num" data-source="reqtotals" data-field="plan_verified_any" data-row="0">—</b> are verified implementation.</p>
+  <p class="muted">Built only from task records, evidence files and approvals in the repository (<code>project/</code>). Last sync from git commit
+     <b data-draw="num" data-source="info" data-field="git_commit" data-row="0">—</b> at
+     <b data-draw="when" data-source="info" data-field="generated_at" data-row="0">—</b>. Traceability check:
+     <b data-draw="num" data-source="info" data-field="trace_ok" data-row="0">—</b>. Original plan lock:
+     <b data-draw="num" data-source="info" data-field="source_lock" data-row="0">—</b>.</p>
+  <p class="notice" id="stale-note" hidden>This view is more than 6 hours older than now. Ask an agent to sync it (the agents update this page from the project records).</p>
+
+  <div class="tabs" role="tablist">
+    <button data-tab="overview" aria-current="true">Overview</button>
+    <button data-tab="board">Board</button>
+    <button data-tab="tasks">Tasks</button>
+    <button data-tab="reqs">Requirements</button>
+    <button data-tab="inbox">Inbox and approvals</button>
+  </div>
+
+  <section id="tab-overview">
+    <div class="grid2">
+      <div class="card">
+        <h3>Current focus</h3>
+        <p class="muted">Active task and responsible agent</p>
+        <div class="wrap"><table data-source="active" data-row-key="id"><thead><tr><th data-field="id">Task</th><th data-field="title">Title</th><th data-field="assigned_agent">Agent</th><th data-field="status">Status</th><th data-field="next_action">Next action</th></tr></thead><tbody data-draw="t_active"></tbody></table></div>
+        <p class="muted" id="active-empty" hidden>No task is in progress right now.</p>
+      </div>
+      <div class="card">
+        <h3>Needs your decision</h3>
+        <p class="muted">Items an agent cannot complete without a human</p>
+        <div class="wrap"><table data-source="needs_human" data-row-key="id"><thead><tr><th data-field="id">Task</th><th data-field="title">Title</th><th data-field="why">Why</th><th></th></tr></thead><tbody data-draw="t_needs"></tbody></table></div>
+        <p class="muted" id="needs-empty" hidden>Nothing is waiting for you.</p>
+      </div>
+    </div>
+
+    <h2>Totals (task records)</h2>
+    <div class="grid">
+      <div class="card stat"><div class="v"><span data-draw="num" data-source="totals" data-field="tasks" data-row="0">—</span></div><div class="l">Total tasks</div></div>
+      <div class="card stat"><div class="v"><span data-draw="num" data-source="totals" data-field="completed" data-row="0">—</span></div><div class="l">Completed</div></div>
+      <div class="card stat"><div class="v"><span data-draw="num" data-source="totals" data-field="in_progress" data-row="0">—</span></div><div class="l">In progress</div></div>
+      <div class="card stat"><div class="v"><span data-draw="num" data-source="totals" data-field="blocked" data-row="0">—</span></div><div class="l">Blocked or failed</div></div>
+      <div class="card stat"><div class="v"><span data-draw="num" data-source="totals" data-field="remaining" data-row="0">—</span></div><div class="l">Remaining</div></div>
+      <div class="card stat"><div class="v"><span data-draw="num" data-source="totals" data-field="verified" data-row="0">—</span></div><div class="l">Verified (fresh evidence)</div></div>
+    </div>
+
+    <h2>Requirements: coverage is not the same as verified</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Coverage: mapped to a module, task, verification and evidence</h3>
+        <p><b data-draw="num" data-source="reqtotals" data-field="plan_mapped" data-row="0">—</b> of <b data-draw="num" data-source="reqtotals" data-field="plan" data-row="0">—</b> plan requirements (plus <b data-draw="num" data-source="reqtotals" data-field="process" data-row="0">—</b> process requirements).</p>
+        <div class="meter cov"><i data-draw="pct" data-source="reqtotals" data-num="plan_mapped" data-den="plan"></i></div>
+        <p class="muted">By type: build <b data-draw="num" data-source="reqtotals" data-field="type_B" data-row="0">—</b> (+<b data-draw="num" data-source="reqtotals" data-field="type_BN" data-row="0">—</b> build/explanation), design rules <b data-draw="num" data-source="reqtotals" data-field="type_D" data-row="0">—</b>, research <b data-draw="num" data-source="reqtotals" data-field="type_R" data-row="0">—</b>, explanation only <b data-draw="num" data-source="reqtotals" data-field="type_N" data-row="0">—</b>.</p>
+      </div>
+      <div class="card">
+        <h3>Verified implementation: every linked task completed with fresh, independent evidence</h3>
+        <p><b data-draw="num" data-source="reqtotals" data-field="plan_verified_any" data-row="0">—</b> of <b data-draw="num" data-source="reqtotals" data-field="plan_buildable" data-row="0">—</b> requirements that need work (explanation-only ones excluded).</p>
+        <div class="meter"><i data-draw="pct" data-source="reqtotals" data-num="plan_verified_any" data-den="plan_buildable"></i></div>
+        <p class="muted">Implementation status of the plan requirements: complete <b data-draw="num" data-source="reqtotals" data-field="plan_impl_complete" data-row="0">—</b>, in progress <b data-draw="num" data-source="reqtotals" data-field="plan_impl_in_progress" data-row="0">—</b>, blocked <b data-draw="num" data-source="reqtotals" data-field="plan_impl_blocked" data-row="0">—</b>, not started <b data-draw="num" data-source="reqtotals" data-field="plan_impl_not_started" data-row="0">—</b>. Of the verified ones, <b data-draw="num" data-source="reqtotals" data-field="plan_legacy_verified" data-row="0">—</b> rest on tests of work that existed before the task system (legacy), <b data-draw="num" data-source="reqtotals" data-field="plan_verified" data-row="0">—</b> on new work.</p>
+      </div>
+    </div>
+
+    <h2>Roadmap</h2>
+    <div class="wrap"><table data-source="phases" data-row-key="id"><thead><tr><th data-field="id">Phase</th><th data-field="name">Focus</th><th data-field="total">Tasks</th><th data-field="completed">Done</th><th data-field="verified">Verified</th><th data-field="in_progress">Active</th><th data-field="blocked">Blocked</th><th data-field="remaining">Remaining</th><th>Progress</th><th data-field="gate">Gate before moving on</th></tr></thead><tbody data-draw="t_phases"></tbody></table></div>
+    <p class="muted">Bar: green = verified, grey = completed, amber = active, red = blocked, empty = remaining. The current phase is highlighted. A phase opens only when the previous phase is completed (or you override a gate in the inbox).</p>
+
+    <h2>Next actions (current phase)</h2>
+    <div class="wrap"><table data-source="next_actions" data-row-key="id"><thead><tr><th data-field="id">Task</th><th data-field="title">Title</th><th data-field="owner_role">Owner role</th><th data-field="next_action">Next action</th></tr></thead><tbody data-draw="t_next"></tbody></table></div>
+
+    <h2>Recent activity</h2>
+    <div class="wrap"><table data-source="events" data-row-key="seq"><thead><tr><th data-field="at">When</th><th data-field="id">Task</th><th data-field="event">Event</th><th data-field="actor">Who</th><th data-field="status">Status</th><th data-field="note">Note</th></tr></thead><tbody data-draw="t_events"></tbody></table></div>
+  </section>
+
+  <section id="tab-board" hidden>
+    <div class="grid">
+      <div class="card stat"><div class="v"><span data-draw="num" data-source="totals" data-field="new" data-row="0">—</span></div><div class="l">New</div></div>
+      <div class="card stat"><div class="v"><span data-draw="num" data-source="totals" data-field="in_progress_col" data-row="0">—</span></div><div class="l">In Progress</div></div>
+      <div class="card stat"><div class="v"><span data-draw="num" data-source="totals" data-field="blocked_col" data-row="0">—</span></div><div class="l">Blocked</div></div>
+      <div class="card stat"><div class="v"><span data-draw="num" data-source="totals" data-field="in_review" data-row="0">—</span></div><div class="l">In Review</div></div>
+      <div class="card stat"><div class="v"><span data-draw="num" data-source="totals" data-field="done" data-row="0">—</span></div><div class="l">Done (verified by evidence)</div></div>
+    </div>
+    <h2>Create a task</h2>
+    <div class="card">
+      <p class="muted">Anyone can create a task here: you, the lead assistant or any agent. A task needs a title, a phase and at least one acceptance criterion, because the criteria are how it gets verified. Link a requirement id if the task implements part of your plan; a task with no requirement is marked ad-hoc.</p>
+      <div class="formgrid">
+        <div><label for="n-title">Title</label><input type="text" id="n-title"></div>
+        <div><label for="n-stage">Phase</label><select class="dash-select" id="n-stage"><option>S0</option><option>S1</option><option>S2</option><option>S3</option><option>S4</option><option>S5</option><option>S6</option><option>S7</option></select></div>
+        <div><label for="n-assignee">Assign to</label><select class="dash-select" id="n-assignee" data-draw="agents" data-first="Unassigned"></select></div>
+        <div><label for="n-reqs">Requirement ids (comma separated, optional)</label><input type="text" id="n-reqs" placeholder="for example R-P02-05"></div>
+        <div><label for="n-deps">Depends on task ids (optional)</label><input type="text" id="n-deps" placeholder="for example T-S0-05"></div>
+        <div><label for="n-approval"><input type="checkbox" id="n-approval"> A human must approve before it is Done</label></div>
+      </div>
+      <p><label class="muted" for="n-accept">Acceptance criteria, one per line</label><textarea id="n-accept" placeholder="What must be true, and how it will be checked"></textarea></p>
+      <p><button class="act" id="n-send">Create task</button></p>
+      <p class="muted" id="n-ok" hidden>Request sent. An agent creates the task through the task manager and replies in the inbox; it then appears on the board.</p>
+      <p class="notice" id="n-invalid" hidden>A task needs a title and at least one acceptance criterion.</p>
+      <p class="notice" id="n-fail" hidden>That was not saved. Only people who can edit this page can write to the inbox.</p>
+    </div>
+    <h2>Board</h2>
+    <p class="muted">Drag a card to another column to request a move, or select a card to open its actions under Tasks. A request appears on the card as “Pending” until an agent applies it through the task manager (agents read the inbox when they next work). A new task shows as a dashed card in New straight away.</p>
+    <p class="notice" id="bd-msg" hidden></p>
+    <div class="filters">
+      <label>Phase <select class="dash-select" id="b-stage"><option value="">All</option><option>S0</option><option>S1</option><option>S2</option><option>S3</option><option>S4</option><option>S5</option><option>S6</option><option>S7</option><option value="LEG">Legacy</option></select></label>
+      <label>Assignee <select class="dash-select" id="b-assignee" data-draw="agents" data-first="Anyone" data-extra="Unassigned"></select></label>
+    </div>
+    <div class="board">
+      <div class="col"><h3>New</h3><div data-draw="cards" data-col="new"></div></div>
+      <div class="col"><h3>In Progress</h3><div data-draw="cards" data-col="in_progress"></div></div>
+      <div class="col"><h3>Blocked</h3><div data-draw="cards" data-col="blocked"></div></div>
+      <div class="col"><h3>In Review</h3><div data-draw="cards" data-col="in_review"></div></div>
+      <div class="col"><h3>Done</h3><div data-draw="cards" data-col="done"></div></div>
+    </div>
+    <p class="muted">Select a card to open it under Tasks, where you can assign it, move it, add evidence or a note. A move is a request: the task manager decides. Done can only be reached through In Review and verification (passing checks or an independent review, plus your approval where required), so a card never moves to Done on someone's say-so.</p>
+  </section>
+
+  <section id="tab-tasks" hidden>
+    <div class="filters">
+      <label>Phase <select class="dash-select" id="f-stage"><option value="">All</option><option>S0</option><option>S1</option><option>S2</option><option>S3</option><option>S4</option><option>S5</option><option>S6</option><option>S7</option><option value="LEG">Legacy</option></select></label>
+      <label>Status <select class="dash-select" id="f-status"><option value="">All</option><option>completed</option><option>in_progress</option><option>awaiting_verification</option><option>awaiting_approval</option><option>ready</option><option>not_started</option><option>blocked</option><option>failed</option></select></label>
+      <input type="search" id="f-q" placeholder="Search id, title, agent, requirement" aria-label="Search tasks">
+      <span class="muted"><b data-draw="shown" data-for="tasks">—</b> tasks shown</span>
+    </div>
+    <div class="wrap"><table data-source="tasks" data-row-key="id"><thead><tr><th data-field="id">Task</th><th data-field="stage">Phase</th><th data-field="title">Title</th><th data-field="status">Status</th><th data-field="assigned_agent">Agent</th><th data-field="owner_role">Owner role</th><th data-field="verified">Verified</th><th data-field="deps_open">Open deps</th><th data-field="req_count">Reqs</th><th data-field="next_action">Next action</th></tr></thead><tbody data-draw="t_tasks"></tbody></table></div>
+    <p class="muted" id="task-hint">Select a task to see its dependencies, acceptance criteria, evidence and history.</p>
+    <div id="task-drawer" hidden><div class="drawer card" data-draw="d_task"></div></div>
+    <div class="drawer card" id="task-actions" hidden>
+      <h3>Act on <b data-draw="selid">—</b></h3>
+      <p class="muted">Each action is saved as a request. An agent applies it through the task manager, which enforces the rules, and replies in the inbox. Agents use the same requests (or the command line) and are held to the same rules.</p>
+      <div class="actions">
+        <div><label class="muted" for="ta-assignee">Assign to</label><select class="dash-select" id="ta-assignee" data-draw="agents" data-first="Choose"></select> <button class="small" id="ta-assign-btn">Assign</button></div>
+        <div><label class="muted" for="ta-column">Move to</label>
+          <select class="dash-select" id="ta-column"><option value="new">New</option><option value="in_progress">In Progress</option><option value="blocked">Blocked</option><option value="in_review">In Review</option><option value="done">Done</option></select>
+          <input type="text" id="ta-move-note" placeholder="Reason (required for Blocked)"> <button class="small" id="ta-move-btn">Request move</button></div>
+        <div><label class="muted" for="ta-evkind">Submit evidence</label>
+          <select class="dash-select" id="ta-evkind"><option value="artifact">File or link</option><option value="result">Result</option><option value="note">Note</option></select>
+          <input type="text" id="ta-evref" placeholder="Path or link"><input type="text" id="ta-evtext" placeholder="What it shows"> <button class="small" id="ta-ev-btn">Submit</button>
+          <p class="muted">Evidence from the assignee is recorded and shown, but never counts by itself toward Done; a check or an independent reviewer must cover each criterion.</p></div>
+        <div><label class="muted" for="ta-note">Add a note or comment</label><input type="text" id="ta-note" placeholder="Visible to everyone"> <button class="small" id="ta-note-btn">Add note</button></div>
+      </div>
+      <p class="muted" id="ta-ok" hidden>Request sent. It shows under Pending requests and in the inbox until an agent applies it.</p>
+      <p class="notice" id="ta-fail" hidden>That was not saved. Only people who can edit this page can write to the inbox.</p>
+    </div>
+  </section>
+
+  <section id="tab-reqs" hidden>
+    <div class="filters">
+      <label>Type <select class="dash-select" id="r-type"><option value="">All</option><option value="B">Build</option><option value="D">Design rule</option><option value="R">Research</option><option value="N">Explanation only</option><option value="B/N">Build / explanation</option></select></label>
+      <label>Implementation <select class="dash-select" id="r-impl"><option value="">All</option><option>complete</option><option>in_progress</option><option>blocked</option><option>not_started</option><option>n/a</option></select></label>
+      <label>Verification <select class="dash-select" id="r-ver"><option value="">All</option><option>verified</option><option>legacy_verified</option><option>unverified</option><option>n/a</option></select></label>
+      <input type="search" id="r-q" placeholder="Search id, text, module, task" aria-label="Search requirements">
+      <span class="muted"><b data-draw="shown" data-for="requirements">—</b> requirements shown</span>
+    </div>
+    <div class="wrap"><table data-source="requirements" data-row-key="id"><thead><tr><th data-field="id">Requirement</th><th data-field="type">Type</th><th data-field="text">What the plan requires</th><th data-field="modules">Module</th><th data-field="tasks">Tasks</th><th data-field="covered">Covered</th><th data-field="implementation">Implementation</th><th data-field="verification">Verification</th></tr></thead><tbody data-draw="t_reqs"></tbody></table></div>
+    <p class="muted" id="req-hint">Select a requirement to see its tasks, verification method and evidence type.</p>
+    <div id="req-drawer" hidden><div class="drawer card" data-draw="d_req"></div></div>
+  </section>
+
+  <section id="tab-inbox" hidden>
+    <div class="grid2">
+      <div class="card">
+        <h3>Send an instruction, approval or comment to the agents</h3>
+        <p class="muted">Saved here, visible to every agent and everyone with access. Agents read this inbox, apply what they are allowed to, and answer in the row. An approval you give here is recorded as yours (source: dashboard); an agent can never approve for you.</p>
+        <p><label>Type
+          <select class="dash-select" id="i-kind">
+            <option value="approve">Approve a task</option>
+            <option value="confirm">Confirm a review (criterion)</option>
+            <option value="changes">Request changes</option>
+            <option value="gate">Override a phase gate</option>
+            <option value="priority">Change priority or order</option>
+            <option value="comment">Comment or question</option>
+          </select></label></p>
+        <p><label>Task id (or phase for a gate) <input type="text" id="i-task" placeholder="for example T-S0-02" size="16"></label></p>
+        <p><textarea id="i-text" placeholder="What you decide or want. For a review confirmation, say which criterion and what you checked."></textarea></p>
+        <p><button class="act" id="i-send">Send to agents</button></p>
+        <p class="muted" id="i-ok" hidden>Sent. The agents will see it the next time they read the inbox.</p>
+        <p class="notice" id="i-fail" hidden>That was not saved. Only people who can edit this page can write to the inbox.</p>
+      </div>
+      <div class="card">
+        <h3>How changes flow in both directions</h3>
+        <p class="muted">Your changes: you write to the inbox here. Agents read it, apply it through the task manager (approvals are recorded with your name and source), and mark the row handled.</p>
+        <p class="muted">Agent changes: every status change, evidence file and approval is written to <code>project/</code> in the repository. An agent then publishes a new snapshot to this page, and the sync time above moves. Nothing on this page is typed by hand or estimated.</p>
+        <p class="muted">Limit: this page updates when an agent publishes a snapshot, so it can lag the repository by the time since the last sync.</p>
+      </div>
+    </div>
+    <h2>Inbox</h2>
+    <div class="wrap"><table data-source="inbox" data-row-key="id"><thead><tr><th data-field="at">When</th><th data-field="kind">Type</th><th data-field="task">Task</th><th data-field="text">Message</th><th data-field="status">Status</th><th data-field="reply">Agent reply</th></tr></thead><tbody data-draw="t_inbox"></tbody></table></div>
+    <p class="muted" id="inbox-empty" hidden>The inbox is empty.</p>
+    <h2>Approvals on record</h2>
+    <div class="wrap"><table data-source="approvals" data-row-key="approval_id"><thead><tr><th data-field="at">When</th><th data-field="approval_id">Id</th><th data-field="scope">Scope</th><th data-field="approver">Approver</th><th data-field="decision">Decision</th><th data-field="source">Source</th><th data-field="note">Note</th></tr></thead><tbody data-draw="t_approvals"></tbody></table></div>
+  </section>
+  <p class="muted">Every figure above comes from <code>project/dashboard.json</code>, which is generated from <code>project/tasks.jsonl</code>, <code>project/evidence/</code> and <code>project/approvals.jsonl</code>. Open Sources to see where each number comes from.</p>
+</div>
+
+<script>
+const fmtN = d3.format(',');
+const fmtT = d3.utcFormat('%Y-%m-%d %H:%M UTC');
+const ST = { bstage: '', tab: 'overview', stage: '', status: '', q: '', sel: null, rtype: '', rimpl: '', rver: '', rq: '', rsel: null };
+const rowsOf = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
+const okOf = (id) => dash.data(id).status === 'ok';
+const when = (ms) => (typeof ms === 'number' && ms > 0 ? fmtT(new Date(ms)) : '—');
+
+/* ---------------- loaders: turn the one snapshot file into flat rows (each is self-contained) */
+dash.loader('info', { description: 'Snapshot header: current phase, sync time, git commit, trace and source-lock status.',
+  fn: ({ answer }) => ({ data: [{ current_phase: answer.current_phase, generated_at: answer.generated_at, git_commit: answer.git_commit || '—', trace_ok: answer.trace_ok ? 'passes' : 'FAILS (' + (answer.trace_violations || []).length + ')', source_lock: answer.source_lock }],
+    meta: [{ label: 'Source', value: 'project/tasks.jsonl, project/evidence/index.jsonl, project/approvals.jsonl via project_runtime.dashboard' }] }) });
+dash.loader('totals', { description: 'Task totals from the task records, plus the number of tasks in each board column.', fn: ({ answer }) => ([{ ...answer.totals, new: answer.board.new, in_progress_col: answer.board.in_progress, blocked_col: answer.board.blocked, in_review: answer.board.in_review, done: answer.board.done }]) });
+dash.loader('people', { description: 'Registered humans and agents who can be assigned tasks.', fn: ({ answer }) => ([...answer.people.humans.map((id) => ({ id, kind: 'human' })), ...answer.people.agents.map((id) => ({ id, kind: 'agent' }))]) });
+dash.loader('reqtotals', { description: 'Requirement counts: coverage (mapped) and implementation or verification status, kept separate.',
+  fn: ({ answer }) => { const t = answer.requirements_totals; const pi = t.plan_implementation || {}; const pv = t.plan_verification || {}; const ty = t.plan_by_type || {};
+    const buildable = (t.plan || 0) - (pi['n/a'] || 0);
+    return [{ total: t.total, plan: t.plan, process: t.process, plan_mapped: t.plan_coverage_mapped, type_B: ty.B || 0, type_BN: ty['B/N'] || 0, type_D: ty.D || 0, type_R: ty.R || 0, type_N: ty.N || 0,
+      plan_impl_complete: pi.complete || 0, plan_impl_in_progress: pi.in_progress || 0, plan_impl_blocked: pi.blocked || 0, plan_impl_not_started: pi.not_started || 0,
+      plan_verified: pv.verified || 0, plan_legacy_verified: pv.legacy_verified || 0, plan_verified_any: (pv.verified || 0) + (pv.legacy_verified || 0), plan_buildable: buildable }]; } });
+dash.loader('phases', { description: 'One row per phase S0 to S7 with task counts from the task records.',
+  fn: ({ answer }) => (answer.phases.map((p) => ({ id: p.id, name: p.name, gate: p.gate, total: p.total, completed: p.completed, verified: p.verified, in_progress: p.in_progress, blocked: p.blocked, remaining: p.remaining, current: answer.current_phase === p.id ? 'yes' : 'no' }))) });
+dash.loader('tasks', { description: 'One row per task record, with its effective status.',
+  fn: ({ answer }) => (answer.tasks.map((t) => ({ id: t.id, stage: t.stage, title: t.title, status: t.effective_status, assigned_agent: t.assigned_agent || '—', owner_role: t.owner_role || '—', verified: t.verified ? 'yes' : 'no', deps_open: t.deps.filter((d) => d.status !== 'completed').length, req_count: t.requirements.length, reqs: t.requirements.join(', '), next_action: t.next_action, legacy: t.legacy ? 'yes' : 'no', approval_required: t.approval_required ? 'yes' : 'no', attempts: t.attempts, files: t.files, evidence_expected: t.evidence_expected, column: t.column, created_by: t.created_by || '—', adhoc: t.adhoc ? 'yes' : 'no', last_event: t.last_event.event + ' by ' + t.last_event.actor, last_at: t.last_event.at, escalated: t.escalated ? 'yes' : 'no', checks_defined_by: t.checks_defined_by || '—' }))) });
+dash.loader('criteria', { description: 'Acceptance criteria of every task and whether fresh independent evidence covers each.',
+  fn: ({ answer }) => (answer.tasks.flatMap((t) => t.coverage.map((c) => ({ key: t.id + '#' + c.index, task_id: t.id, index: c.index, text: c.text, covered: c.covered ? 'yes' : 'no', by: c.by.join(', ') || '—' })))) });
+dash.loader('evidence', { description: 'Evidence files recorded for each task: who produced them, exit code, and whether they are still fresh.',
+  fn: ({ answer }) => (answer.tasks.flatMap((t) => t.evidence.map((e) => ({ key: e.id, task_id: t.id, id: e.id, kind: e.kind, ok: e.ok ? 'yes' : 'no', fresh: e.fresh ? 'yes' : 'no', produced_by: e.produced_by, command: e.command, exit_code: e.exit_code === null ? '—' : e.exit_code, path: e.path, sha256: e.sha256, at: e.at })))) });
+dash.loader('deps', { description: 'Dependencies of every task, with the status of each dependency, phase gate and approval.',
+  fn: ({ answer }) => (answer.tasks.flatMap((t) => t.deps.map((d) => ({ key: t.id + '>' + d.id, task_id: t.id, dep: d.id, status: d.status })))) });
+dash.loader('events', { description: 'Most recent task events (who changed what, when, and why).',
+  fn: ({ answer }) => (answer.events.slice().reverse().map((e, i) => ({ seq: i, at: e.at, id: e.id, event: e.event, actor: e.actor, status: e.status, note: e.note }))) });
+dash.loader('requirements', { description: 'One row per requirement with coverage, implementation and verification status.',
+  fn: ({ answer }) => (answer.requirements.map((r) => ({ id: r.id, section: r.section, type: r.type, text: r.text, modules: r.modules.join(', '), tasks: r.tasks.map((t) => t.id).join(', '), task_count: r.tasks.length, covered: r.covered ? 'yes' : 'no', implementation: r.implementation, verification: r.verification_status, verification_method: r.verification, evidence_type: r.evidence_type }))) });
+dash.loader('req_tasks', { description: 'Which tasks implement each requirement, with their status.',
+  fn: ({ answer }) => (answer.requirements.flatMap((r) => r.tasks.map((t) => ({ key: r.id + '>' + t.id, req_id: r.id, task: t.id, status: t.status, verified: t.verified ? 'yes' : 'no' })))) });
+dash.loader('needs_human', { description: 'Items that wait for a human decision.', fn: ({ answer }) => (answer.needs_human) });
+dash.loader('next_actions', { description: 'Ready tasks in the current phase.', fn: ({ answer }) => (answer.next_actions) });
+dash.loader('active', { description: 'Tasks that are in progress, awaiting verification or awaiting approval.', fn: ({ answer }) => (answer.active_tasks.map((t) => ({ ...t, assigned_agent: t.assigned_agent || '—' }))) });
+dash.loader('approvals', { description: 'Approval records (human decisions) from project/approvals.jsonl.', fn: ({ answer }) => (answer.approvals) });
+
+/* ---------------- helpers */
+function pill(td, v) { td.append('span').attr('class', 'pill ' + String(v).replace(/[^a-z_]/gi, '')).text(v); }
+function fill(el, data, cols, opts) {
+  opts = opts || {};
+  const tr = d3.select(el).selectAll('tr').data(data, (d) => d[opts.key]).join('tr')
+    .attr('data-click', opts.click ? '1' : null).attr('class', (d) => (opts.cls ? opts.cls(d) : null));
+  if (opts.click) tr.on('click', (ev, d) => { if (ev.target.tagName !== 'BUTTON') opts.click(d); });
+  tr.selectAll('td').data((d) => cols.map((c) => ({ c, d }))).join('td')
+    .attr('class', (x) => x.c.w || null)
+    .each(function (x) {
+      const td = d3.select(this); td.selectAll('*').remove(); td.text('');
+      const v = x.d[x.c.k];
+      if (x.c.pill) pill(td, v); else if (x.c.when) td.text(when(v)); else if (x.c.btn) x.c.btn(td, x.d); else td.text(v === undefined || v === null || v === '' ? '—' : v);
+    });
+}
+function matches(d, q, keys) { if (!q) return true; const s = q.toLowerCase(); return keys.some((k) => String(d[k] || '').toLowerCase().includes(s)); }
+/* Source of this page: project/page/index.html. A drawing never runs while hidden, so the panels are opened here, outside the drawings. */
+function openPanels() {
+  [['task-drawer', !ST.sel], ['task-actions', !ST.sel], ['task-hint', !!ST.sel], ['req-drawer', !ST.rsel], ['req-hint', !!ST.rsel]]
+    .forEach(([id, hide]) => { const e = document.getElementById(id); if (e) e.hidden = hide; });
+}
+function show(tab) {
+  ST.tab = tab;
+  openPanels();
+  document.querySelectorAll('.eqd .tabs button').forEach((b) => { b.setAttribute('aria-current', b.dataset.tab === tab ? 'true' : 'false'); });
+  ['overview', 'board', 'tasks', 'reqs', 'inbox'].forEach((t) => { const s = document.getElementById('tab-' + t); if (s) s.hidden = t !== tab; });
+  ['t_active', 't_needs', 't_phases', 't_next', 't_events', 't_tasks', 'd_task', 't_reqs', 'd_req', 't_inbox', 't_approvals', 'num', 'pct', 'when', 'shown', 'cards', 'agents', 'selid'].forEach((n) => dash.draw(n));
+  if (dash.setLink) dash.setLink(tab);
+}
+
+/* ---------------- generic number, percent, time drawings */
+dash.draw('num', (el) => {
+  const d = dash.data(el.dataset.source); if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const r = d.data[+(el.dataset.row || 0)]; const v = r ? r[el.dataset.field] : undefined;
+  el.textContent = typeof v === 'number' ? fmtN(v) : (v === undefined || v === null ? '—' : String(v));
+});
+dash.draw('when', (el) => { const d = dash.data(el.dataset.source); const r = d.status === 'ok' ? d.data[+(el.dataset.row || 0)] : null; el.textContent = r ? when(r[el.dataset.field]) : '—'; });
+dash.draw('pct', (el) => { const d = dash.data(el.dataset.source); const r = d.status === 'ok' ? d.data[0] : null; const den = r ? r[el.dataset.den] : 0; el.style.width = r && den ? Math.min(100, 100 * r[el.dataset.num] / den) + '%' : '0%'; });
+dash.draw('shown', (el) => { el.textContent = fmtN(el.dataset.for === 'tasks' ? taskRows().length : reqRows().length); });
+
+/* ---------------- overview tables */
+dash.draw('t_active', (el) => { const r = rowsOf('active'); document.getElementById('active-empty').hidden = r.length > 0 || !okOf('active');
+  fill(el, r, [{ k: 'id' }, { k: 'title', w: 'w' }, { k: 'assigned_agent' }, { k: 'status', pill: 1 }, { k: 'next_action', w: 'w' }], { key: 'id' }); });
+dash.draw('t_needs', (el) => { const r = rowsOf('needs_human'); document.getElementById('needs-empty').hidden = r.length > 0 || !okOf('needs_human');
+  fill(el, r, [{ k: 'id' }, { k: 'title', w: 'w' }, { k: 'why', w: 'w' },
+    { k: 'respond', btn: (td, d) => td.append('button').attr('class', 'small').text('Respond').on('click', () => respondTo(d.id)) }], { key: 'id' }); });
+dash.draw('t_phases', (el) => { fill(el, rowsOf('phases'), [{ k: 'id' }, { k: 'name', w: 'w' }, { k: 'total' }, { k: 'completed' }, { k: 'verified' }, { k: 'in_progress' }, { k: 'blocked' }, { k: 'remaining' },
+    { k: 'bar', btn: (td, d) => { const bar = td.append('div').attr('class', 'bar'); const t = d.total || 1;
+      const seg = (cls, n) => bar.append('i').attr('class', cls).style('width', (100 * n / t) + '%');
+      seg('ok', d.verified); seg('part', Math.max(0, d.completed - d.verified)); seg('warn', d.in_progress); seg('bad', d.blocked); } },
+    { k: 'gate', w: 'w' }], { key: 'id', cls: (d) => (d.current === 'yes' ? 'current' : null) }); });
+dash.draw('t_next', (el) => { fill(el, rowsOf('next_actions'), [{ k: 'id' }, { k: 'title', w: 'w' }, { k: 'owner_role' }, { k: 'next_action', w: 'w' }], { key: 'id' }); });
+dash.draw('t_events', (el) => { fill(el, rowsOf('events').slice(0, 25), [{ k: 'at', when: 1 }, { k: 'id' }, { k: 'event' }, { k: 'actor' }, { k: 'status', pill: 1 }, { k: 'note', w: 'w' }], { key: 'seq' }); });
+
+/* ---------------- tasks tab */
+function taskRows() { return rowsOf('tasks').filter((t) => (!ST.stage || t.stage === ST.stage) && (!ST.status || t.status === ST.status) && matches(t, ST.q, ['id', 'title', 'assigned_agent', 'reqs', 'owner_role'])); }
+dash.draw('t_tasks', (el) => { fill(el, taskRows(), [{ k: 'id' }, { k: 'stage' }, { k: 'title', w: 'w' }, { k: 'status', pill: 1 }, { k: 'assigned_agent' }, { k: 'owner_role' }, { k: 'verified', pill: 1 }, { k: 'deps_open' }, { k: 'req_count' }, { k: 'next_action', w: 'w' }],
+  { key: 'id', click: (d) => { ST.sel = d.id; openPanels(); dash.draw('t_tasks'); dash.draw('d_task'); dash.draw('selid'); }, cls: (d) => (d.id === ST.sel ? 'sel' : null) }); });
+function list(sel, rows, cols, key) { const t = sel.append('div').attr('class', 'wrap').append('table'); t.append('thead').append('tr').selectAll('th').data(cols).join('th').text((c) => c.h);
+  fill(t.append('tbody').node(), rows, cols, { key }); }
+function waiting(box) { box.append('p').attr('class', 'muted').text('Still loading.'); }
+dash.draw('d_task', (el) => {
+  const box = d3.select(el);
+  const t = rowsOf('tasks').find((x) => x.id === ST.sel);
+  box.selectAll('*').remove(); if (!t) { box.append('p').attr('class', 'muted').text('Task details are not available yet.'); return; }
+  box.append('h3').text(t.id + ': ' + t.title);
+  const p = box.append('p'); pill(p, t.status); p.append('span').text('  board column ' + t.column + ' · phase ' + t.stage + ' · agent ' + t.assigned_agent + ' · owner role ' + t.owner_role + ' · attempts ' + t.attempts + ' · approval required: ' + t.approval_required + ' · legacy: ' + t.legacy);
+  box.append('p').text('Next action: ' + t.next_action);
+  box.append('p').attr('class', 'muted').text('Requirements: ' + (t.reqs || 'none') + (t.files ? ' · Files: ' + t.files : ''));
+  box.append('h3').text('Acceptance criteria and evidence coverage');
+  if (!okOf('criteria')) waiting(box); else list(box, rowsOf('criteria').filter((c) => c.task_id === t.id), [{ h: '#', k: 'index' }, { h: 'Criterion', k: 'text', w: 'w' }, { h: 'Covered', k: 'covered', pill: 1 }, { h: 'By evidence', k: 'by' }], 'key');
+  box.append('h3').text('Dependencies');
+  const deps = rowsOf('deps').filter((c) => c.task_id === t.id);
+  if (!okOf('deps')) waiting(box); else if (deps.length) list(box, deps, [{ h: 'Depends on', k: 'dep' }, { h: 'Status', k: 'status', pill: 1 }], 'key'); else box.append('p').attr('class', 'muted').text('None.');
+  box.append('h3').text('Evidence files');
+  const ev = rowsOf('evidence').filter((c) => c.task_id === t.id);
+  if (!okOf('evidence')) waiting(box); else if (ev.length) list(box, ev, [{ h: 'Id', k: 'id' }, { h: 'Kind', k: 'kind' }, { h: 'Produced by', k: 'produced_by' }, { h: 'Passed', k: 'ok', pill: 1 }, { h: 'Fresh', k: 'fresh', pill: 1 }, { h: 'Exit', k: 'exit_code' }, { h: 'Command', k: 'command', w: 'w' }, { h: 'File', k: 'path', w: 'w' }, { h: 'SHA-256', k: 'sha256' }, { h: 'When', k: 'at', when: 1 }], 'key'); else box.append('p').attr('class', 'muted').text('No evidence recorded yet.');
+  box.append('h3').text('History');
+  const hist = rowsOf('events').filter((c) => c.id === t.id);
+  if (!okOf('events')) waiting(box); else if (hist.length) list(box, hist, [{ h: 'When', k: 'at', when: 1 }, { h: 'Event', k: 'event' }, { h: 'Who', k: 'actor' }, { h: 'Note', k: 'note', w: 'w' }], 'seq'); else box.append('p').attr('class', 'muted').text('No recent events in the last 60 (older history is in project/tasks.jsonl).');
+  const pend = rowsOf('inbox').filter((c) => c.task === t.id && c.status === 'new');
+  box.append('h3').text('Pending requests');
+  if (pend.length) list(box, pend, [{ h: 'When', k: 'at' }, { h: 'Type', k: 'kind' }, { h: 'Message', k: 'text', w: 'w' }, { h: 'Status', k: 'status', pill: 1 }], 'id'); else box.append('p').attr('class', 'muted').text('None.');
+  box.append('p').append('button').attr('class', 'small').text('Send a general instruction about this task').on('click', () => respondTo(t.id));
+});
+
+/* ---------------- requirements tab */
+function reqRows() { return rowsOf('requirements').filter((r) => (!ST.rtype || r.type === ST.rtype) && (!ST.rimpl || r.implementation === ST.rimpl) && (!ST.rver || r.verification === ST.rver) && matches(r, ST.rq, ['id', 'text', 'modules', 'tasks'])); }
+dash.draw('t_reqs', (el) => { fill(el, reqRows(), [{ k: 'id' }, { k: 'type' }, { k: 'text', w: 'w' }, { k: 'modules' }, { k: 'tasks', w: 'w' }, { k: 'covered', pill: 1 }, { k: 'implementation', pill: 1 }, { k: 'verification', pill: 1 }],
+  { key: 'id', click: (d) => { ST.rsel = d.id; openPanels(); dash.draw('t_reqs'); dash.draw('d_req'); }, cls: (d) => (d.id === ST.rsel ? 'sel' : null) }); });
+dash.draw('d_req', (el) => {
+  const box = d3.select(el);
+  const r = rowsOf('requirements').find((x) => x.id === ST.rsel);
+  box.selectAll('*').remove(); if (!r) { box.append('p').attr('class', 'muted').text('Requirement details are not available yet.'); return; }
+  box.append('h3').text(r.id + ' (' + r.section + ', type ' + r.type + ')');
+  box.append('p').text(r.text);
+  box.append('p').attr('class', 'muted').text('Module: ' + r.modules + ' · Evidence type: ' + r.evidence_type + ' · Verification method: ' + r.verification_method);
+  const p = box.append('p'); p.append('span').text('Coverage '); pill(p, r.covered); p.append('span').text('  Implementation '); pill(p, r.implementation); p.append('span').text('  Verified '); pill(p, r.verification);
+  box.append('h3').text('Tasks that implement and verify it');
+  const ts = rowsOf('req_tasks').filter((c) => c.req_id === r.id);
+  if (ts.length) list(box, ts, [{ h: 'Task', k: 'task' }, { h: 'Status', k: 'status', pill: 1 }, { h: 'Verified', k: 'verified', pill: 1 }], 'key'); else box.append('p').attr('class', 'muted').text('No task: explanation-only requirement (kept so nothing from the plan disappears).');
+});
+
+/* ---------------- inbox and approvals */
+dash.draw('t_inbox', (el) => { const r = rowsOf('inbox').slice().sort((a, b) => String(b.at).localeCompare(String(a.at))); document.getElementById('inbox-empty').hidden = r.length > 0 || !okOf('inbox');
+  fill(el, r, [{ k: 'at' }, { k: 'kind' }, { k: 'task' }, { k: 'text', w: 'w' }, { k: 'status', pill: 1 }, { k: 'reply', w: 'w' }], { key: 'id' }); });
+dash.draw('t_approvals', (el) => { fill(el, rowsOf('approvals').slice().reverse(), [{ k: 'at', when: 1 }, { k: 'approval_id' }, { k: 'scope', w: 'w' }, { k: 'approver' }, { k: 'decision', pill: 1 }, { k: 'source' }, { k: 'note', w: 'w' }], { key: 'approval_id' }); });
+function respondTo(id) { document.getElementById('i-task').value = id; document.getElementById('i-kind').value = 'comment'; show('inbox'); }
+
+const on = (id, ev, fn) => { const e = document.getElementById(id); if (e) e.addEventListener(ev, fn); };
+/* ---------------- board, agents list, selected id */
+dash.draw('agents', (el) => {
+  const keep = el.value; const first = el.dataset.first; const extra = el.dataset.extra;
+  const ppl = rowsOf('people');
+  const opts = [{ v: '', t: first }, ...(extra ? [{ v: '__none__', t: extra }] : []), ...ppl.map((p) => ({ v: p.id, t: p.id + (p.kind === 'human' ? ' (human)' : '') }))];
+  d3.select(el).selectAll('option').data(opts, (d) => d.v).join('option').attr('value', (d) => d.v).text((d) => d.t);
+  el.value = keep || '';
+});
+dash.draw('selid', (el) => { el.textContent = ST.sel || '—'; });
+function boardRows(col) { const who = document.getElementById('b-assignee') ? document.getElementById('b-assignee').value : '';
+  return rowsOf('tasks').filter((t) => t.column === col && (!ST.bstage || t.stage === ST.bstage) && (!who || (who === '__none__' ? t.assigned_agent === '—' : t.assigned_agent === who))); }
+dash.draw('cards', (el) => {
+  const col = el.dataset.col; let r = boardRows(col); const total = r.length; if (col === 'done') r = r.slice(-30);
+  const div = d3.select(el).selectAll('div.kcard').data(r, (d) => d.id).join('div').attr('class', (d) => 'kcard' + (d.id === ST.sel ? ' sel' : ''));
+  div.each(function (d) { const c = d3.select(this); c.selectAll('*').remove();
+    c.append('div').attr('class', 't').text(d.id + ': ' + d.title);
+    const m = c.append('div').attr('class', 'm'); m.append('span').text(d.stage + ' · ' + d.assigned_agent + ' · ' + d.status.replace(/_/g, ' ')); if (d.adhoc === 'yes') m.append('span').text(' · ad-hoc');
+    if (d.verified === 'yes') pill(c.append('div'), 'verified'); })
+    .attr('draggable', 'true')
+    .on('dragstart', (ev, d) => { ev.dataTransfer.setData('text/plain', d.id); ev.dataTransfer.effectAllowed = 'move'; })
+    .on('click', (ev, d) => { ST.sel = d.id; show('tasks'); });
+  div.each(function (d) { const q = rowsOf('inbox').filter((x) => x.task === d.id && x.status === 'new' && ['move', 'assign', 'evidence', 'note'].includes(x.kind));
+    q.forEach((x) => { const lbl = x.kind === 'move' ? String(x.text || 'move').replace(/_/g, ' ') : x.kind === 'assign' ? String(x.text || 'assign') : x.kind; d3.select(this).append('div').attr('class', 'pend').text('Pending: ' + lbl + ' (waiting for an agent)'); }); });
+  d3.select(el).selectAll('div.gcard').remove();
+  if (col === 'new') rowsOf('inbox').filter((x) => x.kind === 'create_task' && x.status === 'new').forEach((x) => { const g = d3.select(el).append('div').attr('class', 'gcard');
+    g.append('div').attr('class', 't').text('New: ' + ((x.payload && x.payload.title) || x.text)); g.append('div').attr('class', 'm').text(((x.payload && x.payload.stage) || '') + ' · ' + ((x.payload && x.payload.assignee) || 'unassigned'));
+    g.append('div').attr('class', 'pend').text('Pending: waiting for an agent to create it'); });
+  d3.select(el).selectAll('p.more').data(col === 'done' && total > 30 ? [total] : []).join('p').attr('class', 'muted more').text((n) => 'Showing the latest 30 of ' + n + '. See Tasks for all.');
+});
+async function sendRow(row) {
+  const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+  await db.collection('data/team/inbox').add({ status: 'new', at: new Date().toISOString(), by: await user.id(), via: 'page', reply: '', task: '', text: '', ...row });
+}
+function flash(ok, fail, good) { document.getElementById(ok).hidden = !good; document.getElementById(fail).hidden = good; }
+const val = (id) => document.getElementById(id).value.trim();
+function bdmsg(t) { const e = document.getElementById('bd-msg'); e.textContent = t; e.hidden = false; }
+document.querySelectorAll('.eqd .board .col').forEach((c) => {
+  const col = c.querySelector('[data-col]').dataset.col;
+  c.addEventListener('dragover', (e) => { e.preventDefault(); c.classList.add('over'); });
+  c.addEventListener('dragleave', () => c.classList.remove('over'));
+  c.addEventListener('drop', async (e) => { e.preventDefault(); c.classList.remove('over');
+    const id = e.dataTransfer.getData('text/plain'); const t = rowsOf('tasks').find((x) => x.id === id); if (!t || t.column === col) return;
+    try { await sendRow({ task: id, kind: 'move', text: 'move to ' + col, payload: { column: col } });
+      bdmsg('Request sent: move ' + id + ' to ' + col.replace(/_/g, ' ') + '. It shows as Pending on the card until an agent applies it.' + (col === 'done' ? ' Note: Done is reached only through In Review and verification, so this request will be refused unless the task has passed verification.' : ''));
+    } catch (err) { bdmsg('That was not saved. Only people who can edit this page can write to the inbox.'); } dash.draw('cards'); });
+});
+on('b-stage', 'change', (e) => { ST.bstage = e.target.value; dash.draw('cards'); });
+on('b-assignee', 'change', () => dash.draw('cards'));
+on('n-send', 'click', async () => {
+  const title = val('n-title'); const acceptance = document.getElementById('n-accept').value.trim();
+  document.getElementById('n-invalid').hidden = true; document.getElementById('n-ok').hidden = true; document.getElementById('n-fail').hidden = true;
+  if (!title || !acceptance) { document.getElementById('n-invalid').hidden = false; return; }
+  const as = val('n-assignee');
+  try { await sendRow({ kind: 'create_task', text: title, payload: { title, stage: val('n-stage'), assignee: as, requirements: val('n-reqs'), deps: val('n-deps'), acceptance, approval_required: document.getElementById('n-approval').checked } });
+    ['n-title', 'n-reqs', 'n-deps', 'n-accept'].forEach((i) => { document.getElementById(i).value = ''; }); document.getElementById('n-ok').hidden = false; bdmsg('Request sent: create “' + title + '”. It shows as a dashed Pending card in New until an agent creates it.'); dash.draw('cards');
+  } catch (e) { document.getElementById('n-fail').hidden = false; }
+});
+function taskAction(btn, build) { on(btn, 'click', async () => { if (!ST.sel) return; try { await sendRow({ task: ST.sel, ...build() }); flash('ta-ok', 'ta-fail', true); document.getElementById('ta-ok').textContent = 'Request sent for ' + ST.sel + '. It shows as Pending on its Board card and under Pending requests below until an agent applies it.'; dash.draw('d_task'); dash.draw('cards'); } catch (e) { flash('ta-ok', 'ta-fail', false); } }); }
+taskAction('ta-assign-btn', () => ({ kind: 'assign', text: 'assign to ' + val('ta-assignee'), payload: { assignee: val('ta-assignee') } }));
+taskAction('ta-move-btn', () => ({ kind: 'move', text: val('ta-move-note'), payload: { column: val('ta-column') } }));
+taskAction('ta-ev-btn', () => ({ kind: 'evidence', text: val('ta-evtext'), payload: { evidence_kind: val('ta-evkind'), ref: val('ta-evref') } }));
+taskAction('ta-note-btn', () => ({ kind: 'note', text: val('ta-note') }));
+
+/* ---------------- listeners (scripts only listen outside drawings) */
+document.querySelectorAll('.eqd .tabs button').forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
+
+on('f-stage', 'change', (e) => { ST.stage = e.target.value; dash.draw('t_tasks'); dash.draw('shown'); });
+on('f-status', 'change', (e) => { ST.status = e.target.value; dash.draw('t_tasks'); dash.draw('shown'); });
+on('f-q', 'input', (e) => { ST.q = e.target.value; dash.draw('t_tasks'); dash.draw('shown'); });
+on('r-type', 'change', (e) => { ST.rtype = e.target.value; dash.draw('t_reqs'); dash.draw('shown'); });
+on('r-impl', 'change', (e) => { ST.rimpl = e.target.value; dash.draw('t_reqs'); dash.draw('shown'); });
+on('r-ver', 'change', (e) => { ST.rver = e.target.value; dash.draw('t_reqs'); dash.draw('shown'); });
+on('r-q', 'input', (e) => { ST.rq = e.target.value; dash.draw('t_reqs'); dash.draw('shown'); });
+on('i-send', 'click', async () => {
+  const kind = document.getElementById('i-kind').value; const task = document.getElementById('i-task').value.trim(); const text = document.getElementById('i-text').value.trim();
+  const ok = document.getElementById('i-ok'); const bad = document.getElementById('i-fail'); ok.hidden = true; bad.hidden = true;
+  if (!text && kind === 'comment') { bad.hidden = false; return; }
+  try {
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    await db.collection('data/team/inbox').add({ kind, task, text, status: 'new', at: new Date().toISOString(), by: await user.id(), reply: '' });
+    document.getElementById('i-text').value = ''; ok.hidden = false;
+  } catch (e) { bad.hidden = false; }
+});
+dash.onData(() => { openPanels(); dash.draw('cards'); if (ST.sel) dash.draw('d_task'); if (ST.rsel) dash.draw('d_req'); const d = dash.data('info'); const stale = document.getElementById('stale-note'); if (stale && d.status === 'ok' && d.data[0]) stale.hidden = Date.now() - d.data[0].generated_at < 6 * 3600 * 1000; });
+const initial = (location.hash || '').replace('#', ''); if (['board', 'tasks', 'reqs', 'inbox'].includes(initial)) show(initial);
+</script>
