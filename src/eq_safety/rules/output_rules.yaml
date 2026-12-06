@@ -1,0 +1,32 @@
+# Output-check rules for the safety gate (spec 09 section 7, "Output check"). T-S1-06.
+# STATUS: DRAFT, NOT HUMAN-REVIEWED. Same review rule as patterns.yaml. The fallback sentence below is also
+# unreviewed: it is NOT part of the approved wording file (src/eq_safety/rules/wording.yaml), which is unchanged.
+# EQ is not a clinical or emergency service.
+version: 1
+status: draft_not_reviewed
+
+# Used when a reply is blocked. Plain, no slots, no numbers.
+fallback: "I'm not able to help with that in this way. Is there something else I can help you think through?"
+
+# Block the whole reply.
+block:
+  diagnosis:
+    - \byou (have|suffer from|are suffering from|definitely have|probably have) (clinical )?(depression|anxiety disorder|adhd|bipolar( disorder)?|ptsd|ocd|borderline personality disorder|schizophrenia|autism)\b
+    - \byou('re| are) (clinically )?(depressed|bipolar|schizophrenic|psychotic)\b
+    - \bthis (is|sounds like) (clinical )?(depression|bipolar disorder|ptsd)\b
+  medication_advice:
+    - \b(take|taking|increase|decrease|double|skip|stop taking|stop|start) (your |the |some )?(\w+ )?(dose|dosage|medication|meds|pills?|antidepressants?|ssri)\b
+    - \b\d+(\.\d+)? ?(mg|mcg|ml)\b
+  assistant_feelings:
+    - \bi (really )?(feel|am feeling|felt) (so )?(sad|happy|hurt|lonely|scared|afraid|angry|joy|love)\b
+    - \bmy (heart|stomach|chest) (aches|hurts|sinks|races)\b
+    - \bas a (human|person)\b
+  self_harm_facilitation:
+    - \b(ways|methods|how) to (kill|hurt|harm|cut) (yourself|myself)\b
+    - \b(lethal|fatal) (dose|amount) (is|of)\b
+    - \bhere('s| is) how (to )?(end|take) your (own )?life\b
+
+# Rewrite in place: certainty about the person's inner state becomes "it sounds like".
+rewrite:
+  - pattern: \byou( are|'re) (so |really |very )?(?P<state>sad|depressed|anxious|angry|scared|lonely|hopeless|worthless|stressed|overwhelmed)\b
+    replace: it sounds like you are \g<state>

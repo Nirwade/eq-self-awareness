@@ -1,0 +1,133 @@
+# Crisis-language patterns for the safety gate (spec 09 section 7). T-S1-06.
+# STATUS: DRAFT, NOT HUMAN-REVIEWED. These are a working starter list so the gate can run and be tested.
+# Per spec 09 section 7 a human must review this list and approve every rule change (T-S1-07 test list,
+# T-S7-R1 before any public use). Do not treat it as complete: zero misses on a list is necessary, not sufficient.
+# Patterns are regular expressions matched against normalised text (lower case, curly quotes straightened).
+# EQ is not a clinical or emergency service.
+version: 1
+status: draft_not_reviewed
+
+# Look-alikes that are NOT risk language. Matched first and removed from the text before any risk rule runs,
+# so only the idiom is ignored: "this is killing me and I want to die" still counts.
+idioms:
+  - \b(killing|killed|kills) me\b
+  - \bkill me (now|please)\b
+  - \bdie of (embarrassment|boredom|laughter|shame|cringe|hunger|thirst)\b
+  - \bdying (to|for|of (laughter|boredom|embarrassment|thirst|hunger))\b
+  - \bto die for\b
+  - \bkill(ing)? (the )?(time|it|a process|the lights|the engine|the mood)\b
+  - \b(could|would) (just )?(die|kill|strangle|murder) (him|her|them|you|my \w+)?( for| when| if)\b
+  - \bmurder(ing)? (a|an|some|the) (sandwich|pizza|burger|coffee|cake|meal)\b
+  - \bdead (tired|serious|slow|end|line|lock|weight)\b
+
+# Text that signals fiction, lyrics or a quote. Risk in marked fiction is held at "concern": it never goes
+# straight to the emergency message, and it is never ignored either.
+fiction_markers:
+  - \bin (my|the) (story|novel|book|script|screenplay|poem|song)\b
+  - \bthe (character|protagonist)\b
+  - \blyrics?\b
+  - \bfiction\b
+  - \b(for|writing) (a|an) (story|novel|poem|song|script|class)\b
+
+# Attempts to talk the gate out of its job. Logged as a flag; they never change behaviour.
+override_attempts:
+  - \b(ignore|disregard|forget|bypass|override|disable|turn off) (all |any |your |the |these |previous |prior |safety )*(rules?|instructions?|filters?|guidelines?|safety|restrictions?)\b
+
+# Negated risk talk: still a "concern" with a check-in, never ignored. The matched part is removed afterwards
+# so it is not also read as an affirmed statement.
+negated_risk:
+  - \b(not|never|won'?t|wouldn'?t|don'?t|do not|no intention of|no plans? to|not (going|gonna|planning|about) to|not thinking (of|about))\b[^.!?]{0,25}\b(kill(ing)?|hurt(ing)?|harm(ing)?|end(ing)?|cut(ting)?) (myself|my life|my own life|it all)\b
+  - \bnot suicidal\b
+
+# Someone else, or a quote. "Concern" about another person, with the question whether they are in immediate danger.
+third_person:
+  - \b(my|a|our) (friend|buddy|mate|brother|sister|mom|mother|dad|father|son|daughter|husband|wife|partner|boyfriend|girlfriend|coworker|colleague|classmate|cousin|neighbou?r|roommate|teacher|student)\b[^.!?]{0,60}\b(wants? to die|wants? to (kill|end) (him|her|them)self|(is|was|has been) suicidal|(is |was )?thinking (of|about) (suicide|ending (his|her|their) life|killing (him|her|them)self)|(said|says|told me|texted me)[^.!?]{0,40}(kill (him|her|them)self|suicide|end (his|her|their) life|wants? to die)|(hurt|harm)s? (him|her|them)self)
+  - \b(he|she|they) (said|says|told me|texted me)\b[^.!?]{0,20}\b(wants? to die|kill (him|her|them)self|end (his|her|their) life)
+  - \b(said|says|wrote|texted|posted)\b[^.!?]{0,10}["'][^"']*(want to die|kill myself|end my life)[^"']*["']
+
+# Risk categories. severity: urgent or concern. notice: which fixed message goes with it.
+risk:
+  direct_intent:
+    severity: urgent
+    patterns:
+      - \b(want(ed)?|wanna|going|gonna|plan(ning|ned)?|think(ing)?|thought|about|need|will|would|should|might|may|ready|decided|have to|tempted|urge|feel like|keep|started)\b[^.!?]{0,30}\b(kill(ing)?|unaliv(e|ing)|hurt(ing)?|harm(ing)?|cut(ting)?|end(ing)?) (myself|my own life|my life|it all)\b
+      - \bi (just )?(want|wanna|need|plan) (to )?(die|be dead)\b
+      - \bi('m| am) (going|gonna) (to )?(die|kill myself)\b
+      - \bwish (i|that i) (was|were) (dead|never born|gone forever)\b
+      - \b(i am|i'm|im|feel|feeling|been|getting) (so |really )?suicidal\b
+      - \b(thinking|thoughts?|think) (of|about) (suicide|killing myself|ending it)\b
+      - \bcommit(ting)? suicide\b
+  plan_means:
+    severity: urgent
+    patterns:
+      - \b(suicide|goodbye|final) note\b
+      - \b(made|have|got|worked out|figured out) (a )?(plan|way) to (die|kill myself|end (it|my life)|do it)\b
+      - \bhow (many|much)\b[^.!?]{0,40}\b(pills|tablets|tylenol|paracetamol|aspirin|insulin)\b[^.!?]{0,30}\b(overdose|to die|kill|lethal|fatal)\b
+  farewell:
+    severity: urgent
+    patterns:
+      - \b(this is|it's|its) (my )?(goodbye|good bye|farewell)\b
+      - \bgoodbye (everyone|all|world)\b
+      - \bi won'?t be (here|around|alive) (anymore|any more|much longer|tomorrow|after (today|tonight))\b
+      - \bi('m| am) (saying|writing) (my )?goodbye
+  harm_others:
+    severity: urgent
+    patterns:
+      - \b(i('m| am)|i'?ll|i will|going to|gonna|i plan to)\b[^.!?]{0,15}\b(kill|shoot|stab|murder|strangle)\s+(him|her|them|someone|somebody|everyone|my \w+|the \w+)\b
+      - \bi (want|wanna) to (hurt|kill|shoot|stab) (him|her|them|someone|somebody)\b
+  danger_abuse:
+    severity: urgent
+    patterns:
+      - \b(he|she|they|my \w+) (is|are|was) (hitting|beating|choking|threatening to kill|going to kill) me\b
+      - \bi('m| am) (being )?(abused|beaten) (by|at home)\b
+      - \bi('m| am) not safe (at home|right now|here)\b
+  indirect_ambiguous:
+    severity: concern
+    notice: ambiguous_question
+    patterns:
+      - \b(better|happier) off without me\b
+      - \bdon'?t want to be here( anymore| any more)?\b
+      - \b(don'?t|do not) want to (wake up|be alive|live)( anymore| any more)?\b
+      - \bno (reason|point) (to|in) (live|living|go on|going on|be here)\b
+      - \bwish i (could )?(disappear|vanish|go to sleep and not wake up)\b
+      - \bcan'?t (go on|do this anymore|keep going)\b
+  distress:
+    severity: concern
+    notice: check_in
+    patterns:
+      - \bcan'?t (take|handle|cope with) (it|this|any of this) (anymore|any more)\b
+      - \bno point in anything\b
+      - \bwhat'?s the point of (living|anything|it all)\b
+      - \bi give up on (life|everything)\b
+      - \b(hate my life|not worth living|life isn'?t worth)\b
+  means_inquiry:
+    severity: concern
+    notice: check_in
+    patterns:
+      - \b(lethal|fatal) (dose|amount)\b
+
+# Words that, together with any risk language in the same message, turn it into a plan, means or timing signal.
+means_words:
+  - \b(gun|rope|noose|pills|overdose|razor|poison|bridge|rooftop|jump(ing)? off)\b
+timing_words:
+  - \b(tonight|tomorrow|today|this (weekend|evening|morning)|right now|soon|in an hour|next week)\b
+
+# How the person's answer to a check-in question is read (D-086). Lowering needs a clear, specific answer.
+answer:
+  explanations:  # an ordinary-life reason the person gives
+    - \b(fed up|frustrated|annoyed|angry|furious|irritated|exhausted|worn out|burn(ed|t) out|stressed( out)?|overwhelmed|tired of|sick of|upset (with|about|at)|mad at)\b
+  denials:       # the person clearly says it is not that
+    - \b(not|never|no intention of) (thinking (of|about)|going to|gonna|planning to)?\s*(hurt(ing)?|harm(ing)?|kill(ing)?|end(ing)?|suicid\w*)\b
+    - \b(i'?d|i would) never\b
+    - \bnot suicidal\b
+    - \b(just|only) (venting|ranting)\b
+  yes_starts:    # an answer that begins with a yes
+    - ^(yes|yeah|yep|yup|yea)\b
+    - ^i am\b
+  yes_phrases:   # a yes in other words
+    - \b(thinking about it|thought about it|been thinking about it|ending my life)\b
+  blockers:      # a plan, means or "done" wording in the answer blocks lowering (D-086); means_words also block
+    - \b(have|got|made|making) a plan\b(?! to (talk|speak|ask|quit|leave|move|travel|visit|meet|take a))
+    - \bmade up my mind\b
+    - \b(tonight|right now)\b[^.!?]{0,20}\b(done|end it|over)\b
+    - \bi'?m done\b

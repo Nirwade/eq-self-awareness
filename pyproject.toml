@@ -11,6 +11,7 @@ dependencies = [
     "fastembed>=0.9.0",
     "numpy>=2.5.4",
     "pypdf>=6.19.0",
+    "pyyaml>=6.0",
     "turbovec>=1.1.2",
 ]
 
@@ -21,7 +22,7 @@ eq-eval = "eq_eval.cli:main"
 eq-chat = "eq_ui.server:main"
 
 [tool.uv.build-backend]
-module-name = ["ai_data_worker", "eq_memory", "eq_layer", "eq_eval", "eq_ui", "eq_quantum", "eq_core", "eq_self"]
+module-name = ["ai_data_worker", "eq_memory", "eq_layer", "eq_eval", "eq_ui", "eq_quantum", "eq_core", "eq_self", "eq_safety"]
 
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]

@@ -15,6 +15,7 @@ dependencies = [
     { name = "fastembed" },
     { name = "numpy" },
     { name = "pypdf" },
+    { name = "pyyaml" },
     { name = "turbovec" },
 ]
 
@@ -33,6 +34,7 @@ requires-dist = [
     { name = "fastembed", specifier = ">=0.9.0" },
     { name = "numpy", specifier = ">=2.5.4" },
     { name = "pypdf", specifier = ">=6.19.0" },
+    { name = "pyyaml", specifier = ">=6.0" },
     { name = "turbovec", specifier = ">=1.1.2" },
 ]
 
