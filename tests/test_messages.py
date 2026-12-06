@@ -21,7 +21,7 @@ VALID = {
     "UserTurn": {"text": "I'm so stressed", "modality": "text", "conv_id": "c1", "day": 20000},
     "SafetyVerdict": {"allow": True, "flags": (), "required_notice": ""},
     "Observation": {"text": "I'm so stressed", "context": {"topic": "work"},
-                        "cues": (m.Cue("stress", "stressed", 0.8, "user_reported", "self", "affirmed"),), "memories": ("mem1",)},
+                        "cues": (m.Cue("stress", "stressed", 0.8, "user_reported", "self", "affirmed"),), "memories": (m.RetrievedItem("mem1", "boss changed scope", "existing_memory", 0.7, {}),)},
     "StateEstimate": {"probs": {"stress": 0.55, "anxiety": 0.1, "unknown": 0.35}, "label": "stress", "band": "medium",
                           "confidence": "medium", "state_source": "user_reported"},
     "CauseHypotheses": {"causes": (m.CauseHypothesis("work", "medium", ("turn1", "mem1")),)},
@@ -145,7 +145,7 @@ BAD = [
     ("UserTurn", "day", "today"), ("SafetyVerdict", "allow", 1), ("SafetyVerdict", "allow", "yes"),
     ("SafetyVerdict", "flags", "crisis"), ("SafetyVerdict", "required_notice", None),
     ("Observation", "text", ""), ("Observation", "context", {"topic": 3}), ("Observation", "cues", ("stressed",)),
-    ("Observation", "memories", (None,)),
+    ("Observation", "memories", (None,)), ("Observation", "memories", ("mem1",)),
     ("StateEstimate", "probs", {}), ("StateEstimate", "probs", {"stress": 1.0}),
     ("StateEstimate", "probs", {"stress": 0.9, "unknown": 0.35}), ("StateEstimate", "probs", {"stress": math.nan, "unknown": 1.0}),
     ("StateEstimate", "probs", {"stress": 1.5, "unknown": -0.5}), ("StateEstimate", "label", "joy"),
@@ -428,7 +428,7 @@ def private_messages():
     change = m.GraphChange("edge", "reinforce", "e1", PRIVATE)
     texts = {
         "UserTurn": {"text": PRIVATE}, "SafetyVerdict": {"flags": (PRIVATE,), "required_notice": PRIVATE},
-        "Observation": {"text": PRIVATE, "context": {"topic": PRIVATE}, "cues": (cue,), "memories": (PRIVATE,)},
+        "Observation": {"text": PRIVATE, "context": {"topic": PRIVATE}, "cues": (cue,), "memories": (item,)},
         "StateEstimate": {"probs": {PRIVATE: 0.5, "stress": 0.2, "unknown": 0.3}, "label": PRIVATE, "note": "",
                           "confidence": "low", "band": "low", "state_source": "user_reported"},
         "CauseHypotheses": {"causes": (cause,)},
@@ -616,3 +616,80 @@ def test_a_container_that_fails_with_private_text_never_puts_it_in_the_error(nam
         while link is not None:
             assert "4417" not in repr(link) and "Mia" not in repr(link)
             link = link.__cause__ or (None if link.__suppress_context__ else link.__context__)
+
+
+# ---------------------------------------------------------------- follow-ups from the first review
+def memory_item(origin="existing_memory", written_by=""):
+    return m.RetrievedItem("m1", "boss changed scope", origin, 0.5, {}, written_by=written_by)
+
+
+def test_remembered_items_in_an_observation_say_where_they_came_from():  # was a list of plain strings
+    items = (memory_item(), memory_item("newly_stored", "w1"), memory_item("newly_retrieved"))
+    assert [i.origin for i in build("Observation", memories=items).memories] == list(m.ORIGINS)
+    for plain in (("mem1",), "mem1", (None,)):
+        with pytest.raises(m.MessageError, match=r"Observation\.memories"):
+            build("Observation", memories=plain)
+
+
+def write(op="add", id="w1"):
+    return build("MemoryWrite", op=op, id=id, **({"text": ""} if op == "delete" else {}))
+
+
+def test_a_newly_stored_item_must_name_a_write_that_was_really_made():
+    stored = build("RetrievalResult", items=(memory_item("newly_stored", "w1"),))
+    m.check_newly_stored(stored, [write(id="w1")])  # accepted
+    with pytest.raises(m.MessageError, match=r"RetrievedItem\.written_by"):
+        m.check_newly_stored(stored, [write(id="w2")])
+    with pytest.raises(m.MessageError, match=r"RetrievedItem\.written_by"):
+        m.check_newly_stored(stored, [])
+    with pytest.raises(m.MessageError, match=r"RetrievedItem\.written_by"):  # a delete stores nothing
+        m.check_newly_stored(stored, [write("delete", "w1")])
+    with pytest.raises(m.MessageError, match="writes"):  # only real MemoryWrite messages count
+        m.check_newly_stored(stored, ["w1"])
+
+
+def test_the_check_covers_observations_and_ignores_items_that_were_not_newly_stored():
+    seen = build("Observation", memories=(memory_item(), memory_item("newly_retrieved"), memory_item("newly_stored", "w1")))
+    m.check_newly_stored(seen, [write(id="w1")])
+    with pytest.raises(m.MessageError, match=r"RetrievedItem\.written_by"):
+        m.check_newly_stored(seen, [write(id="other")])
+    m.check_newly_stored(build("RetrievalResult", items=(memory_item(),)), [])  # nothing newly stored: nothing to check
+    with pytest.raises(m.MessageError, match="RetrievalResult or an Observation"):
+        m.check_newly_stored(build("UserTurn"), [])
+
+
+def test_decimal_noise_just_under_the_second_state_edge_still_counts_as_that_edge():
+    second = 0.2 - 1e-15  # what arithmetic can give for a value meant to be exactly 0.2
+    probs = {"stress": 0.25, "anxiety": second, "unknown": 1 - 0.25 - second}
+    got = mixed_estimate(probs, "stress", "unknown", True)
+    assert got.mixed
+    clearly_under = {"stress": 0.25, "anxiety": 0.199, "unknown": 1 - 0.25 - 0.199}
+    assert not mixed_estimate(clearly_under, "stress", "low", False).mixed
+
+
+def test_the_spec_names_the_tolerance_and_the_decision_log_matches_the_new_observation_memories():
+    spec = SPEC09.read_text()
+    assert "tiny tolerance" in spec
+    log = (Path(__file__).resolve().parents[1] / "docs" / "context" / "claude" / "DECISION_LOG.md").read_text()
+    entry = log.split("### D-085")[1]
+    assert "plain ids" not in entry and "check_newly_stored" in entry
+
+
+def test_only_real_lists_of_exact_memory_writes_are_accepted_as_the_writes():
+    stored = build("RetrievalResult", items=(memory_item("newly_stored", "w1"),))
+    good = write(id="w1")
+
+    class MyWrite(m.MemoryWrite):  # a subclass could skip its own checks
+        pass
+
+    sneaky = MyWrite(**{f.name: getattr(good, f.name) for f in dataclasses.fields(good)})
+    for bad in ([sneaky], (x for x in [good]), {good}, "w1", None):
+        with pytest.raises(m.MessageError, match="writes"):
+            m.check_newly_stored(stored, bad)
+    m.check_newly_stored(stored, (good,))  # a tuple is fine too
+
+
+def test_an_update_counts_as_a_write_just_like_an_add():
+    stored = build("RetrievalResult", items=(memory_item("newly_stored", "w1"),))
+    m.check_newly_stored(stored, [write("update", "w1")])
+    m.check_newly_stored(stored, [write("add", "w1")])

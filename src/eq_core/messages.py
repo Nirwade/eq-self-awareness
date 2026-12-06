@@ -335,14 +335,14 @@ class Observation(Message):
     text: str
     context: Mapping[str, str]
     cues: tuple[Cue, ...]
-    memories: tuple[str, ...]
+    memories: tuple[RetrievedItem, ...]  # each says where it came from: existing memory, newly stored or newly retrieved
     extraction_error: bool = False  # spec 09 section 2: extraction failed, so there are no cues
 
     def _validate(self) -> None:
         self._text("text")
         self._mapping("context", lambda v: isinstance(v, str), "strings")
         self._items("cues", Cue)
-        self._items("memories", str)
+        self._items("memories", RetrievedItem)
         self._flag("extraction_error")
         if self.extraction_error and self.cues:
             self._fail("cues", "must be empty when extraction failed")
@@ -574,3 +574,21 @@ MESSAGE_TYPES: tuple[type[Message], ...] = (
     RetrievalResult, MemoryWrite, PersonClaimUpdate, Recommendation, OutcomeRecord, LearningSignal, GraphUpdate,
     ConsentCheck, ConsentResult, Checkpoint,
 )
+
+
+# ---------------------------------------------------------------- checks that need more than one message
+def check_newly_stored(message: Message, writes: Any) -> None:
+    """A newly stored item must name a MemoryWrite that really was made this turn (add or update, not a delete).
+    One message cannot know that, so the module that builds a RetrievalResult or Observation calls this with the
+    writes it made. Items of any other origin are not checked."""
+    if not isinstance(writes, (list, tuple)) or not all(type(w) is MemoryWrite for w in writes):
+        raise MessageError("check_newly_stored: writes must be a list of MemoryWrite messages")
+    if isinstance(message, RetrievalResult):
+        items = message.items
+    elif isinstance(message, Observation):
+        items = message.memories
+    else:
+        raise MessageError("check_newly_stored: needs a RetrievalResult or an Observation")
+    made = {w.id for w in writes if w.op != "delete"}
+    if any(i.origin == "newly_stored" and i.written_by not in made for i in items):
+        raise MessageError("RetrievedItem.written_by must be the id of a MemoryWrite (not a delete) made this turn")
