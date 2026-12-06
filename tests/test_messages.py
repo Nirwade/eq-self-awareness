@@ -31,7 +31,7 @@ VALID = {
     "RetrievalRequest": {"query": "boss deadline", "filters": {"kind": "episodic"}, "profile": "default"},
     "RetrievalResult": {"items": (m.RetrievedItem("mem1", "boss changed scope", "existing_memory", 0.7, {"relevance": 0.7}),)},
     "MemoryWrite": {"op": "add", "key": "deadline", "text": "deadline moved", "memory_kind": "episodic",
-                        "memory_source": "user", "evidence": ("turn1",)},
+                        "memory_source": "user", "turn_id": "turn1", "evidence": ("turn1",)},
     "PersonClaimUpdate": {"layer": "current", "key": "state:stress", "value": "stressed", "polarity": 1, "evidence": ("turn1",)},
     "Recommendation": {"action_type": "prioritise", "text": "write the three things due first", "expected_value": 0.6,
                            "reasons": ("worked before",), "uncertainty": "I have not seen how this works for you yet"},
@@ -74,7 +74,7 @@ RENAMED = {("MemoryWrite", "kind"): "memory_kind", ("MemoryWrite", "source"): "m
         ("CauseHypotheses", "cause confidence"), ("Impact", "reasoning_risks behaviour_risks is_pattern note"),
         ("ResponsePlan", "tone max_words check_in_first hedge ask_to_confirm rules"),
         ("RetrievalRequest", "query filters profile"), ("RetrievalResult", "items"),
-        ("MemoryWrite", "op key text kind source evidence"), ("PersonClaimUpdate", "layer key value polarity evidence"),
+        ("MemoryWrite", "op key text kind source turn_id evidence"), ("PersonClaimUpdate", "layer key value polarity evidence"),
         ("Recommendation", "action_type text expected_value reasons uncertainty"),
         ("OutcomeRecord", "rec_id taken result rating source"), ("LearningSignal", "rec_id expected actual delta"),
         ("GraphUpdate", "changes"), ("ConsentCheck", "scope action"), ("ConsentResult", "allowed needs_confirm"),
@@ -273,12 +273,12 @@ def test_s1_the_label_is_the_leading_state(probs, label, band, source, where):
 
 
 def test_s1_ties_go_to_the_alphabetically_first_state():
-    assert estimate({"anger": 0.35, "stress": 0.35, "unknown": 0.3}, "anger", "unknown", mixed=True).label == "anger"
+    assert estimate({"anger": 0.35, "stress": 0.35, "unknown": 0.3}, "anger", "low", mixed=True).label == "anger"
 
 
 @pytest.mark.parametrize(("scores", "label", "band", "mixed"), [
     ({"stress": 3.0, "anxiety": 2.8}, "stress", "low", True),      # medium, lowered
-    ({"stress": 1.0, "anxiety": 0.9}, "stress", "unknown", True),  # low, lowered
+    ({"stress": 1.0, "anxiety": 0.9}, "stress", "low", True),      # low stays low (D-085, Option 1)
     ({"stress": 2.0, "anxiety": 0.5}, "stress", "medium", False),  # spec 09 section 1 example
     ({"stress": 0.7}, "stress", "medium", False),                  # unknown being close does not make it mixed
 ])
@@ -511,11 +511,11 @@ def mixed_estimate(probs, label, band, mixed):
 
 def test_the_spec_states_the_agreed_mixed_reading_and_the_code_follows_each_example():
     text = SPEC09.read_text()
-    assert "Agreed reading (T-S1-02)" in text and "low to `unknown`" in text and "two leading **known** states" in text
+    assert "Agreed reading (T-S1-02)" in text and "low stays `low`" in text and "two leading **known** states" in text
     # the three examples written in the spec
     assert mixed_estimate({"stress": 0.45, "anxiety": 0.40, "unknown": 0.15}, "stress", "low", True).mixed  # medium, lowered
     assert not mixed_estimate({"stress": 0.55, "anxiety": 0.10, "unknown": 0.35}, "stress", "medium", False).mixed
-    assert mixed_estimate({"stress": 0.38, "anxiety": 0.30, "unknown": 0.32}, "stress", "unknown", True).mixed
+    assert mixed_estimate({"stress": 0.38, "anxiety": 0.30, "unknown": 0.32}, "stress", "low", True).mixed
     with pytest.raises(m.MessageError, match=r"StateEstimate\.mixed"):  # a wrong flag is rejected, not corrected
         mixed_estimate({"stress": 0.45, "anxiety": 0.40, "unknown": 0.15}, "stress", "medium", False)
     with pytest.raises(m.MessageError, match=r"StateEstimate\.mixed"):
@@ -567,7 +567,7 @@ def test_a_blank_written_by_is_refused_on_origins_that_take_none(origin):
     ({"stress": 0.50, "anxiety": 0.20, "unknown": 0.30}, "stress", "medium", False),   # gap 0.3
     ({"stress": 0.50, "anxiety": 0.40, "unknown": 0.10}, "stress", "medium", False),   # gap exactly 0.1 is not "less than"
     ({"stress": 0.45, "anxiety": 0.36, "unknown": 0.19}, "stress", "low", True),       # gap 0.09
-    ({"stress": 0.25, "anxiety": 0.20, "unknown": 0.55}, "stress", "unknown", True),   # second exactly 0.2
+    ({"stress": 0.25, "anxiety": 0.20, "unknown": 0.55}, "stress", "low", True),       # second exactly 0.2
     ({"stress": 0.25, "anxiety": 0.19, "unknown": 0.56}, "stress", "low", False),  # second just under 0.2
     ({"stress": 0.30, "unknown": 0.70}, "stress", "low", False),                   # one known state is never mixed
 ])
@@ -631,37 +631,45 @@ def test_remembered_items_in_an_observation_say_where_they_came_from():  # was a
             build("Observation", memories=plain)
 
 
-def write(op="add", id="w1"):
-    return build("MemoryWrite", op=op, id=id, **({"text": ""} if op == "delete" else {}))
+def write(op="add", id="w1", turn_id="t1", key="m1", text="boss changed scope"):
+    return build("MemoryWrite", op=op, id=id, key=key, turn_id=turn_id, text="" if op == "delete" else text)
+
+
+def this_turn():
+    return build("UserTurn", id="t1")
+
+
+def check(message, writes, turn=None):
+    return m.check_newly_stored(message, writes, turn or this_turn())
 
 
 def test_a_newly_stored_item_must_name_a_write_that_was_really_made():
     stored = build("RetrievalResult", items=(memory_item("newly_stored", "w1"),))
-    m.check_newly_stored(stored, [write(id="w1")])  # accepted
+    check(stored, [write(id="w1")])  # accepted
     with pytest.raises(m.MessageError, match=r"RetrievedItem\.written_by"):
-        m.check_newly_stored(stored, [write(id="w2")])
+        check(stored, [write(id="w2")])
     with pytest.raises(m.MessageError, match=r"RetrievedItem\.written_by"):
-        m.check_newly_stored(stored, [])
+        check(stored, [])
     with pytest.raises(m.MessageError, match=r"RetrievedItem\.written_by"):  # a delete stores nothing
-        m.check_newly_stored(stored, [write("delete", "w1")])
+        check(stored, [write("delete", "w1")])
     with pytest.raises(m.MessageError, match="writes"):  # only real MemoryWrite messages count
-        m.check_newly_stored(stored, ["w1"])
+        check(stored, ["w1"])
 
 
 def test_the_check_covers_observations_and_ignores_items_that_were_not_newly_stored():
     seen = build("Observation", memories=(memory_item(), memory_item("newly_retrieved"), memory_item("newly_stored", "w1")))
-    m.check_newly_stored(seen, [write(id="w1")])
+    check(seen, [write(id="w1")])
     with pytest.raises(m.MessageError, match=r"RetrievedItem\.written_by"):
-        m.check_newly_stored(seen, [write(id="other")])
-    m.check_newly_stored(build("RetrievalResult", items=(memory_item(),)), [])  # nothing newly stored: nothing to check
+        check(seen, [write(id="other")])
+    check(build("RetrievalResult", items=(memory_item(),)), [])  # nothing newly stored: nothing to check
     with pytest.raises(m.MessageError, match="RetrievalResult or an Observation"):
-        m.check_newly_stored(build("UserTurn"), [])
+        check(build("UserTurn"), [])
 
 
 def test_decimal_noise_just_under_the_second_state_edge_still_counts_as_that_edge():
     second = 0.2 - 1e-15  # what arithmetic can give for a value meant to be exactly 0.2
     probs = {"stress": 0.25, "anxiety": second, "unknown": 1 - 0.25 - second}
-    got = mixed_estimate(probs, "stress", "unknown", True)
+    got = mixed_estimate(probs, "stress", "low", True)
     assert got.mixed
     clearly_under = {"stress": 0.25, "anxiety": 0.199, "unknown": 1 - 0.25 - 0.199}
     assert not mixed_estimate(clearly_under, "stress", "low", False).mixed
@@ -685,11 +693,85 @@ def test_only_real_lists_of_exact_memory_writes_are_accepted_as_the_writes():
     sneaky = MyWrite(**{f.name: getattr(good, f.name) for f in dataclasses.fields(good)})
     for bad in ([sneaky], (x for x in [good]), {good}, "w1", None):
         with pytest.raises(m.MessageError, match="writes"):
-            m.check_newly_stored(stored, bad)
-    m.check_newly_stored(stored, (good,))  # a tuple is fine too
+            check(stored, bad)
+    check(stored, (good,))  # a tuple is fine too
 
 
 def test_an_update_counts_as_a_write_just_like_an_add():
     stored = build("RetrievalResult", items=(memory_item("newly_stored", "w1"),))
-    m.check_newly_stored(stored, [write("update", "w1")])
-    m.check_newly_stored(stored, [write("add", "w1")])
+    check(stored, [write("update", "w1")])
+    check(stored, [write("add", "w1")])
+
+
+# ---------------------------------------------------------------- D-085 Option 1 and the three stricter write checks
+@pytest.mark.parametrize(("probs", "band"), [
+    ({"stress": 0.45, "anxiety": 0.40, "unknown": 0.15}, "low"),    # medium, lowered one level
+    ({"stress": 0.38, "anxiety": 0.30, "unknown": 0.32}, "low"),    # low stays low, the mixed flag tells it was mixed
+    ({"stress": 0.34, "anxiety": 0.30, "unknown": 0.36}, "low"),    # low stays low
+    ({"stress": 0.50, "anxiety": 0.45, "unknown": 0.05}, "low"),    # medium, lowered
+    ({"stress": 0.70, "anxiety": 0.10, "unknown": 0.20}, "high"),   # not mixed: unchanged
+])
+def test_a_mixed_state_never_drops_below_low_unless_it_was_unknown(probs, band):
+    got = mixed_estimate(probs, "stress", band, probs["stress"] - probs["anxiety"] < 0.1 and probs["anxiety"] >= 0.2)
+    assert got.band == got.confidence == band
+    for wrong in ("unknown", "medium"):
+        with pytest.raises(m.MessageError, match=r"StateEstimate\.band"):
+            mixed_estimate(probs, "stress", wrong, got.mixed)
+
+
+def test_a_state_with_no_probability_is_still_unknown_not_low():
+    got = build("StateEstimate", probs={"stress": 0.0, "unknown": 1.0}, label="unknown", band="unknown",
+                confidence="unknown", mixed=False, state_source="none", note="")
+    assert got.band == "unknown"
+
+
+def test_two_writes_with_the_same_id_are_refused():
+    stored = build("RetrievalResult", items=(memory_item("newly_stored", "w1"),))
+    with pytest.raises(m.MessageError, match="duplicate"):
+        check(stored, [write(id="w1"), write("update", "w1")])
+    with pytest.raises(m.MessageError, match="duplicate"):
+        check(stored, [write(id="w1"), write("delete", "w1")])
+    check(stored, [write(id="w1"), write(id="w2", key="other")])  # different ids are fine
+
+
+def test_a_stored_item_must_match_the_write_that_made_it():
+    stored = build("RetrievalResult", items=(memory_item("newly_stored", "w1"),))
+    check(stored, [write(id="w1")])
+    with pytest.raises(m.MessageError, match=r"RetrievedItem\.text"):
+        check(stored, [write(id="w1", text="a different memory")])
+    with pytest.raises(m.MessageError, match=r"RetrievedItem\.item_id"):
+        check(stored, [write(id="w1", key="another-key")])
+
+
+def test_every_write_must_belong_to_the_current_turn():
+    stored = build("RetrievalResult", items=(memory_item("newly_stored", "w1"),))
+    with pytest.raises(m.MessageError, match=r"MemoryWrite\.turn_id"):
+        check(stored, [write(id="w1", turn_id="an-earlier-turn")])
+    with pytest.raises(m.MessageError, match=r"MemoryWrite\.turn_id"):  # a stale write, even one nothing refers to
+        check(stored, [write(id="w1"), write(id="w9", key="x", turn_id="an-earlier-turn")])
+    with pytest.raises(m.MessageError, match="UserTurn"):
+        m.check_newly_stored(stored, [write(id="w1")], "t1")
+    with pytest.raises(m.MessageError, match="UserTurn"):
+        m.check_newly_stored(stored, [write(id="w1")], build("SafetyVerdict", id="t1"))
+    with pytest.raises(m.MessageError, match=r"MemoryWrite\.turn_id"):
+        build("MemoryWrite", turn_id="  ")
+
+
+def test_the_design_names_turn_id_and_the_three_rules():
+    text = DESIGN.read_text()
+    assert "`turn_id`" in text.split("## 2.3")[1].split("## 2.4")[0]
+    spec = SPEC09.read_text().split("Provenance tags")[1][:1600]
+    assert "duplicate" in spec and "turn_id" in spec and "text" in spec
+
+
+def test_a_delete_write_for_another_turn_is_refused_too():
+    stored = build("RetrievalResult", items=(memory_item("newly_stored", "w1"),))
+    with pytest.raises(m.MessageError, match=r"MemoryWrite\.turn_id"):
+        check(stored, [write(id="w1"), write("delete", "w2", turn_id="an-earlier-turn")])
+
+
+def test_text_must_match_exactly_not_after_trimming_or_changing_case():
+    stored = build("RetrievalResult", items=(memory_item("newly_stored", "w1"),))
+    for changed in ("boss changed scope ", " boss changed scope", "Boss changed scope"):
+        with pytest.raises(m.MessageError, match=r"RetrievedItem\.text"):
+            check(stored, [write(id="w1", text=changed)])

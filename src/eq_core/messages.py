@@ -375,8 +375,9 @@ class StateEstimate(Message):
         if self.mixed != mixed:
             self._fail("mixed", f"must be {mixed} for these probabilities")
         expected = UNKNOWN if leading == UNKNOWN else band_for(self.probs[leading])
-        if mixed:
-            expected = CONFIDENCE[max(CONFIDENCE.index(expected) - 1, 0)]
+        if mixed and expected != UNKNOWN:
+            # one level lower, but never below "low": the `mixed` flag already tells it was mixed (D-085, Option 1)
+            expected = CONFIDENCE[max(CONFIDENCE.index(expected) - 1, CONFIDENCE.index("low"))]
         if self.band != expected:
             self._fail("band", f'must be "{expected}" for these probabilities')
         if self.confidence != self.band:
@@ -455,10 +456,11 @@ class MemoryWrite(Message):
     text: str
     memory_kind: str
     memory_source: str
+    turn_id: str  # the id of the UserTurn this write was made for, so a write can be tied to its turn
 
     def _validate(self) -> None:
         self._one_of("op", MEMORY_OPS)
-        self._text("key")
+        self._text("key", "turn_id")
         if self.op == "delete":
             if self.text != "":
                 self._fail("text", "must be empty for a delete, so forgotten content does not travel")
@@ -577,18 +579,37 @@ MESSAGE_TYPES: tuple[type[Message], ...] = (
 
 
 # ---------------------------------------------------------------- checks that need more than one message
-def check_newly_stored(message: Message, writes: Any) -> None:
-    """A newly stored item must name a MemoryWrite that really was made this turn (add or update, not a delete).
-    One message cannot know that, so the module that builds a RetrievalResult or Observation calls this with the
-    writes it made. Items of any other origin are not checked."""
+def check_newly_stored(message: Message, writes: Any, turn: Any) -> None:
+    """Confirm that every newly stored item came from a real write made for this turn. One message cannot know that,
+    so the module that builds a RetrievalResult or Observation calls this with the writes it made and the UserTurn.
+
+    Rejected: writes that are not a list or tuple of exact MemoryWrite messages; two writes with the same id; a write
+    made for a different turn (checked for every write given, not only those used); a newly stored item whose write
+    is missing or was a delete; an item whose id or text differs from its write's key or text. Items of any other
+    origin are not checked. The writes are still the caller's list: this cannot find a write the caller left out."""
     if not isinstance(writes, (list, tuple)) or not all(type(w) is MemoryWrite for w in writes):
         raise MessageError("check_newly_stored: writes must be a list of MemoryWrite messages")
+    if type(turn) is not UserTurn:
+        raise MessageError("check_newly_stored: turn must be the UserTurn these writes were made for")
     if isinstance(message, RetrievalResult):
         items = message.items
     elif isinstance(message, Observation):
         items = message.memories
     else:
         raise MessageError("check_newly_stored: needs a RetrievalResult or an Observation")
-    made = {w.id for w in writes if w.op != "delete"}
-    if any(i.origin == "newly_stored" and i.written_by not in made for i in items):
-        raise MessageError("RetrievedItem.written_by must be the id of a MemoryWrite (not a delete) made this turn")
+    ids = [w.id for w in writes]
+    if len(ids) != len(set(ids)):
+        raise MessageError("check_newly_stored: duplicate write ids")
+    if any(w.turn_id != turn.id for w in writes):
+        raise MessageError("MemoryWrite.turn_id must be the id of the current turn")
+    made = {w.id: w for w in writes if w.op != "delete"}
+    for item in items:
+        if item.origin != "newly_stored":
+            continue
+        made_by = made.get(item.written_by)
+        if made_by is None:
+            raise MessageError("RetrievedItem.written_by must be the id of a MemoryWrite (not a delete) made this turn")
+        if item.item_id != made_by.key:
+            raise MessageError("RetrievedItem.item_id must equal the key of the write that stored it")
+        if item.text != made_by.text:
+            raise MessageError("RetrievedItem.text must equal the text of the write that stored it")
