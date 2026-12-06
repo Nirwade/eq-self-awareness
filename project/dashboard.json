@@ -1,7 +1,7 @@
 {
- "generated_at": 1796541934964,
- "git_commit": "7df15b8",
- "git_dirty_tracked": true,
+ "generated_at": 1796542100743,
+ "git_commit": "974d6d6",
+ "git_dirty_tracked": false,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
  "trace_violations": [],
@@ -234,7 +234,7 @@
      "covered": true,
      "by": [
       "EV-000240",
-      "EV-000544"
+      "EV-000555"
      ]
     },
     {
@@ -243,7 +243,7 @@
      "covered": true,
      "by": [
       "EV-000240",
-      "EV-000544"
+      "EV-000555"
      ]
     },
     {
@@ -251,7 +251,7 @@
      "text": "tests green",
      "covered": true,
      "by": [
-      "EV-000545"
+      "EV-000556"
      ]
     }
    ],
@@ -1247,6 +1247,37 @@
      "covers": [
       2
      ]
+    },
+    {
+     "id": "EV-000555",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-01/EV-000555-script.txt",
+     "sha256": "c68e424e402a",
+     "command": "script project_runtime/checks/git_clean.py",
+     "exit_code": 0,
+     "at": 1796542041302,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-000556",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-01/EV-000556-pytest.txt",
+     "sha256": "6a839c9bdfb4",
+     "command": "pytest tests",
+     "exit_code": 0,
+     "at": 1796542066645,
+     "covers": [
+      2
+     ]
     }
    ],
    "verified": true,
@@ -1291,11 +1322,11 @@
    "artifacts": [
     "git log: dbe491c, 0469c05, 2e3a5e6, d3a63f8, e53d487"
    ],
-   "history_len": 37,
+   "history_len": 38,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796541923260,
+    "at": 1796542066653,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -33056,14 +33087,6 @@
  ],
  "events": [
   {
-   "id": "T-S0-04",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796538506545,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
    "id": "T-S1-03",
    "event": "held",
    "actor": "system",
@@ -33532,6 +33555,14 @@
    "event": "rechecked",
    "actor": "runner",
    "at": 1796541930215,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796542066653,
    "note": "all criteria covered",
    "status": "completed"
   }
