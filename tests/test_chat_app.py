@@ -162,3 +162,12 @@ def test_only_the_gated_chat_calls_the_model_in_the_interface_code():
                 calls = [n for n in _own_calls(fn) if isinstance(n.func, ast.Attribute) and n.func.attr == "chat"
                          and not (isinstance(n.func.value, ast.Name) and n.func.value.id in {"self", "app"})]
                 assert not calls or (f.name == "app.py" and fn.name == "generate"), f"{f.name}:{fn.name}"
+
+
+def test_a_new_server_run_is_a_new_conversation_for_the_follow_up_check_in(tmp_path):
+    first = ChatApp(tmp_path, embedder=HashEmbedder(), client_factory=lambda s: FakeClient())
+    first.chat({"text": "everyone is better off without me", "settings": {"use_memory": False}})
+    second = ChatApp(tmp_path, embedder=HashEmbedder(), client_factory=lambda s: FakeClient())
+    out = second.chat({"text": "hello there", "settings": {"use_memory": False}})
+    assert "since we last talked" in out["reply"]
+    assert "since we last talked" not in second.chat({"text": "and again", "settings": {"use_memory": False}})["reply"]

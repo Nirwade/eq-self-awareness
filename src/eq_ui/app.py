@@ -11,6 +11,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from eq_core.signal import new_id
 from eq_layer.llm import DEFAULT_MODEL, OllamaClient
 
 DEFAULT_SYSTEM = "You are a helpful personal assistant. Answer briefly."
@@ -80,6 +81,7 @@ class ChatApp:
         self._model_cache = model_cache or Path("data/models")
         self._search = None
         self._safety = None
+        self._session_id = f"chat-{new_id()}"  # one conversation per server run unless the window sends its own
         self._clock = None
         self._client_factory = client_factory or self._ollama
 
@@ -122,7 +124,7 @@ class ChatApp:
             raise ValueError("Empty message")
         pipeline = self._pipeline()
         turn = UserTurn(source="eq_ui", timestamp=self._clock.now_ms(), text=user_text, modality="text",
-                        conv_id=str(payload.get("conv_id") or "chat"), day=self._clock.today())
+                        conv_id=str(payload.get("conv_id") or self._session_id), day=self._clock.today())
         done: dict = {"facts": [], "result": None, "system": "", "messages": []}
 
         def generate(allowed) -> str:  # only called when the gate allows the message
