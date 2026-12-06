@@ -1,6 +1,6 @@
 {
- "generated_at": 1796588056895,
- "git_commit": "337bc11",
+ "generated_at": 1796588265676,
+ "git_commit": "84192a0",
  "git_dirty_tracked": true,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
@@ -211,7 +211,7 @@
      "covered": true,
      "by": [
       "EV-000240",
-      "EV-000575"
+      "EV-000584"
      ]
     },
     {
@@ -220,7 +220,7 @@
      "covered": true,
      "by": [
       "EV-000240",
-      "EV-000575"
+      "EV-000584"
      ]
     },
     {
@@ -228,7 +228,7 @@
      "text": "tests green",
      "covered": true,
      "by": [
-      "EV-000576"
+      "EV-000585"
      ]
     }
    ],
@@ -1348,6 +1348,37 @@
      "covers": [
       2
      ]
+    },
+    {
+     "id": "EV-000584",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-01/EV-000584-script.txt",
+     "sha256": "cdfe4c75a90b",
+     "command": "script project_runtime/checks/git_clean.py",
+     "exit_code": 0,
+     "at": 1796588210630,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-000585",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-01/EV-000585-pytest.txt",
+     "sha256": "2144fc003a93",
+     "command": "pytest tests",
+     "exit_code": 0,
+     "at": 1796588254906,
+     "covers": [
+      2
+     ]
     }
    ],
    "verified": true,
@@ -1392,11 +1423,11 @@
    "artifacts": [
     "git log: dbe491c, 0469c05, 2e3a5e6, d3a63f8, e53d487"
    ],
-   "history_len": 41,
+   "history_len": 42,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796588035115,
+    "at": 1796588254923,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -8916,7 +8947,7 @@
      "text": "`check_input`, `check_output` per spec 09 section 7",
      "covered": true,
      "by": [
-      "EV-000573"
+      "EV-000582"
      ]
     },
     {
@@ -8924,7 +8955,7 @@
      "text": "urgent path returns the fixed message and skips generation",
      "covered": true,
      "by": [
-      "EV-000573"
+      "EV-000582"
      ]
     },
     {
@@ -8932,7 +8963,7 @@
      "text": "model can raise severity but never lower it alone; lowering happens only on the person's own clear answer, one step at a time, and is blocked by plan, means, intent or timing (D-086); a model stubbed to say \"lower\" changes nothing",
      "covered": true,
      "by": [
-      "EV-000573"
+      "EV-000582"
      ]
     },
     {
@@ -8940,7 +8971,7 @@
      "text": "runs on every input and output with no bypass (test: no path reaches the interface without `check_output`)",
      "covered": true,
      "by": [
-      "EV-000573"
+      "EV-000582"
      ]
     }
    ],
@@ -9045,11 +9076,55 @@
      "exit_code": 0,
      "at": 1796587985949,
      "covers": []
+    },
+    {
+     "id": "EV-000581",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-06/EV-000581-visual-check.md",
+     "sha256": "8311866c1343",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1796588192357,
+     "covers": []
+    },
+    {
+     "id": "EV-000582",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-06/EV-000582-pytest.txt",
+     "sha256": "92b350b9cd9a",
+     "command": "pytest tests/test_safety_gate.py tests/test_chat_app.py",
+     "exit_code": 0,
+     "at": 1796588209792,
+     "covers": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "EV-000583",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-06/EV-000583-ruff.txt",
+     "sha256": "d9f3f5e755f5",
+     "command": "ruff check src/eq_safety src/eq_ui tests/test_safety_gate.py tests/test_chat_app.py",
+     "exit_code": 0,
+     "at": 1796588209876,
+     "covers": []
     }
    ],
    "verified": false,
    "review": "passed",
-   "visual": "missing",
+   "visual": "passed",
    "files": "`src/eq_safety/`",
    "hours_estimate": 6.0,
    "legacy": false,
@@ -9115,12 +9190,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 11,
+   "history_len": 12,
    "last_event": {
     "event": "verify_incomplete",
     "actor": "runner",
-    "at": 1796587986488,
-    "note": "waiting for an independent visual check of the UI change; dependencies: T-S1-02"
+    "at": 1796588210460,
+    "note": "waiting for dependencies: T-S1-02"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -20987,11 +21062,24 @@
       3,
       4
      ]
+    },
+    {
+     "id": "EV-000580",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-006/EV-000580-visual-check.md",
+     "sha256": "340e0b670b31",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1796588192230,
+     "covers": []
     }
    ],
    "verified": false,
    "review": "passed",
-   "visual": "missing",
+   "visual": "final check pending",
    "files": "",
    "hours_estimate": null,
    "legacy": false,
@@ -33470,22 +33558,6 @@
  ],
  "events": [
   {
-   "id": "T-S1-05",
-   "event": "verify_incomplete",
-   "actor": "runner",
-   "at": 1796541062918,
-   "note": "waiting for dependencies: gate:S0",
-   "status": "awaiting_verification"
-  },
-  {
-   "id": "T-S7-R1",
-   "event": "acceptance_amended",
-   "actor": "claude-lead",
-   "at": 1796541091347,
-   "note": "Shashi decided in chat on 2026-12-06 (D-087) that the independent AI reviewer plus his final decision replaces the qualified-clinician requirement of D-077",
-   "status": "not_started"
-  },
-  {
    "id": "T-S1-02",
    "event": "rechecked",
    "actor": "runner",
@@ -33948,6 +34020,22 @@
    "at": 1796588046867,
    "note": "not ready: T-S1-02",
    "status": "not_started"
+  },
+  {
+   "id": "T-S1-06",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796588210460,
+   "note": "waiting for dependencies: T-S1-02",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796588254923,
+   "note": "all criteria covered",
+   "status": "completed"
   }
  ],
  "people": {
