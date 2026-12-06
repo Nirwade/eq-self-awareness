@@ -1,0 +1,5 @@
+$ pytest tests/test_core_hardening.py -k clock
+(exit 0, 0.4s)
+
+..                                                                       [100%]
+2 passed, 26 deselected in 0.03s
