@@ -117,14 +117,14 @@ Grants expire by default: `execute` grants after 30 days (start), `read` after 9
 | (b) Cloud GPU and training | No personal data to a cloud GPU; cloud GPU only with synthetic data. Personal data **may train locally** on the Mac under the training gates. Network denied by default | D-074, D-079 |
 | (c) Second model for monitoring | A **local** second model; it may only flag or raise concerns; it never strengthens an unsupported claim and its output is never evidence | D-075 |
 | (d) Turn text retention | Limited period, changeable by the person; **90 days confirmed**; important memories keep their own lifecycle | D-076, file 08 section 6 |
-| (e) Crisis wording and review | Safety gate on every input and output; human-reviewed wording; **qualified review before any public use**; local model may only raise severity. **Reviewer not yet named: deferred until before the formal safety review and public release.** Crisis resources come from the crisis resource service (D-082) | D-077, file 09 section 7 |
+| (e) Crisis wording and review | Safety gate on every input and output; human-reviewed wording; **independent review (AI reviewer, Shashi's final decision) before any public use (D-087)**; local model may propose and raise severity but never lower it alone (D-086). **Reviewer: independent AI reviewer, Shashi decides (D-087); Shashi may still name a qualified person.** Crisis resources come from the crisis resource service (D-082) | D-077, file 09 section 7 |
 | (f) Crash reports and diagnostics | Local technical diagnostics with sensitive data excluded; no cloud telemetry or content upload | D-078, section 9 |
 | (g) Connectors | Google Drive, Docs (Sheets, Slides, Gmail, Calendar), NotebookLM, Gemini and Claude connectors approved as types; each starts at no access; AI services get selected content only | D-080, D-083, section 2b |
 | (h) macOS Share Mac Analytics | Left as it is; not part of EQ | D-081 withdrawn |
 | (i) Crisis resources | US and India first; other countries as packs; verified online sources; at a crisis only the local verified registry is used | D-082, file 13 |
 | (j) Cloud AI sharing and permissions | Exact preview and confirmation before every send; deletion warning each time; document access, calendar search and external AI sharing are separate permissions; connecting grants nothing | D-083, sections 2b and 2c |
 
-Still open for Shashi: only the name of the qualified safety reviewer, deferred until before the formal safety review and public release.
+Qualified safety reviewer: no longer required by the gate (D-087); Shashi may still name one.
 
 ## 9. Local technical diagnostics (D-078)
 **Purpose:** help find out what went wrong (which module failed, why, how long it took, what versions were running) **without ever recording what the person said**. Task: T-S1-10.

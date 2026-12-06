@@ -1,0 +1,5 @@
+$ script project_runtime/checks/git_clean.py
+(exit 1, 0.0s)
+
+uncommitted (excluding runtime-managed files): [' M docs/PROJECT_SPECIFICATION.md', ' M docs/context/claude/DECISION_LOG.md', ' M docs/design/00_READ_ME_FIRST.md', ' M docs/design/04_TECHNICAL_DESIGN_TIER1.md', ' M docs/design/05_IMPLEMENTATION_TASKS_v2.md', ' M docs/design/07_REQUIREMENTS_REGISTER.md', ' M docs/design/09_ALGORITHM_SPECS.md', ' M docs/design/10_SECURITY_PRIVACY.md', ' M docs/design/13_CRISIS_RESOURCE_SERVICE.md', '?? src/eq_safety/', '?? tests/test_safety_wording.py']
+tracked files under the private-data folder: none

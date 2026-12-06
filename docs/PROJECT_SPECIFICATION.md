@@ -33,7 +33,7 @@ Memory learning now, behavioural profile as patterns emerge, model training last
 Deletion reaches every system-managed layer, survives a crash, and is swept; the limits of what can be proven are stated: M09, M10, `08_DB_INTEGRITY_REVIEW.md` sections 7 to 10.
 
 ## Safety
-Gate on every input and output, human-reviewed crisis wording, qualified review before any public use, crisis resources verified and never invented (D-077, D-082): `09_ALGORITHM_SPECS.md` section 7, `13_CRISIS_RESOURCE_SERVICE.md`.
+Gate on every input and output, human-reviewed crisis wording, independent review before any public use (D-087), crisis resources verified and never invented (D-077, D-082): `09_ALGORITHM_SPECS.md` section 7, `13_CRISIS_RESOURCE_SERVICE.md`.
 
 ## Integrations
 Connectors start at no access with separate permissions, exact preview and confirmation before anything goes to an external AI service (D-080, D-083); data never leaves the Mac by default (D-074): `10_SECURITY_PRIVACY.md`.

@@ -1,0 +1,13 @@
+# T-A-006 review v12 (after D-087)
+Suite 1605 passed, 8 xfailed; ruff clean.
+D-087 itself is honest: risk written down (AI reviewer is not a clinician, can miss clinical/cultural problems; hash pin shows only "unchanged"), remaining protections listed (fixed urgent message, verified registry only, no model lowering alone, weekly human review, no-bypass tests, boundary statement), Claude's advice against is on record, Shashi may still name a qualified person and that record is then also required. Spec 09 public-use gate, docs 10 (lines 120,127), 07 R-PROC-20, 05 T-S1-05 row, wording.yaml header (texts and urgent hash unchanged) and T-S7-R1 (3 criteria: independent AI review reports to Shashi; Shashi final decision and signed record, optional qualified person whose record is then also required; interface says not released outside personal use) all match D-087.
+
+SERIOUS (stale text that now contradicts D-087 in the source of truth; each is a one-line fix)
+S1. DECISION_LOG D-086 last line: "The qualified-reviewer requirement of D-077 is unchanged." False after D-087.
+S2. DECISION_LOG D-077 (title and last sentence): title still "qualified review before public use"; last sentence still "The qualified reviewer is not yet named; Shashi deferred that choice..." The body has "(amended by D-087)" but the closing sentence still says a qualified reviewer is pending.
+S3. docs/design/13_CRISIS_RESOURCE_SERVICE.md line 94: "A qualified reviewer must review the packs, the allow-list and the wording before any public release." This is a direct conflict with D-087 (the gate is now independent AI review plus Shashi). Lines 42 (reviewer_approval_id "NULL until a qualified reviewer approves"), 53 ("later by the qualified reviewer") and 60 ("the qualified reviewer once one exists") are weaker: they can be read as "the reviewer named in D-087, or a qualified person if Shashi names one", but should be reworded to "the public-use reviewer (D-087)" so the registry's approval field has a defined meaning without a clinician.
+S4. docs/design/05_IMPLEMENTATION_TASKS_v2.md line 22 ("Qualified-reviewer sign-off ... nothing is public before this"), docs/design/00_READ_ME_FIRST.md line 52 (open item: "name of the qualified safety reviewer"), docs/PROJECT_SPECIFICATION.md line 36 ("qualified review before any public use"). All stale.
+Non-serious: D-087 is placed between D-077 and D-078 (out of order; D-086 is at the end). Acceptable but unusual; add "(see D-087)" in the title of D-077 or move it. docs/process/summaries/2026-11-30_S0-session.md mentions the reviewer name; it is a dated history record, leave as is.
+
+Verdict: FAIL until S1 to S4 are fixed (they are text fixes only).
+Serious findings: 4

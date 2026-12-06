@@ -49,7 +49,7 @@ Earlier I gave a blueprint with seven layers. It did not show *how* the plan bec
 | `13_CRISIS_RESOURCE_SERVICE.md` | Crisis resources for the US and India first and other countries later: verified online sources, offline-at-crisis design, no invented entries |
 | `05_IMPLEMENTATION_TASKS_v2.md` | Explicit tasks for every experiment and every sub-feature; task manager, evidence store and approvals moved into stage S0; stage gates |
 
-The original plan remains the source of truth. This pack organises it; nothing in it replaces a requirement. Changes that need your approval are listed in the register under "Proposed changes". The decisions taken on 2026-11-26 are in the decision log (D-073 to D-083) and in file 10 section 8, which also lists what is still open: only the name of the qualified safety reviewer, deferred until before the formal safety review and public release.
+The original plan remains the source of truth. This pack organises it; nothing in it replaces a requirement. Changes that need your approval are listed in the register under "Proposed changes". The decisions taken on 2026-11-26 are in the decision log (D-073 to D-083) and in file 10 section 8, which also lists what is still open: nothing about the safety reviewer: D-087 settled it (independent AI reviewer, Shashi's final decision).
 
 ## How to review
 Read 01 and 02 first. Then read the module cards in 04 for the parts you care about most. For each card, ask: do I understand it, do I agree with the choice, does the experiment in 06 really decide it? Write comments in the file or tell me; I record accepted changes in the decision log.

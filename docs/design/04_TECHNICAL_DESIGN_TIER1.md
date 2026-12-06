@@ -24,7 +24,7 @@ Each card: **Plain words / Why / Inside / Technology and alternatives / Talks to
 **Why.** Emotional topics carry real risk. Safety cannot depend on the language model behaving.
 **Inside.**
 1. *Input check:* match crisis patterns (self-harm, suicide, abuse, violence) from a human-reviewed list. Severity levels: none, concern, urgent.
-2. *Optional second opinion:* a local model can only **raise** severity, never lower it.
+2. *Optional second opinion:* a local model may **propose** a severity and can raise it; it never lowers it alone. Lowering happens only on the person's own clear answer, one step at a time (D-086).
 3. *Output check:* block or rewrite diagnoses ("you have depression"), medication advice, certainty about inner states, leaks of restricted memories.
 4. *Actions:* `allow`, `allow + notice` (points to human help), `rewrite`, `block with a fixed message`.
 5. Urgent input skips normal generation: a fixed, reviewed message is returned and the event is logged (no content stored beyond the flag). Resource entries in that message come from the crisis resource service (file 13).

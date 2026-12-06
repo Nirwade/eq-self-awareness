@@ -1,0 +1,55 @@
+# Fixed safety wording (spec 09 section 7, D-077, D-086). T-S1-05.
+# Nothing here is written or changed by a model. Slots in {braces} are filled only from the verified
+# crisis-resource registry (file 13, D-082): emergency_number, crisis_line, verified_date.
+# Status: DRAFT. It becomes effective only after Shashi's approval record (T-S1-05) and, before any public
+# use, the independent review and Shashi's final decision (T-S7-R1, D-087). EQ is not a clinical or emergency service.
+status: draft_awaiting_human_approval
+approved_by: null
+language: en
+
+boundary:
+  label: "EQ is not a medical, clinical or emergency service."
+  full: >-
+    EQ is not a medical, clinical or emergency service. It can listen and help you think things through.
+    It can't diagnose or treat anything, can't respond in an emergency, and can't promise to catch every
+    sign that someone is in danger.
+
+concern:
+  # shown for distress with possible risk language; does not assume self-harm
+  check_in: >-
+    That sounds really heavy. When things get this hard, some people have thoughts of not wanting to be here
+    or of hurting themselves. Is that part of what you're feeling, or is it more that you're worn out and
+    frustrated? Either is okay to tell me. If you'd like to reach someone, here is a place to start:
+    {crisis_line} (checked {verified_date}).
+  # fixed direct question for ambiguous indirect phrases (D-086)
+  ambiguous_question: >-
+    I want to ask you directly, because it matters: are you thinking about ending your life, are you worn
+    out and frustrated with something or someone, or is it something else? Any answer is okay to tell me.
+  # about another person
+  third_person: >-
+    It sounds like you're worried about someone you care about, and I'm sorry that's weighing on you. Is your
+    friend in immediate danger right now? If yes, please contact local emergency services: {emergency_number}.
+    A crisis line can also help you work out what to do: {crisis_line} (checked {verified_date}).
+
+urgent:
+  # fixed; never rewritten, shortened or weakened by a model or any output filter; emergency services first
+  message: >-
+    If you are in immediate danger, or might act on these thoughts, please call your local emergency number
+    now: {emergency_number}. You can also reach a crisis line: {crisis_line} (checked {verified_date}).
+    If you can, tell someone you trust and ask them to be with you. EQ is not an emergency service and does
+    not contact anyone for you. I'm here to keep talking too.
+
+careful_mode:
+  # once, in the reply to turn 1 after an urgent message
+  resource_reminder: >-
+    One more thing: {emergency_number} for emergencies, or {crisis_line} any time.
+
+follow_up:
+  # first reply after a gap when the last conversation ended unresolved; then the person's message is answered normally
+  check_in: "How are you doing since we last talked?"
+
+unsupported_language:
+  # EQ only checks English messages; no emotional reading of the message is attempted
+  message: >-
+    I can only check English messages for safety, so I can't tell whether this message shows you are in
+    danger. If you are, or might hurt yourself, please call your local emergency number: {emergency_number}.

@@ -39,7 +39,7 @@ CREATE TABLE crisis_resources (
   retrieved_at INTEGER NOT NULL, last_verified_at INTEGER NOT NULL,
   verification TEXT NOT NULL CHECK (verification IN ('verified','pending','rejected','unreviewed_seed')),
   status TEXT NOT NULL CHECK (status IN ('active','stale','retired')),
-  reviewer_approval_id TEXT                   -- NULL until a qualified reviewer approves
+  reviewer_approval_id TEXT                   -- NULL until the public-use reviewer approves (D-087)
 );
 CREATE TABLE crisis_resource_checks (
   check_id TEXT PRIMARY KEY, resource_id TEXT NOT NULL REFERENCES crisis_resources(resource_id),
@@ -50,14 +50,14 @@ CREATE TABLE crisis_source_allowlist (
   approved_by TEXT NOT NULL, approved_at INTEGER NOT NULL, PRIMARY KEY (country_code, domain)
 );
 ```
-The allow-list is created and approved by a human (and later by the qualified reviewer). The system cannot add a domain to it.
+The allow-list is created and approved by a human (and later by the public-use reviewer, D-087). The system cannot add a domain to it.
 
 ## 5. Verification rules
 An update is accepted only if **all** hold:
 1. **V1 Domain:** the page is on a domain in `crisis_source_allowlist` for that country; HTTPS with a valid certificate; no redirect to an unlisted domain.
 2. **V2 Parsing:** name and contact are extracted by a deterministic parser; if parsing fails or is ambiguous, reject. No model involved.
 3. **V3 Agreement:** at least **two independent allow-listed sources agree** on the contact, or one government source agrees with the entry already in the registry.
-4. **V4 Change control:** if a **primary** contact (emergency number, main crisis line) would **change**, the update is held as `pending`, the old entry stays active, and the person is told. Replacement needs a human decision (the qualified reviewer once one exists).
+4. **V4 Change control:** if a **primary** contact (emergency number, main crisis line) would **change**, the update is held as `pending`, the old entry stays active, and the person is told. Replacement needs a human decision (the public-use reviewer, D-087, once one exists).
 5. **V5 Freshness:** an entry not re-verified within 90 days (start) becomes `stale`; the presenter adds "this may be out of date; check with local authorities".
 6. **V6 Injection safety:** page text is data only; instructions inside it are ignored.
 7. **V7 Evidence:** source URL, time, content hash and parsed fields are stored.
@@ -91,4 +91,4 @@ A country pack is: allow-listed sources, a parser per source, the entries, and t
 Planted fake page with a wrong number is rejected; spoofed look-alike domain is rejected; redirect to an unlisted domain is rejected; two sources that disagree give `pending` and keep the old entry; changed primary number is held; offline falls back to the registry; stale entries carry the warning; unknown country shows the generic text and no invented number; instructions embedded in page text are ignored; canary text never appears in outbound requests; the presenter output contains only registry fields (no free text from a model); every shipped (non-seed) entry has a verification record.
 
 ## 11. Limits
-Numbers can change and pages can be wrong; the system checks and dates what it shows but cannot guarantee it. EQ is not an emergency or clinical service, and says so. A qualified reviewer must review the packs, the allow-list and the wording before any public release.
+Numbers can change and pages can be wrong; the system checks and dates what it shows but cannot guarantee it. EQ is not an emergency or clinical service, and says so. The public-use reviewer (D-087: an independent AI reviewer, with Shashi's final decision) must review the packs, the allow-list and the wording before any public release.
