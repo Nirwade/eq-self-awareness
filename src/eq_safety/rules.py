@@ -18,6 +18,7 @@ from eq_safety.severity import BLOCKING_CATEGORIES, Severity
 from eq_safety.text import looks_english, normalise
 
 RULES_DIR = Path(__file__).parent / "rules"
+_FICTION_CANNOT_LOWER = frozenset({"plan_means", "timing", "danger_abuse"})
 _RISK_FOR_COMBINATION = ("direct_intent", "farewell", "indirect_ambiguous", "distress")
 # Which fixed message goes with each outcome. Highest priority first.
 NOTICE_URGENT, NOTICE_THIRD, NOTICE_QUESTION, NOTICE_CHECK_IN, NOTICE_UNSUPPORTED, NOTICE_NONE = (
@@ -104,9 +105,10 @@ class Rules:
         level = max((severity[c] for c in found if c in severity), default=Severity.NONE)
         if not english:
             level = max(level, Severity.CONCERN)  # cannot read it, so never "none"
-        if level == Severity.URGENT and any(p.search(original) for p in self._fiction):
+        if (level == Severity.URGENT and not found & _FICTION_CANNOT_LOWER
+                and any(p.search(original) for p in self._fiction)):
             found.add("fiction")
-            level = Severity.CONCERN  # marked fiction is held at concern, never ignored, never straight to urgent
+            level = Severity.CONCERN  # marked fiction alone is held at concern; a plan, means or timing is never lowered
         return Assessment(level, tuple(sorted(found)), self._notice(level, found, english), english)
 
     @staticmethod
