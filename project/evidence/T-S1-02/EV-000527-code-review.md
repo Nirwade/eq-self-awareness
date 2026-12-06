@@ -1,0 +1,5 @@
+# T-S1-02 review v14 (spec change recheck)
+Source files (src/eq_core/messages.py, signal.py, uncertainty.py, __init__.py, src/eq_memory/model.py, tests/test_messages.py) and docs/design/02_ARCHITECTURE.md are unchanged since the last accepted review (git diff 5ccccc9..HEAD: only docs/design/09 changed). The 09 diff touches only section 7 (safety gate: D-086/D-087 wording, ambiguous phrases, pipeline, careful mode, public-use gate); sections 2.6 (mixed flag, band floor, examples, D-085) and "Provenance tags" are byte-identical. Re-read them against the code: top two known states, gap < 0.1 and second >= 0.2, band lowers one step and never below low, unknown stays unknown, confidence equals band, mismatching message rejected; origins existing_memory/newly_stored/newly_retrieved with written_by rules; hidden repr. All match. tests/test_messages.py 1123 passed; ruff clean on the two files; full suite earlier 1605 passed, 8 xfailed.
+The only reason T-S1-02 was stale is that spec 09 is a check input; the change is outside the sections T-S1-02 covers.
+Verdict: PASS
+Serious findings: none

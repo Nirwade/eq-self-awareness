@@ -1,0 +1,4 @@
+$ ruff check src/eq_core/messages.py tests/test_messages.py
+(exit 0, 0.0s)
+
+All checks passed!
