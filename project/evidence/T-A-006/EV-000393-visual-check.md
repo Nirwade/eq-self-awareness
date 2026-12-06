@@ -1,0 +1,3 @@
+# T-A-006 visual check v2
+Live dashboard (reloaded, Tasks tab, filter T-A-006): row shows completed, agent developer, Verified no, 1 open dep, 0 reqs, next action "Waiting for a visual check of the synced dashboard". Detail: independent review passed, Visual check missing (expected before this check), all five criteria covered by EV-000392 (fresh, passed), dependency gate:S0 not_started, evidence list with fresh pytest EV-000389 and EV-000392, history ending with three "rechecked" entries at 04:50-04:52 UTC, pending requests none. Layout intact: no overlap or clipping, tables and the Act panel render. Matches the snapshot. I clicked no action buttons.
+Verdict: PASS. Serious findings: none.
