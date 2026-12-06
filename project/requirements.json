@@ -7086,7 +7086,8 @@
    "T-S1-05",
    "T-S1-06",
    "T-S1-07",
-   "X-24"
+   "X-24",
+   "T-S7-R1"
   ],
   "verification_text": "no-bypass test; EXP-24; reviewer sign-off"
  },

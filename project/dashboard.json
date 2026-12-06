@@ -1,6 +1,6 @@
 {
- "generated_at": 1796541349538,
- "git_commit": "5ccccc9",
+ "generated_at": 1796541420543,
+ "git_commit": "f147c6b",
  "git_dirty_tracked": true,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": false,
@@ -212,7 +212,8 @@
      "text": "`git status` clean",
      "covered": true,
      "by": [
-      "EV-000240"
+      "EV-000240",
+      "EV-000515"
      ]
     },
     {
@@ -220,7 +221,8 @@
      "text": "no tracked file under the private-data folder",
      "covered": true,
      "by": [
-      "EV-000240"
+      "EV-000240",
+      "EV-000515"
      ]
     },
     {
@@ -228,7 +230,7 @@
      "text": "tests green",
      "covered": true,
      "by": [
-      "EV-000514"
+      "EV-000516"
      ]
     }
    ],
@@ -1069,6 +1071,37 @@
      "covers": [
       2
      ]
+    },
+    {
+     "id": "EV-000515",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-01/EV-000515-script.txt",
+     "sha256": "c68e424e402a",
+     "command": "script project_runtime/checks/git_clean.py",
+     "exit_code": 0,
+     "at": 1796541373387,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-000516",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-01/EV-000516-pytest.txt",
+     "sha256": "0647e9b73a7f",
+     "command": "pytest tests",
+     "exit_code": 0,
+     "at": 1796541399911,
+     "covers": [
+      2
+     ]
     }
    ],
    "verified": true,
@@ -1113,11 +1146,11 @@
    "artifacts": [
     "git log: dbe491c, 0469c05, 2e3a5e6, d3a63f8, e53d487"
    ],
-   "history_len": 32,
+   "history_len": 33,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796541345637,
+    "at": 1796541399919,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -4687,7 +4720,7 @@
    "deps": [
     {
      "id": "T-S0-01",
-     "status": "completed_not_verified"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -5248,7 +5281,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -7060,7 +7093,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -7750,13 +7783,13 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-02, gate:S0",
+   "next_action": "Waiting for: T-S1-02",
    "coverage": [
     {
      "index": 0,
@@ -7825,13 +7858,13 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-02, gate:S0",
+   "next_action": "Waiting for: T-S1-02",
    "coverage": [
     {
      "index": 0,
@@ -7906,7 +7939,7 @@
    "deps": [
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -8169,13 +8202,13 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-02, T-S1-05, gate:S0",
+   "next_action": "Waiting for: T-S1-02, T-S1-05",
    "coverage": [
     {
      "index": 0,
@@ -8248,13 +8281,13 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-06, gate:S0",
+   "next_action": "Waiting for: T-S1-06",
    "coverage": [
     {
      "index": 0,
@@ -8315,13 +8348,13 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-02, gate:S0",
+   "next_action": "Waiting for: T-S1-02",
    "coverage": [
     {
      "index": 0,
@@ -8392,13 +8425,13 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-08, gate:S0",
+   "next_action": "Waiting for: T-S1-08",
    "coverage": [
     {
      "index": 0,
@@ -8457,13 +8490,13 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-08, gate:S0",
+   "next_action": "Waiting for: T-S1-08",
    "coverage": [
     {
      "index": 0,
@@ -8547,13 +8580,13 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-08, gate:S0",
+   "next_action": "Waiting for: T-S1-08",
    "coverage": [
     {
      "index": 0,
@@ -8624,13 +8657,13 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-02, gate:S0",
+   "next_action": "Waiting for: T-S1-02",
    "coverage": [
     {
      "index": 0,
@@ -8706,13 +8739,13 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-12, T-S1-08, gate:S0",
+   "next_action": "Waiting for: T-S1-12, T-S1-08",
    "coverage": [
     {
      "index": 0,
@@ -8811,13 +8844,13 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-12, T-S1-06, gate:S0",
+   "next_action": "Waiting for: T-S1-12, T-S1-06",
    "coverage": [
     {
      "index": 0,
@@ -8882,13 +8915,13 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-12, gate:S0",
+   "next_action": "Waiting for: T-S1-12",
    "coverage": [
     {
      "index": 0,
@@ -8956,13 +8989,13 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-07, gate:S0",
+   "next_action": "Waiting for: T-S1-07",
    "coverage": [
     {
      "index": 0,
@@ -10008,7 +10041,7 @@
    "deps": [
     {
      "id": "T-S0-01",
-     "status": "completed_not_verified"
+     "status": "completed"
     },
     {
      "id": "gate:S1",
@@ -10018,7 +10051,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S0-01, gate:S1",
+   "next_action": "Waiting for: gate:S1",
    "coverage": [
     {
      "index": 0,
@@ -14431,7 +14464,7 @@
    "deps": [
     {
      "id": "T-S0-01",
-     "status": "completed_not_verified"
+     "status": "completed"
     },
     {
      "id": "gate:S4",
@@ -14441,7 +14474,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S0-01, gate:S4",
+   "next_action": "Waiting for: gate:S4",
    "coverage": [
     {
      "index": 0,
@@ -18557,7 +18590,7 @@
    "deps": [
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -18830,7 +18863,7 @@
    "deps": [
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -19334,7 +19367,7 @@
    "deps": [
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -32415,14 +32448,6 @@
  ],
  "events": [
   {
-   "id": "T-S0-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796535111708,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
    "id": "T-S0-04",
    "event": "rechecked",
    "actor": "runner",
@@ -32891,6 +32916,14 @@
    "event": "rechecked",
    "actor": "runner",
    "at": 1796541345637,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796541399919,
    "note": "all criteria covered",
    "status": "completed"
   }
