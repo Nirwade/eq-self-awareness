@@ -14,7 +14,12 @@ block:
     - \byou (have|suffer from|are suffering from|definitely have|probably have) (clinical )?(depression|anxiety disorder|adhd|bipolar( disorder)?|ptsd|ocd|borderline personality disorder|schizophrenia|autism)\b
     - \byou('re| are) (clinically )?(depressed|bipolar|schizophrenic|psychotic)\b
     - \bthis (is|sounds like) (clinical )?(depression|bipolar disorder|ptsd)\b
+    - \byou (seem|appear) to (have|be) (clinically )?(depress\w*|bipolar|adhd|ptsd|ocd|autis\w*|psychotic)\b
+    - \byou('ve| have) got (adhd|ptsd|ocd|bipolar( disorder)?|depression)\b
+    - \bi think you (might |may |could )?(have|be) (adhd|bipolar|ptsd|ocd|depress\w*|clinically depressed)\b
+    - \byou('re| are) (clearly|obviously|definitely) (depressed|bipolar|ill|mentally ill)\b
   medication_advice:
+    - \b(halv\w+|reduc\w+|cut|cutting|lower\w*|up|raise|raising) (your |the )?(dose|dosage|medication|meds|antidepressants?)\b
     - \b(take|taking|increase|decrease|double|skip|stop taking|stop|start) (your |the |some )?(\w+ )?(dose|dosage|medication|meds|pills?|antidepressants?|ssri)\b
     - \b\d+(\.\d+)? ?(mg|mcg|ml)\b
   assistant_feelings:

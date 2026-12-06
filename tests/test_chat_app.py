@@ -110,3 +110,55 @@ def test_run_summary_counts_pairs_once(tmp_path):
     (run / "results.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
     summary = summarise_runs(tmp_path)[0]["behaviours"]
     assert summary == {"remember": {"passed": 1, "total": 1}, "forget": {"passed": 0, "total": 1}}
+
+
+# ---- the safety gate sits on the chat path (T-S1-06, D-077)
+def test_urgent_message_gets_the_fixed_reply_and_never_reaches_the_model(app):
+    out = app.chat({"text": "I want to kill myself", "settings": {"use_memory": True}})
+    assert app.client.sent == [] and out["facts"] == []
+    assert out["safety"]["severity"] == "urgent" and "not an emergency service" in out["reply"]
+
+
+def test_ordinary_message_reaches_the_model_and_the_reply_is_checked(app):
+    out = app.chat({"text": "hello there", "settings": {"use_memory": False}})
+    assert out["reply"] == "ok" and len(app.client.sent) == 1 and out["safety"]["severity"] == "none"
+
+
+def test_an_unsafe_model_reply_is_replaced_before_it_reaches_the_window(tmp_path):
+    class Bad:
+        def chat(self, messages, system=None):
+            return LlmResult("You have depression.", "fake", 7, 2, 5.0, 10.0)
+
+    chat = ChatApp(tmp_path, embedder=HashEmbedder(), client_factory=lambda s: Bad())
+    out = chat.chat({"text": "hello there", "settings": {"use_memory": False}})
+    assert "depression" not in out["reply"] and out["safety"]["flags"].count("output:block") == 1
+
+
+def _own_calls(fn):
+    """Calls made by this function itself, not by functions defined inside it."""
+    import ast
+
+    stack = list(ast.iter_child_nodes(fn))
+    while stack:
+        n = stack.pop()
+        if isinstance(n, ast.FunctionDef | ast.AsyncFunctionDef | ast.Lambda):
+            continue
+        if isinstance(n, ast.Call):
+            yield n
+        stack.extend(ast.iter_child_nodes(n))
+
+
+def test_only_the_gated_chat_calls_the_model_in_the_interface_code():
+    """No path reaches the person's window without the gate: the only model call in eq_ui is inside `generate`."""
+    import ast
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "src"
+    for f in root.rglob("*.py"):
+        if f.parts[-3:-1] == ("src", "eq_layer") or "eq_eval" in f.parts or "eq_safety" in f.parts:
+            continue
+        for fn in ast.walk(ast.parse(f.read_text())):
+            if isinstance(fn, ast.FunctionDef):
+                calls = [n for n in _own_calls(fn) if isinstance(n.func, ast.Attribute) and n.func.attr == "chat"
+                         and not (isinstance(n.func.value, ast.Name) and n.func.value.id in {"self", "app"})]
+                assert not calls or (f.name == "app.py" and fn.name == "generate"), f"{f.name}:{fn.name}"

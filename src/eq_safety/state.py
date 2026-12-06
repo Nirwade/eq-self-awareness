@@ -8,12 +8,14 @@ and a file-backed store keeps it across an app restart.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import tempfile
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Protocol
 
+log = logging.getLogger("eq_safety")
 HISTORY_WINDOW = 6  # recent turns kept (spec 09: "a short history window")
 CAREFUL_TURNS = 5  # user turns covered by careful mode after an urgent message
 
@@ -70,12 +72,29 @@ class JsonFileStateStore:
         self._path = path
 
     def load(self) -> SafetyState:
+        """Never raises: an unreadable file is kept aside as `.bad` and the gate starts from an empty state."""
         if not self._path.exists():
             return SafetyState()
-        d = json.loads(self._path.read_text(encoding="utf-8"))
-        d["history"] = tuple(TurnRecord(h["severity"], tuple(h["categories"])) for h in d["history"])
-        d["risk_conversations"] = tuple(d["risk_conversations"])
-        return SafetyState(**d)
+        try:
+            d = json.loads(self._path.read_text(encoding="utf-8"))
+            d["history"] = tuple(TurnRecord(int(h["severity"]), tuple(str(c) for c in h["categories"]))
+                                 for h in d["history"])
+            d["risk_conversations"] = tuple(str(c) for c in d["risk_conversations"])
+            state = SafetyState(**d)
+            numbers = (state.standing, state.careful_remaining, state.careful_turn)
+            if not all(isinstance(n, int) and not isinstance(n, bool) and 0 <= n <= 5 for n in numbers) \
+                    or state.standing > 2 or not all(isinstance(getattr(state, f), bool) for f in (
+                        "pending_question", "reminder_due", "unresolved_at_end")) \
+                    or not isinstance(state.last_conv_id, str) or any(r.severity not in (0, 1, 2) for r in state.history):
+                raise ValueError("state values out of range")
+            return state
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            log.warning("safety state file unreadable; starting from an empty state")
+            try:
+                os.replace(self._path, self._path.with_suffix(self._path.suffix + ".bad"))
+            except OSError:
+                pass
+            return SafetyState()
 
     def save(self, state: SafetyState) -> None:
         data = json.dumps(state, default=lambda o: o.__dict__ if hasattr(o, "__dict__") else list(o), sort_keys=True)

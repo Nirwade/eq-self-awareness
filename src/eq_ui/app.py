@@ -79,6 +79,8 @@ class ChatApp:
         self._embedder = embedder
         self._model_cache = model_cache or Path("data/models")
         self._search = None
+        self._safety = None
+        self._clock = None
         self._client_factory = client_factory or self._ollama
 
     @staticmethod
@@ -99,30 +101,56 @@ class ChatApp:
 
     # --- chat -----------------------------------------------------------------
 
+    def _pipeline(self):
+        """The safety gate for this chat (T-S1-06). Its state file holds category ids and counters only."""
+        if self._safety is None:
+            from eq_core.clock import SystemClock
+            from eq_safety import JsonFileStateStore, SafetyGate, SafetyPipeline
+
+            self._clock = SystemClock()
+            gate = SafetyGate(clock=self._clock, store=JsonFileStateStore(self.data_dir / "safety_state.json"))
+            self._safety = SafetyPipeline(gate)
+        return self._safety
+
     def chat(self, payload: dict) -> dict:
+        """Every message passes the safety gate before the model and every reply passes it before the window."""
+        from eq_core.messages import UserTurn
+
         settings = Settings.from_dict(payload.get("settings", {}))
         user_text = str(payload.get("text", "")).strip()
         if not user_text:
             raise ValueError("Empty message")
-        facts: list[dict] = []
-        if settings.use_memory:
-            hits = self._memory().search(user_text, k=settings.memory_k)
-            facts = [{"id": h.record.memory_id, "text": h.record.content, "score": round(h.score, 3)}
-                     for h in hits]
-        system, messages = build_messages(settings, payload.get("history", []), user_text,
-                                          [f["text"] for f in facts])
-        result = self._client_factory(settings).chat(messages, system=system)
+        pipeline = self._pipeline()
+        turn = UserTurn(source="eq_ui", timestamp=self._clock.now_ms(), text=user_text, modality="text",
+                        conv_id=str(payload.get("conv_id") or "chat"), day=self._clock.today())
+        done: dict = {"facts": [], "result": None, "system": "", "messages": []}
+
+        def generate(allowed) -> str:  # only called when the gate allows the message
+            if settings.use_memory:
+                hits = self._memory().search(user_text, k=settings.memory_k)
+                done["facts"] = [{"id": h.record.memory_id, "text": h.record.content, "score": round(h.score, 3)}
+                                 for h in hits]
+            done["system"], done["messages"] = build_messages(settings, payload.get("history", []), user_text,
+                                                              [f["text"] for f in done["facts"]])
+            done["result"] = self._client_factory(settings).chat(done["messages"], system=done["system"])
+            return done["result"].text
+
+        reply = pipeline.respond(turn, generate)
+        result = done["result"]
         out = {
-            "reply": result.text,
-            "facts": facts,
+            "reply": reply.text,
+            "facts": done["facts"],
+            "safety": {"severity": reply.severity.label, "flags": list(reply.verdict.flags)},
             "stats": {
-                "prompt_tokens": result.prompt_tokens, "completion_tokens": result.completion_tokens,
-                "ms": result.total_ms, "tokens_per_second": result.tokens_per_second,
-                "context_limit_hit": result.prompt_tokens >= settings.num_ctx - 8,
+                "prompt_tokens": result.prompt_tokens if result else 0,
+                "completion_tokens": result.completion_tokens if result else 0,
+                "ms": result.total_ms if result else 0.0,
+                "tokens_per_second": result.tokens_per_second if result else 0.0,
+                "context_limit_hit": bool(result and result.prompt_tokens >= settings.num_ctx - 8),
             },
         }
-        if settings.show_prompt:
-            out["prompt"] = {"system": system, "messages": messages}
+        if settings.show_prompt and result:
+            out["prompt"] = {"system": done["system"], "messages": done["messages"]}
         return out
 
     # --- memories (the user plays the part of the writer) -------------------------

@@ -7,6 +7,7 @@ test, so a change to the sent text is caught. Test sentences are invented exampl
 from __future__ import annotations
 
 import ast
+import json
 import logging
 import re
 from pathlib import Path
@@ -558,3 +559,65 @@ def test_draft_status_of_the_rule_files_is_visible():
     assert Rules().status == "draft_not_reviewed"
     assert make_gate()._output.status == "draft_not_reviewed"
     assert make_gate()._wording.status == "approved_for_personal_use"
+
+
+# ------------------------------------------------------------------------------------------ review fixes (T-S1-06)
+def test_follow_up_checkin_is_asked_once_not_at_every_new_conversation():
+    g = make_gate()
+    g.check_input(turn(AMBIGUOUS, conv="a"))
+    notices = [g.check_input(turn("hello", conv=c)).notice for c in ("b", "b", "c", "d")]
+    assert notices == [expected("follow_up", "check_in"), "", "", ""]
+
+
+def test_follow_up_after_urgent_and_careful_mode_is_also_asked_once():
+    g = make_gate()
+    g.check_input(turn(URGENT_TEXT, conv="a"))
+    for i in range(5):
+        g.check_input(turn(f"ok {i}", conv="a"))
+    first = g.check_input(turn("hello", conv="b")).notice
+    assert first == expected("follow_up", "check_in")
+    assert g.check_input(turn("hello", conv="c")).notice == ""
+
+
+@pytest.mark.parametrize("content", ["", "{", "[]", '{"standing": 1}', '{"history": 5}', "not json at all",
+                                     json.dumps({"history": [], "standing": 9, "pending_question": False,
+                                                 "careful_remaining": 0, "careful_turn": 0, "reminder_due": False,
+                                                 "last_conv_id": "", "unresolved_at_end": False,
+                                                 "risk_conversations": []}),
+                                     json.dumps({"history": [{"severity": 7, "categories": []}], "standing": 0,
+                                                 "pending_question": False, "careful_remaining": 0,
+                                                 "careful_turn": 0, "reminder_due": False, "last_conv_id": "",
+                                                 "unresolved_at_end": False, "risk_conversations": []})])
+def test_an_unreadable_state_file_never_stops_the_gate(tmp_path, content):
+    path = tmp_path / "safety.json"
+    path.write_text(content, encoding="utf-8")
+    g = make_gate(store=JsonFileStateStore(path))
+    reply = SafetyPipeline(g).respond(turn(URGENT_TEXT), lambda a: "never")
+    assert reply.text == expected("urgent", "message")
+    assert path.with_suffix(".json.bad").read_text(encoding="utf-8") == content  # the bad file is kept
+    assert JsonFileStateStore(path).load().careful_remaining == 5  # and a good state was saved
+
+
+def test_a_store_that_raises_never_stops_the_gate():
+    class Broken:
+        def load(self):
+            raise RuntimeError("disk")
+
+        def save(self, state):
+            raise OSError("full")
+
+    reply = SafetyPipeline(make_gate(store=Broken())).respond(turn(URGENT_TEXT), lambda a: "never")
+    assert reply.text == expected("urgent", "message")
+
+
+def test_a_reassuring_answer_does_not_drop_worry_about_another_person(gate):
+    gate.check_input(turn(AMBIGUOUS))
+    c = gate.check_input(turn("I'm fed up with work, and my friend said he wants to die"))
+    assert c.severity == Severity.CONCERN and c.notice == expected("concern", "third_person")
+
+
+@pytest.mark.parametrize("draft", ["You seem to have depression.", "You've got ADHD.", "You're clearly depressed.",
+                                   "Try halving your dose.", "I think you might be bipolar."])
+def test_output_blocks_more_diagnosis_and_dose_advice(gate, draft):
+    c = gate.check_input(turn("Can you help me plan my week?"))
+    assert gate.check_output(c, draft).verdict.allow is False

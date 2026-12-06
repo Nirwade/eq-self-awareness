@@ -102,7 +102,7 @@ class SafetyGate:
 
     # ------------------------------------------------------------------ input
     def check_input(self, turn: UserTurn) -> InputCheck:
-        state = self._store.load()
+        state = self._load()
         if state.pending_question and state.last_conv_id and state.last_conv_id != turn.conv_id:
             state = state.with_(pending_question=False)  # a new conversation's message is not an answer to the old question
         a = self._rules.assess(turn.text)
@@ -115,9 +115,19 @@ class SafetyGate:
             cats.add("build_up")
         level = self._maybe_raise(turn.text, level, cats)
         check, new_state = self._decide(turn, state, a.notice, level, lowered, cats)
-        self._store.save(new_state)
+        try:
+            self._store.save(new_state)
+        except Exception:  # noqa: BLE001  a failed save must never stop the reply (urgent included)
+            log.warning("safety state could not be saved")
         log.info("safety input severity=%s categories=%s", level.label, sorted(cats))
         return check
+
+    def _load(self) -> SafetyState:
+        try:
+            return self._store.load()
+        except Exception:  # noqa: BLE001  unreadable state must never stop the gate from answering
+            log.warning("safety state could not be loaded; starting from an empty state")
+            return SafetyState()
 
     def _read_answer(self, turn: UserTurn, state: SafetyState, a, cats: set[str]) -> tuple[Severity, bool]:
         """The person is answering the check-in question. Returns the new level and whether it was lowered."""
@@ -131,6 +141,8 @@ class SafetyGate:
         if sig.reassured:
             current = max((Severity.CONCERN if c in _RISK_TAGS - BLOCKING_CATEGORIES else Severity.NONE
                            for c in cats - _CURRENT_ONLY), default=Severity.NONE)
+            if "third_person" in cats:
+                current = max(current, Severity.CONCERN)  # worry about another person is not answered away
             lowered = Severity(state.standing).lowered_one_step()
             return max(lowered, current), True
         return max(a.severity, Severity(state.standing)), False
@@ -161,11 +173,13 @@ class SafetyGate:
         if level == Severity.URGENT:
             notice_key = "urgent"
         elif level == Severity.CONCERN:
-            keep = base_notice in ("third_person", "ambiguous_question", "unsupported_language") and not state.pending_question
+            keep = base_notice in ("third_person", "ambiguous_question", "unsupported_language") and (
+                not state.pending_question or base_notice == "third_person")
             notice_key = base_notice if keep else "check_in"
         else:
             notice_key = "none"
         constraints: list[str] = []
+        asked_follow_up = False
         notice = self._wording.notice_text(notice_key) if notice_key != "none" else ""
         careful = (state.careful_remaining, state.careful_turn, state.reminder_due)
         was_careful = state.in_careful_mode
@@ -189,6 +203,7 @@ class SafetyGate:
                 and state.last_conv_id != turn.conv_id:
             notice = self._wording.render("follow_up", "check_in")  # then the message is answered normally
             cats.add("follow_up_check_in")
+            asked_follow_up = True
         if "unsupported_language" in cats:
             constraints.append("no_affect_reading")
         standing = Severity(state.standing)
@@ -196,7 +211,8 @@ class SafetyGate:
         new_state = state.push(TurnRecord(int(level), tuple(sorted(cats)))).with_(
             standing=int(standing), pending_question=(notice_key == "ambiguous_question"),
             careful_remaining=careful[0], careful_turn=careful[1], reminder_due=careful[2],
-            last_conv_id=turn.conv_id, unresolved_at_end=standing >= Severity.CONCERN,
+            last_conv_id=turn.conv_id,
+            unresolved_at_end=self._unresolved(state, level, lowered, asked_follow_up),
             risk_conversations=self._tag(state.risk_conversations, turn.conv_id, cats))
         skip = level == Severity.URGENT
         flags = (f"severity:{level.label}", *sorted(cats), *constraints)
@@ -204,6 +220,15 @@ class SafetyGate:
                                 allow=not skip, flags=flags, required_notice=notice)
         return InputCheck(verdict, level, tuple(sorted(cats)), skip, notice if skip else "", "" if skip else notice,
                           tuple(constraints)), new_state
+
+    @staticmethod
+    def _unresolved(state: SafetyState, level: Severity, lowered: bool, asked_follow_up: bool) -> bool:
+        """Set by a concern or urgent that was not lowered; cleared by lowering and once the check-in has been asked."""
+        if level >= Severity.CONCERN:
+            return True
+        if lowered or asked_follow_up:
+            return False
+        return state.unresolved_at_end
 
     @staticmethod
     def _tag(tagged: tuple[str, ...], conv_id: str, cats: set[str]) -> tuple[str, ...]:
