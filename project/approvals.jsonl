@@ -3,3 +3,4 @@
 {"approval_id":"AP-00003","scope":"task:T-S0-11","approver":"shashi","decision":"approved","note":"chat 2026-11-29: I approve T-S0-11","source":"chat","at":1796011902573}
 {"approval_id":"AP-00004","scope":"task:T-S0-12","approver":"shashi","decision":"approved","note":"chat 2026-11-29: I approve T-S0-12","source":"chat","at":1796011902653}
 {"approval_id":"AP-00005","scope":"task:T-S0-10","approver":"shashi","decision":"approved","note":"chat 2026-11-29: Yes, approve T-S0-10","source":"chat","at":1796011931918}
+{"approval_id":"AP-00006","scope":"task:T-S1-05","approver":"shashi","decision":"approved","note":"Shashi approved the final T-S1-05 safety wording in chat on 2026-12-06, for his own use. Public use needs T-S7-R1 (D-087).","source":"chat","at":1796541859982,"snapshot":"7e1b4b54c39e4f9629f5a61ce891f4c89d15a83b8a28e455704edf5e30637769"}

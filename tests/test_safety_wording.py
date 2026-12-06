@@ -24,8 +24,9 @@ def test_only_registry_slots_are_used():
         assert "{" not in re.sub(r"{\w+}", "", text), name
 
 
-def test_the_wording_is_a_draft_until_a_human_approves_it():
-    assert WORDING["status"] == "draft_awaiting_human_approval" and WORDING["approved_by"] is None
+def test_the_wording_is_approved_for_personal_use_by_shashi_only():
+    assert WORDING["status"] == "approved_for_personal_use" and WORDING["approved_by"] == "shashi"
+    assert WORDING["approved_on"] == "2026-12-06"  # public use needs T-S7-R1 (D-087), not this approval
 
 
 def test_every_expected_message_exists_and_is_not_empty():

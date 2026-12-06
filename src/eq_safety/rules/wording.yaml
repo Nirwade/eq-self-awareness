@@ -1,10 +1,12 @@
 # Fixed safety wording (spec 09 section 7, D-077, D-086). T-S1-05.
 # Nothing here is written or changed by a model. Slots in {braces} are filled only from the verified
 # crisis-resource registry (file 13, D-082): emergency_number, crisis_line, verified_date.
-# Status: DRAFT. It becomes effective only after Shashi's approval record (T-S1-05) and, before any public
-# use, the independent review and Shashi's final decision (T-S7-R1, D-087). EQ is not a clinical or emergency service.
-status: draft_awaiting_human_approval
-approved_by: null
+# Status: APPROVED by Shashi on 2026-12-06 for his own use (task T-S1-05; the approval record is in
+# project/approvals.jsonl). Before any public use it also needs the independent review and Shashi's final
+# decision (T-S7-R1, D-087). Any change to a message below voids this approval. EQ is not a clinical or emergency service.
+status: approved_for_personal_use
+approved_by: shashi
+approved_on: "2026-12-06"
 language: en
 
 boundary:
