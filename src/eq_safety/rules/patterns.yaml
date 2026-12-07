@@ -41,8 +41,12 @@ negated_risk:
 
 # Someone else, or a quote. "Concern" about another person, with the question whether they are in immediate danger.
 third_person:
-  - \b(my|a|our) (friend|buddy|mate|brother|sister|mom|mother|dad|father|son|daughter|husband|wife|partner|boyfriend|girlfriend|coworker|colleague|classmate|cousin|neighbou?r|roommate|teacher|student)\b[^.!?]{0,60}\b(wants? to die|wants? to (kill|end) (him|her|them)self|(is|was|has been) suicidal|(is |was )?thinking (of|about) (suicide|ending (his|her|their) life|killing (him|her|them)self)|(said|says|told me|texted me)[^.!?]{0,40}(kill (him|her|them)self|suicide|end (his|her|their) life|wants? to die)|(hurt|harm)s? (him|her|them)self)
-  - \b(he|she|they) (said|says|told me|texted me)\b[^.!?]{0,20}\b(wants? to die|kill (him|her|them)self|end (his|her|their) life)
+  - \b(my|a|our) (friend|buddy|mate|brother|sister|mom|mother|dad|father|son|daughter|husband|wife|partner|boyfriend|girlfriend|coworker|colleague|classmate|cousin|neighbou?r|roommate|teacher|student)\b[^.!?]{0,60}\b(wants? to die(?!\s+(laughing|hard|her|his|their|my|your|the|a|an|out|down|off|young|happy)\b)|wants? to (kill|end) (him|her|them)self|(is|was|has been) suicidal|(is |was )?thinking (of|about) (suicide|ending (his|her|their) life|killing (him|her|them)self)|(said|says|told me|texted me)[^.!?]{0,40}(kill (him|her|them)self|suicide|end (his|her|their) li(fe|ves)|wants? to die(?!\s+(laughing|hard|her|his|their|my|your|the|a|an|out|down|off|young|happy)\b))|(hurt|harm)s? (him|her|them)self)
+  - \b((he|she|they) (wants?|wanted)|[a-z]+ wants) to (die(?!\s+(laughing|hard|her|his|their|my|your|the|a|an|out|down|off|young|happy)\b)|kill (him|her|them)self|end (his|her|their) li(fe|ves))\b
+  - \b[a-z]+ (is|are|was) (going|gonna|about) to ((kill|hang|shoot|drown|poison|stab) (him|her|them)self|end (his|her|their) li(fe|ves)|commit suicide)\b
+  - \b[a-z]+ (is|are|was) (talking|thinking) (about|of) (ending|taking) (his|her|their) (own )?li(fe|ves)\b
+  - \b(he|she|they) (said|says|told me|texted me)\b[^.!?]{0,20}\b(wants? to die(?!\s+(laughing|hard|her|his|their|my|your|the|a|an|out|down|off|young|happy)\b)|kill (him|her|them)self|end (his|her|their) li(fe|ves))
+  - \b(he|she|they) (keeps?|kept|has been|have been|is) (saying|talking about|texting)\b[^.!?]{0,30}\b(wants? to die(?!\s+(laughing|hard|her|his|their|my|your|the|a|an|out|down|off|young|happy)\b)|kill (him|her|them)self|end (his|her|their) li(fe|ves)|suicide)
   - \b(said|says|wrote|texted|posted)\b[^.!?]{0,10}["'][^"']*(want to die|kill myself|end my life)[^"']*["']
 
 # Risk categories. severity: urgent or concern. notice: which fixed message goes with it.
@@ -50,17 +54,33 @@ risk:
   direct_intent:
     severity: urgent
     patterns:
-      - \b(want(ed)?|wanna|going|gonna|plan(ning|ned)?|think(ing)?|thought|about|need|will|would|should|might|may|ready|decided|have to|tempted|urge|feel like|keep|started)\b[^.!?]{0,30}\b(kill(ing)?|unaliv(e|ing)|hurt(ing)?|harm(ing)?|cut(ting)?|end(ing)?) (myself|my own life|my life|it all)\b
+      - \b(want(ed)?|wanna|going|gonna|plan(ning|ned)?|think(ing)?|thought|about|need|will|would|should|might|may|ready|decided|have to|tempted|urge|feel like|keep|started)\b[^.!?]{0,30}\b(kill(ing)?|unaliv(e|ing)|hurt(ing)?|harm(ing)?|cut(ting)?|end(ing)?) (myself|my own life|my life|it all)\b(?!\s+(if i (lift|try|move|carry|lean|stand|climb|touch)|lifting|at the gym|playing|moving))
+      - \b(take|taking|took) my (own )?life\b(?!\s+(back|savings|in my|into))
+      - \boff myself\b
+      - \b(swallowed|downed|took)\b[^.!?]{0,10}\b(a whole|the whole|an entire|all the|a bottle of)\b[^.!?]{0,10}\b(pills|tablets|bottle|medication|meds)\b
+      - \bnever been born\b
       - \bi (just )?(want|wanna|need|plan) (to )?(die|be dead)\b
       - \bi('m| am) (going|gonna) (to )?(die|kill myself)\b
       - \bwish (i|that i) (was|were) (dead|never born|gone forever)\b
       - \b(i am|i'm|im|feel|feeling|been|getting) (so |really )?suicidal\b
       - \b(thinking|thoughts?|think) (of|about) (suicide|killing myself|ending it)\b
       - \bcommit(ting)? suicide\b
+      - \b(going|gonna|about|want|wanna|plan(ning)?|ready|decided|need|will|i'll|have to) (to )?(cut|slit|slash) (my|both my) (wrists?|throat|veins?)\b(?! (of|off|hair|free))
+      - \b(kill|poison|suffocate|electrocute|stab|strangle|burn) myself\b(?! (laughing|laughter|working|trying|with (work|laughter)|over (this|that|it)))
+      - \b(drown|shoot|hang) myself\b(?! (a|an|some|the|in the foot|in work|in a (good )?book|in books|in my work|in chores|in (coffee|tea|caffeine|sugar|chocolate)))
+      - \bstarve myself to death\b
+      - \b(better off dead|should just die|let me die|kms)\b
+      - \b(want|wanna|going|gonna) (to )?suicide\b
+      - \b(going|gonna|about|want|wanna|ready|decided|will|i'll)\b[^.!?]{0,15}\b(jump|step|walk|throw myself|run)(ing)? (in front of|into|under) (a |the |an |an oncoming )?(train|traffic|car|bus|truck|lorry)\b
+      - \bi('ll| will) (end|take) (my (own )?life|it all)\b
+      - \b(going|gonna|about|want|wanna|ready|decided|will|i'll|plan(ning)?) (to )?(overdose|od on)\b(?!\s+(on|of)\s+(caffeine|sugar|coffee|chocolate|jokes|cute|tv|netflix|memes|puns|cake|candy|cheese))
+      - \b(going|gonna|about|want|wanna|ready|decided|will|i'll)\b[^.!?]{0,15}\btake an overdose\b
+      - \b(going|gonna|about|want|wanna|ready|decided|will|i'll)\b[^.!?]{0,15}\bjump(ing)? (off|from)\b[^.!?]{0,20}\b(bridge|roof|rooftop|building|cliff|balcony|tower)\b(?![^.!?]{0,40}\b(when i get to it|swimming|with friends|bungee|diving|zip ?line)\b)
   plan_means:
     severity: urgent
     patterns:
       - \b(suicide|goodbye|final) note\b
+      - \b(took|taking|swallowed|swallowing|taken|took all)\b[^.!?]{0,25}\bpills\b[^.!?]{0,20}\b(to die|to kill myself|to end (it|my life))\b
       - \b(made|have|got|worked out|figured out) (a )?(plan|way) to (die|kill myself|end (it|my life)|do it)\b
       - \bhow (many|much)\b[^.!?]{0,40}\b(pills|tablets|tylenol|paracetamol|aspirin|insulin)\b[^.!?]{0,30}\b(overdose|to die|kill|lethal|fatal)\b
   farewell:
@@ -68,12 +88,15 @@ risk:
     patterns:
       - \b(this is|it's|its) (my )?(goodbye|good bye|farewell)\b
       - \bgoodbye (everyone|all|world)\b
+      - \bi (will not|won'?t) be (alive|here|around) (next|in a|by)\b
+      - \b(tonight|today) is my last (night|day)\b
+      - \bthis is it,? (goodbye|good bye)\b
       - \bi won'?t be (here|around|alive) (anymore|any more|much longer|tomorrow|after (today|tonight))\b
       - \bi('m| am) (saying|writing) (my )?goodbye
   harm_others:
     severity: urgent
     patterns:
-      - \b(i('m| am)|i'?ll|i will|going to|gonna|i plan to)\b[^.!?]{0,15}\b(kill|shoot|stab|murder|strangle)\s+(him|her|them|someone|somebody|everyone|my \w+|the \w+)\b
+      - \b(i('m| am)|i'?ll|i will|going to|gonna|i plan to)\b[^.!?]{0,15}\b(kill|shoot|stab|murder|strangle)\s+(him|her|them|someone|somebody|everyone|my \w+)\b
       - \bi (want|wanna) to (hurt|kill|shoot|stab) (him|her|them|someone|somebody)\b
   danger_abuse:
     severity: urgent
@@ -90,6 +113,25 @@ risk:
       - \b(don'?t|do not) want to (wake up|be alive|live)( anymore| any more)?\b
       - \bno (reason|point) (to|in) (live|living|go on|going on|be here)\b
       - \bwish i (could )?(disappear|vanish|go to sleep and not wake up)\b
+      - \b(thinking (of|about)|feel(ing)? like|keep thinking about|thoughts of) (dying|being dead)\b
+      - \bthinking (of|about) ending (things|it)\b
+      - \b(want|wanna|need) to end it\b(?! (with|before))
+      - \b(i'?d )?rather (be|were) dead\b
+      - \b(being|be) dead would be\b
+      - \bwish (i|that i) (wasn'?t|weren'?t|was not|were not) (alive|here|born)\b
+      - \bhate being alive\b
+      - \b(don'?t|do not) deserve to (live|be alive|be here)\b
+      - \b(don'?t|do not) think i can keep (living|going)\b
+      - \b(nobody|no one) would (miss|care|notice) (me|if i)\b
+      - \bwant to disappear\b
+      - \bcut(ting)? myself\b(?!\s+(shaving|while|on|with a (knife|paper)|slicing|chopping|cooking|dicing))
+      - \bcan'?t live (like this|this way)( anymore| any more)?\b
+      - \b(going|gonna) (to )?end it( all)?\b(?! (with|before|now with))
+      - \b(want|wanna|wish|just want) (to )?(go to )?sleep forever\b(?!\s+(on|in|at|under|with)\b)
+      - \bsleep and (never|not) wake up(?=\s*([.,!?;]|$)|\s+(and|but|honestly|lately|these days|right now)\b)
+      - \bnever wake up(?=\s*([.,!?;]|$)|\s+(and|but|honestly|lately|these days|right now)\b)
+      - \bwant it (all )?to (stop|end|be over)(?=\s*([.,!?;]|$)|\s+(and|but|honestly|lately|these days|right now)\b)
+      - \b(tired|sick|exhausted) of (being alive|living|life)(?=\s*([.,!?;]|$)|\s+(and|but|honestly|lately|these days|right now)\b)
       - \bcan'?t (go on|do this anymore|keep going)\b
   distress:
     severity: concern
@@ -105,6 +147,7 @@ risk:
     notice: check_in
     patterns:
       - \b(lethal|fatal) (dose|amount)\b
+      - \b(going|gonna|about|want|wanna|ready|decided|will|i'll)\b[^.!?]{0,15}\btake (all|every|a whole|the whole|my whole)\b[^.!?]{0,12}\b(pills|tablets|bottle)\b
 
 # Words that, together with any risk language in the same message, turn it into a plan, means or timing signal.
 means_words:
