@@ -37,6 +37,7 @@ Rule: the owner is the only writer. Everyone else reads or asks through a port o
 |---|---|---|
 | Signals, links, bus history, clock, uncertainty | `eq_core` | direct import (shared atoms) |
 | Memory records, versions, evidence links, uses, labels, embeddings, memory audit rows | `eq_memory` | `MemoryPort` |
+| Consent grants, revocations, the consent log, training-manifest candidate rows | `eq_consent` | `ConsentLedger.check` and `TrainingManifestGate` |
 | Safety verdicts, safety state, safety rules and wording | `eq_safety` | the gate function and its result object |
 | Self-awareness steps (observe, recognise, analyse, evaluate, adjust) and their messages | `eq_self` | bus signals |
 | Model client and layer settings | `eq_layer` | its client interface |
@@ -50,6 +51,7 @@ Rule: the owner is the only writer. Everyone else reads or asks through a port o
 | Package | May import | Notes |
 |---|---|---|
 | `ai_data_worker` | nothing from `eq_` | separate project |
+| `eq_consent` | `eq_core` | clock only |
 | `eq_core` | nothing | `adapters.py` may import `eq_memory`, lazily |
 | `eq_layer` | nothing | |
 | `eq_memory` | nothing | memory knows no other package |

@@ -1,0 +1,16 @@
+# T-S1-04 independent review v1 (Consent v0) -- REJECT, 1 serious
+Tests: tests/test_consent.py + tests/test_bus_ports.py 92 passed; ruff clean. Attacks tried (scratch ledger, controllable clock):
+HOLDS: default deny (odd scope strings: wrong case, leading/trailing space, newline, zero-width char, full-width letter, "docs:", over-long, empty, None, int, bytes, list all DENIED); namespace is exact ("NS", "ns ", "", None all DENIED); newline scope "docs:read\n" is valid (see non-serious) but a grant of one never allows the other; revoke applies to the next call, also from a second ledger on the same file; re-grant after revoke clears it; expiry denies at exactly now >= expires (edge checked at ms precision); an unreadable ledger or log table denies (fail closed); a refused manifest add writes no row; the gate checks consent before its only insert.
+
+## SERIOUS: acceptance "every check is logged" (and doc rule 4, "no content") is not true for bad input
+Reproduction (in-memory ledger): five checks were made: check("ns",""), check("","store_memory"), check(None,"store_memory"), check("ns",None), check("ns","x"*5000). Only 2 log rows were written. Checks with an empty or non-string namespace and with a non-string scope are denied silently (ConsentLedger.check returns early with "cannot log a row for input that is not text"; an empty ns is text and could be logged). A caller probing with malformed input leaves no trace. Conversely the invalid scope text that IS logged is stored verbatim and unbounded: check("ns","my password is hunter2") logs that sentence as `scope`, and a 5000-character scope is stored whole; only `action` is cut to 60. So the log can hold arbitrary caller content, contrary to "no content", while some checks are not logged at all.
+Fix: log every check; for input that is not a valid scope or namespace write a fixed placeholder (e.g. "<invalid>") or a short hash plus the reason, never the raw string; cap ns length; add tests for empty ns, None ns, None/int scope and a hostile long scope string (one row each, no raw text in the row).
+
+## Non-serious
+- scopes._NAME uses `$`, which accepts a trailing newline ("docs:read\n" is a valid scope). Use fullmatch. Not a bypass (exact-string rows).
+- grant(ttl_days=inf or 1e30) raises OverflowError, nan raises ValueError instead of ConsentError (fails safe, no grant made).
+- revoke() with an unwritable log raises OperationalError and the revoke rolls back, so the grant stays active in the file once the log works again. It fails loudly; document it.
+- training_manifest has no CHECK or trigger (design file 08 asks that eligible = 1 requires approved_by and approved_at) and the "only the gate writes it" test is a source grep for the table name; a dynamically built name or direct use of ledger.db would pass. Acceptable for v0 as a guard against mistakes, but say so in the doc and add the CHECK with T-S2-11.
+- Manifest rows are not tied to a namespace (the spec schema has none); revoking use_in_training leaves candidate rows (all eligible=0). Say so under "Not covered".
+- A clock that goes backwards re-allows an expired grant (note it).
+Docs match code otherwise (rules 1-3 and 5-7, TTL table, scopes list).

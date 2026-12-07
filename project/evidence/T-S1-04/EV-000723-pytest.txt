@@ -1,0 +1,4 @@
+$ pytest tests/test_consent.py -q -k denied or unknown or only_that_scope or connecting or confirmation
+(exit 0, 0.4s)
+
+.............                                                            [100%]

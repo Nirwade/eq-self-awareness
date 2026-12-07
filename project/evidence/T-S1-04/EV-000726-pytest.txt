@@ -1,0 +1,4 @@
+$ pytest tests/test_consent.py -q -k logged or log_ or fails_closed or unreadable or long_action
+(exit 0, 0.5s)
+
+......                                                                   [100%]

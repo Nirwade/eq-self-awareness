@@ -426,6 +426,7 @@ def test_a_failing_memory_does_not_stop_the_other_modules():
 
 ALLOWED_IMPORTS: dict[str, set[str]] = {
     "ai_data_worker": set(),
+    "eq_consent": {"eq_core"},
     "eq_core": set(),  # adapters.py may reach eq_memory lazily (checked separately)
     "eq_layer": set(),
     "eq_memory": set(),

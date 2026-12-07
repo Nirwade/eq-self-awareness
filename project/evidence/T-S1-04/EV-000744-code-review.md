@@ -1,0 +1,3 @@
+# T-S1-04 independent review v3 (after the namespace, message and docs fixes) -- PASS, 0 serious
+Tests: tests/test_consent.py + tests/test_bus_ports.py 104 passed; ruff clean.
+Re-attacked the three changes: (1) namespace is "user" or "user/space", each part 1-64 of A-Za-z0-9_-: Namespace("a"*64,"b"*64), Namespace("shashi") and "shashi/personal" pass; "/", "//", "a/b/c", "a/", "/a", 65-character parts, "", "a b", trailing newline and non-ASCII are rejected; a grant for "a/b" allows only "a/b" (not "a", not "a/c"). (2) require() now says "<invalid>: denied" for a bad scope and "store_memory: denied" for a valid one. (3) action documented as a calling-code label. Malformed calls still log one row each ("<invalid>" placeholders). No new finding.

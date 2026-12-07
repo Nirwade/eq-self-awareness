@@ -1,0 +1,4 @@
+$ pytest tests/test_consent.py -q -k manifest
+(exit 0, 0.4s)
+
+.....                                                                    [100%]

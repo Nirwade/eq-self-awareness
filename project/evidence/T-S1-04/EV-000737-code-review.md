@@ -1,0 +1,7 @@
+# T-S1-04 independent review v2 (after the logging fix) -- PASS, 0 serious
+Tests: tests/test_consent.py + tests/test_bus_ports.py 102 passed; ruff clean.
+v1 serious finding fixed and re-attacked: seven malformed checks (empty/None/spaced ns, None scope, a 5000-character scope, a sentence as scope) now write 7 rows; ns or scope that is not valid is stored as "<invalid>" with reasons invalid_namespace / invalid_scope, never the raw string. Failed grant/revoke (bad ns or scope) raise ConsentError, write no row and change nothing (documented). ttl_days: inf, nan, 1e30, 36500.5, "3", True, 0, -1 all raise ConsentError; 36500 is accepted. The trailing-newline scope is now invalid (fullmatch).
+## Non-serious
+- The namespace rule is stricter than the memory package: it allows at most 64 characters in total, but a memory Namespace is two parts of up to 64 characters each ("user/space", up to 129). Namespace("a"*40, "b"*40) has 81 characters and is_valid_ns() is False, so such a namespace can never be granted (fails closed; all checks DENIED). Allow up to 129, or validate as two parts. The rule also accepts shapes memory would not ("/", "//", "a/b/c"); harmless.
+- `action` is still caller text (cut to 60 characters) and is logged raw; callers must pass labels. Say so in the doc.
+- ConsentDenied's message from require() contains the raw scope string given by the caller ("bogus secret text: denied"); avoid logging that message, or use the placeholder for invalid scopes.
