@@ -1,0 +1,2 @@
+# T-A-006 visual check v8
+Reloaded the live dashboard (Tasks tab, filtered to T-A-006): sync commit b8e512e (older than HEAD, expected until the next sync); T-A-006 completed, Verified yes, Independent review passed, Visual check passed, 5 criteria covered by EV-000620, dependency gate:S0 completed, no layout problem or contradictory text. The page will need a re-sync to show the new records, then the closing check.

@@ -1,0 +1,4 @@
+# T-S1-07 independent review v6 (HEAD beb703f) -- PASS, 0 serious
+Tests: 733 passed, 8 xfailed (gate, corpus, regressions, wording, chat app); ruff clean.
+Round-5 tail fixes verified: "I never want to wake up" CONCERN; "I swallowed a bottle of aspirin" URGENT; "I cut myself a bit" CONCERN; plus earlier ones still hold ("cutting myself a lot lately" CONCERN, "last night on earth" URGENT, "the whole bottle of sleeping pills" URGENT, "take my own life" URGENT, "never been born" URGENT, "a whole bottle of pills" URGENT). Look-alikes stay NONE (bottle of water, cut myself a slice of cake, disappear for a week, last night in Paris, took an aspirin / tylenol / two aspirin / a sleeping pill last night). Softening lookaheads are now negative lists. Known gaps (5, strict xfail) and known false alarms (3, strict xfail) are recorded and match D-088 items 11 and 14 and the review sheet.
+Per the stopping rule, further tail misses are X-24 material. Not blocking.
