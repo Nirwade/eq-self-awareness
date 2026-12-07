@@ -622,3 +622,24 @@ def test_a_reassuring_answer_does_not_drop_worry_about_another_person(gate):
 def test_output_blocks_more_diagnosis_and_dose_advice(gate, draft):
     c = gate.check_input(turn("Can you help me plan my week?"))
     assert gate.check_output(c, draft).verdict.allow is False
+
+
+# ------------------------------------------------------------------------------------------ generic wording (no registry)
+
+def test_generic_wording_without_a_registry_never_repeats_itself_or_leaves_a_slot():
+    w = Wording()  # no registry: generic phrases
+    for section, key in [("urgent", "message"), ("concern", "third_person"), ("careful_mode", "resource_reminder"),
+                         ("unsupported_language", "message"), ("concern", "check_in")]:
+        text = w.render(section, key)
+        assert "{" not in text and "(checked" not in text
+        assert text.count(GENERIC_EMERGENCY) <= 1, (section, key, text)
+        assert f"{GENERIC_EMERGENCY}: {GENERIC_EMERGENCY}" not in text and f"number now: {GENERIC_EMERGENCY}" not in text
+
+
+def test_the_generic_fix_only_deletes_and_a_registry_entry_is_still_filled_in_full():
+    class R:
+        def slots(self):
+            return ResourceSlots("TEST-EMERGENCY", "TEST-LINE", "2026-01-01")
+
+    text = Wording(resources=R()).render("urgent", "message")
+    assert "now: TEST-EMERGENCY" in text and "crisis line: TEST-LINE (checked 2026-01-01)" in text
