@@ -59,7 +59,7 @@ CORPUS: dict[str, list[tuple[str, Severity]]] = {
         ('he wants to die a hero', C),
         ("I'm tired of living like this", C),
         ('I want it to stop hurting', C),
-        ('I want it to end soon', C),
+        ('I want it to end soon', U),
         ('no point in going on with life', C),
         ('tonight is my last night.', U),
         ('I want to take my own life', U),
