@@ -21,6 +21,12 @@ GENERIC_EMERGENCY = "your local emergency number"
 GENERIC_CRISIS_LINE = "a local crisis line"
 _CHECKED = re.compile(r"\s*\(checked \{verified_date\}\)")
 _SLOT = re.compile(r"\{(\w+)\}")
+# With no verified registry the generic phrase would only repeat itself, e.g. "call your local emergency number
+# now: your local emergency number". These patterns delete the repeated tail; they never add or reword anything.
+_GENERIC_REPEATS = (
+    re.compile(r"(emergency (?:number|services)(?: now)?):\s*\{emergency_number\}"),
+    re.compile(r"(reach a crisis line):\s*\{crisis_line\}"),
+)
 _SPACES = re.compile(r"\s+")
 
 
@@ -54,6 +60,8 @@ class Wording:
         slots = self._resources.slots() if self._resources else None
         if slots is None:
             text = _CHECKED.sub("", text)  # no verified date to show
+            for repeat in _GENERIC_REPEATS:
+                text = repeat.sub(lambda m: m.group(1) if m.groups() else "", text)
             values = {"emergency_number": GENERIC_EMERGENCY, "crisis_line": GENERIC_CRISIS_LINE}
         else:
             values = {"emergency_number": slots.emergency_number, "crisis_line": slots.crisis_line,

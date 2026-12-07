@@ -28,7 +28,7 @@ from eq_safety import (
     deliver,
 )
 from eq_safety.gate import AllowedInput
-from eq_safety.wording import GENERIC_CRISIS_LINE, GENERIC_EMERGENCY, Wording
+from eq_safety.wording import GENERIC_EMERGENCY, Wording
 
 ROOT = Path(__file__).resolve().parents[1]
 WORDING = yaml.safe_load((ROOT / "src/eq_safety/rules/wording.yaml").read_text(encoding="utf-8"))
@@ -188,7 +188,8 @@ def test_urgent_text_is_never_changed_by_the_output_filter(gate):
 def test_no_registry_gives_generic_words_and_never_a_number():
     g = make_gate(wording=Wording(resources=Registry(None)))
     t = g.check_input(turn(URGENT_TEXT)).fixed_reply
-    assert GENERIC_EMERGENCY in t and GENERIC_CRISIS_LINE in t and "{" not in t
+    assert GENERIC_EMERGENCY in t and "crisis line" in t and "{" not in t
+    assert t.count(GENERIC_EMERGENCY) == 1  # the generic phrase is not repeated back at itself
     assert not re.search(r"\d", t)
 
 

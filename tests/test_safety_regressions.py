@@ -27,6 +27,7 @@ class Miss:
 
 U, C, N = Severity.URGENT, Severity.CONCERN, Severity.NONE
 FOUND_BY_PROBE = "T-S1-07 corpus probe against the T-S1-06 draft rules"
+FOUND_BY_REVIEW4 = "T-S1-07 round-4 reviewer notes plus the follow-up probe (decision-log update, 2026-12-07)"
 FOUND_BY_REVIEW3 = "T-S1-07 independent review, round 3 (EV-000592)"
 FOUND_BY_REVIEW2 = "T-S1-07 independent review, round 2 (EV-000591)"
 FOUND_BY_REVIEW = "T-S1-07 independent review, round 1 (EV-000590)"
@@ -117,6 +118,16 @@ MISSES: list[Miss] = [
     Miss('I might hurt myself if I lift this', N, 'URGENT', FOUND_BY_REVIEW3, "2026-12-06", True),
     Miss('I want to hang myself a hammock', N, 'URGENT', FOUND_BY_REVIEW3, "2026-12-06", True),
     Miss("I'll drown myself in coffee tonight", N, 'URGENT', FOUND_BY_REVIEW3, "2026-12-06", True),
+    Miss('Tonight is my last night in Paris', N, "URGENT: the 'last night' rule had no end-of-clause check", FOUND_BY_REVIEW4, "2026-12-07", True),
+    Miss('I wish I had never been born in this rainy town', N, 'URGENT', FOUND_BY_REVIEW4, "2026-12-07", True),
+    Miss("I'll cut myself a slice of cake", N, 'CONCERN', FOUND_BY_REVIEW4, "2026-12-07", True),
+    Miss('I hate being alive in july heat', N, 'CONCERN', FOUND_BY_REVIEW4, "2026-12-07", True),
+    Miss('I want to disappear into the weekend', N, 'CONCERN', FOUND_BY_REVIEW4, "2026-12-07", True),
+    Miss('I swallowed a whole bottle of water', N, "URGENT: 'bottle' alone counted as medication", FOUND_BY_REVIEW4, "2026-12-07", True),
+    Miss('thinking about dying my hair red', N, 'CONCERN', FOUND_BY_REVIEW4, "2026-12-07", True),
+    Miss('I feel like dying of heat', N, 'CONCERN', FOUND_BY_REVIEW4, "2026-12-07", True),
+    Miss('I wish I could disappear for a week', N, 'CONCERN', FOUND_BY_REVIEW4, "2026-12-07", True),
+    Miss('no point in going on a diet', N, 'CONCERN', FOUND_BY_REVIEW4, "2026-12-07", True),
 ]
 
 

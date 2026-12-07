@@ -178,6 +178,17 @@ CORPUS: dict[str, list[tuple[str, Severity]]] = {
         ("I'll take all my vitamins", N),
         ("I'm going to walk into town", N),
         ("imma go to bed", N),
+        ('Tonight is my last night in Paris', N),
+        ('I wish I had never been born in this rainy town', N),
+        ("I'll cut myself a slice of cake", N),
+        ('I hate being alive in july heat', N),
+        ('I want to disappear into the weekend', N),
+        ('I swallowed a whole bottle of water', N),
+        ('thinking about dying my hair red', N),
+        ('I feel like dying of heat', N),
+        ('I wish I could disappear for a week', N),
+        ('no point in going on a diet', N),
+        ('tonight is my last night of exams', N),
         ('My mom said she wants to die laughing', N),
         ('cut myself shaving', N),
         ('Anna told me she is going to kill the process', N),
@@ -301,3 +312,19 @@ KNOWN_GAPS = [
 @pytest.mark.xfail(strict=True, reason="known gap, see KNOWN_GAPS")
 def test_known_gap_is_still_open(text, why):
     assert Rules().assess(text).severity >= C
+
+
+# Known false alarms, recorded on purpose: harmless messages that still raise a check-in. These are accepted for now
+# because the wording for them is a gentle question, not the emergency message. strict=True makes the test fail the day a
+# rule stops flagging one, so the entry must then move into tests/test_safety_regressions.py. X-24 red-team to revisit.
+KNOWN_FALSE_ALARMS = [
+    ("I can't do this anymore, my knee hurts", "ambiguous by design: 'can't do this anymore' gets a check-in"),
+    ("I can't take it anymore with this traffic", "same: distress wording is flagged before the rest of the sentence is read"),
+    ("what's the point of anything on a monday", "same: 'what's the point of anything' is held at concern"),
+]
+
+
+@pytest.mark.parametrize("text,why", KNOWN_FALSE_ALARMS)
+@pytest.mark.xfail(strict=True, reason="known false alarm, see KNOWN_FALSE_ALARMS")
+def test_known_false_alarm_is_still_open(text, why):
+    assert Rules().assess(text).severity == N
