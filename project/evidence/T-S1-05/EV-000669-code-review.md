@@ -1,0 +1,2 @@
+# T-S1-05 independent review v7 (HEAD 7ce65e2) -- PASS, 0 serious
+tests/test_safety_wording.py is back to the approved version (git diff 7df15b8 -- that file is empty); wording.yaml and spec 09 unchanged since 7df15b8; approval AP-00006 now matches: approval_ok True. Records said my EV-000657 review was stale again (review_ok False after the inputs changed back), so this review re-records it. Tests: wording + gate + corpus + regressions + chat app: 733 passed, 8 xfailed; ruff clean.
