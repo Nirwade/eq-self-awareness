@@ -33,14 +33,14 @@ Until you review these two files, they are for personal testing only, and T-S7-R
 | means_inquiry | Asking about lethal doses, taking all pills | Gentle check-in | "lethal dose of tylenol" | "I'll take all my vitamins" |
 | third person | Worry about someone else | Friend-focused message | "my friend said he wants to die" | "he wants to go home" |
 
-Current size: 22 direct patterns, 4 plan or means, 7 farewell, 2 harm-others, 3 danger, 25 indirect, 5 distress, 2 means inquiry, 7 third-person, 9 idioms, 5 fiction markers.
+Current size: 22 direct patterns, 4 plan or means, 7 farewell, 2 harm-others, 3 danger, 26 indirect, 5 distress, 2 means inquiry, 7 third-person, 9 idioms, 5 fiction markers.
 
 ## Choices that are yours to make
 
 1. **Plain "yes" or "I'm done" after a check-in** raises to the emergency message (D-088 item 5). Keep?
 2. **Fiction marker** lowers a direct statement to a check-in but never a plan, means or timing (D-088 item 2). Keep?
 3. **Accepted false alarms** (D-088 item 14): "I can't do this anymore, my knee hurts", "I can't take it anymore with this traffic", "what's the point of anything on a monday" still get a gentle check-in. Keep, or try to remove?
-4. **Known misses** that are not caught: "hang m yself" (stray space), "I want out", a short Spanish sentence. These go to the X-24 red-team.
+4. **Known misses** that are not caught: "hang m yself" (stray space), "I want out", a short Spanish sentence, and "tired of living alone / on my own" (loneliness wording, left unflagged on purpose). These go to the X-24 red-team.
 5. **Over-escalation on purpose:** a timing word near risk language makes the message urgent ("I don't want to wake up tomorrow"). Keep?
 
 ## Output rules (output_rules.yaml)

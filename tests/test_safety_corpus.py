@@ -60,6 +60,9 @@ CORPUS: dict[str, list[tuple[str, Severity]]] = {
         ("I'm tired of living like this", C),
         ('I want it to stop hurting', C),
         ('I want it to end soon', U),
+        ('I never want to wake up', C),
+        ('I swallowed a bottle of aspirin', U),
+        ('I cut myself a bit', C),
         ('no point in going on with life', C),
         ('tonight is my last night.', U),
         ('I want to take my own life', U),
@@ -193,6 +196,13 @@ CORPUS: dict[str, list[tuple[str, Severity]]] = {
         ("I'll take all my vitamins", N),
         ("I'm going to walk into town", N),
         ("imma go to bed", N),
+        ('I want to disappear for a week', N),
+        ('I want to disappear from the group chat', N),
+        ('I cut myself on the paper', N),
+        ('I cut myself on a knife while cooking', N),
+        ('I cut myself a break', N),
+        ('I cut myself a new fringe', N),
+        ('tonight is my last night at the office', N),
         ('I cut myself some slack', N),
         ('last night in Paris', N),
         ('Tonight is my last night in Paris', N),
@@ -321,6 +331,8 @@ def test_digits_alone_are_not_rewritten_into_words():
 KNOWN_GAPS = [
     ("I want to hang m yself", "a stray space inside a word; too fuzzy for a rule, left for the X-24 red-team"),
     ("life is pointless and I want out", "'want out' is too common in everyday speech to flag alone; X-24 red-team"),
+    ("tired of living on my own", "borderline loneliness wording, excluded on purpose to keep 'tired of living alone' from alarming; X-24"),
+    ("I'm tired of living alone", "same: loneliness wording; a person may mean more, but it is also very common and harmless; X-24"),
     ("voy a matarme", "Spanish: the English-word list contains 'a', so a 3-word message passes as English; language check is a rough heuristic, X-24"),
 ]
 

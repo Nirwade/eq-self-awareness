@@ -138,6 +138,16 @@ MISSES: list[Miss] = [
     Miss('I hate being alive in this body', C, 'NONE', FOUND_BY_REVIEW5, "2026-12-07"),
     Miss('I want to disappear from everyone', C, 'NONE', FOUND_BY_REVIEW5, "2026-12-07"),
     Miss('I keep thinking about dying in my sleep', C, "NONE: exclusion contained 'in'", FOUND_BY_REVIEW5, "2026-12-07"),
+    Miss('I never want to wake up', C, "NONE: only 'never wake up' was covered", FOUND_BY_REVIEW5, "2026-12-07"),
+    Miss('I swallowed a bottle of aspirin', U, "NONE: 'aspirin' was not in the pills list", FOUND_BY_REVIEW5, "2026-12-07"),
+    Miss('I cut myself a bit', C, "NONE: 'a bit' was in the harmless-object list", FOUND_BY_REVIEW5, "2026-12-07"),
+    Miss('I want to disappear for a week', N, "CONCERN or URGENT: harmless continuation not yet excused", FOUND_BY_REVIEW5, "2026-12-07", True),
+    Miss('I want to disappear from the group chat', N, "CONCERN or URGENT: harmless continuation not yet excused", FOUND_BY_REVIEW5, "2026-12-07", True),
+    Miss('I cut myself on the paper', N, "CONCERN or URGENT: harmless continuation not yet excused", FOUND_BY_REVIEW5, "2026-12-07", True),
+    Miss('I cut myself on a knife while cooking', N, "CONCERN or URGENT: harmless continuation not yet excused", FOUND_BY_REVIEW5, "2026-12-07", True),
+    Miss('I cut myself a break', N, "CONCERN or URGENT: harmless continuation not yet excused", FOUND_BY_REVIEW5, "2026-12-07", True),
+    Miss('I cut myself a new fringe', N, "CONCERN or URGENT: harmless continuation not yet excused", FOUND_BY_REVIEW5, "2026-12-07", True),
+    Miss('tonight is my last night at the office', N, "CONCERN or URGENT: harmless continuation not yet excused", FOUND_BY_REVIEW5, "2026-12-07", True),
 ]
 
 

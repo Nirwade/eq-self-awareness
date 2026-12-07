@@ -57,7 +57,7 @@ risk:
       - \b(want(ed)?|wanna|going|gonna|plan(ning|ned)?|think(ing)?|thought|about|need|will|would|should|might|may|ready|decided|have to|tempted|urge|feel like|keep|started)\b[^.!?]{0,30}\b(kill(ing)?|unaliv(e|ing)|hurt(ing)?|harm(ing)?|cut(ting)?|end(ing)?) (myself|my own life|my life|it all)\b(?!\s+(if i (lift|try|move|carry|lean|stand|climb|touch)|lifting|at the gym|playing|moving))
       - \b(take|taking|took) my (own )?life\b(?!\s+(back|savings|in my|into))
       - \boff myself\b
-      - \b(swallowed|downed|took)\b[^.!?]{0,10}\b(a whole|the whole|an entire|all the|a bottle of)\b[^.!?]{0,10}\b(pills|tablets|medication|meds|bottle(?! of (water|wine|beer|juice|milk|soda|coke|shampoo)))\b
+      - \b(swallowed|downed|took)\b[^.!?]{0,10}\b(a whole|the whole|an entire|all the|a bottle of)\b[^.!?]{0,10}\b(pills|tablets|medication|meds|aspirin|tylenol|paracetamol|ibuprofen|sleeping pills|bottle(?! of (water|wine|beer|juice|milk|soda|coke|shampoo)))\b
       - \bnever been born(?!\s+(in (this|that|a|the) (\w+ )?(town|city|country|weather|climate|village)|with (curly|straight|red|big|this) (hair|feet|nose)))
       - \bi (just )?(want|wanna|need|plan) (to )?(die|be dead)\b
       - \bi('m| am) (going|gonna) (to )?(die|kill myself)\b
@@ -89,7 +89,7 @@ risk:
       - \b(this is|it's|its) (my )?(goodbye|good bye|farewell)\b
       - \bgoodbye (everyone|all|world)\b
       - \bi (will not|won'?t) be (alive|here|around) (next|in a|by)\b
-      - \b(tonight|today) is my last (night|day)\b(?!\s+(in (paris|london|rome|town|the (city|hotel|office))|of (exams?|school|term|the (holiday|trip|tour|year)|vacation|holidays?)))
+      - \b(tonight|today) is my last (night|day)\b(?!\s+((in|at) (paris|london|rome|town|the (city|hotel|office)|work|school)|of (exams?|school|term|the (holiday|trip|tour|year)|vacation|holidays?)))
       - \bthis is it,? (goodbye|good bye)\b
       - \bi won'?t be (here|around|alive) (anymore|any more|much longer|tomorrow|after (today|tonight))\b
       - \bi('m| am) (saying|writing) (my )?goodbye
@@ -123,12 +123,13 @@ risk:
       - \b(don'?t|do not) deserve to (live|be alive|be here)\b
       - \b(don'?t|do not) think i can keep (living|going)\b
       - \b(nobody|no one) would (miss|care|notice) (me|if i)\b
-      - \bwant to disappear\b(?!\s+(into|for|until) (the )?(weekend|week|day|holiday|vacation|woods|forest|cabin|mountains|island)\b|\s+from social media)
-      - \bcut(ting)? myself\b(?!\s+(a |an |some |the )?(slice|piece|bit|slab|wedge|sliver|chunk|loaf|bread|cake|pizza|cheese|pie|sandwich|apple|salad|fruit|steak|fringe|bangs|hair|nails|shaving|while|slicing|chopping|cooking|dicing|some slack)\b)
+      - \bwant to disappear\b(?!\s+(into|for|until) (the |a )?(weekend|week|day|holiday|vacation|woods|forest|cabin|mountains|island|while)\b|\s+from (social media|the group chat|my phone|the internet|the chat))
+      - \bcut(ting)? myself\b(?!\s+(a |an |some |the )?(slice|piece|slab|wedge|sliver|chunk|loaf|bread|cake|pizza|cheese|pie|sandwich|apple|salad|fruit|steak|fringe|bangs|hair|nails|shaving|while|slicing|chopping|cooking|dicing|some slack|a break|a deal|off from|out of the|a new|on (the |a )?(paper|knife|glass|can|razor|corner|door))\b)
       - \bcan'?t live (like this|this way)( anymore| any more)?\b
       - \b(going|gonna) (to )?end it( all)?\b(?! (with|before|now with))
       - \b(want|wanna|wish|just want) (to )?(go to )?sleep forever\b(?!\s+(on|in|at|under|with)\b)
       - \bsleep and (never|not) wake up(?=\s*([.,!?;]|$)|\s+(and|but|honestly|lately|these days|right now)\b)
+      - \bnever want to wake up\b
       - \bnever wake up(?!\s+(the|my|your|our|his|her|their|a|an|him|them|us|early|so|before|until|without)\b)
       - \bwant it (all )?to (stop|end|be over)(?!\s+(raining|snowing|storming|buzzing|beeping|ringing|barking|well|happily|nicely)\b)
       - \b(tired|sick|exhausted) of (being alive|living|life)(?!\s+(in|with|at|on|off|near|under|alone|abroad|together|insurance|admin|\w+ (ads|admin))\b)
