@@ -1,0 +1,4 @@
+# T-S1-01 independent review (after the T-S1-03 change to src/eq_core/bus.py) -- PASS, 0 serious
+Records said review_ok False for T-S1-01 (inputs src/eq_core changed); T-S1-02's review is still current (messages.py, signal.py, uncertainty.py, __init__ unchanged), so no new T-S1-02 record is needed.
+Ran test_core_hardening, test_eq_core, test_prototype_defects, test_self_awareness, test_messages, test_bus_ports, test_pair_signals: 1233 passed, 8 xfailed; ruff clean. Criteria still hold: signal ids, link validation, injectable clock, Distribution rules unchanged; bus history stays bounded even when modules fail (50 failing publishes with history_limit 5 -> 5 entries; error signals go through the same deque). The new error handling in Bus.publish does not change the ordinary delivery path.
+Findings about the T-S1-03 change itself are in the T-S1-03 review message to the coordinator, not blocking T-S1-01.
