@@ -1,0 +1,4 @@
+$ ruff check src/eq_consent tests/test_consent.py
+(exit 0, 0.0s)
+
+All checks passed!

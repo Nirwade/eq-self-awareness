@@ -1,0 +1,4 @@
+$ ruff check src/eq_core src/eq_self tests/test_bus_ports.py
+(exit 0, 0.1s)
+
+All checks passed!
