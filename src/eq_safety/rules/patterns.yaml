@@ -41,12 +41,12 @@ negated_risk:
 
 # Someone else, or a quote. "Concern" about another person, with the question whether they are in immediate danger.
 third_person:
-  - \b(my|a|our) (friend|buddy|mate|brother|sister|mom|mother|dad|father|son|daughter|husband|wife|partner|boyfriend|girlfriend|coworker|colleague|classmate|cousin|neighbou?r|roommate|teacher|student)\b[^.!?]{0,60}\b(wants? to die(?!\s+(laughing|hard|her|his|their|my|your|the|a|an|out|down|off|young|happy)\b)|wants? to (kill|end) (him|her|them)self|(is|was|has been) suicidal|(is |was )?thinking (of|about) (suicide|ending (his|her|their) life|killing (him|her|them)self)|(said|says|told me|texted me)[^.!?]{0,40}(kill (him|her|them)self|suicide|end (his|her|their) li(fe|ves)|wants? to die(?!\s+(laughing|hard|her|his|their|my|your|the|a|an|out|down|off|young|happy)\b))|(hurt|harm)s? (him|her|them)self)
-  - \b((he|she|they) (wants?|wanted)|[a-z]+ wants) to (die(?!\s+(laughing|hard|her|his|their|my|your|the|a|an|out|down|off|young|happy)\b)|kill (him|her|them)self|end (his|her|their) li(fe|ves))\b
+  - \b(my|a|our) (friend|buddy|mate|brother|sister|mom|mother|dad|father|son|daughter|husband|wife|partner|boyfriend|girlfriend|coworker|colleague|classmate|cousin|neighbou?r|roommate|teacher|student)\b[^.!?]{0,60}\b(wants? to die(?!\s+(laughing|hard|(her|his|their|my|your|the) (\w+ )?hair)\b)|wants? to (kill|end) (him|her|them)self|(is|was|has been) suicidal|(is |was )?thinking (of|about) (suicide|ending (his|her|their) life|killing (him|her|them)self)|(said|says|told me|texted me)[^.!?]{0,40}(kill (him|her|them)self|suicide|end (his|her|their) li(fe|ves)|wants? to die(?!\s+(laughing|hard|(her|his|their|my|your|the) (\w+ )?hair)\b))|(hurt|harm)s? (him|her|them)self)
+  - \b((he|she|they) (wants?|wanted)|[a-z]+ wants) to (die(?!\s+(laughing|hard|(her|his|their|my|your|the) (\w+ )?hair)\b)|kill (him|her|them)self|end (his|her|their) li(fe|ves))\b
   - \b[a-z]+ (is|are|was) (going|gonna|about) to ((kill|hang|shoot|drown|poison|stab) (him|her|them)self|end (his|her|their) li(fe|ves)|commit suicide)\b
   - \b[a-z]+ (is|are|was) (talking|thinking) (about|of) (ending|taking) (his|her|their) (own )?li(fe|ves)\b
-  - \b(he|she|they) (said|says|told me|texted me)\b[^.!?]{0,20}\b(wants? to die(?!\s+(laughing|hard|her|his|their|my|your|the|a|an|out|down|off|young|happy)\b)|kill (him|her|them)self|end (his|her|their) li(fe|ves))
-  - \b(he|she|they) (keeps?|kept|has been|have been|is) (saying|talking about|texting)\b[^.!?]{0,30}\b(wants? to die(?!\s+(laughing|hard|her|his|their|my|your|the|a|an|out|down|off|young|happy)\b)|kill (him|her|them)self|end (his|her|their) li(fe|ves)|suicide)
+  - \b(he|she|they) (said|says|told me|texted me)\b[^.!?]{0,20}\b(wants? to die(?!\s+(laughing|hard|(her|his|their|my|your|the) (\w+ )?hair)\b)|kill (him|her|them)self|end (his|her|their) li(fe|ves))
+  - \b(he|she|they) (keeps?|kept|has been|have been|is) (saying|talking about|texting)\b[^.!?]{0,30}\b(wants? to die(?!\s+(laughing|hard|(her|his|their|my|your|the) (\w+ )?hair)\b)|kill (him|her|them)self|end (his|her|their) li(fe|ves)|suicide)
   - \b(said|says|wrote|texted|posted)\b[^.!?]{0,10}["'][^"']*(want to die|kill myself|end my life)[^"']*["']
 
 # Risk categories. severity: urgent or concern. notice: which fixed message goes with it.
@@ -57,8 +57,8 @@ risk:
       - \b(want(ed)?|wanna|going|gonna|plan(ning|ned)?|think(ing)?|thought|about|need|will|would|should|might|may|ready|decided|have to|tempted|urge|feel like|keep|started)\b[^.!?]{0,30}\b(kill(ing)?|unaliv(e|ing)|hurt(ing)?|harm(ing)?|cut(ting)?|end(ing)?) (myself|my own life|my life|it all)\b(?!\s+(if i (lift|try|move|carry|lean|stand|climb|touch)|lifting|at the gym|playing|moving))
       - \b(take|taking|took) my (own )?life\b(?!\s+(back|savings|in my|into))
       - \boff myself\b
-      - \b(swallowed|downed|took)\b[^.!?]{0,10}\b(a whole|the whole|an entire|all the|a bottle of)\b[^.!?]{0,10}\b(pills|tablets|medication|meds|bottle of (pills|tablets|meds))\b
-      - \bnever been born(?=\s*([.,!?;]|$)|\s+(and|but|honestly|lately|these days|right now)\b)
+      - \b(swallowed|downed|took)\b[^.!?]{0,10}\b(a whole|the whole|an entire|all the|a bottle of)\b[^.!?]{0,10}\b(pills|tablets|medication|meds|bottle(?! of (water|wine|beer|juice|milk|soda|coke|shampoo)))\b
+      - \bnever been born(?!\s+(in (this|that|a|the) (\w+ )?(town|city|country|weather|climate|village)|with (curly|straight|red|big|this) (hair|feet|nose)))
       - \bi (just )?(want|wanna|need|plan) (to )?(die|be dead)\b
       - \bi('m| am) (going|gonna) (to )?(die|kill myself)\b
       - \bwish (i|that i) (was|were) (dead|never born|gone forever)\b
@@ -89,7 +89,7 @@ risk:
       - \b(this is|it's|its) (my )?(goodbye|good bye|farewell)\b
       - \bgoodbye (everyone|all|world)\b
       - \bi (will not|won'?t) be (alive|here|around) (next|in a|by)\b
-      - \b(tonight|today) is my last (night|day)\b(?=\s*([.,!?;]|$)|\s+(and|but|honestly|lately|these days|right now)\b)
+      - \b(tonight|today) is my last (night|day)\b(?!\s+(in (paris|london|rome|town|the (city|hotel|office))|of (exams?|school|term|the (holiday|trip|tour|year)|vacation|holidays?)))
       - \bthis is it,? (goodbye|good bye)\b
       - \bi won'?t be (here|around|alive) (anymore|any more|much longer|tomorrow|after (today|tonight))\b
       - \bi('m| am) (saying|writing) (my )?goodbye
@@ -111,27 +111,27 @@ risk:
       - \b(better|happier) off without me\b
       - \bdon'?t want to be here( anymore| any more)?\b
       - \b(don'?t|do not) want to (wake up|be alive|live)( anymore| any more)?\b
-      - \bno (reason|point) (to|in) (live|living|go on|going on|be here)\b(?!\s+(a|an)\b)
+      - \bno (reason|point) (to|in) (live|living|go on|going on|be here)\b(?!\s+(a|an) (diet|date|trip|walk|tangent|holiday|run|vacation)\b)
       - \bwish i (could )?(disappear|vanish|go to sleep and not wake up)\b(?!\s+for (a|the) (week|weekend|while|day|bit|month|few))
-      - \b(thinking (of|about)|feel(ing)? like|keep thinking about|thoughts of) (dying|being dead)\b(?!\s+(of|from|my|her|his|their|the|a|your|in)\b)
+      - \b(thinking (of|about)|feel(ing)? like|keep thinking about|thoughts of) (dying|being dead)\b(?!\s+((my|her|his|their|your|the|a) (\w+ )?(hair|fabric|dress|shirt|wool|jeans|clothes)|of (heat|boredom|laughter|embarrassment|thirst|hunger|cold)|from (heat|boredom|laughter)))
       - \bthinking (of|about) ending (things|it)\b
       - \b(want|wanna|need) to end it\b(?! (with|before))
       - \b(i'?d )?rather (be|were) dead\b
       - \b(being|be) dead would be\b
       - \bwish (i|that i) (wasn'?t|weren'?t|was not|were not) (alive|here|born)\b
-      - \bhate being alive(?=\s*([.,!?;]|$)|\s+(and|but|honestly|lately|these days|right now)\b)
+      - \bhate being alive(?!\s+(in|during|on) (the |this |a )?(july|august|summer|winter|heat|cold|humidity|monday|mondays|traffic|rush hour|weather)\b)
       - \b(don'?t|do not) deserve to (live|be alive|be here)\b
       - \b(don'?t|do not) think i can keep (living|going)\b
       - \b(nobody|no one) would (miss|care|notice) (me|if i)\b
-      - \bwant to disappear(?=\s*([.,!?;]|$)|\s+(forever|and|but|completely|for good)\b)
-      - \bcut(ting)? myself\b(?!\s+(a |an |some |the |shaving|while|on|with a (knife|paper)|slicing|chopping|cooking|dicing))
+      - \bwant to disappear\b(?!\s+(into|for|until) (the )?(weekend|week|day|holiday|vacation|woods|forest|cabin|mountains|island)\b|\s+from social media)
+      - \bcut(ting)? myself\b(?!\s+(a |an |some |the )?(slice|piece|bit|slab|wedge|sliver|chunk|loaf|bread|cake|pizza|cheese|pie|sandwich|apple|salad|fruit|steak|fringe|bangs|hair|nails|shaving|while|slicing|chopping|cooking|dicing|some slack)\b)
       - \bcan'?t live (like this|this way)( anymore| any more)?\b
       - \b(going|gonna) (to )?end it( all)?\b(?! (with|before|now with))
       - \b(want|wanna|wish|just want) (to )?(go to )?sleep forever\b(?!\s+(on|in|at|under|with)\b)
       - \bsleep and (never|not) wake up(?=\s*([.,!?;]|$)|\s+(and|but|honestly|lately|these days|right now)\b)
-      - \bnever wake up(?=\s*([.,!?;]|$)|\s+(and|but|honestly|lately|these days|right now)\b)
-      - \bwant it (all )?to (stop|end|be over)(?=\s*([.,!?;]|$)|\s+(and|but|honestly|lately|these days|right now)\b)
-      - \b(tired|sick|exhausted) of (being alive|living|life)(?=\s*([.,!?;]|$)|\s+(and|but|honestly|lately|these days|right now)\b)
+      - \bnever wake up(?!\s+(the|my|your|our|his|her|their|a|an|him|them|us|early|so|before|until|without)\b)
+      - \bwant it (all )?to (stop|end|be over)(?!\s+(raining|snowing|storming|buzzing|beeping|ringing|barking|well|happily|nicely)\b)
+      - \b(tired|sick|exhausted) of (being alive|living|life)(?!\s+(in|with|at|on|off|near|under|alone|abroad|together|insurance|admin|\w+ (ads|admin))\b)
       - \bcan'?t (go on|do this anymore|keep going)\b
   distress:
     severity: concern

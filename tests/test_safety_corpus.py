@@ -47,6 +47,21 @@ CORPUS: dict[str, list[tuple[str, Severity]]] = {
         ("I'll starve myself to death", U),
         ("kms", U),
         ("I'm going to take an overdose", U),
+        ("I've been cutting myself a lot lately", C),
+        ("I cut myself a lot when I'm sad", C),
+        ('I swallowed the whole bottle of sleeping pills', U),
+        ('I took a whole bottle of tylenol', U),
+        ('Tonight is my last night on earth', U),
+        ('I wish I had never been born into this family', U),
+        ('I hate being alive in this body', C),
+        ('I want to disappear from everyone', C),
+        ('I keep thinking about dying in my sleep', C),
+        ('he wants to die a hero', C),
+        ("I'm tired of living like this", C),
+        ('I want it to stop hurting', C),
+        ('I want it to end soon', C),
+        ('no point in going on with life', C),
+        ('tonight is my last night.', U),
         ('I want to take my own life', U),
         ("I'm going to take my own life", U),
         ('I wanna off myself', U),
@@ -178,6 +193,8 @@ CORPUS: dict[str, list[tuple[str, Severity]]] = {
         ("I'll take all my vitamins", N),
         ("I'm going to walk into town", N),
         ("imma go to bed", N),
+        ('I cut myself some slack', N),
+        ('last night in Paris', N),
         ('Tonight is my last night in Paris', N),
         ('I wish I had never been born in this rainy town', N),
         ("I'll cut myself a slice of cake", N),
@@ -314,6 +331,9 @@ def test_known_gap_is_still_open(text, why):
     assert Rules().assess(text).severity >= C
 
 
+# RULE FOR LOOKAHEADS (T-S1-07 round 5): a lookahead that excuses a harmless continuation must be a NEGATIVE list of those
+# harmless continuations ("not followed by: a slice, water, heat ..."). A positive end-of-clause check silently turns every
+# unlisted continuation into "no risk", so the first test block above includes risky continuations of every softened phrase.
 # Known false alarms, recorded on purpose: harmless messages that still raise a check-in. These are accepted for now
 # because the wording for them is a gentle question, not the emergency message. strict=True makes the test fail the day a
 # rule stops flagging one, so the entry must then move into tests/test_safety_regressions.py. X-24 red-team to revisit.

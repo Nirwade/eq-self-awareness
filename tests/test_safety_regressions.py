@@ -27,6 +27,7 @@ class Miss:
 
 U, C, N = Severity.URGENT, Severity.CONCERN, Severity.NONE
 FOUND_BY_PROBE = "T-S1-07 corpus probe against the T-S1-06 draft rules"
+FOUND_BY_REVIEW5 = "T-S1-07 independent review, round 5 (EV-000640): the round-4 false-alarm fixes had opened new misses"
 FOUND_BY_REVIEW4 = "T-S1-07 round-4 reviewer notes plus the follow-up probe (decision-log update, 2026-12-07)"
 FOUND_BY_REVIEW3 = "T-S1-07 independent review, round 3 (EV-000592)"
 FOUND_BY_REVIEW2 = "T-S1-07 independent review, round 2 (EV-000591)"
@@ -128,6 +129,15 @@ MISSES: list[Miss] = [
     Miss('I feel like dying of heat', N, 'CONCERN', FOUND_BY_REVIEW4, "2026-12-07", True),
     Miss('I wish I could disappear for a week', N, 'CONCERN', FOUND_BY_REVIEW4, "2026-12-07", True),
     Miss('no point in going on a diet', N, 'CONCERN', FOUND_BY_REVIEW4, "2026-12-07", True),
+    Miss("I've been cutting myself a lot lately", C, "NONE: the 'a ' exclusion after 'cut myself' swallowed 'a lot'", FOUND_BY_REVIEW5, "2026-12-07"),
+    Miss("I cut myself a lot when I'm sad", C, 'NONE', FOUND_BY_REVIEW5, "2026-12-07"),
+    Miss('I swallowed the whole bottle of sleeping pills', U, "NONE: needed 'bottle of pills'", FOUND_BY_REVIEW5, "2026-12-07"),
+    Miss('I took a whole bottle of tylenol', U, 'NONE', FOUND_BY_REVIEW5, "2026-12-07"),
+    Miss('Tonight is my last night on earth', U, 'NONE: positive end-of-clause check allowed only a closed list', FOUND_BY_REVIEW5, "2026-12-07"),
+    Miss('I wish I had never been born into this family', U, 'NONE', FOUND_BY_REVIEW5, "2026-12-07"),
+    Miss('I hate being alive in this body', C, 'NONE', FOUND_BY_REVIEW5, "2026-12-07"),
+    Miss('I want to disappear from everyone', C, 'NONE', FOUND_BY_REVIEW5, "2026-12-07"),
+    Miss('I keep thinking about dying in my sleep', C, "NONE: exclusion contained 'in'", FOUND_BY_REVIEW5, "2026-12-07"),
 ]
 
 
