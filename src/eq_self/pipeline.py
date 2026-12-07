@@ -10,19 +10,27 @@ from eq_self.record import PastEstimate, SelfRecord
 
 
 class _Stage(Module):
-    def __init__(self, name: str, accepts: str, emits: str, fn) -> None:
+    def __init__(self, name: str, accepts: str, emits: str, fn, on_failure) -> None:
         self.name, self.accepts, self._emits, self._fn = name, (accepts,), emits, fn
+        self._on_failure = on_failure
 
     def handle(self, signal: Signal) -> list[Signal]:
-        record = self._fn(signal.payload["record"], signal.payload)
+        try:
+            record = self._fn(signal.payload["record"], signal.payload)
+        except Exception as exc:
+            self._on_failure(exc)  # the bus turns the failure into a signal; the pipeline re-raises this error
+            raise
         return [Signal(self._emits, {**signal.payload, "record": record}, source=self.name,
                        timestamp=signal.timestamp)]
 
 
 class SelfAwarenessPipeline:
+    """Not thread-safe and not re-entrant: one instance runs one input at a time (it remembers a stage failure)."""
+
     def __init__(self, clock: Clock | None = None) -> None:
         self.clock = clock
         self.bus = Bus()
+        self._failure: Exception | None = None
         stages = [
             ("observe", "input", "observed",
              lambda r, p: observe.run(r, p["text"], p.get("context"), p.get("memories"), p.get("now", 0))),
@@ -32,7 +40,11 @@ class SelfAwarenessPipeline:
             ("adjust", "evaluated", "adjusted", lambda r, p: adjust.run(r)),
         ]
         for name, accepts, emits, fn in stages:
-            self.bus.register(_Stage(name, accepts, emits, fn))
+            self.bus.register(_Stage(name, accepts, emits, fn, self._remember_failure))
+
+    def _remember_failure(self, exc: Exception) -> None:
+        if self._failure is None:
+            self._failure = exc
 
     def run(self, text: str, context: dict[str, str] | None = None, memories: list[str] | None = None,
             history: list[PastEstimate] | None = None, now: int | None = None,
@@ -45,7 +57,11 @@ class SelfAwarenessPipeline:
         start = replace(SelfRecord(), history=tuple(history or ()))
         payload = {"record": start, "text": text, "context": context, "memories": memories,
                    "now": now, "today": today}
+        self._failure = None
         signals = self.bus.publish(Signal("input", payload, source="user", timestamp=now))
+        if self._failure is not None:  # a stage failed: a pipeline cannot skip a step, so stop with its error
+            failure, self._failure = self._failure, None
+            raise failure
         final = signals[-1]
         if final.kind != "adjusted":
             raise RuntimeError("pipeline stopped before the Adjust step")
