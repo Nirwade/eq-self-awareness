@@ -1,0 +1,4 @@
+$ pytest tests/test_egress_logs.py -q -k policy_in_file or network_modules
+(exit 0, 0.5s)
+
+...                                                                      [100%]

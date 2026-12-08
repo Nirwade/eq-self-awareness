@@ -1,0 +1,4 @@
+$ pytest tests/test_egress_logs_review.py -q -k credentials or raising_str or extra_attributes or shape_of_value or normal_values
+(exit 0, 0.4s)
+
+.......................................                                  [100%]

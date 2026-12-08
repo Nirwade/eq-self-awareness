@@ -1,0 +1,5 @@
+$ script project_runtime/checks/git_clean.py
+(exit 1, 0.1s)
+
+uncommitted (excluding runtime-managed files): ['?? docs/design/16_EGRESS_AND_LOGS.md', '?? src/eq_core/egress.py', '?? src/eq_core/logging.py', '?? tests/test_egress_logs.py', '?? tests/test_egress_logs_review.py', '?? tests/test_egress_logs_review2.py', '?? tests/test_egress_logs_review3.py', '?? tests/test_egress_logs_review4.py']
+tracked files under the private-data folder: none

@@ -1,0 +1,4 @@
+$ pytest tests/test_egress_logs_review.py -q -k other_send or local_lookups or install_restores or allowed_ports or backslashes or removing or resolved_addresses
+(exit 0, 0.7s)
+
+..................                                                       [100%]

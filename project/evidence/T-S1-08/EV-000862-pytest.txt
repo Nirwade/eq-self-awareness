@@ -1,0 +1,4 @@
+$ pytest tests/test_egress_logs_review4.py -q -k more_encodings or ordinary_logging or stays_fast
+(exit 0, 0.8s)
+
+......................                                                   [100%]

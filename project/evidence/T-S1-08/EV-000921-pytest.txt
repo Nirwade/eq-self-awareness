@@ -1,0 +1,4 @@
+$ pytest tests/test_egress_logs_review3.py -q -k secrets_in_every or token_counts or non_number or ordinary_text or merely_contains
+(exit 0, 0.4s)
+
+........................................................                 [100%]
