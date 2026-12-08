@@ -1,0 +1,4 @@
+$ pytest tests/test_egress_logs_review2.py -q -k secret_key_names or token_counts
+(exit 0, 0.4s)
+
+.....................                                                    [100%]

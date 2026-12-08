@@ -1,16 +1,16 @@
 {
- "generated_at": 1796713219749,
- "git_commit": "671afe8",
+ "generated_at": 1796716220895,
+ "git_commit": "10de70f",
  "git_dirty_tracked": true,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
  "trace_violations": [],
  "board": {
   "new": 120,
-  "in_progress": 1,
+  "in_progress": 0,
   "blocked": 0,
   "in_review": 0,
-  "done": 37
+  "done": 38
  },
  "adhoc_tasks": [
   "T-A-002",
@@ -21,12 +21,12 @@
  ],
  "totals": {
   "tasks": 160,
-  "completed": 37,
-  "in_progress": 1,
+  "completed": 38,
+  "in_progress": 0,
   "blocked": 0,
   "remaining": 120,
   "cancelled": 2,
-  "ready": 2,
+  "ready": 5,
   "awaiting_approval": 0,
   "verified": 36
  },
@@ -45,9 +45,9 @@
   "plan_coverage_mapped": 444,
   "implementation": {
    "n/a": 22,
-   "in_progress": 44,
+   "in_progress": 43,
    "not_started": 340,
-   "complete": 65
+   "complete": 66
   },
   "verification": {
    "n/a": 22,
@@ -57,14 +57,14 @@
   },
   "plan_implementation": {
    "n/a": 22,
-   "in_progress": 38,
+   "in_progress": 37,
    "not_started": 326,
-   "complete": 58
+   "complete": 59
   },
   "plan_verification": {
    "n/a": 22,
-   "unverified": 364,
-   "verified": 36,
+   "unverified": 363,
+   "verified": 37,
    "legacy_verified": 22
   }
  },
@@ -79,21 +79,21 @@
    "blocked": 0,
    "remaining": 0,
    "cancelled": 1,
-   "verified": 14,
-   "percent_verified": 93.3
+   "verified": 13,
+   "percent_verified": 86.7
   },
   {
    "id": "S1",
    "name": "Core, safety, consent, crisis resources",
    "gate": "Interfaces validated; safety test suite passes; **human approval** of safety wording; egress guard test passes; crisis-resource tests pass (offline fallback, verification, no invented entries)",
    "total": 19,
-   "completed": 10,
-   "in_progress": 1,
+   "completed": 11,
+   "in_progress": 0,
    "blocked": 0,
    "remaining": 8,
    "cancelled": 0,
-   "verified": 10,
-   "percent_verified": 52.6
+   "verified": 11,
+   "percent_verified": 57.9
   },
   {
    "id": "S2",
@@ -175,16 +175,26 @@
   }
  ],
  "current_phase": "S1",
- "active_tasks": [
-  {
-   "id": "T-S1-08",
-   "title": "Egress guard and log policy",
-   "assigned_agent": "claude-lead",
-   "status": "in_progress",
-   "next_action": "claude-lead to finish and submit for verification"
-  }
- ],
+ "active_tasks": [],
  "next_actions": [
+  {
+   "id": "T-S1-09",
+   "title": "Secrets handling",
+   "owner_role": "developer",
+   "next_action": "Start (owner role: developer)"
+  },
+  {
+   "id": "T-S1-10",
+   "title": "Local technical diagnostics",
+   "owner_role": "developer",
+   "next_action": "Start (owner role: developer)"
+  },
+  {
+   "id": "T-S1-11",
+   "title": "Startup FileVault check",
+   "owner_role": "developer",
+   "next_action": "Start (owner role: developer)"
+  },
   {
    "id": "T-S1-12",
    "title": "Crisis resource schema and registry loader",
@@ -224,7 +234,7 @@
      "covered": true,
      "by": [
       "EV-000240",
-      "EV-000793"
+      "EV-000938"
      ]
     },
     {
@@ -233,7 +243,7 @@
      "covered": true,
      "by": [
       "EV-000240",
-      "EV-000793"
+      "EV-000938"
      ]
     },
     {
@@ -241,7 +251,7 @@
      "text": "tests green",
      "covered": true,
      "by": [
-      "EV-000794"
+      "EV-000939"
      ]
     }
    ],
@@ -1754,7 +1764,7 @@
      "id": "EV-000777",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-01/EV-000777-pytest.txt",
      "sha256": "1f052821e422",
@@ -1785,7 +1795,7 @@
      "id": "EV-000789",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-01/EV-000789-pytest.txt",
      "sha256": "c77da88394e5",
@@ -1816,13 +1826,75 @@
      "id": "EV-000794",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-01/EV-000794-pytest.txt",
      "sha256": "b74ef6b69a4c",
      "command": "pytest tests",
      "exit_code": 0,
      "at": 1796713186192,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000907",
+     "kind": "check",
+     "ok": false,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-01/EV-000907-script.txt",
+     "sha256": "a7eba368d3af",
+     "command": "script project_runtime/checks/git_clean.py",
+     "exit_code": 1,
+     "at": 1796715938085,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-000908",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-01/EV-000908-pytest.txt",
+     "sha256": "98fc9836baa2",
+     "command": "pytest tests",
+     "exit_code": 0,
+     "at": 1796715986139,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000938",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-01/EV-000938-script.txt",
+     "sha256": "cdfe4c75a90b",
+     "command": "script project_runtime/checks/git_clean.py",
+     "exit_code": 0,
+     "at": 1796716119069,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-000939",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-01/EV-000939-pytest.txt",
+     "sha256": "6263b2b35c1e",
+     "command": "pytest tests",
+     "exit_code": 0,
+     "at": 1796716169087,
      "covers": [
       2
      ]
@@ -1870,11 +1942,11 @@
    "artifacts": [
     "git log: dbe491c, 0469c05, 2e3a5e6, d3a63f8, e53d487"
    ],
-   "history_len": 56,
+   "history_len": 58,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796713186211,
+    "at": 1796716169108,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -2363,7 +2435,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "None (verified)",
+   "next_action": "Completed earlier, but not verified for the current files",
    "coverage": [
     {
      "index": 0,
@@ -2376,10 +2448,8 @@
     {
      "index": 1,
      "text": "defect cases added as failing (xfail) tests",
-     "covered": true,
-     "by": [
-      "EV-000778"
-     ]
+     "covered": false,
+     "by": []
     }
    ],
    "evidence": [
@@ -2597,7 +2667,7 @@
      "id": "EV-000778",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-04/EV-000778-pytest.txt",
      "sha256": "87b0a8e8817b",
@@ -2609,7 +2679,7 @@
      ]
     }
    ],
-   "verified": true,
+   "verified": false,
    "review": "exempt",
    "visual": "exempt",
    "files": "`src/eq_core`, `src/eq_self`, tests",
@@ -5509,7 +5579,8 @@
      "text": "each links to this pack",
      "covered": true,
      "by": [
-      "EV-000091"
+      "EV-000091",
+      "EV-000940"
      ]
     }
    ],
@@ -5543,6 +5614,21 @@
      "covers": [
       0
      ]
+    },
+    {
+     "id": "EV-000940",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-10/EV-000940-script.txt",
+     "sha256": "a8ddfd2d7d29",
+     "command": "script project_runtime/checks/docs_check.py banners",
+     "exit_code": 0,
+     "at": 1796716169247,
+     "covers": [
+      1
+     ]
     }
    ],
    "verified": true,
@@ -5574,12 +5660,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 8,
+   "history_len": 9,
    "last_event": {
-    "event": "approved",
-    "actor": "shashi",
-    "at": 1796011931921,
-    "note": "chat 2026-11-29: Yes, approve T-S0-10"
+    "event": "rechecked",
+    "actor": "runner",
+    "at": 1796716169253,
+    "note": "all criteria covered"
    },
    "dep_notes": [],
    "evidence_expected": "approval.md",
@@ -6079,7 +6165,7 @@
      "text": "Signals have ids",
      "covered": true,
      "by": [
-      "EV-000705"
+      "EV-000941"
      ]
     },
     {
@@ -6087,7 +6173,7 @@
      "text": "`Link` refers to existing ids",
      "covered": true,
      "by": [
-      "EV-000706"
+      "EV-000942"
      ]
     },
     {
@@ -6095,7 +6181,7 @@
      "text": "injectable `Clock`",
      "covered": true,
      "by": [
-      "EV-000707"
+      "EV-000943"
      ]
     },
     {
@@ -6103,7 +6189,7 @@
      "text": "`Distribution` rejects NaN, inf, negative, and handles all-zero scores (spec 09 section 1)",
      "covered": true,
      "by": [
-      "EV-000708"
+      "EV-000944"
      ]
     },
     {
@@ -6111,7 +6197,7 @@
      "text": "bus history bounded",
      "covered": true,
      "by": [
-      "EV-000709"
+      "EV-000945"
      ]
     },
     {
@@ -6119,7 +6205,7 @@
      "text": "A link made with typed ids is validated automatically when it is created",
      "covered": true,
      "by": [
-      "EV-000710"
+      "EV-000946"
      ]
     }
    ],
@@ -7979,7 +8065,7 @@
      "id": "EV-000704",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S1-01/EV-000704-code-review.md",
      "sha256": "12effc9c45ae",
@@ -7992,7 +8078,7 @@
      "id": "EV-000705",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S1-01/EV-000705-pytest.txt",
      "sha256": "535c1d85482f",
@@ -8007,7 +8093,7 @@
      "id": "EV-000706",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S1-01/EV-000706-pytest.txt",
      "sha256": "9aafc327f1f7",
@@ -8022,7 +8108,7 @@
      "id": "EV-000707",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S1-01/EV-000707-pytest.txt",
      "sha256": "516e81c1c838",
@@ -8037,7 +8123,7 @@
      "id": "EV-000708",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S1-01/EV-000708-pytest.txt",
      "sha256": "23c739ab66d5",
@@ -8052,7 +8138,7 @@
      "id": "EV-000709",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S1-01/EV-000709-pytest.txt",
      "sha256": "cc51270e7754",
@@ -8067,13 +8153,181 @@
      "id": "EV-000710",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S1-01/EV-000710-pytest.txt",
      "sha256": "9aafc327f1f7",
      "command": "pytest tests/test_core_hardening.py -k link_",
      "exit_code": 0,
      "at": 1796617344617,
+     "covers": [
+      5
+     ]
+    },
+    {
+     "id": "EV-000804",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-01/EV-000804-code-review.md",
+     "sha256": "10f1fb56d9f1",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796713814016,
+     "covers": []
+    },
+    {
+     "id": "EV-000814",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-01/EV-000814-code-review.md",
+     "sha256": "be23d3428827",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796714349554,
+     "covers": []
+    },
+    {
+     "id": "EV-000836",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-01/EV-000836-code-review.md",
+     "sha256": "e49d7aa68068",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796714610530,
+     "covers": []
+    },
+    {
+     "id": "EV-000850",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-01/EV-000850-code-review.md",
+     "sha256": "3dd91606fc19",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796715064825,
+     "covers": []
+    },
+    {
+     "id": "EV-000865",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-01/EV-000865-code-review.md",
+     "sha256": "dec2a6071a1c",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796715743815,
+     "covers": []
+    },
+    {
+     "id": "EV-000880",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-01/EV-000880-code-review.md",
+     "sha256": "3d0173118c18",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796715905685,
+     "covers": []
+    },
+    {
+     "id": "EV-000941",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-01/EV-000941-pytest.txt",
+     "sha256": "3f7587967b81",
+     "command": "pytest tests/test_core_hardening.py tests/test_prototype_defects.py -k signal_ids or signals_have_ids",
+     "exit_code": 0,
+     "at": 1796716169767,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000942",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-01/EV-000942-pytest.txt",
+     "sha256": "b3fb83c92d52",
+     "command": "pytest tests/test_core_hardening.py -k link_",
+     "exit_code": 0,
+     "at": 1796716170238,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000943",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-01/EV-000943-pytest.txt",
+     "sha256": "9eab57ee7e00",
+     "command": "pytest tests/test_core_hardening.py -k clock",
+     "exit_code": 0,
+     "at": 1796716170615,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000944",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-01/EV-000944-pytest.txt",
+     "sha256": "aa47344c79a4",
+     "command": "pytest tests/test_core_hardening.py tests/test_prototype_defects.py -k distribution",
+     "exit_code": 0,
+     "at": 1796716171014,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000945",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-01/EV-000945-pytest.txt",
+     "sha256": "bf7a4e53442b",
+     "command": "pytest tests/test_core_hardening.py tests/test_prototype_defects.py -k bus_history",
+     "exit_code": 0,
+     "at": 1796716171402,
+     "covers": [
+      4
+     ]
+    },
+    {
+     "id": "EV-000946",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-01/EV-000946-pytest.txt",
+     "sha256": "b3fb83c92d52",
+     "command": "pytest tests/test_core_hardening.py -k link_",
+     "exit_code": 0,
+     "at": 1796716171868,
      "covers": [
       5
      ]
@@ -8218,11 +8472,11 @@
     "src/eq_core/signal.py",
     "tests/test_core_hardening.py"
    ],
-   "history_len": 30,
+   "history_len": 31,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796617344704,
+    "at": 1796716171960,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -8277,7 +8531,7 @@
      "text": "All messages of file 02 section 2.3 with validation",
      "covered": true,
      "by": [
-      "EV-000796"
+      "EV-000948"
      ]
     },
     {
@@ -8285,7 +8539,7 @@
      "text": "invalid messages rejected with a clear error",
      "covered": true,
      "by": [
-      "EV-000796"
+      "EV-000948"
      ]
     }
    ],
@@ -9450,6 +9704,64 @@
      "exit_code": 0,
      "at": 1796713196518,
      "covers": []
+    },
+    {
+     "id": "EV-000910",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-02/EV-000910-pytest.txt",
+     "sha256": "a26c02287e39",
+     "command": "pytest tests/test_messages.py",
+     "exit_code": 0,
+     "at": 1796715995990,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-000911",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-02/EV-000911-ruff.txt",
+     "sha256": "165e7cf78823",
+     "command": "ruff check src/eq_core/messages.py tests/test_messages.py",
+     "exit_code": 0,
+     "at": 1796715996072,
+     "covers": []
+    },
+    {
+     "id": "EV-000948",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-02/EV-000948-pytest.txt",
+     "sha256": "7042c88fff71",
+     "command": "pytest tests/test_messages.py",
+     "exit_code": 0,
+     "at": 1796716181920,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-000949",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-02/EV-000949-ruff.txt",
+     "sha256": "165e7cf78823",
+     "command": "ruff check src/eq_core/messages.py tests/test_messages.py",
+     "exit_code": 0,
+     "at": 1796716182005,
+     "covers": []
     }
    ],
    "verified": true,
@@ -9501,11 +9813,11 @@
     "src/eq_core/messages.py",
     "tests/test_messages.py"
    ],
-   "history_len": 49,
+   "history_len": 51,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796713196564,
+    "at": 1796716182055,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -12299,8 +12611,8 @@
    "stage": "S1",
    "title": "Egress guard and log policy",
    "kind": "code",
-   "status": "in_progress",
-   "effective_status": "in_progress",
+   "status": "completed",
+   "effective_status": "completed",
    "assigned_agent": "claude-lead",
    "owner_role": "developer",
    "requirements": [
@@ -12321,55 +12633,2480 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "claude-lead to finish and submit for verification",
+   "next_action": "None (verified)",
    "coverage": [
     {
      "index": 0,
      "text": "Default deny: only localhost network calls are allowed",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-000950",
+      "EV-000954",
+      "EV-000957",
+      "EV-000960"
+     ]
     },
     {
      "index": 1,
      "text": "the allow-list starts empty and entries are created by the person and logged (D-074)",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-000951",
+      "EV-000955"
+     ]
     },
     {
      "index": 2,
      "text": "logs never contain message text, memory text or secrets (redaction test)",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-000952",
+      "EV-000956",
+      "EV-000958",
+      "EV-000959",
+      "EV-000961"
+     ]
     },
     {
      "index": 3,
      "text": "policy in file 10 enforced by tests",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-000953"
+     ]
     }
    ],
-   "evidence": [],
-   "verified": false,
-   "review": "missing",
+   "evidence": [
+    {
+     "id": "EV-000798",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000798-pytest.txt",
+     "sha256": "189ae6f720d0",
+     "command": "pytest tests/test_egress_logs.py -q -k local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice",
+     "exit_code": 0,
+     "at": 1796713598207,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000799",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000799-pytest.txt",
+     "sha256": "c8cb6c7d0295",
+     "command": "pytest tests/test_egress_logs.py -q -k allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry",
+     "exit_code": 0,
+     "at": 1796713598630,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000800",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000800-pytest.txt",
+     "sha256": "5d1afb4c8682",
+     "command": "pytest tests/test_egress_logs.py -q -k secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary",
+     "exit_code": 0,
+     "at": 1796713599124,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000801",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000801-pytest.txt",
+     "sha256": "35afa390e608",
+     "command": "pytest tests/test_egress_logs.py -q -k policy_in_file or network_modules",
+     "exit_code": 0,
+     "at": 1796713599534,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000802",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-08/EV-000802-ruff.txt",
+     "sha256": "03174f8fc7a4",
+     "command": "ruff check src/eq_core/egress.py src/eq_core/logging.py tests/test_egress_logs.py",
+     "exit_code": 0,
+     "at": 1796713599615,
+     "covers": []
+    },
+    {
+     "id": "EV-000803",
+     "kind": "review",
+     "ok": false,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-08/EV-000803-code-review.md",
+     "sha256": "59e2b11327b0",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796713813823,
+     "covers": []
+    },
+    {
+     "id": "EV-000805",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000805-pytest.txt",
+     "sha256": "86ecda3ebe00",
+     "command": "pytest tests/test_egress_logs.py -q -k local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice",
+     "exit_code": 0,
+     "at": 1796714132246,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000806",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000806-pytest.txt",
+     "sha256": "c8cb6c7d0295",
+     "command": "pytest tests/test_egress_logs.py -q -k allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry",
+     "exit_code": 0,
+     "at": 1796714132653,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000807",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000807-pytest.txt",
+     "sha256": "7686dbe75644",
+     "command": "pytest tests/test_egress_logs.py -q -k secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary",
+     "exit_code": 0,
+     "at": 1796714133383,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000808",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000808-pytest.txt",
+     "sha256": "35afa390e608",
+     "command": "pytest tests/test_egress_logs.py -q -k policy_in_file or network_modules",
+     "exit_code": 0,
+     "at": 1796714133812,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000809",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000809-pytest.txt",
+     "sha256": "9ecc9018d299",
+     "command": "pytest tests/test_egress_logs_review.py -q -k other_send or local_lookups or install_restores or allowed_ports or backslashes or removing or resolved_addresses",
+     "exit_code": 0,
+     "at": 1796714134212,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000810",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000810-pytest.txt",
+     "sha256": "949718de497c",
+     "command": "pytest tests/test_egress_logs_review.py -q -k bad_ports or entries_are_validated or saving_leaves or log_rows_are_sanitised",
+     "exit_code": 0,
+     "at": 1796714134896,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000811",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000811-pytest.txt",
+     "sha256": "a22abd9e4e0d",
+     "command": "pytest tests/test_egress_logs_review.py -q -k credentials or raising_str or extra_attributes or shape_of_value or normal_values",
+     "exit_code": 0,
+     "at": 1796714135283,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000812",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-08/EV-000812-ruff.txt",
+     "sha256": "0f7eb0ffd04c",
+     "command": "ruff check src/eq_core/egress.py src/eq_core/logging.py tests/test_egress_logs.py tests/test_egress_logs_review.py",
+     "exit_code": 0,
+     "at": 1796714135364,
+     "covers": []
+    },
+    {
+     "id": "EV-000813",
+     "kind": "review",
+     "ok": false,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-08/EV-000813-code-review.md",
+     "sha256": "b16db93ae800",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796714349364,
+     "covers": []
+    },
+    {
+     "id": "EV-000815",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000815-pytest.txt",
+     "sha256": "189ae6f720d0",
+     "command": "pytest tests/test_egress_logs.py -q -k local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice",
+     "exit_code": 0,
+     "at": 1796714479519,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000816",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000816-pytest.txt",
+     "sha256": "07bcb2c7411e",
+     "command": "pytest tests/test_egress_logs.py -q -k allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry",
+     "exit_code": 0,
+     "at": 1796714480248,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000817",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000817-pytest.txt",
+     "sha256": "7686dbe75644",
+     "command": "pytest tests/test_egress_logs.py -q -k secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary",
+     "exit_code": 0,
+     "at": 1796714480931,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000818",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000818-pytest.txt",
+     "sha256": "41ec443ba199",
+     "command": "pytest tests/test_egress_logs.py -q -k policy_in_file or network_modules",
+     "exit_code": 0,
+     "at": 1796714481438,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000819",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000819-pytest.txt",
+     "sha256": "9ecc9018d299",
+     "command": "pytest tests/test_egress_logs_review.py -q -k other_send or local_lookups or install_restores or allowed_ports or backslashes or removing or resolved_addresses",
+     "exit_code": 0,
+     "at": 1796714481884,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000820",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000820-pytest.txt",
+     "sha256": "949718de497c",
+     "command": "pytest tests/test_egress_logs_review.py -q -k bad_ports or entries_are_validated or saving_leaves or log_rows_are_sanitised",
+     "exit_code": 0,
+     "at": 1796714482606,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000821",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000821-pytest.txt",
+     "sha256": "a22abd9e4e0d",
+     "command": "pytest tests/test_egress_logs_review.py -q -k credentials or raising_str or extra_attributes or shape_of_value or normal_values",
+     "exit_code": 0,
+     "at": 1796714483019,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000822",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000822-pytest.txt",
+     "sha256": "29e00110c68c",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k non_integer or odd_digit or local_network or expired_answers",
+     "exit_code": 0,
+     "at": 1796714483450,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000823",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000823-pytest.txt",
+     "sha256": "8b2af76fe8c9",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k secret_key_names or token_counts",
+     "exit_code": 0,
+     "at": 1796714483847,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000824",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-08/EV-000824-ruff.txt",
+     "sha256": "ecfdce276611",
+     "command": "ruff check src/eq_core/egress.py src/eq_core/logging.py tests/test_egress_logs.py tests/test_egress_logs_review.py tests/test_egress_logs_review2.py",
+     "exit_code": 0,
+     "at": 1796714483926,
+     "covers": []
+    },
+    {
+     "id": "EV-000825",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000825-pytest.txt",
+     "sha256": "86ecda3ebe00",
+     "command": "pytest tests/test_egress_logs.py -q -k local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice",
+     "exit_code": 0,
+     "at": 1796714503893,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000826",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000826-pytest.txt",
+     "sha256": "c8cb6c7d0295",
+     "command": "pytest tests/test_egress_logs.py -q -k allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry",
+     "exit_code": 0,
+     "at": 1796714504313,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000827",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000827-pytest.txt",
+     "sha256": "5d1afb4c8682",
+     "command": "pytest tests/test_egress_logs.py -q -k secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary",
+     "exit_code": 0,
+     "at": 1796714504817,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000828",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000828-pytest.txt",
+     "sha256": "35afa390e608",
+     "command": "pytest tests/test_egress_logs.py -q -k policy_in_file or network_modules",
+     "exit_code": 0,
+     "at": 1796714505247,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000829",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000829-pytest.txt",
+     "sha256": "1ad9c613cf50",
+     "command": "pytest tests/test_egress_logs_review.py -q -k other_send or local_lookups or install_restores or allowed_ports or backslashes or removing or resolved_addresses",
+     "exit_code": 0,
+     "at": 1796714505945,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000830",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000830-pytest.txt",
+     "sha256": "949718de497c",
+     "command": "pytest tests/test_egress_logs_review.py -q -k bad_ports or entries_are_validated or saving_leaves or log_rows_are_sanitised",
+     "exit_code": 0,
+     "at": 1796714506678,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000831",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000831-pytest.txt",
+     "sha256": "a22abd9e4e0d",
+     "command": "pytest tests/test_egress_logs_review.py -q -k credentials or raising_str or extra_attributes or shape_of_value or normal_values",
+     "exit_code": 0,
+     "at": 1796714507066,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000832",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000832-pytest.txt",
+     "sha256": "29e00110c68c",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k non_integer or odd_digit or local_network or expired_answers",
+     "exit_code": 0,
+     "at": 1796714507470,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000833",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000833-pytest.txt",
+     "sha256": "8b2af76fe8c9",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k secret_key_names or token_counts",
+     "exit_code": 0,
+     "at": 1796714507840,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000834",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-08/EV-000834-ruff.txt",
+     "sha256": "ecfdce276611",
+     "command": "ruff check src/eq_core/egress.py src/eq_core/logging.py tests/test_egress_logs.py tests/test_egress_logs_review.py tests/test_egress_logs_review2.py",
+     "exit_code": 0,
+     "at": 1796714507920,
+     "covers": []
+    },
+    {
+     "id": "EV-000835",
+     "kind": "review",
+     "ok": false,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-08/EV-000835-code-review.md",
+     "sha256": "eac88fce8dfb",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796714610342,
+     "covers": []
+    },
+    {
+     "id": "EV-000837",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000837-pytest.txt",
+     "sha256": "86ecda3ebe00",
+     "command": "pytest tests/test_egress_logs.py -q -k local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice",
+     "exit_code": 0,
+     "at": 1796714733629,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000838",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000838-pytest.txt",
+     "sha256": "07bcb2c7411e",
+     "command": "pytest tests/test_egress_logs.py -q -k allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry",
+     "exit_code": 0,
+     "at": 1796714734294,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000839",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000839-pytest.txt",
+     "sha256": "5d1afb4c8682",
+     "command": "pytest tests/test_egress_logs.py -q -k secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary",
+     "exit_code": 0,
+     "at": 1796714734785,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000840",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000840-pytest.txt",
+     "sha256": "35afa390e608",
+     "command": "pytest tests/test_egress_logs.py -q -k policy_in_file or network_modules",
+     "exit_code": 0,
+     "at": 1796714735221,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000841",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000841-pytest.txt",
+     "sha256": "9ecc9018d299",
+     "command": "pytest tests/test_egress_logs_review.py -q -k other_send or local_lookups or install_restores or allowed_ports or backslashes or removing or resolved_addresses",
+     "exit_code": 0,
+     "at": 1796714735619,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000842",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000842-pytest.txt",
+     "sha256": "949718de497c",
+     "command": "pytest tests/test_egress_logs_review.py -q -k bad_ports or entries_are_validated or saving_leaves or log_rows_are_sanitised",
+     "exit_code": 0,
+     "at": 1796714736310,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000843",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000843-pytest.txt",
+     "sha256": "a22abd9e4e0d",
+     "command": "pytest tests/test_egress_logs_review.py -q -k credentials or raising_str or extra_attributes or shape_of_value or normal_values",
+     "exit_code": 0,
+     "at": 1796714736699,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000844",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000844-pytest.txt",
+     "sha256": "29e00110c68c",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k non_integer or odd_digit or local_network or expired_answers",
+     "exit_code": 0,
+     "at": 1796714737102,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000845",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000845-pytest.txt",
+     "sha256": "8b2af76fe8c9",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k secret_key_names or token_counts",
+     "exit_code": 0,
+     "at": 1796714737483,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000846",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000846-pytest.txt",
+     "sha256": "36a159e3dcb9",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k secrets_in_every or token_counts or non_number or ordinary_text or merely_contains",
+     "exit_code": 0,
+     "at": 1796714737866,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000847",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000847-pytest.txt",
+     "sha256": "f364c9825332",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k ipv6",
+     "exit_code": 0,
+     "at": 1796714738243,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000848",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-08/EV-000848-ruff.txt",
+     "sha256": "99f460ad69c4",
+     "command": "ruff check src/eq_core/egress.py src/eq_core/logging.py tests/test_egress_logs.py tests/test_egress_logs_review.py tests/test_egress_logs_review2.py tests/test_egress_logs_review3.py",
+     "exit_code": 0,
+     "at": 1796714738325,
+     "covers": []
+    },
+    {
+     "id": "EV-000849",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-08/EV-000849-code-review.md",
+     "sha256": "50ecb319db70",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796715064589,
+     "covers": []
+    },
+    {
+     "id": "EV-000851",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000851-pytest.txt",
+     "sha256": "86ecda3ebe00",
+     "command": "pytest tests/test_egress_logs.py -q -k local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice",
+     "exit_code": 0,
+     "at": 1796715348775,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000852",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000852-pytest.txt",
+     "sha256": "07bcb2c7411e",
+     "command": "pytest tests/test_egress_logs.py -q -k allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry",
+     "exit_code": 0,
+     "at": 1796715349505,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000853",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000853-pytest.txt",
+     "sha256": "1973935d4048",
+     "command": "pytest tests/test_egress_logs.py -q -k secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary",
+     "exit_code": 0,
+     "at": 1796715350446,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000854",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000854-pytest.txt",
+     "sha256": "41ec443ba199",
+     "command": "pytest tests/test_egress_logs.py -q -k policy_in_file or network_modules",
+     "exit_code": 0,
+     "at": 1796715350949,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000855",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000855-pytest.txt",
+     "sha256": "9ecc9018d299",
+     "command": "pytest tests/test_egress_logs_review.py -q -k other_send or local_lookups or install_restores or allowed_ports or backslashes or removing or resolved_addresses",
+     "exit_code": 0,
+     "at": 1796715351404,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000856",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000856-pytest.txt",
+     "sha256": "7ef0b25a0cee",
+     "command": "pytest tests/test_egress_logs_review.py -q -k bad_ports or entries_are_validated or saving_leaves or log_rows_are_sanitised",
+     "exit_code": 0,
+     "at": 1796715352624,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000857",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000857-pytest.txt",
+     "sha256": "b0326320a588",
+     "command": "pytest tests/test_egress_logs_review.py -q -k credentials or raising_str or extra_attributes or shape_of_value or normal_values",
+     "exit_code": 0,
+     "at": 1796715353632,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000858",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000858-pytest.txt",
+     "sha256": "44aaa81cda4b",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k non_integer or odd_digit or local_network or expired_answers",
+     "exit_code": 0,
+     "at": 1796715354174,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000859",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000859-pytest.txt",
+     "sha256": "8b2af76fe8c9",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k secret_key_names or token_counts",
+     "exit_code": 0,
+     "at": 1796715354559,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000860",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000860-pytest.txt",
+     "sha256": "36a159e3dcb9",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k secrets_in_every or token_counts or non_number or ordinary_text or merely_contains",
+     "exit_code": 0,
+     "at": 1796715354952,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000861",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000861-pytest.txt",
+     "sha256": "f364c9825332",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k ipv6",
+     "exit_code": 0,
+     "at": 1796715355342,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000862",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000862-pytest.txt",
+     "sha256": "c63e9382ffb4",
+     "command": "pytest tests/test_egress_logs_review4.py -q -k more_encodings or ordinary_logging or stays_fast",
+     "exit_code": 0,
+     "at": 1796715356131,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000863",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-08/EV-000863-ruff.txt",
+     "sha256": "c41af1bd7254",
+     "command": "ruff check src/eq_core/egress.py src/eq_core/logging.py tests/test_egress_logs.py tests/test_egress_logs_review.py tests/test_egress_logs_review2.py tests/test_egress_logs_review3.py tests/test_egress_logs_review4.py",
+     "exit_code": 0,
+     "at": 1796715356214,
+     "covers": []
+    },
+    {
+     "id": "EV-000864",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-08/EV-000864-code-review.md",
+     "sha256": "f6480183e2b3",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796715743635,
+     "covers": []
+    },
+    {
+     "id": "EV-000866",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000866-pytest.txt",
+     "sha256": "86ecda3ebe00",
+     "command": "pytest tests/test_egress_logs.py -q -k local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice",
+     "exit_code": 0,
+     "at": 1796715818964,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000867",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000867-pytest.txt",
+     "sha256": "07bcb2c7411e",
+     "command": "pytest tests/test_egress_logs.py -q -k allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry",
+     "exit_code": 0,
+     "at": 1796715819718,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000868",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000868-pytest.txt",
+     "sha256": "64821d0a7bac",
+     "command": "pytest tests/test_egress_logs.py -q -k secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary",
+     "exit_code": 0,
+     "at": 1796715820519,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000869",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000869-pytest.txt",
+     "sha256": "35afa390e608",
+     "command": "pytest tests/test_egress_logs.py -q -k policy_in_file or network_modules",
+     "exit_code": 0,
+     "at": 1796715820956,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000870",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000870-pytest.txt",
+     "sha256": "9ecc9018d299",
+     "command": "pytest tests/test_egress_logs_review.py -q -k other_send or local_lookups or install_restores or allowed_ports or backslashes or removing or resolved_addresses",
+     "exit_code": 0,
+     "at": 1796715821368,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000871",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000871-pytest.txt",
+     "sha256": "949718de497c",
+     "command": "pytest tests/test_egress_logs_review.py -q -k bad_ports or entries_are_validated or saving_leaves or log_rows_are_sanitised",
+     "exit_code": 0,
+     "at": 1796715822095,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000872",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000872-pytest.txt",
+     "sha256": "a22abd9e4e0d",
+     "command": "pytest tests/test_egress_logs_review.py -q -k credentials or raising_str or extra_attributes or shape_of_value or normal_values",
+     "exit_code": 0,
+     "at": 1796715822495,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000873",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000873-pytest.txt",
+     "sha256": "29e00110c68c",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k non_integer or odd_digit or local_network or expired_answers",
+     "exit_code": 0,
+     "at": 1796715822894,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000874",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000874-pytest.txt",
+     "sha256": "8b2af76fe8c9",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k secret_key_names or token_counts",
+     "exit_code": 0,
+     "at": 1796715823271,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000875",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000875-pytest.txt",
+     "sha256": "36a159e3dcb9",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k secrets_in_every or token_counts or non_number or ordinary_text or merely_contains",
+     "exit_code": 0,
+     "at": 1796715823661,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000876",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000876-pytest.txt",
+     "sha256": "f364c9825332",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k ipv6",
+     "exit_code": 0,
+     "at": 1796715824036,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000877",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000877-pytest.txt",
+     "sha256": "457fd2e5d77c",
+     "command": "pytest tests/test_egress_logs_review4.py -q -k more_encodings or ordinary_logging or stays_fast or normal_long_key",
+     "exit_code": 0,
+     "at": 1796715825179,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000878",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-08/EV-000878-ruff.txt",
+     "sha256": "c41af1bd7254",
+     "command": "ruff check src/eq_core/egress.py src/eq_core/logging.py tests/test_egress_logs.py tests/test_egress_logs_review.py tests/test_egress_logs_review2.py tests/test_egress_logs_review3.py tests/test_egress_logs_review4.py",
+     "exit_code": 0,
+     "at": 1796715825264,
+     "covers": []
+    },
+    {
+     "id": "EV-000879",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-08/EV-000879-code-review.md",
+     "sha256": "b24c848b4241",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1796715905497,
+     "covers": []
+    },
+    {
+     "id": "EV-000881",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000881-pytest.txt",
+     "sha256": "86ecda3ebe00",
+     "command": "pytest tests/test_egress_logs.py -q -k local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice",
+     "exit_code": 0,
+     "at": 1796715915683,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000882",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000882-pytest.txt",
+     "sha256": "07bcb2c7411e",
+     "command": "pytest tests/test_egress_logs.py -q -k allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry",
+     "exit_code": 0,
+     "at": 1796715916348,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000883",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000883-pytest.txt",
+     "sha256": "5d1afb4c8682",
+     "command": "pytest tests/test_egress_logs.py -q -k secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary",
+     "exit_code": 0,
+     "at": 1796715916859,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000884",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000884-pytest.txt",
+     "sha256": "35afa390e608",
+     "command": "pytest tests/test_egress_logs.py -q -k policy_in_file or network_modules",
+     "exit_code": 0,
+     "at": 1796715917296,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000885",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000885-pytest.txt",
+     "sha256": "9ecc9018d299",
+     "command": "pytest tests/test_egress_logs_review.py -q -k other_send or local_lookups or install_restores or allowed_ports or backslashes or removing or resolved_addresses",
+     "exit_code": 0,
+     "at": 1796715917700,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000886",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000886-pytest.txt",
+     "sha256": "949718de497c",
+     "command": "pytest tests/test_egress_logs_review.py -q -k bad_ports or entries_are_validated or saving_leaves or log_rows_are_sanitised",
+     "exit_code": 0,
+     "at": 1796715918414,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000887",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000887-pytest.txt",
+     "sha256": "a22abd9e4e0d",
+     "command": "pytest tests/test_egress_logs_review.py -q -k credentials or raising_str or extra_attributes or shape_of_value or normal_values",
+     "exit_code": 0,
+     "at": 1796715918804,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000888",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000888-pytest.txt",
+     "sha256": "29e00110c68c",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k non_integer or odd_digit or local_network or expired_answers",
+     "exit_code": 0,
+     "at": 1796715919201,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000889",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000889-pytest.txt",
+     "sha256": "8b2af76fe8c9",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k secret_key_names or token_counts",
+     "exit_code": 0,
+     "at": 1796715919573,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000890",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000890-pytest.txt",
+     "sha256": "36a159e3dcb9",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k secrets_in_every or token_counts or non_number or ordinary_text or merely_contains",
+     "exit_code": 0,
+     "at": 1796715920024,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000891",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000891-pytest.txt",
+     "sha256": "f364c9825332",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k ipv6",
+     "exit_code": 0,
+     "at": 1796715920405,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000892",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000892-pytest.txt",
+     "sha256": "457fd2e5d77c",
+     "command": "pytest tests/test_egress_logs_review4.py -q -k more_encodings or ordinary_logging or stays_fast or normal_long_key",
+     "exit_code": 0,
+     "at": 1796715921535,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000893",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-08/EV-000893-ruff.txt",
+     "sha256": "c41af1bd7254",
+     "command": "ruff check src/eq_core/egress.py src/eq_core/logging.py tests/test_egress_logs.py tests/test_egress_logs_review.py tests/test_egress_logs_review2.py tests/test_egress_logs_review3.py tests/test_egress_logs_review4.py",
+     "exit_code": 0,
+     "at": 1796715921593,
+     "covers": []
+    },
+    {
+     "id": "EV-000894",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000894-pytest.txt",
+     "sha256": "86ecda3ebe00",
+     "command": "pytest tests/test_egress_logs.py -q -k local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice",
+     "exit_code": 0,
+     "at": 1796715926944,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000895",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000895-pytest.txt",
+     "sha256": "4bc28a36c0d9",
+     "command": "pytest tests/test_egress_logs.py -q -k allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry",
+     "exit_code": 0,
+     "at": 1796715927456,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000896",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000896-pytest.txt",
+     "sha256": "5d1afb4c8682",
+     "command": "pytest tests/test_egress_logs.py -q -k secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary",
+     "exit_code": 0,
+     "at": 1796715927968,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000897",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000897-pytest.txt",
+     "sha256": "35afa390e608",
+     "command": "pytest tests/test_egress_logs.py -q -k policy_in_file or network_modules",
+     "exit_code": 0,
+     "at": 1796715928396,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000898",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000898-pytest.txt",
+     "sha256": "9ecc9018d299",
+     "command": "pytest tests/test_egress_logs_review.py -q -k other_send or local_lookups or install_restores or allowed_ports or backslashes or removing or resolved_addresses",
+     "exit_code": 0,
+     "at": 1796715928795,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000899",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000899-pytest.txt",
+     "sha256": "949718de497c",
+     "command": "pytest tests/test_egress_logs_review.py -q -k bad_ports or entries_are_validated or saving_leaves or log_rows_are_sanitised",
+     "exit_code": 0,
+     "at": 1796715929496,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000900",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000900-pytest.txt",
+     "sha256": "a22abd9e4e0d",
+     "command": "pytest tests/test_egress_logs_review.py -q -k credentials or raising_str or extra_attributes or shape_of_value or normal_values",
+     "exit_code": 0,
+     "at": 1796715929889,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000901",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000901-pytest.txt",
+     "sha256": "29e00110c68c",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k non_integer or odd_digit or local_network or expired_answers",
+     "exit_code": 0,
+     "at": 1796715930311,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000902",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000902-pytest.txt",
+     "sha256": "8b2af76fe8c9",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k secret_key_names or token_counts",
+     "exit_code": 0,
+     "at": 1796715930688,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000903",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000903-pytest.txt",
+     "sha256": "36a159e3dcb9",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k secrets_in_every or token_counts or non_number or ordinary_text or merely_contains",
+     "exit_code": 0,
+     "at": 1796715931072,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000904",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000904-pytest.txt",
+     "sha256": "f364c9825332",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k ipv6",
+     "exit_code": 0,
+     "at": 1796715931459,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000905",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000905-pytest.txt",
+     "sha256": "457fd2e5d77c",
+     "command": "pytest tests/test_egress_logs_review4.py -q -k more_encodings or ordinary_logging or stays_fast or normal_long_key",
+     "exit_code": 0,
+     "at": 1796715932585,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000906",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-08/EV-000906-ruff.txt",
+     "sha256": "c41af1bd7254",
+     "command": "ruff check src/eq_core/egress.py src/eq_core/logging.py tests/test_egress_logs.py tests/test_egress_logs_review.py tests/test_egress_logs_review2.py tests/test_egress_logs_review3.py tests/test_egress_logs_review4.py",
+     "exit_code": 0,
+     "at": 1796715932666,
+     "covers": []
+    },
+    {
+     "id": "EV-000912",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000912-pytest.txt",
+     "sha256": "189ae6f720d0",
+     "command": "pytest tests/test_egress_logs.py -q -k local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice",
+     "exit_code": 0,
+     "at": 1796715996626,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000913",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000913-pytest.txt",
+     "sha256": "07bcb2c7411e",
+     "command": "pytest tests/test_egress_logs.py -q -k allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry",
+     "exit_code": 0,
+     "at": 1796715997288,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000914",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000914-pytest.txt",
+     "sha256": "88113c7383ba",
+     "command": "pytest tests/test_egress_logs.py -q -k secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary",
+     "exit_code": 0,
+     "at": 1796715997890,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000915",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000915-pytest.txt",
+     "sha256": "35afa390e608",
+     "command": "pytest tests/test_egress_logs.py -q -k policy_in_file or network_modules",
+     "exit_code": 0,
+     "at": 1796715998317,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000916",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000916-pytest.txt",
+     "sha256": "9ecc9018d299",
+     "command": "pytest tests/test_egress_logs_review.py -q -k other_send or local_lookups or install_restores or allowed_ports or backslashes or removing or resolved_addresses",
+     "exit_code": 0,
+     "at": 1796715998723,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000917",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000917-pytest.txt",
+     "sha256": "949718de497c",
+     "command": "pytest tests/test_egress_logs_review.py -q -k bad_ports or entries_are_validated or saving_leaves or log_rows_are_sanitised",
+     "exit_code": 0,
+     "at": 1796715999440,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000918",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000918-pytest.txt",
+     "sha256": "a22abd9e4e0d",
+     "command": "pytest tests/test_egress_logs_review.py -q -k credentials or raising_str or extra_attributes or shape_of_value or normal_values",
+     "exit_code": 0,
+     "at": 1796715999828,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000919",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000919-pytest.txt",
+     "sha256": "29e00110c68c",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k non_integer or odd_digit or local_network or expired_answers",
+     "exit_code": 0,
+     "at": 1796716000225,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000920",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000920-pytest.txt",
+     "sha256": "8b2af76fe8c9",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k secret_key_names or token_counts",
+     "exit_code": 0,
+     "at": 1796716000596,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000921",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000921-pytest.txt",
+     "sha256": "36a159e3dcb9",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k secrets_in_every or token_counts or non_number or ordinary_text or merely_contains",
+     "exit_code": 0,
+     "at": 1796716000980,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000922",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000922-pytest.txt",
+     "sha256": "f364c9825332",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k ipv6",
+     "exit_code": 0,
+     "at": 1796716001358,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000923",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000923-pytest.txt",
+     "sha256": "457fd2e5d77c",
+     "command": "pytest tests/test_egress_logs_review4.py -q -k more_encodings or ordinary_logging or stays_fast or normal_long_key",
+     "exit_code": 0,
+     "at": 1796716002483,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000924",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-08/EV-000924-ruff.txt",
+     "sha256": "d051bcb7163b",
+     "command": "ruff check src/eq_core/egress.py src/eq_core/logging.py tests/test_egress_logs.py tests/test_egress_logs_review.py tests/test_egress_logs_review2.py tests/test_egress_logs_review3.py tests/test_egress_logs_review4.py",
+     "exit_code": 0,
+     "at": 1796716002537,
+     "covers": []
+    },
+    {
+     "id": "EV-000925",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000925-pytest.txt",
+     "sha256": "189ae6f720d0",
+     "command": "pytest tests/test_egress_logs.py -q -k local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice",
+     "exit_code": 0,
+     "at": 1796716006523,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000926",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000926-pytest.txt",
+     "sha256": "c8cb6c7d0295",
+     "command": "pytest tests/test_egress_logs.py -q -k allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry",
+     "exit_code": 0,
+     "at": 1796716006943,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000927",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000927-pytest.txt",
+     "sha256": "5d1afb4c8682",
+     "command": "pytest tests/test_egress_logs.py -q -k secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary",
+     "exit_code": 0,
+     "at": 1796716007422,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000928",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000928-pytest.txt",
+     "sha256": "35afa390e608",
+     "command": "pytest tests/test_egress_logs.py -q -k policy_in_file or network_modules",
+     "exit_code": 0,
+     "at": 1796716007848,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000929",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000929-pytest.txt",
+     "sha256": "9ecc9018d299",
+     "command": "pytest tests/test_egress_logs_review.py -q -k other_send or local_lookups or install_restores or allowed_ports or backslashes or removing or resolved_addresses",
+     "exit_code": 0,
+     "at": 1796716008254,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000930",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000930-pytest.txt",
+     "sha256": "949718de497c",
+     "command": "pytest tests/test_egress_logs_review.py -q -k bad_ports or entries_are_validated or saving_leaves or log_rows_are_sanitised",
+     "exit_code": 0,
+     "at": 1796716008959,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000931",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000931-pytest.txt",
+     "sha256": "a22abd9e4e0d",
+     "command": "pytest tests/test_egress_logs_review.py -q -k credentials or raising_str or extra_attributes or shape_of_value or normal_values",
+     "exit_code": 0,
+     "at": 1796716009346,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000932",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000932-pytest.txt",
+     "sha256": "29e00110c68c",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k non_integer or odd_digit or local_network or expired_answers",
+     "exit_code": 0,
+     "at": 1796716009745,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000933",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000933-pytest.txt",
+     "sha256": "8b2af76fe8c9",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k secret_key_names or token_counts",
+     "exit_code": 0,
+     "at": 1796716010174,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000934",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000934-pytest.txt",
+     "sha256": "36a159e3dcb9",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k secrets_in_every or token_counts or non_number or ordinary_text or merely_contains",
+     "exit_code": 0,
+     "at": 1796716010559,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000935",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000935-pytest.txt",
+     "sha256": "f364c9825332",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k ipv6",
+     "exit_code": 0,
+     "at": 1796716010936,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000936",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000936-pytest.txt",
+     "sha256": "457fd2e5d77c",
+     "command": "pytest tests/test_egress_logs_review4.py -q -k more_encodings or ordinary_logging or stays_fast or normal_long_key",
+     "exit_code": 0,
+     "at": 1796716012066,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000937",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-08/EV-000937-ruff.txt",
+     "sha256": "d051bcb7163b",
+     "command": "ruff check src/eq_core/egress.py src/eq_core/logging.py tests/test_egress_logs.py tests/test_egress_logs_review.py tests/test_egress_logs_review2.py tests/test_egress_logs_review3.py tests/test_egress_logs_review4.py",
+     "exit_code": 0,
+     "at": 1796716012121,
+     "covers": []
+    },
+    {
+     "id": "EV-000950",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000950-pytest.txt",
+     "sha256": "189ae6f720d0",
+     "command": "pytest tests/test_egress_logs.py -q -k local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice",
+     "exit_code": 0,
+     "at": 1796716182580,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000951",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000951-pytest.txt",
+     "sha256": "07bcb2c7411e",
+     "command": "pytest tests/test_egress_logs.py -q -k allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry",
+     "exit_code": 0,
+     "at": 1796716183243,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000952",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000952-pytest.txt",
+     "sha256": "88113c7383ba",
+     "command": "pytest tests/test_egress_logs.py -q -k secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary",
+     "exit_code": 0,
+     "at": 1796716183859,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000953",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000953-pytest.txt",
+     "sha256": "35afa390e608",
+     "command": "pytest tests/test_egress_logs.py -q -k policy_in_file or network_modules",
+     "exit_code": 0,
+     "at": 1796716184300,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-000954",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000954-pytest.txt",
+     "sha256": "9ecc9018d299",
+     "command": "pytest tests/test_egress_logs_review.py -q -k other_send or local_lookups or install_restores or allowed_ports or backslashes or removing or resolved_addresses",
+     "exit_code": 0,
+     "at": 1796716184705,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000955",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000955-pytest.txt",
+     "sha256": "949718de497c",
+     "command": "pytest tests/test_egress_logs_review.py -q -k bad_ports or entries_are_validated or saving_leaves or log_rows_are_sanitised",
+     "exit_code": 0,
+     "at": 1796716185418,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-000956",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000956-pytest.txt",
+     "sha256": "a22abd9e4e0d",
+     "command": "pytest tests/test_egress_logs_review.py -q -k credentials or raising_str or extra_attributes or shape_of_value or normal_values",
+     "exit_code": 0,
+     "at": 1796716185818,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000957",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000957-pytest.txt",
+     "sha256": "29e00110c68c",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k non_integer or odd_digit or local_network or expired_answers",
+     "exit_code": 0,
+     "at": 1796716186222,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000958",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000958-pytest.txt",
+     "sha256": "8b2af76fe8c9",
+     "command": "pytest tests/test_egress_logs_review2.py -q -k secret_key_names or token_counts",
+     "exit_code": 0,
+     "at": 1796716186593,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000959",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000959-pytest.txt",
+     "sha256": "36a159e3dcb9",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k secrets_in_every or token_counts or non_number or ordinary_text or merely_contains",
+     "exit_code": 0,
+     "at": 1796716186979,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000960",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000960-pytest.txt",
+     "sha256": "f364c9825332",
+     "command": "pytest tests/test_egress_logs_review3.py -q -k ipv6",
+     "exit_code": 0,
+     "at": 1796716187362,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-000961",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-08/EV-000961-pytest.txt",
+     "sha256": "457fd2e5d77c",
+     "command": "pytest tests/test_egress_logs_review4.py -q -k more_encodings or ordinary_logging or stays_fast or normal_long_key",
+     "exit_code": 0,
+     "at": 1796716188488,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-000962",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-08/EV-000962-ruff.txt",
+     "sha256": "c41af1bd7254",
+     "command": "ruff check src/eq_core/egress.py src/eq_core/logging.py tests/test_egress_logs.py tests/test_egress_logs_review.py tests/test_egress_logs_review2.py tests/test_egress_logs_review3.py tests/test_egress_logs_review4.py",
+     "exit_code": 0,
+     "at": 1796716188544,
+     "covers": []
+    }
+   ],
+   "verified": true,
+   "review": "passed",
    "visual": "not needed",
    "files": "`src/eq_core/egress.py`, `src/eq_core/logging.py`",
    "hours_estimate": 5.0,
    "legacy": false,
-   "checks": [],
-   "checks_defined_by": null,
+   "checks": [
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_egress_logs.py",
+      "-q",
+      "-k",
+      "local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice"
+     ],
+     "covers": [
+      0
+     ],
+     "no_skips": true,
+     "inputs": [
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "docs/design/16_EGRESS_AND_LOGS.md",
+      "docs/design/10_SECURITY_PRIVACY.md",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ]
+    },
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_egress_logs.py",
+      "-q",
+      "-k",
+      "allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry"
+     ],
+     "covers": [
+      1
+     ],
+     "no_skips": true,
+     "inputs": [
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "docs/design/16_EGRESS_AND_LOGS.md",
+      "docs/design/10_SECURITY_PRIVACY.md",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ]
+    },
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_egress_logs.py",
+      "-q",
+      "-k",
+      "secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary"
+     ],
+     "covers": [
+      2
+     ],
+     "no_skips": true,
+     "inputs": [
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "docs/design/16_EGRESS_AND_LOGS.md",
+      "docs/design/10_SECURITY_PRIVACY.md",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ]
+    },
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_egress_logs.py",
+      "-q",
+      "-k",
+      "policy_in_file or network_modules"
+     ],
+     "covers": [
+      3
+     ],
+     "no_skips": true,
+     "inputs": [
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "docs/design/16_EGRESS_AND_LOGS.md",
+      "docs/design/10_SECURITY_PRIVACY.md",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ]
+    },
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_egress_logs_review.py",
+      "-q",
+      "-k",
+      "other_send or local_lookups or install_restores or allowed_ports or backslashes or removing or resolved_addresses"
+     ],
+     "covers": [
+      0
+     ],
+     "no_skips": true,
+     "inputs": [
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "docs/design/16_EGRESS_AND_LOGS.md",
+      "docs/design/10_SECURITY_PRIVACY.md",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ]
+    },
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_egress_logs_review.py",
+      "-q",
+      "-k",
+      "bad_ports or entries_are_validated or saving_leaves or log_rows_are_sanitised"
+     ],
+     "covers": [
+      1
+     ],
+     "no_skips": true,
+     "inputs": [
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "docs/design/16_EGRESS_AND_LOGS.md",
+      "docs/design/10_SECURITY_PRIVACY.md",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ]
+    },
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_egress_logs_review.py",
+      "-q",
+      "-k",
+      "credentials or raising_str or extra_attributes or shape_of_value or normal_values"
+     ],
+     "covers": [
+      2
+     ],
+     "no_skips": true,
+     "inputs": [
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "docs/design/16_EGRESS_AND_LOGS.md",
+      "docs/design/10_SECURITY_PRIVACY.md",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ]
+    },
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_egress_logs_review2.py",
+      "-q",
+      "-k",
+      "non_integer or odd_digit or local_network or expired_answers"
+     ],
+     "covers": [
+      0
+     ],
+     "no_skips": true,
+     "inputs": [
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "docs/design/16_EGRESS_AND_LOGS.md",
+      "docs/design/10_SECURITY_PRIVACY.md",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ]
+    },
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_egress_logs_review2.py",
+      "-q",
+      "-k",
+      "secret_key_names or token_counts"
+     ],
+     "covers": [
+      2
+     ],
+     "no_skips": true,
+     "inputs": [
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "docs/design/16_EGRESS_AND_LOGS.md",
+      "docs/design/10_SECURITY_PRIVACY.md",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ]
+    },
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_egress_logs_review3.py",
+      "-q",
+      "-k",
+      "secrets_in_every or token_counts or non_number or ordinary_text or merely_contains"
+     ],
+     "covers": [
+      2
+     ],
+     "no_skips": true,
+     "inputs": [
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "docs/design/16_EGRESS_AND_LOGS.md",
+      "docs/design/10_SECURITY_PRIVACY.md",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ]
+    },
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_egress_logs_review3.py",
+      "-q",
+      "-k",
+      "ipv6"
+     ],
+     "covers": [
+      0
+     ],
+     "no_skips": true,
+     "inputs": [
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "docs/design/16_EGRESS_AND_LOGS.md",
+      "docs/design/10_SECURITY_PRIVACY.md",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ]
+    },
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_egress_logs_review4.py",
+      "-q",
+      "-k",
+      "more_encodings or ordinary_logging or stays_fast or normal_long_key"
+     ],
+     "covers": [
+      2
+     ],
+     "no_skips": true,
+     "inputs": [
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "docs/design/16_EGRESS_AND_LOGS.md",
+      "docs/design/10_SECURITY_PRIVACY.md",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ]
+    },
+    {
+     "tool": "ruff",
+     "args": [
+      "check",
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ],
+     "covers": [],
+     "inputs": [
+      "src/eq_core/egress.py",
+      "src/eq_core/logging.py",
+      "tests/test_egress_logs.py",
+      "tests/test_egress_logs_review.py",
+      "docs/design/16_EGRESS_AND_LOGS.md",
+      "docs/design/10_SECURITY_PRIVACY.md",
+      "tests/test_egress_logs_review2.py",
+      "tests/test_egress_logs_review3.py",
+      "tests/test_egress_logs_review4.py"
+     ]
+    }
+   ],
+   "checks_defined_by": "claude-lead",
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 17,
+   "history_len": 36,
    "last_event": {
-    "event": "started",
-    "actor": "claude-lead",
-    "at": 1796712383855,
-    "note": ""
+    "event": "completed",
+    "actor": "runner",
+    "at": 1796716190169,
+    "note": "all criteria covered by independent evidence"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
-   "column": "in_progress",
+   "column": "done",
    "created_by": null,
    "adhoc": false
   },
@@ -12378,8 +15115,8 @@
    "stage": "S1",
    "title": "Secrets handling",
    "kind": "code",
-   "status": "not_started",
-   "effective_status": "not_started",
+   "status": "ready",
+   "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "developer",
    "requirements": [
@@ -12388,7 +15125,7 @@
    "deps": [
     {
      "id": "T-S1-08",
-     "status": "in_progress"
+     "status": "completed"
     },
     {
      "id": "gate:S0",
@@ -12398,7 +15135,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-08",
+   "next_action": "Start (owner role: developer)",
    "coverage": [
     {
      "index": 0,
@@ -12425,12 +15162,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 1,
+   "history_len": 2,
    "last_event": {
-    "event": "created",
+    "event": "released",
     "actor": "system",
-    "at": 1795754009714,
-    "note": ""
+    "at": 1796716194420,
+    "note": "dependencies and stage gate satisfied"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -12443,8 +15180,8 @@
    "stage": "S1",
    "title": "Local technical diagnostics",
    "kind": "code",
-   "status": "not_started",
-   "effective_status": "not_started",
+   "status": "ready",
+   "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "developer",
    "requirements": [
@@ -12453,7 +15190,7 @@
    "deps": [
     {
      "id": "T-S1-08",
-     "status": "in_progress"
+     "status": "completed"
     },
     {
      "id": "gate:S0",
@@ -12463,7 +15200,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-08",
+   "next_action": "Start (owner role: developer)",
    "coverage": [
     {
      "index": 0,
@@ -12514,12 +15251,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 1,
+   "history_len": 2,
    "last_event": {
-    "event": "created",
+    "event": "released",
     "actor": "system",
-    "at": 1795754009714,
-    "note": ""
+    "at": 1796716194421,
+    "note": "dependencies and stage gate satisfied"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -12532,8 +15269,8 @@
    "stage": "S1",
    "title": "Startup FileVault check",
    "kind": "code",
-   "status": "not_started",
-   "effective_status": "not_started",
+   "status": "ready",
+   "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "developer",
    "requirements": [
@@ -12543,7 +15280,7 @@
    "deps": [
     {
      "id": "T-S1-08",
-     "status": "in_progress"
+     "status": "completed"
     },
     {
      "id": "gate:S0",
@@ -12553,7 +15290,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-08",
+   "next_action": "Start (owner role: developer)",
    "coverage": [
     {
      "index": 0,
@@ -12592,12 +15329,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 1,
+   "history_len": 2,
    "last_event": {
-    "event": "created",
+    "event": "released",
     "actor": "system",
-    "at": 1795754009715,
-    "note": ""
+    "at": 1796716194421,
+    "note": "dependencies and stage gate satisfied"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -12702,7 +15439,7 @@
     },
     {
      "id": "T-S1-08",
-     "status": "in_progress"
+     "status": "completed"
     },
     {
      "id": "gate:S0",
@@ -12712,7 +15449,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S1-12, T-S1-08",
+   "next_action": "Waiting for: T-S1-12",
    "coverage": [
     {
      "index": 0,
@@ -23345,7 +26082,7 @@
      "text": "Every task not finished before the rule needs a passing test run and an independent review by someone who neither did the work nor wrote its tests",
      "covered": true,
      "by": [
-      "EV-000795"
+      "EV-000947"
      ]
     },
     {
@@ -23353,7 +26090,7 @@
      "text": "Open serious findings block a pass, and after a rejection a pass needs changed files and a new independent review",
      "covered": true,
      "by": [
-      "EV-000795"
+      "EV-000947"
      ]
     },
     {
@@ -23361,7 +26098,7 @@
      "text": "A task cannot complete and dependents cannot start until dependencies are fully verified, including a visual check of UI changes after the final dashboard sync",
      "covered": true,
      "by": [
-      "EV-000795"
+      "EV-000947"
      ]
     },
     {
@@ -23369,7 +26106,7 @@
      "text": "A task approval counts only for the exact criteria, files and reopen count it was given for",
      "covered": true,
      "by": [
-      "EV-000795"
+      "EV-000947"
      ]
     },
     {
@@ -23377,7 +26114,7 @@
      "text": "The rule is documented as project-wide and the task tracking shows review and visual-check status",
      "covered": true,
      "by": [
-      "EV-000795"
+      "EV-000947"
      ]
     }
    ],
@@ -24443,6 +27180,44 @@
       3,
       4
      ]
+    },
+    {
+     "id": "EV-000909",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-006/EV-000909-pytest.txt",
+     "sha256": "e6f24349fb10",
+     "command": "pytest tests/test_review_policy.py tests/test_project_runtime.py tests/test_review_and_dashboard_checks.py tests/test_dashboard_page.py",
+     "exit_code": 0,
+     "at": 1796715994773,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "EV-000947",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-006/EV-000947-pytest.txt",
+     "sha256": "856bf3ef101f",
+     "command": "pytest tests/test_review_policy.py tests/test_project_runtime.py tests/test_review_and_dashboard_checks.py tests/test_dashboard_page.py",
+     "exit_code": 0,
+     "at": 1796716180669,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
     }
    ],
    "verified": true,
@@ -24495,11 +27270,11 @@
     "docs/context/claude/DECISION_LOG.md",
     "docs/process/DASHBOARD_SYNC.md"
    ],
-   "history_len": 40,
+   "history_len": 42,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1796713195325,
+    "at": 1796716180736,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -25969,15 +28744,15 @@
    "tasks": [
     {
      "id": "T-S1-08",
-     "status": "in_progress",
-     "verified": false
+     "status": "completed",
+     "verified": true
     }
    ],
    "verification": "message counts logged (no content); test",
    "evidence_type": "P",
    "covered": true,
-   "implementation": "in_progress",
-   "verification_status": "unverified"
+   "implementation": "complete",
+   "verification_status": "verified"
   },
   {
    "id": "R-P05-15",
@@ -36374,12 +39149,12 @@
     },
     {
      "id": "T-S1-08",
-     "status": "in_progress",
-     "verified": false
+     "status": "completed",
+     "verified": true
     },
     {
      "id": "T-S1-09",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     },
     {
@@ -36454,14 +39229,14 @@
     {
      "id": "T-S0-04",
      "status": "completed",
-     "verified": true
+     "verified": false
     }
    ],
    "verification": "file 12 executed",
    "evidence_type": "V",
    "covered": true,
    "implementation": "complete",
-   "verification_status": "verified"
+   "verification_status": "unverified"
   },
   {
    "id": "R-PROC-13",
@@ -36563,7 +39338,7 @@
    "tasks": [
     {
      "id": "T-S1-10",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -36607,12 +39382,12 @@
    "tasks": [
     {
      "id": "T-S1-08",
-     "status": "in_progress",
-     "verified": false
+     "status": "completed",
+     "verified": true
     },
     {
      "id": "T-S1-11",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     },
     {
@@ -36741,7 +39516,7 @@
    "tasks": [
     {
      "id": "T-S1-11",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -36934,246 +39709,6 @@
   }
  ],
  "events": [
-  {
-   "id": "T-S1-02",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796608312964,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-05",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796608313452,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-06",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796608316337,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-07",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796608322998,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "X-24",
-   "event": "released",
-   "actor": "system",
-   "at": 1796608324706,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-03",
-   "event": "held",
-   "actor": "system",
-   "at": 1796617008806,
-   "note": "not ready: T-S1-02",
-   "status": "not_started"
-  },
-  {
-   "id": "T-S1-04",
-   "event": "held",
-   "actor": "system",
-   "at": 1796617008920,
-   "note": "not ready: T-S1-02",
-   "status": "not_started"
-  },
-  {
-   "id": "T-S1-08",
-   "event": "held",
-   "actor": "system",
-   "at": 1796617009034,
-   "note": "not ready: T-S1-02",
-   "status": "not_started"
-  },
-  {
-   "id": "T-S1-12",
-   "event": "held",
-   "actor": "system",
-   "at": 1796617009147,
-   "note": "not ready: T-S1-02",
-   "status": "not_started"
-  },
-  {
-   "id": "X-24",
-   "event": "held",
-   "actor": "system",
-   "at": 1796617009915,
-   "note": "not ready: T-S1-07",
-   "status": "not_started"
-  },
-  {
-   "id": "T-S1-03",
-   "event": "checks_defined",
-   "actor": "claude-lead",
-   "at": 1796617010247,
-   "note": "2 check(s) defined by claude-lead",
-   "status": "not_started"
-  },
-  {
-   "id": "T-S1-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796617052281,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-02",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796617053489,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796617344704,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-02",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796617345917,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-03",
-   "event": "released",
-   "actor": "system",
-   "at": 1796617348092,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-04",
-   "event": "released",
-   "actor": "system",
-   "at": 1796617348093,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-08",
-   "event": "released",
-   "actor": "system",
-   "at": 1796617348093,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-12",
-   "event": "released",
-   "actor": "system",
-   "at": 1796617348093,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "X-24",
-   "event": "released",
-   "actor": "system",
-   "at": 1796617348502,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-03",
-   "event": "started",
-   "actor": "claude-lead",
-   "at": 1796617349501,
-   "note": "",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S1-03",
-   "event": "submitted",
-   "actor": "claude-lead",
-   "at": 1796617349593,
-   "note": "",
-   "status": "awaiting_verification"
-  },
-  {
-   "id": "T-S1-03",
-   "event": "verify_incomplete",
-   "actor": "runner",
-   "at": 1796617351736,
-   "note": "waiting for a passing independent code review of the current files",
-   "status": "awaiting_verification"
-  },
-  {
-   "id": "T-S1-03",
-   "event": "completed",
-   "actor": "runner",
-   "at": 1796617372580,
-   "note": "all criteria covered by independent evidence",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796617423092,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-A-006",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796617431901,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-02",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796617433126,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-04",
-   "event": "started",
-   "actor": "claude-lead",
-   "at": 1796627712916,
-   "note": "",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S1-04",
-   "event": "checks_defined",
-   "actor": "claude-lead",
-   "at": 1796627876983,
-   "note": "6 check(s) defined by claude-lead",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S1-04",
-   "event": "submitted",
-   "actor": "claude-lead",
-   "at": 1796627877087,
-   "note": "",
-   "status": "awaiting_verification"
-  },
   {
    "id": "T-S1-04",
    "event": "verify_incomplete",
@@ -37411,6 +39946,246 @@
    "event": "released",
    "actor": "system",
    "at": 1796713198239,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "checks_defined",
+   "actor": "claude-lead",
+   "at": 1796713597601,
+   "note": "5 check(s) defined by claude-lead",
+   "status": "in_progress"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "submitted",
+   "actor": "claude-lead",
+   "at": 1796713597693,
+   "note": "",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796713600612,
+   "note": "waiting for a passing independent code review of the current files; dependencies: T-S1-02",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "checks_defined",
+   "actor": "claude-lead",
+   "at": 1796714130543,
+   "note": "8 check(s) defined by claude-lead",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796714136345,
+   "note": "waiting for a passing independent code review of the current files; dependencies: T-S1-02",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "checks_defined",
+   "actor": "claude-lead",
+   "at": 1796714478975,
+   "note": "10 check(s) defined by claude-lead",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796714484996,
+   "note": "waiting for a passing independent code review of the current files; dependencies: T-S1-02",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796714508952,
+   "note": "waiting for a passing independent code review of the current files; dependencies: T-S1-02",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "checks_defined",
+   "actor": "claude-lead",
+   "at": 1796714733076,
+   "note": "12 check(s) defined by claude-lead",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796714739387,
+   "note": "waiting for a passing independent code review of the current files; dependencies: T-S1-02",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "checks_defined",
+   "actor": "claude-lead",
+   "at": 1796715348124,
+   "note": "13 check(s) defined by claude-lead",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796715357354,
+   "note": "waiting for a passing independent code review of the current files; dependencies: T-S1-02",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "checks_defined",
+   "actor": "claude-lead",
+   "at": 1796715818369,
+   "note": "13 check(s) defined by claude-lead",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796715826414,
+   "note": "waiting for a passing independent code review of the current files; dependencies: T-S1-02",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796715922863,
+   "note": "waiting for dependencies: T-S1-02",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796715933955,
+   "note": "waiting for dependencies: T-S1-02",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796715986159,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-A-006",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796715994838,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-02",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796715996120,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796716003792,
+   "note": "waiting for dependencies: T-S1-02, gate:S0",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1796716013401,
+   "note": "waiting for dependencies: T-S1-02, gate:S0",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796716169108,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-10",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796716169253,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-01",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796716171960,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-A-006",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796716180736,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-02",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1796716182055,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-08",
+   "event": "completed",
+   "actor": "runner",
+   "at": 1796716190169,
+   "note": "all criteria covered by independent evidence",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-09",
+   "event": "released",
+   "actor": "system",
+   "at": 1796716194420,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "T-S1-10",
+   "event": "released",
+   "actor": "system",
+   "at": 1796716194421,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "T-S1-11",
+   "event": "released",
+   "actor": "system",
+   "at": 1796716194421,
    "note": "dependencies and stage gate satisfied",
    "status": "ready"
   }
