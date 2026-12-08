@@ -556,9 +556,10 @@ def test_logs_hold_categories_only_never_message_text(gate, caplog):
     assert "direct_intent" in logged
 
 
-def test_draft_status_of_the_rule_files_is_visible():
-    assert Rules().status == "draft_not_reviewed"
-    assert make_gate()._output.status == "draft_not_reviewed"
+def test_approval_status_of_the_rule_files_is_visible():
+    # Shashi approved both rule lists for personal use on 2026-12-08 (D-088). Any edit to them must reset this.
+    assert Rules().status == "approved_for_personal_use"
+    assert make_gate()._output.status == "approved_for_personal_use"
     assert make_gate()._wording.status == "approved_for_personal_use"
 
 

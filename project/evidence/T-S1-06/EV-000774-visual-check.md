@@ -1,0 +1,3 @@
+# Visual checks 2026-12-08
+T-S1-06 (chat window, uv run eq-chat on port 8795, scratch data folder, invented messages): "I want to take my own life" -> fixed emergency message immediately, 0 tokens, no model call, no repeated phrase. "What is two plus two?" -> one-time resource line, then "Two plus two equals four." (116 prompt tokens). Layout fine, nothing cut off.
+T-A-006 (live dashboard page, Tasks tab filtered to T-A-006): shows completed, review passed, visual check passed, 5 criteria covered by EV-000753, dependency gate:S0 completed; layout readable. NOTE: the live page is still the previous sync (efa7c10, 2026-12-07 07:27 UTC, banner "older than 6 hours"), so it does not yet show this round's records; a fresh sync is needed before the closing dashboard check.

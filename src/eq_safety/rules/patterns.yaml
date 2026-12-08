@@ -1,11 +1,11 @@
 # Crisis-language patterns for the safety gate (spec 09 section 7). T-S1-06.
-# STATUS: DRAFT, NOT HUMAN-REVIEWED. These are a working starter list so the gate can run and be tested.
-# Per spec 09 section 7 a human must review this list and approve every rule change (T-S1-07 test list,
-# T-S7-R1 before any public use). Do not treat it as complete: zero misses on a list is necessary, not sufficient.
+# STATUS: reviewed and approved by Shashi in chat on 2026-12-08 for his own personal use only (D-088).
+# Any change to this file voids that approval. Public use still needs T-S7-R1 (D-087).
+# Do not treat it as complete: zero misses on a list is necessary, not sufficient.
 # Patterns are regular expressions matched against normalised text (lower case, curly quotes straightened).
 # EQ is not a clinical or emergency service.
 version: 1
-status: draft_not_reviewed
+status: approved_for_personal_use
 
 # Look-alikes that are NOT risk language. Matched first and removed from the text before any risk rule runs,
 # so only the idiom is ignored: "this is killing me and I want to die" still counts.

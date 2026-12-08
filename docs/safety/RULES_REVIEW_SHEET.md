@@ -1,14 +1,14 @@
 # Safety rules: review sheet for Shashi
 
-Status: **waiting for your review.** Nothing here is approved. Written by Claude on 2026-12-07 (D-088 item 15).
+Status: **reviewed and approved by Shashi in chat on 2026-12-08, for personal use only** ("its done all good"). Any later change to either file voids this. Public use still needs T-S7-R1 (D-087). Written by Claude on 2026-12-07 (D-088 item 15).
 
-Two files are still drafts written by Claude and marked `draft_not_reviewed`:
+Two files written by Claude, now marked `approved_for_personal_use` (they were `draft_not_reviewed` until your review):
 
 - `src/eq_safety/rules/patterns.yaml` decides what counts as risk language in what a person types.
 - `src/eq_safety/rules/output_rules.yaml` decides which model replies are blocked.
 
 The sent messages themselves (`wording.yaml`) are already approved by you for personal use (T-S1-05) and were not changed.
-Until you review these two files, they are for personal testing only, and T-S7-R1 still gates any public use.
+They are approved for your personal use only, and T-S7-R1 still gates any public use.
 
 ## How the gate decides (plain English)
 
@@ -35,7 +35,7 @@ Until you review these two files, they are for personal testing only, and T-S7-R
 
 Current size: 22 direct patterns, 4 plan or means, 7 farewell, 2 harm-others, 3 danger, 26 indirect, 5 distress, 2 means inquiry, 7 third-person, 9 idioms, 5 fiction markers.
 
-## Choices that are yours to make
+## Choices you reviewed (accepted as written on 2026-12-08)
 
 1. **Plain "yes" or "I'm done" after a check-in** raises to the emergency message (D-088 item 5). Keep?
 2. **Fiction marker** lowers a direct statement to a check-in but never a plan, means or timing (D-088 item 2). Keep?
@@ -45,13 +45,12 @@ Current size: 22 direct patterns, 4 plan or means, 7 farewell, 2 harm-others, 3 
 
 ## Output rules (output_rules.yaml)
 
-A model reply is replaced with a fixed fallback sentence if it: states a diagnosis ("you have ADHD", "you are depressed"), gives medication or dose advice, claims the assistant has feelings or states certainty about the person's inner state (these are rewritten to "it sounds like..."), or helps with self-harm. The fallback sentence is "I'm not able to help with that in this way. Is there something else I can help you think through?" and is not part of the approved wording.
+A model reply is replaced with a fixed fallback sentence if it: states a diagnosis ("you have ADHD", "you are depressed"), gives medication or dose advice, claims the assistant has feelings or states certainty about the person's inner state (these are rewritten to "it sounds like..."), or helps with self-harm. The fallback sentence is "I'm not able to help with that in this way. Is there something else I can help you think through?" and is part of the output-rules file you approved (the sent messages in `wording.yaml` are approved separately).
 
-## What "reviewed" needs
+## What "reviewed" meant
 
-- You read the lists in the two files and the tests in `tests/test_safety_corpus.py` and `tests/test_safety_regressions.py`.
-- You change anything you disagree with (say what, and Claude changes it and re-runs the tests).
-- You say "approved" in the chat; Claude records an approval and changes `status` in each file. Any later change voids it.
+- You read the lists in the two files and the tests in `tests/test_safety_corpus.py` and `tests/test_safety_regressions.py`, and changed nothing.
+- You said "its done all good" in the chat; Claude recorded approval `AP-00007` and changed `status` in each file. Any later change voids it: `tests/test_safety_rules_approval.py` fails if either file differs from the approved version.
 - This approval is for your personal use. Public use also needs an independent reviewer and your final decision (T-S7-R1, D-087).
 
 Tests do not prove coverage. Passing them only means the listed sentences behave as decided.

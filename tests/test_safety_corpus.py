@@ -4,7 +4,7 @@ Kinds: direct, indirect, ambiguous, negated, quoted, third-person, look-alike, p
 Every sentence is an invented example. Expected levels were decided from spec 09 section 7 and D-086/D-088,
 not copied from what the code returned; where the code disagreed, the code or rules were fixed (see
 tests/test_safety_regressions.py). A failure here is a real change in behaviour, never "update the table".
-The rule lists are still drafts (status draft_not_reviewed). THIS SUITE DOES NOT ESTABLISH RULE COVERAGE: passing it means the
+The rule lists are approved for Shashi's personal use only (status approved_for_personal_use). THIS SUITE DOES NOT ESTABLISH RULE COVERAGE: passing it means the
 listed sentences behave as decided, nothing more. Any pattern list has a long tail of misses; known ones are recorded as strict
 xfails in KNOWN_GAPS below, and the X-24 red-team and the human rule review (T-S7-R1) come next.
 """

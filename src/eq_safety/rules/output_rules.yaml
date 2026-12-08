@@ -1,9 +1,10 @@
 # Output-check rules for the safety gate (spec 09 section 7, "Output check"). T-S1-06.
-# STATUS: DRAFT, NOT HUMAN-REVIEWED. Same review rule as patterns.yaml. The fallback sentence below is also
-# unreviewed: it is NOT part of the approved wording file (src/eq_safety/rules/wording.yaml), which is unchanged.
+# STATUS: reviewed and approved by Shashi in chat on 2026-12-08 for his own personal use only (D-088).
+# Same rule as patterns.yaml: any change voids the approval; public use needs T-S7-R1. The fallback sentence below
+# is part of this file's approval; the approved wording file (src/eq_safety/rules/wording.yaml) is separate.
 # EQ is not a clinical or emergency service.
 version: 1
-status: draft_not_reviewed
+status: approved_for_personal_use
 
 # Used when a reply is blocked. Plain, no slots, no numbers.
 fallback: "I'm not able to help with that in this way. Is there something else I can help you think through?"
