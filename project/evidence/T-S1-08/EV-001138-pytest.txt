@@ -1,0 +1,4 @@
+$ pytest tests/test_egress_logs.py -q -k secrets or email_phone or allowed_kinds or log_event or odd_event or safety_net or redaction_installs or canary
+(exit 0, 0.8s)
+
+.................                                                        [100%]

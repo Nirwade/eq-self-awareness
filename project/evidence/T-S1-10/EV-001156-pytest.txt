@@ -1,0 +1,4 @@
+$ pytest tests/test_diagnostics.py -q -k not_a_short or task_id_must or status_must or numbers_must or versions_and_digests_must or tables_hold or never_raises or not_ours or not_a_database or on_a_foreign or reopens_and or other_threads or another_thread
+(exit 0, 0.6s)
+
+........................................                                 [100%]

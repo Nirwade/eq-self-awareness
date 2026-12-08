@@ -1,0 +1,4 @@
+$ pytest tests/test_diagnostics.py -q -k summary_lists or show_prints or export_ or eq_diag or policy_in_file_10 or missing_folder or default_store
+(exit 0, 0.5s)
+
+..........                                                               [100%]
