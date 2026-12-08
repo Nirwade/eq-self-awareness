@@ -1,0 +1,5 @@
+$ pytest tests/test_project_runtime.py -k no_completion_without or every_criterion or runner_evidence or stale_evidence or tampered or assignee_cannot
+(exit 0, 0.6s)
+
+......                                                                   [100%]
+6 passed, 36 deselected in 0.26s

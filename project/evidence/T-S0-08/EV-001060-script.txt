@@ -1,0 +1,11 @@
+$ script project_runtime/checks/ci_local.py
+(exit 0, 55.9s)
+
+ok   uv run ruff check src tests project_runtime
+ok   uv run pytest -q
+ok   uv run python project_runtime/checks/private_path_guard.py
+ok   uv run python project_runtime/checks/secret_scan.py
+ok   uv run python project_runtime/checks/trace_check.py
+ok   uv run python project_runtime/checks/source_lock_check.py
+ok   uv run python project_runtime/checks/validate_project.py
+required steps missing from workflow: none

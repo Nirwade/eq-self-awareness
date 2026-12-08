@@ -1,0 +1,5 @@
+$ pytest tests/test_chat_app.py
+(exit 0, 1.4s)
+
+..............                                                           [100%]
+14 passed in 1.01s

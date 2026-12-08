@@ -1,0 +1,4 @@
+$ pytest tests/test_secrets.py -q -k not (planted or clean_tree or placeholders or binary_and_huge or whole_repository or ci_runs or never_reads or ordinary_lines or the_scan_stays_fast)
+(exit 0, 2.3s)
+
+.......................................                                  [100%]
