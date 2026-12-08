@@ -301,4 +301,6 @@ def test_network_modules_are_imported_only_by_the_files_meant_to_reach_the_netwo
         hits = [n for n in network if n in path.read_text()]
         if hits:
             found[str(path.relative_to(src))] = hits
-    assert set(found) <= {"eq_core/egress.py", "eq_layer/llm.py", "eq_ui/server.py"}, found
+    # eq_core/secrets.py runs only the fixed local program /usr/bin/security (T-S1-09, reviewed): no network
+    assert set(found) <= {"eq_core/egress.py", "eq_core/secrets.py", "eq_layer/llm.py", "eq_ui/server.py"}, found
+    assert set(found.get("eq_core/secrets.py", [])) <= {"import subprocess", "from subprocess"}, found

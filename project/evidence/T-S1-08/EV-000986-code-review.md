@@ -1,0 +1,3 @@
+# T-S1-08 re-review v7 (2026-12-08): PASS, 0 serious
+
+Voided by the change to tests/test_egress_logs.py (network-import allowlist now permits eq_core/secrets.py). Checked: the new assertion is stricter, not looser: it allows secrets.py only to hit "import subprocess"/"from subprocess"; secrets.py contains no socket, http, urllib, requests, ssl or asyncio. secrets.py runs only the fixed local program /usr/bin/security (the egress guard does not cover subprocess, which doc 16 section 3 already states). egress.py and logging.py are unchanged since the v6 pass. 131 secret/egress tests pass with -W error; full suite 2746 passed, 16 xfailed; ruff clean.

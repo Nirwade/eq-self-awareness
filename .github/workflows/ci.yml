@@ -13,6 +13,8 @@ jobs:
         run: uv run pytest -q
       - name: Private-path guard
         run: uv run python project_runtime/checks/private_path_guard.py
+      - name: Secret scan
+        run: uv run python project_runtime/checks/secret_scan.py
       - name: Traceability check
         run: uv run python project_runtime/checks/trace_check.py
       - name: Original plan unchanged
