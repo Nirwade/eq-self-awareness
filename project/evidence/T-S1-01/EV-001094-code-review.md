@@ -1,0 +1,2 @@
+# T-S1-01 re-review v11 (reviewer, 2026-12-08)
+Change since v10: src/eq_core/diagnostics.py added (new module, no change to existing T-S1-01 files). git status shows only diagnostics.py new under src/eq_core; clock.py, signal.py, egress.py, logging.py, secrets.py and tests/test_core_hardening.py unchanged. The new module does not import or alter the T-S1-01 code. T-S1-10 review: 0 serious (see T-S1-10-v1.md). Verdict: pass, 0 serious.

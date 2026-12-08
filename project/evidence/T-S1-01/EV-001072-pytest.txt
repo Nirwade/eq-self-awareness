@@ -1,0 +1,5 @@
+$ pytest tests/test_core_hardening.py -k link_
+(exit 0, 0.8s)
+
+......                                                                   [100%]
+6 passed, 22 deselected in 0.27s

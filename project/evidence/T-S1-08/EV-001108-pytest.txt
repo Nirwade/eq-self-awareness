@@ -1,0 +1,4 @@
+$ pytest tests/test_egress_logs_review2.py -q -k non_integer or odd_digit or local_network or expired_answers
+(exit 0, 0.4s)
+
+...............                                                          [100%]

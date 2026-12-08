@@ -1,0 +1,4 @@
+$ pytest tests/test_diagnostics.py -q -k records_module or frames_are_built or files_outside or harmless or two_stores or own_errors or task_outcome or versions_and_model or versions_without or packed_ref
+(exit 0, 0.6s)
+
+..........                                                               [100%]

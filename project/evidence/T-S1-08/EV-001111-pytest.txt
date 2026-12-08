@@ -1,0 +1,4 @@
+$ pytest tests/test_egress_logs_review3.py -q -k ipv6
+(exit 0, 0.3s)
+
+.........                                                                [100%]
