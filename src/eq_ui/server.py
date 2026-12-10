@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -12,6 +13,7 @@ from pathlib import Path
 from eq_core.startup_checks import startup_warnings
 from eq_layer.llm import LlmError
 from eq_ui.app import ChatApp, Settings, summarise_runs
+from eq_ui.instance_lock import DataFolderInUse, only_one_app
 
 PAGE = Path(__file__).with_name("index.html")
 LOCAL = {"127.0.0.1", "localhost", "::1"}
@@ -105,11 +107,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR,
                         help="where chat memories are kept (default is the git-ignored private folder)")
     args = parser.parse_args(argv)
+    try:
+        with only_one_app(args.data_dir):  # a second app on the same folder would overwrite the safety state
+            return _run(args.data_dir, args.port)
+    except DataFolderInUse as error:
+        print(f"eq-chat did not start. {error}", file=sys.stderr)
+        return 1
+
+
+def _run(data_dir: Path, port: int) -> int:
     warnings = startup_warnings()  # read-only FileVault check (D-073)
-    server = serve(ChatApp(args.data_dir), port=args.port, warnings=warnings)
+    server = serve(ChatApp(data_dir), port=port, warnings=warnings)
     for warning in warnings:
         print(f"WARNING: {warning}")
-    print(f"Chat window: http://localhost:{args.port}   (memories in {args.data_dir}; Ctrl+C to stop)")
+    print(f"Chat window: http://localhost:{port}   (memories in {data_dir}; Ctrl+C to stop)")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

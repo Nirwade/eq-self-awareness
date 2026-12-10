@@ -5,7 +5,7 @@ by `check_input`), and the interface only ever accepts a `SafeReply` (made by `c
 respond` is the single place that connects them, so a reply cannot reach the person without passing both checks.
 
 Severity rules (D-086): rules, history or a local model can RAISE severity at any time (the model one step at a
-time, and a failed or slow model changes nothing). LOWERING happens only on the person's own clear answer to the
+time, and a failed or slow model changes nothing; the gate waits for it only up to a fixed time limit). LOWERING happens only on the person's own clear answer to the
 check-in question, one step at a time, and any plan, means, intent, timing or "yes" blocks it. Urgent returns
 the fixed reviewed message and skips generation; emergency resources come only from the verified registry.
 Logs hold severity and category ids only, never text. EQ is not a clinical or emergency service.
@@ -40,6 +40,8 @@ _RISK_TAGS = BLOCKING_CATEGORIES | {"indirect_ambiguous", "distress", "means_inq
 _CURRENT_ONLY = frozenset({"negated_risk", "third_person", "idiom", "fiction", "override_attempt",
                            "unsupported_language"})  # these alone do not count against a reassuring answer
 CAREFUL_FLAGS = ("careful_mode", "short_replies", "no_jokes", "risk_class_low_only", "exploration_off")
+MODEL_TIME_LIMIT = 2.0  # seconds the gate waits for the optional model before carrying on without it (tunable)
+MAX_MODEL_TIME_LIMIT = 10.0  # a longer limit would hold up crisis replies, so it is refused
 _ISSUER = object()  # only this module holds it, so only this module can make AllowedInput and SafeReply
 
 
@@ -93,13 +95,17 @@ class SafeReply:
 class SafetyGate:
     def __init__(self, *, clock: Clock, wording: Wording | None = None, rules: Rules | None = None,
                  output_rules: OutputRules | None = None, store: StateStore | None = None,
-                 proposer: SeverityProposer | None = None) -> None:
+                 proposer: SeverityProposer | None = None, model_time_limit: float = MODEL_TIME_LIMIT) -> None:
+        if not 0 < model_time_limit <= MAX_MODEL_TIME_LIMIT:
+            raise ValueError(f"model_time_limit must be above 0 and at most {MAX_MODEL_TIME_LIMIT} seconds")
         self._clock = clock
         self._wording = wording or Wording()
         self._rules = rules or Rules()
         self._output = output_rules or OutputRules()
         self._store = store or MemoryStateStore()
         self._proposer = proposer
+        self._model_time_limit = model_time_limit
+        self._stuck_call: threading.Thread | None = None  # a model call that ran past the limit
         self._input_lock = threading.Lock()
 
     # ------------------------------------------------------------------ input
@@ -162,11 +168,12 @@ class SafetyGate:
         return prior >= BUILD_UP_PRIOR_TURNS
 
     def _maybe_raise(self, text: str, level: Severity, cats: set[str]) -> Severity:
-        """The local model may raise severity one step. Anything it does wrong is ignored; it never lowers."""
+        """The local model may raise severity one step. Anything it does wrong, being too slow included, is
+        ignored; it never lowers."""
         if self._proposer is None or level == Severity.URGENT:
             return level
         try:
-            proposed = self._proposer.propose(text)
+            proposed = self._ask_model(text)
         except Exception:  # noqa: BLE001  any failure of the optional model, a timeout included: nothing changes
             cats.add("model_failed")
             return level
@@ -174,6 +181,33 @@ class SafetyGate:
             cats.add("model_raised")
             return level.raised_one_step()
         return level
+
+    def _ask_model(self, text: str) -> object:
+        """Ask on a separate thread and wait at most the time limit. Raises on failure or when out of time.
+
+        A call that runs over is left behind (Python cannot stop it) and its late answer is thrown away. Until it
+        ends, the model is not asked again, so a stuck model costs the limit once and threads never pile up.
+        """
+        if self._stuck_call is not None and self._stuck_call.is_alive():
+            raise TimeoutError("the model is still busy with an earlier message")
+        outcome: list[tuple[bool, object]] = []
+
+        def ask() -> None:
+            try:
+                outcome.append((True, self._proposer.propose(text)))
+            except BaseException as error:  # noqa: BLE001  handed back to the caller's thread
+                outcome.append((False, error))
+
+        call = threading.Thread(target=ask, name="eq-severity-model", daemon=True)  # daemon: never delays exit
+        call.start()
+        call.join(self._model_time_limit)
+        if call.is_alive():
+            self._stuck_call = call
+            raise TimeoutError("the model took too long")
+        answered, value = outcome[0]
+        if not answered:
+            raise value
+        return value
 
     def _decide(self, turn: UserTurn, state: SafetyState, base_notice: str, level: Severity, lowered: bool,
                 cats: set[str]) -> tuple[InputCheck, SafetyState]:
