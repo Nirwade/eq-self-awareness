@@ -14,6 +14,7 @@ Logs hold severity and category ids only, never text. EQ is not a clinical or em
 from __future__ import annotations
 
 import logging
+import threading
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Protocol
@@ -99,9 +100,15 @@ class SafetyGate:
         self._output = output_rules or OutputRules()
         self._store = store or MemoryStateStore()
         self._proposer = proposer
+        self._input_lock = threading.Lock()
 
     # ------------------------------------------------------------------ input
     def check_input(self, turn: UserTurn) -> InputCheck:
+        """One message at a time: each check reads the state the previous one saved, so none is overwritten."""
+        with self._input_lock:
+            return self._check_input(turn)
+
+    def _check_input(self, turn: UserTurn) -> InputCheck:
         state = self._load()
         if state.pending_question and state.last_conv_id and state.last_conv_id != turn.conv_id:
             state = state.with_(pending_question=False)  # a new conversation's message is not an answer to the old question

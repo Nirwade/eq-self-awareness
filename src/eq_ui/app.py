@@ -8,6 +8,7 @@ effect on the next message.
 from __future__ import annotations
 
 import json
+import threading
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -90,6 +91,7 @@ class ChatApp:
         # it. So all memory work runs on this one thread, which also means two requests never touch it at once.
         self._memory_thread = ThreadPoolExecutor(max_workers=1, thread_name_prefix="eq-memory")
         self._safety = None
+        self._safety_setup = threading.Lock()  # two first requests must not each build their own gate
         self._session_id = f"chat-{new_id()}"  # one conversation per server run unless the window sends its own
         self._clock = None
         self._client_factory = client_factory or self._ollama
@@ -119,13 +121,14 @@ class ChatApp:
 
     def _pipeline(self):
         """The safety gate for this chat (T-S1-06). Its state file holds category ids and counters only."""
-        if self._safety is None:
-            from eq_core.clock import SystemClock
-            from eq_safety import JsonFileStateStore, SafetyGate, SafetyPipeline
+        with self._safety_setup:
+            if self._safety is None:
+                from eq_core.clock import SystemClock
+                from eq_safety import JsonFileStateStore, SafetyGate, SafetyPipeline
 
-            self._clock = SystemClock()
-            gate = SafetyGate(clock=self._clock, store=JsonFileStateStore(self.data_dir / "safety_state.json"))
-            self._safety = SafetyPipeline(gate)
+                self._clock = SystemClock()
+                gate = SafetyGate(clock=self._clock, store=JsonFileStateStore(self.data_dir / "safety_state.json"))
+                self._safety = SafetyPipeline(gate)
         return self._safety
 
     def chat(self, payload: dict) -> dict:
