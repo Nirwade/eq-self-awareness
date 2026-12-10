@@ -1,0 +1,4 @@
+# Public keys allowed to sign crisis-resource packs. Only a person edits this file.
+# While it has no key line, no pack can be loaded.
+# Add one line per key (see docs/design/21_CRISIS_REGISTRY.md):
+# eq-crisis-packs namespaces="eq-crisis-pack" ssh-ed25519 AAAA...

@@ -1,0 +1,4 @@
+$ pytest tests/test_crisis_registry.py -q -k signed or signature or signer or newer_version or countries_are_separate or another_countrys or halfway or faulty_pack or huge_pack or check_cannot_run
+(exit 0, 2.0s)
+
+...............................................................          [100%]
