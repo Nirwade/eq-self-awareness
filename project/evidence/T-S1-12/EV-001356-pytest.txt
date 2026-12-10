@@ -1,0 +1,4 @@
+$ pytest tests/test_crisis_registry.py -q -k tables_match or database_itself or cannot_point or private_and_survives or another_thread
+(exit 0, 0.7s)
+
+.......                                                                  [100%]

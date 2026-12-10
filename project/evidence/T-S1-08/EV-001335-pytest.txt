@@ -1,0 +1,4 @@
+$ pytest tests/test_egress_logs.py -q -k allow_list or only_the_person or bad_hosts or an_entry_needs or person_entry
+(exit 0, 0.8s)
+
+.............................                                            [100%]

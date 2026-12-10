@@ -1,0 +1,4 @@
+$ pytest tests/test_crisis_registry.py -q -k verification_record or later_pass or part_of_the_proof or by_hand
+(exit 0, 1.0s)
+
+.................                                                        [100%]
