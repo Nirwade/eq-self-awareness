@@ -1,0 +1,5 @@
+$ pytest tests/test_prototype_defects.py
+(exit 0, 0.4s)
+
+xxxxxx...xx                                                              [100%]
+3 passed, 8 xfailed in 0.06s
