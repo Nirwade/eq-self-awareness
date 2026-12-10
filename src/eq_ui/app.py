@@ -8,8 +8,11 @@ effect on the next message.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TypeVar
 
 from eq_core.signal import new_id
 from eq_layer.llm import DEFAULT_MODEL, OllamaClient
@@ -19,6 +22,9 @@ MEMORY_PROMPT = (
     "\n\nFacts you know about the user (most relevant first; the list may be incomplete). "
     "Use them when they help. If the answer is not in the facts, say you do not know.\n{facts}"
 )
+
+
+T = TypeVar("T")
 
 
 @dataclass(frozen=True)
@@ -80,6 +86,9 @@ class ChatApp:
         self._embedder = embedder
         self._model_cache = model_cache or Path("data/models")
         self._search = None
+        # The web server answers each request on a new thread, but a SQLite store works only on the thread that opened
+        # it. So all memory work runs on this one thread, which also means two requests never touch it at once.
+        self._memory_thread = ThreadPoolExecutor(max_workers=1, thread_name_prefix="eq-memory")
         self._safety = None
         self._session_id = f"chat-{new_id()}"  # one conversation per server run unless the window sends its own
         self._clock = None
@@ -90,7 +99,12 @@ class ChatApp:
         return OllamaClient(model=s.model, temperature=s.temperature, seed=s.seed,
                             num_predict=s.num_predict, num_ctx=s.num_ctx)
 
+    def _with_memory(self, work: Callable[..., T]) -> T:
+        """Run `work(search)` on the memory thread and return its result (or raise its error here)."""
+        return self._memory_thread.submit(lambda: work(self._memory())).result()
+
     def _memory(self):
+        """Only call this on the memory thread: use `_with_memory`."""
         if self._search is None:
             from eq_memory.embedding import DEFAULT_MODEL as EMBED
             from eq_memory.embedding import FastEmbedEmbedder
@@ -129,7 +143,7 @@ class ChatApp:
 
         def generate(allowed) -> str:  # only called when the gate allows the message
             if settings.use_memory:
-                hits = self._memory().search(user_text, k=settings.memory_k)
+                hits = self._with_memory(lambda search: search.search(user_text, k=settings.memory_k))
                 done["facts"] = [{"id": h.record.memory_id, "text": h.record.content, "score": round(h.score, 3)}
                                  for h in hits]
             done["system"], done["messages"] = build_messages(settings, payload.get("history", []), user_text,
@@ -160,26 +174,30 @@ class ChatApp:
     def list_memories(self) -> list[dict]:
         from eq_memory.model import Status
 
-        search = self._memory()
-        return [{"id": r.memory_id, "text": r.content, "version": r.version}
-                for r in search.store.iter_records() if r.status is not Status.DELETED]
+        def work(search):
+            return [{"id": r.memory_id, "text": r.content, "version": r.version}
+                    for r in search.store.iter_records() if r.status is not Status.DELETED]
+
+        return self._with_memory(work)
 
     def add_memory(self, text: str) -> dict:
         from eq_memory.model import Actor, Kind, SourceType
 
-        record = self._memory().add_memory(text.strip(), Kind.SEMANTIC, SourceType.USER, Actor.HUMAN)
+        record = self._with_memory(
+            lambda search: search.add_memory(text.strip(), Kind.SEMANTIC, SourceType.USER, Actor.HUMAN))
         return {"id": record.memory_id, "text": record.content, "version": record.version}
 
     def update_memory(self, memory_id: str, text: str) -> dict:
         from eq_memory.model import Actor
 
-        record = self._memory().update_content(memory_id, text.strip(), Actor.HUMAN, "edited in the chat window")
+        record = self._with_memory(
+            lambda search: search.update_content(memory_id, text.strip(), Actor.HUMAN, "edited in the chat window"))
         return {"id": record.memory_id, "text": record.content, "version": record.version}
 
     def delete_memory(self, memory_id: str) -> None:
         from eq_memory.model import Actor, DeleteReason
 
-        self._memory().delete(memory_id, Actor.HUMAN, DeleteReason.USER_REQUESTED)
+        self._with_memory(lambda search: search.delete(memory_id, Actor.HUMAN, DeleteReason.USER_REQUESTED))
 
 
 def summarise_runs(root: Path) -> list[dict]:
