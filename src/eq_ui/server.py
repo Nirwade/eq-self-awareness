@@ -9,6 +9,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from eq_core.startup_checks import startup_warnings
 from eq_layer.llm import LlmError
 from eq_ui.app import ChatApp, Settings, summarise_runs
 
@@ -17,7 +18,7 @@ LOCAL = {"127.0.0.1", "localhost", "::1"}
 DEFAULT_DATA_DIR = Path("data") / "private" / "ui_memory"
 
 
-def make_handler(app: ChatApp):
+def make_handler(app: ChatApp, warnings: list[str] | None = None):
     class Handler(BaseHTTPRequestHandler):
         def _send(self, code: int, body: bytes, kind: str = "application/json") -> None:
             self.send_response(code)
@@ -46,6 +47,8 @@ def make_handler(app: ChatApp):
         def do_GET(self):
             if self.path == "/":
                 self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+            elif self.path == "/api/startup":
+                self._json(200, {"warnings": list(warnings or [])})
             elif self.path == "/api/models":
                 self._run(self._models)
             elif self.path == "/api/defaults":
@@ -89,10 +92,11 @@ def make_handler(app: ChatApp):
     return Handler
 
 
-def serve(app: ChatApp, host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPServer:
+def serve(app: ChatApp, host: str = "127.0.0.1", port: int = 8765,
+          warnings: list[str] | None = None) -> ThreadingHTTPServer:
     if host not in LOCAL:
         raise ValueError(f"Refusing to listen on {host!r}: the chat window is for this machine only")
-    return ThreadingHTTPServer((host, port), make_handler(app))
+    return ThreadingHTTPServer((host, port), make_handler(app, warnings))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -101,7 +105,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR,
                         help="where chat memories are kept (default is the git-ignored private folder)")
     args = parser.parse_args(argv)
-    server = serve(ChatApp(args.data_dir), port=args.port)
+    warnings = startup_warnings()  # read-only FileVault check (D-073)
+    server = serve(ChatApp(args.data_dir), port=args.port, warnings=warnings)
+    for warning in warnings:
+        print(f"WARNING: {warning}")
     print(f"Chat window: http://localhost:{args.port}   (memories in {args.data_dir}; Ctrl+C to stop)")
     try:
         server.serve_forever()

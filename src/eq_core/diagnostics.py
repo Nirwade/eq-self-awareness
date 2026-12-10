@@ -41,6 +41,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
+from eq_core import startup_checks
 from eq_core.clock import Clock, SystemClock
 
 MS_PER_DAY = 86_400_000
@@ -452,6 +453,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     export = sub.add_parser("export", help="show the bundle; write it only with --out")
     export.add_argument("--out", help="write the bundle to this new file after showing it")
     args = parser.parse_args(argv)
+    if args.command == "summary":
+        warning = startup_checks.filevault_warning(startup_checks.filevault_state())
+        print(f"WARNING: {warning}\n" if warning else "FileVault: on\n")
     if not Path(args.db).exists():
         print("no diagnostics recorded yet")
         return 0

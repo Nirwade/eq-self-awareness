@@ -1,0 +1,3 @@
+# T-S1-06 re-review v7 (reviewer, 2026-12-09)
+Voided by src/eq_ui/server.py. Diff only adds the startup_warnings import, a GET /api/startup route returning constant strings, a warnings parameter to make_handler/serve, and the check in main. POST /api/chat, app.py and eq_safety unchanged; the safety gate cannot be bypassed by the new route. Full suite passes. 0 serious.
+Pre-existing, outside this change (non-serious for the safety gate, but a real chat UI bug): ChatApp caches one SQLite memory store and ThreadingHTTPServer uses a new thread per request, so every memory request after the first fails with ProgrammingError (reproduced 3/3 with curl); with "Use stored memories" on, chat would fail the same way.

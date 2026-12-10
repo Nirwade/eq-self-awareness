@@ -42,6 +42,9 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mute);font-weight:600;
 .row2{display:grid;grid-template-columns:80px 1fr 56px;gap:10px;align-items:center;margin:7px 0}.row2 .track{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.row2 .fill{height:100%;border-radius:6px}
 .legend{display:flex;gap:16px;color:var(--mute);font-size:12px;margin:0 0 16px;flex-wrap:wrap}.note{background:var(--chip);color:var(--fg);border-radius:10px;padding:10px 14px;margin-bottom:16px;max-width:900px}
 .err{color:var(--bad)}
+#startwarn{background:#fdf0d8;color:#5c3700;border-bottom:1px solid var(--warn);padding:10px 20px;font-weight:600}
+#startwarn[hidden]{display:none}
+@media (prefers-color-scheme:dark){#startwarn{background:#3a2b0c;color:#ffe0a3}}
 @media(max-width:1000px){#chatview{grid-template-columns:1fr}aside{display:none}}
 </style></head><body>
 <header>
@@ -49,6 +52,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mute);font-weight:600;
   <nav><button class="on" data-tab="chatview">Chat</button><button data-tab="resview">Results</button></nav>
   <div class="badges"><span class="badge" id="b_mode"><b></b><span></span></span><span class="badge off" id="b_mem"><b></b><span></span></span><span class="badge" id="b_model"><b></b><span></span></span></div>
 </header>
+<div id="startwarn" role="alert" hidden></div>
 
 <div class="view on" id="chatview">
   <aside class="l">
@@ -124,6 +128,7 @@ const colour=p=>p>=.8?'var(--good)':p>=.4?'var(--warn)':'var(--bad)';
 async function runs(){try{const r=await api('/api/runs');$('runs').innerHTML=r.runs.map(x=>{const rows=Object.entries(x.behaviours).map(([b,v])=>{const p=v.passed/v.total;
   return `<div class="row2"><span>${b}</span><div class="track"><div class="fill" style="width:${p*100}%;background:${colour(p)}"></div></div><span><b>${v.passed}/${v.total}</b></span></div>`}).join('');
   return `<div class="card run"><h4>${esc(x.condition)}</h4><div class="sub">${esc(x.model)} · ${esc(x.name)}</div>${rows}</div>`}).join('')||'<span class="hint">No runs saved yet.</span>'}catch(e){$('runs').innerHTML='<span class="err">'+esc(e.message)+'</span>'}}
+api('/api/startup').then(r=>{if(r.warnings.length){$('startwarn').textContent='⚠ '+r.warnings.join(' ');$('startwarn').hidden=false}}).catch(()=>{});
 (async()=>{const d=await api('/api/defaults');keys.forEach(k=>$(k).value=d[k]);flags.forEach(k=>$(k).checked=d[k]);
  try{const m=await api('/api/models');$('model').innerHTML=m.models.map(n=>`<option ${n===d.model?'selected':''}>${n}</option>`).join('')}catch(e){$('model').innerHTML=`<option>${d.model}</option>`}
  badges();try{await mems()}catch(e){$('mems').innerHTML='<span class="err">Memory store not ready: '+esc(e.message)+'</span>'}})();

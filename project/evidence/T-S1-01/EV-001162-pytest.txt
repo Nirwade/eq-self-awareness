@@ -1,0 +1,5 @@
+$ pytest tests/test_core_hardening.py tests/test_prototype_defects.py -k signal_ids or signals_have_ids
+(exit 0, 0.4s)
+
+..                                                                       [100%]
+2 passed, 37 deselected in 0.05s
