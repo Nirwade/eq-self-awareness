@@ -1,0 +1,4 @@
+$ pytest tests/test_diagnostics.py -q -k retention or rows_expire or salt_survives or store_file_is or existing_store or no_journal
+(exit 0, 0.5s)
+
+.......                                                                  [100%]

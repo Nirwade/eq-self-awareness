@@ -1,0 +1,4 @@
+$ pytest tests/test_diagnostics.py -q -k touches_the_network or imports_no_network
+(exit 0, 0.6s)
+
+..                                                                       [100%]

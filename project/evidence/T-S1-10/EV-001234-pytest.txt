@@ -1,0 +1,4 @@
+$ pytest tests/test_diagnostics.py -q -k planted_text or known_limit or old_rows_are_zeroed
+(exit 0, 0.5s)
+
+....                                                                     [100%]
