@@ -1,6 +1,6 @@
 # 21. Crisis resource registry and signed country packs (T-S1-12)
 
-Status: written by Claude; checked by `tests/test_crisis_registry.py`. Code: `src/eq_safety/resources/`. Design source: file 13 (D-082). Choices made while building: D-089 (proposed).
+Status: written by Claude; checked by `tests/test_crisis_registry.py`. Code: `src/eq_safety/resources/`. Design source: file 13 (D-082). Choices made while building: D-089 (accepted by Shashi 2026-12-10).
 
 **No real helpline is in the product yet.** The first packs are task T-S1-15, and the chat window does not use the registry until T-S1-14.
 
