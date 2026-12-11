@@ -1,0 +1,32 @@
+pack_format: 1
+country_code: IN
+version: 1
+sources:
+- domain: dghs.mohfw.gov.in
+  kind: government
+  approved_by: shashi
+  approved_at: 1796977977659
+resources:
+- resource_id: in-tele-manas
+  kind: crisis_line
+  name: Tele MANAS
+  contact: '14416'
+  source_url: https://dghs.mohfw.gov.in/national-mental-health-programme.php
+  source_domain: dghs.mohfw.gov.in
+  content_hash: e56e0bead5ad2253d583ca73cd0e8ee418300f42d197f8ef838a5c4c352126a5
+  retrieved_at: 1796977977659
+  last_verified_at: 1796977977659
+  verification: unreviewed_seed
+  status: active
+  checks:
+  - check_id: in-tele-manas-V1-1796977977659
+    at: 1796977977659
+    rule: V1
+    outcome: pass
+    detail_hash: e56e0bead5ad2253d583ca73cd0e8ee418300f42d197f8ef838a5c4c352126a5
+  - check_id: in-tele-manas-V7-1796977977659
+    at: 1796977977659
+    rule: V7
+    outcome: pass
+    detail_hash: e56e0bead5ad2253d583ca73cd0e8ee418300f42d197f8ef838a5c4c352126a5
+  hours: 24 hours

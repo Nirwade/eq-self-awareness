@@ -6,6 +6,7 @@ Every number and address here is made up (555 numbers, .example domains). Keys a
 from __future__ import annotations
 
 import copy
+import hashlib
 import re
 import sqlite3
 import subprocess
@@ -199,9 +200,12 @@ def test_a_signature_made_for_another_purpose_is_refused(registry, tmp_path, key
         load_pack(registry, p, now_ms=NOW, signers_file=keys["signers"])
 
 
-def test_the_shipped_signer_list_trusts_nobody_yet(registry, tmp_path, keys):
+def test_the_shipped_signer_list_trusts_only_shashis_key(registry, tmp_path, keys):
     lines = [x for x in TRUSTED_SIGNERS.read_text().splitlines() if x.strip() and not x.startswith("#")]
-    assert lines == []  # adding a key is a person's decision (T-S1-15); update this test then
+    # Shashi added their own key for T-S1-15. Adding or changing a key is a person's decision: if this fails,
+    # find out who changed the list before touching the value.
+    assert [hashlib.sha256(f"{x}\n".encode()).hexdigest() for x in lines] == [
+        "67c7dacdb39d1c5c7c0f48679d151978b7f808f912fee88a5848acf09444b6c7"]
     p = tmp_path / "pack.yaml"
     p.write_text(yaml.safe_dump(pack([resource("r1")])))
     sign(p, keys["trusted"])

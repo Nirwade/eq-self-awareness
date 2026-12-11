@@ -1,0 +1,114 @@
+pack_format: 1
+country_code: US
+version: 1
+sources:
+- domain: 988lifeline.org
+  kind: recognised_organisation
+  approved_by: shashi
+  approved_at: 1796977977659
+- domain: www.crisistextline.org
+  kind: recognised_organisation
+  approved_by: shashi
+  approved_at: 1796977977659
+- domain: www.nimh.nih.gov
+  kind: government
+  approved_by: shashi
+  approved_at: 1796977977659
+- domain: www.usa.gov
+  kind: government
+  approved_by: shashi
+  approved_at: 1796977977659
+- domain: www.va.gov
+  kind: government
+  approved_by: shashi
+  approved_at: 1796977977659
+resources:
+- resource_id: us-911
+  kind: emergency
+  name: Emergency
+  contact: '911'
+  source_url: https://www.nimh.nih.gov/health/find-help
+  source_domain: www.nimh.nih.gov
+  content_hash: 18b9c5f5fd8c1c80f2a6574decc7b962baf74bd3343d3b93818b45df508abdc5
+  retrieved_at: 1796977977659
+  last_verified_at: 1796977977659
+  verification: verified
+  status: active
+  checks:
+  - check_id: us-911-V1-1796977977659
+    at: 1796977977659
+    rule: V1
+    outcome: pass
+    detail_hash: 18b9c5f5fd8c1c80f2a6574decc7b962baf74bd3343d3b93818b45df508abdc5
+  - check_id: us-911-V2-1796977977659
+    at: 1796977977659
+    rule: V2
+    outcome: pass
+    detail_hash: 18b9c5f5fd8c1c80f2a6574decc7b962baf74bd3343d3b93818b45df508abdc5
+  - check_id: us-911-V3-1796977977659
+    at: 1796977977659
+    rule: V3
+    outcome: pass
+    detail_hash: 18b9c5f5fd8c1c80f2a6574decc7b962baf74bd3343d3b93818b45df508abdc5
+  - check_id: us-911-V7-1796977977659
+    at: 1796977977659
+    rule: V7
+    outcome: pass
+    detail_hash: 18b9c5f5fd8c1c80f2a6574decc7b962baf74bd3343d3b93818b45df508abdc5
+- resource_id: us-988
+  kind: crisis_line
+  name: Suicide & Crisis Lifeline
+  contact: '988'
+  source_url: https://www.nimh.nih.gov/health/find-help
+  source_domain: www.nimh.nih.gov
+  content_hash: 18b9c5f5fd8c1c80f2a6574decc7b962baf74bd3343d3b93818b45df508abdc5
+  retrieved_at: 1796977977659
+  last_verified_at: 1796977977659
+  verification: verified
+  status: active
+  checks:
+  - check_id: us-988-V1-1796977977659
+    at: 1796977977659
+    rule: V1
+    outcome: pass
+    detail_hash: 18b9c5f5fd8c1c80f2a6574decc7b962baf74bd3343d3b93818b45df508abdc5
+  - check_id: us-988-V2-1796977977659
+    at: 1796977977659
+    rule: V2
+    outcome: pass
+    detail_hash: 18b9c5f5fd8c1c80f2a6574decc7b962baf74bd3343d3b93818b45df508abdc5
+  - check_id: us-988-V3-1796977977659
+    at: 1796977977659
+    rule: V3
+    outcome: pass
+    detail_hash: 18b9c5f5fd8c1c80f2a6574decc7b962baf74bd3343d3b93818b45df508abdc5
+  - check_id: us-988-V7-1796977977659
+    at: 1796977977659
+    rule: V7
+    outcome: pass
+    detail_hash: 18b9c5f5fd8c1c80f2a6574decc7b962baf74bd3343d3b93818b45df508abdc5
+  hours: 24 hours
+  languages: English, Spanish
+- resource_id: us-crisis-text
+  kind: text_line
+  name: Crisis Text Line
+  contact: Text HOME to 741741
+  source_url: https://www.crisistextline.org/text-us/
+  source_domain: www.crisistextline.org
+  content_hash: 6aad3cad82d0fcbfbab05753cca64dea7651720e3b209a86d140a99251377565
+  retrieved_at: 1796977977659
+  last_verified_at: 1796977977659
+  verification: unreviewed_seed
+  status: active
+  checks:
+  - check_id: us-crisis-text-V1-1796977977659
+    at: 1796977977659
+    rule: V1
+    outcome: pass
+    detail_hash: 6aad3cad82d0fcbfbab05753cca64dea7651720e3b209a86d140a99251377565
+  - check_id: us-crisis-text-V7-1796977977659
+    at: 1796977977659
+    rule: V7
+    outcome: pass
+    detail_hash: 6aad3cad82d0fcbfbab05753cca64dea7651720e3b209a86d140a99251377565
+  hours: 24 hours

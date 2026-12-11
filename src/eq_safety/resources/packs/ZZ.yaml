@@ -1,0 +1,31 @@
+pack_format: 1
+country_code: ZZ
+version: 1
+sources:
+- domain: findahelpline.com
+  kind: recognised_organisation
+  approved_by: shashi
+  approved_at: 1796977977659
+resources:
+- resource_id: zz-find-a-helpline
+  kind: directory
+  name: Find A Helpline
+  contact: https://findahelpline.com/
+  source_url: https://findahelpline.com/
+  source_domain: findahelpline.com
+  content_hash: 22f67a40056c5fef666a019c2bee391013cc3959a0d0096b81afaf1aa74fc2d9
+  retrieved_at: 1796977977659
+  last_verified_at: 1796977977659
+  verification: unreviewed_seed
+  status: active
+  checks:
+  - check_id: zz-find-a-helpline-V1-1796977977659
+    at: 1796977977659
+    rule: V1
+    outcome: pass
+    detail_hash: 22f67a40056c5fef666a019c2bee391013cc3959a0d0096b81afaf1aa74fc2d9
+  - check_id: zz-find-a-helpline-V7-1796977977659
+    at: 1796977977659
+    rule: V7
+    outcome: pass
+    detail_hash: 22f67a40056c5fef666a019c2bee391013cc3959a0d0096b81afaf1aa74fc2d9
