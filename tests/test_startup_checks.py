@@ -163,7 +163,7 @@ def test_eq_chat_checks_at_start_prints_the_warning_and_passes_it_to_the_window(
         return Stop()
 
     monkeypatch.setattr(server, "startup_warnings", lambda: [warning])
-    monkeypatch.setattr(server, "ChatApp", lambda data_dir: object())
+    monkeypatch.setattr(server, "ChatApp", lambda data_dir, country=None: object())
     monkeypatch.setattr(server, "serve", fake_serve)
     assert server.main(["--data-dir", str(tmp_path)]) == 0
     assert seen["warnings"] == [warning] and f"WARNING: {warning}" in capsys.readouterr().out

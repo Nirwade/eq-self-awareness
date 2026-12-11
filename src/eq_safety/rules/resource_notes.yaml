@@ -1,0 +1,10 @@
+# Fixed words used around registry details in a safety message (file 13 sections 5 and 6). T-S1-14.
+# Status: APPROVED by Shashi on 2026-12-11 for his own use, together with the generic text shown when there is no
+# entry. Public use needs T-S7-R1 (D-087). Any change here voids the approval (tests/test_crisis_resources.py).
+status: approved_for_personal_use
+approved_by: shashi
+approved_on: "2026-12-11"
+stale: "This may be out of date; check with local authorities."
+unreviewed: "These details have not been reviewed yet."
+checked: "Details checked {date}."  # when there is no crisis line to put the date beside
+text_line: "text {contact}"  # how a text-only number is written

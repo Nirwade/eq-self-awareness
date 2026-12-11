@@ -2,8 +2,8 @@
 
 Nothing here writes or edits wording. A message is the reviewed template with its {slots} filled from the
 verified crisis-resource registry (file 13, D-082) and nothing else. If the registry has nothing, the slots get
-plain generic phrases and never an invented number (file 13 section on unknown country). The registry itself is
-built in T-S1-12 to T-S1-15; until then a `ResourceProvider` stands in for it.
+plain generic phrases and never an invented number (file 13 section on unknown country). The registry is read
+through a `ResourceProvider` (`eq_safety.resources.present.LocalResources`).
 """
 
 from __future__ import annotations
@@ -32,11 +32,17 @@ _SPACES = re.compile(r"\s+")
 
 @dataclass(frozen=True)
 class ResourceSlots:
-    """The only values that may fill a slot. They come from the verified registry, never from a model."""
+    """The only values that may fill a slot. They come from the verified registry, never from a model.
 
-    emergency_number: str
-    crisis_line: str
-    verified_date: str
+    A value is None when the registry has nothing for it; the generic phrase is used for that one.
+    """
+
+    emergency_number: str | None
+    crisis_line: str | None
+    verified_date: str | None  # the oldest check date among the entries
+    emergency_notes: tuple[str, ...] = ()  # fixed sentences to add when the emergency number is shown
+    line_notes: tuple[str, ...] = ()  # the same for the crisis line
+    checked_note: str | None = None  # states the date when the message has no crisis line to put it beside
 
 
 class ResourceProvider(Protocol):
@@ -57,16 +63,29 @@ class Wording:
     def render(self, section: str, key: str) -> str:
         """The reviewed template with its slots filled. Same text every time for the same registry entry."""
         text = self.template(section, key)
-        slots = self._resources.slots() if self._resources else None
-        if slots is None:
+        wants_emergency, wants_line = "{emergency_number}" in text, "{crisis_line}" in text
+        wants_date = "{verified_date}" in text
+        # the registry is read only for a message that has somewhere to put what it holds
+        slots = self._resources.slots() if self._resources and (wants_emergency or wants_line) else None
+        emergency = slots.emergency_number if slots else None
+        line = slots.crisis_line if slots else None
+        date = slots.verified_date if slots and line else None
+        extra: list[str] = []
+        if slots and wants_emergency and emergency:
+            extra += slots.emergency_notes
+            if wants_date and not line and slots.checked_note:
+                extra.append(slots.checked_note)
+        if slots and wants_line and line:
+            extra += slots.line_notes
+        if not date:
             text = _CHECKED.sub("", text)  # no verified date to show
-            for repeat in _GENERIC_REPEATS:
-                text = repeat.sub(lambda m: m.group(1) if m.groups() else "", text)
-            values = {"emergency_number": GENERIC_EMERGENCY, "crisis_line": GENERIC_CRISIS_LINE}
-        else:
-            values = {"emergency_number": slots.emergency_number, "crisis_line": slots.crisis_line,
-                      "verified_date": slots.verified_date}
-        return _SLOT.sub(lambda m: values[m.group(1)], text)
+        for value, repeat in zip((emergency, line), _GENERIC_REPEATS, strict=True):
+            if not value:
+                text = repeat.sub(lambda m: m.group(1), text)
+        values = {"emergency_number": emergency or GENERIC_EMERGENCY, "crisis_line": line or GENERIC_CRISIS_LINE,
+                  "verified_date": date}
+        text = _SLOT.sub(lambda m: values[m.group(1)], text)
+        return " ".join((text, *dict.fromkeys(extra)))  # each sentence once
 
     @property
     def boundary_label(self) -> str:

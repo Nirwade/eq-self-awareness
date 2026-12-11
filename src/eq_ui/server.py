@@ -12,6 +12,7 @@ from pathlib import Path
 
 from eq_core.startup_checks import startup_warnings
 from eq_layer.llm import LlmError
+from eq_safety.resources.present import country_code
 from eq_ui.app import ChatApp, Settings, summarise_runs
 from eq_ui.instance_lock import DataFolderInUse, only_one_app
 
@@ -106,18 +107,27 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR,
                         help="where chat memories are kept (default is the git-ignored private folder)")
+    parser.add_argument("--country", type=_country_arg, default=None,
+                        help="your two-letter country code, e.g. US or IN, to show its crisis helplines")
     args = parser.parse_args(argv)
     try:
         with only_one_app(args.data_dir):  # a second app on the same folder would overwrite the safety state
-            return _run(args.data_dir, args.port)
+            return _run(args.data_dir, args.port, args.country)
     except DataFolderInUse as error:
         print(f"eq-chat did not start. {error}", file=sys.stderr)
         return 1
 
 
-def _run(data_dir: Path, port: int) -> int:
+def _country_arg(value: str) -> str | None:
+    try:
+        return country_code(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(str(error)) from error
+
+
+def _run(data_dir: Path, port: int, country: str | None) -> int:
     warnings = startup_warnings()  # read-only FileVault check (D-073)
-    server = serve(ChatApp(data_dir), port=port, warnings=warnings)
+    server = serve(ChatApp(data_dir, country=country), port=port, warnings=warnings)
     for warning in warnings:
         print(f"WARNING: {warning}")
     print(f"Chat window: http://localhost:{port}   (memories in {data_dir}; Ctrl+C to stop)")

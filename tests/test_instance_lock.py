@@ -91,7 +91,7 @@ def test_eq_chat_holds_the_folder_while_it_runs(tmp_path, monkeypatch):
             raise KeyboardInterrupt
 
     monkeypatch.setattr(server, "startup_warnings", list)
-    monkeypatch.setattr(server, "ChatApp", lambda data_dir: object())
+    monkeypatch.setattr(server, "ChatApp", lambda data_dir, country=None: object())
     monkeypatch.setattr(server, "serve", lambda app, port, warnings: Server())
     assert server.main(["--data-dir", str(tmp_path)]) == 0
     assert seen == ["held"]

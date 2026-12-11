@@ -98,12 +98,13 @@ def url_is_on_domain(url: str, domain: str) -> bool:
 class CrisisRegistry:
     """Safe to call from several threads (the chat server answers each request on its own thread)."""
 
-    def __init__(self, path: Path, *, clock: Clock) -> None:
+    def __init__(self, path: Path, *, clock: Clock, busy_timeout: float = 5.0) -> None:
         self._clock = clock
         self._lock = threading.RLock()
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        self._db = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
+        # busy_timeout: how long to wait, in seconds, while another program holds the file locked
+        self._db = sqlite3.connect(path, check_same_thread=False, isolation_level=None, timeout=busy_timeout)
         self._db.row_factory = sqlite3.Row
         os.chmod(path, 0o600)
         self._db.execute("PRAGMA foreign_keys = ON")

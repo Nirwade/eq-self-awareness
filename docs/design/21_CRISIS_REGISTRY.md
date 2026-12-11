@@ -2,7 +2,7 @@
 
 Status: written by Claude; checked by `tests/test_crisis_registry.py`. Code: `src/eq_safety/resources/`. Design source: file 13 (D-082). Choices made while building: D-089 (accepted by Shashi 2026-12-10).
 
-**No real helpline is in the product yet.** The first packs are task T-S1-15, and the chat window does not use the registry until T-S1-14.
+**No real helpline is in the product yet.** The first packs are task T-S1-15, and the chat window reads the registry since T-S1-14 (file 22).
 
 ## 1. What it is
 A local SQLite database with the three tables of file 13 section 4 (plus `crisis_packs`, which records the installed version per country). `CrisisRegistry.resources(country)` is the supported way to get an entry out (code that runs its own SQL skips every check below). It never uses the network.

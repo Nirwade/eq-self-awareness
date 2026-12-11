@@ -82,8 +82,10 @@ def build_messages(settings: Settings, history: list[dict], user_text: str,
 
 
 class ChatApp:
-    def __init__(self, data_dir: Path, embedder=None, client_factory=None, model_cache: Path | None = None):
+    def __init__(self, data_dir: Path, embedder=None, client_factory=None, model_cache: Path | None = None,
+                 country: str | None = None):
         self.data_dir = Path(data_dir)
+        self._country = country  # the two-letter code the person set; decides which helplines are shown
         self._embedder = embedder
         self._model_cache = model_cache or Path("data/models")
         self._search = None
@@ -124,10 +126,19 @@ class ChatApp:
         with self._safety_setup:
             if self._safety is None:
                 from eq_core.clock import SystemClock
-                from eq_safety import JsonFileStateStore, SafetyGate, SafetyPipeline
+                from eq_safety import (
+                    JsonFileStateStore,
+                    SafetyGate,
+                    SafetyPipeline,
+                    Wording,
+                )
+                from eq_safety.resources.present import REGISTRY_FILE, LocalResources
 
                 self._clock = SystemClock()
-                gate = SafetyGate(clock=self._clock, store=JsonFileStateStore(self.data_dir / "safety_state.json"))
+                resources = LocalResources(self.data_dir / REGISTRY_FILE, clock=self._clock, country=self._country,
+                                           personal_use=True)  # eq-chat is for Shashi's own use only (file 13)
+                gate = SafetyGate(clock=self._clock, wording=Wording(resources=resources),
+                                  store=JsonFileStateStore(self.data_dir / "safety_state.json"))
                 self._safety = SafetyPipeline(gate)
         return self._safety
 
