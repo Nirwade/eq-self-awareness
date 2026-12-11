@@ -1205,3 +1205,13 @@ Detail: `docs/design/21_CRISIS_REGISTRY.md`.
 2. **Verification record:** an entry is shown only if the latest result of each required check is a pass: V1, V2, V3, V7 for `verified`, and V1, V7 for `unreviewed_seed` (a seed has no second source yet). A latest failure of any other check, V5 excepted, also hides it.
 3. **Public by default:** unless the caller says this is personal use, only verified entries with the reviewer's approval are returned.
 4. A pack replaces everything held for its country, and only a higher version number is accepted. It is refused if any emergency number or crisis line shown now would silently stop being shown; the pack removes one on purpose by deleting it and naming it under `withdraw`, or by listing it as retired or rejected. A changed number in a signed pack counts as the human decision that file 13 rule V4 requires.
+
+### D-090: Crisis refresher build choices made while implementing T-S1-13 (ACCEPTED, Shashi 2026-12-11, in chat: "Approve all"; proposed by Claude 2026-12-11)
+Detail: `docs/design/23_CRISIS_REFRESHER.md`.
+1. **Schedule:** the weekly lookup runs in the background while `eq-chat` is open with a country set; there is also a command to run it now. No macOS timer is installed.
+2. **Two permissions for every site:** a source must be in the signed pack and also added by the person to this Mac's network allow-list.
+3. **What to read** comes from a signed lookup file (a web address and a text pattern), so a new country needs no code change.
+4. **A held change is approved by installing a new signed pack.**
+5. **A failed lookup changes nothing** and does not hide the entry; it grows old and is shown with the out-of-date warning.
+6. A change to a text line, chat or directory address that two sources agree on is applied without asking (file 13 rule V4 holds back only the emergency number and main crisis line).
+7. The permission is kept in the consent ledger (T-S1-04), so `eq_safety` may now import `eq_consent` (file 14 import table).

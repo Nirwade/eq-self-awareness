@@ -1,6 +1,6 @@
 # Showing crisis helplines (T-S1-14)
 
-Status: built, not finished. See "Still open".
+Status: built.
 
 ## What it does
 When a message needs crisis details, EQ reads the registry file on this Mac (`crisis_resources.db` in the chat data folder) and fills the reviewed safety message with what it finds. No network, no model.
@@ -25,6 +25,8 @@ The reviewed safety messages with the plain phrases "your local emergency number
 
 The chat window is for personal use, so it also shows unreviewed seed entries, with that sentence (file 13 section 6, item 5).
 
-## Still open
-- **Section 10 tests that need the online refresher** (T-S1-13): fake page with a wrong number, redirect to an unlisted domain, two sources that disagree, changed primary number held, instructions inside page text, canary text in outbound requests.
+## Tests of file 13 section 10
+The ones about choosing and showing are in `tests/test_crisis_resources.py`. The ones about fetching pages are in `tests/test_crisis_refresh.py` (file 23).
+
+## Limits
 - The approved reminder says "any time" after the crisis line, even when that line has limited hours. The hours are shown next to the number. Changing the sentence needs a new wording approval.

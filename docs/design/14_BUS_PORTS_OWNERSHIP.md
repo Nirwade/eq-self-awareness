@@ -56,7 +56,7 @@ Rule: the owner is the only writer. Everyone else reads or asks through a port o
 | `eq_layer` | nothing | |
 | `eq_memory` | nothing | memory knows no other package |
 | `eq_quantum` | nothing | isolated |
-| `eq_safety` | `eq_core` | |
+| `eq_safety` | `eq_consent`, `eq_core` | consent: only the crisis lookup permission (D-090) |
 | `eq_self` | `eq_core` | |
 | `eq_eval` | `eq_layer`, `eq_memory` | outer layer: runs scenarios |
 | `eq_ui` | `eq_core`, `eq_layer`, `eq_memory`, `eq_safety` | outer layer: composes the parts |

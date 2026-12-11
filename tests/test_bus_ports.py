@@ -431,7 +431,7 @@ ALLOWED_IMPORTS: dict[str, set[str]] = {
     "eq_layer": set(),
     "eq_memory": set(),
     "eq_quantum": set(),
-    "eq_safety": {"eq_core"},
+    "eq_safety": {"eq_consent", "eq_core"},
     "eq_self": {"eq_core"},
     "eq_eval": {"eq_layer", "eq_memory"},
     "eq_ui": {"eq_core", "eq_layer", "eq_memory", "eq_safety"},

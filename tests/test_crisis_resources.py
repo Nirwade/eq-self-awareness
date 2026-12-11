@@ -1,7 +1,7 @@
 """T-S1-14: choosing crisis resources from the local registry and showing them (file 13 sections 5, 6 and 10).
 
-The section 10 tests that need the online refresher (fake pages, redirects, disagreeing sources, instructions in
-page text, outbound requests) are not here: the refresher is task T-S1-13 and does not exist yet.
+The section 10 tests about fetching pages (fake pages, redirects, disagreeing sources, instructions in page text,
+outbound requests) are in tests/test_crisis_refresh.py.
 
 Every number and address here is made up (555 numbers, .example domains). Keys are created for the test run only.
 """

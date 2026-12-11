@@ -6,6 +6,7 @@ import argparse
 import json
 import re
 import sys
+import threading
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -13,6 +14,7 @@ from pathlib import Path
 from eq_core.startup_checks import startup_warnings
 from eq_layer.llm import LlmError
 from eq_safety.resources.present import country_code
+from eq_safety.resources.refresh import held_warnings, weekly
 from eq_ui.app import ChatApp, Settings, summarise_runs
 from eq_ui.instance_lock import DataFolderInUse, only_one_app
 
@@ -127,6 +129,9 @@ def _country_arg(value: str) -> str | None:
 
 def _run(data_dir: Path, port: int, country: str | None) -> int:
     warnings = startup_warnings()  # read-only FileVault check (D-073)
+    warnings += held_warnings(data_dir)
+    if country:  # does nothing unless the person turned online lookup on
+        threading.Thread(target=weekly, args=(data_dir, country, threading.Event()), daemon=True).start()
     server = serve(ChatApp(data_dir, country=country), port=port, warnings=warnings)
     for warning in warnings:
         print(f"WARNING: {warning}")
