@@ -1,0 +1,4 @@
+$ pytest tests/test_startup_checks.py -q -k confirmed_on or startup_warnings_is or interface or page_has or eq_chat or eq_diag
+(exit 0, 1.6s)
+
+............                                                             [100%]

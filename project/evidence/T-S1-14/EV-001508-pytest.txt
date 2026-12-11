@@ -1,0 +1,5 @@
+$ pytest tests/test_crisis_resources.py
+(exit 0, 2.5s)
+
+...........................................................              [100%]
+59 passed in 2.18s

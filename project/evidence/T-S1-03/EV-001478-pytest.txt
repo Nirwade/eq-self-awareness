@@ -1,0 +1,5 @@
+$ pytest tests/test_bus_ports.py tests/test_eq_core.py tests/test_core_hardening.py tests/test_self_awareness.py -q
+(exit 0, 1.5s)
+
+........................................................................ [ 64%]
+........................................                                 [100%]

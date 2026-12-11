@@ -1,0 +1,4 @@
+$ ruff check scripts/build_crisis_packs.py scripts/install_crisis_packs.py tests/test_crisis_packs.py tests/test_crisis_registry.py
+(exit 0, 0.1s)
+
+All checks passed!
