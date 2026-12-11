@@ -1,0 +1,4 @@
+$ pytest tests/test_startup_checks.py -q -k state_is_read or policy_says
+(exit 0, 0.5s)
+
+..............                                                           [100%]
