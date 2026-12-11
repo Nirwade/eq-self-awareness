@@ -1,0 +1,4 @@
+$ pytest tests/test_crisis_registry.py -q -k seed
+(exit 0, 0.6s)
+
+....                                                                     [100%]

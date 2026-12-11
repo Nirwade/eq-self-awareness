@@ -1,0 +1,4 @@
+$ pytest tests/test_egress_logs.py -q -k local_addresses or everything_else or require_url or denials_are_logged or enforce or ip_is_allowed or install_twice
+(exit 0, 0.9s)
+
+...............................                                          [100%]

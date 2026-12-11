@@ -1,0 +1,4 @@
+$ pytest tests/test_egress_logs_review.py -q -k bad_ports or entries_are_validated or saving_leaves or log_rows_are_sanitised
+(exit 0, 0.8s)
+
+...........                                                              [100%]
