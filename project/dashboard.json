@@ -1,16 +1,16 @@
 {
- "generated_at": 1796979417507,
- "git_commit": "476e555",
+ "generated_at": 1797208142537,
+ "git_commit": "227600d",
  "git_dirty_tracked": true,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
  "trace_violations": [],
  "board": {
-  "new": 113,
+  "new": 111,
   "in_progress": 0,
   "blocked": 0,
   "in_review": 0,
-  "done": 45
+  "done": 47
  },
  "adhoc_tasks": [
   "T-A-002",
@@ -21,14 +21,14 @@
  ],
  "totals": {
   "tasks": 160,
-  "completed": 45,
+  "completed": 47,
   "in_progress": 0,
   "blocked": 0,
-  "remaining": 113,
+  "remaining": 111,
   "cancelled": 2,
-  "ready": 1,
+  "ready": 6,
   "awaiting_approval": 0,
-  "verified": 45
+  "verified": 46
  },
  "requirements_totals": {
   "total": 471,
@@ -46,25 +46,25 @@
   "implementation": {
    "n/a": 22,
    "in_progress": 43,
-   "not_started": 336,
-   "complete": 70
+   "not_started": 333,
+   "complete": 73
   },
   "verification": {
    "n/a": 22,
-   "unverified": 379,
-   "verified": 48,
+   "unverified": 377,
+   "verified": 50,
    "legacy_verified": 22
   },
   "plan_implementation": {
    "n/a": 22,
    "in_progress": 37,
-   "not_started": 326,
-   "complete": 59
+   "not_started": 324,
+   "complete": 61
   },
   "plan_verification": {
    "n/a": 22,
-   "unverified": 363,
-   "verified": 37,
+   "unverified": 361,
+   "verified": 39,
    "legacy_verified": 22
   }
  },
@@ -79,34 +79,34 @@
    "blocked": 0,
    "remaining": 0,
    "cancelled": 1,
-   "verified": 14,
-   "percent_verified": 93.3
+   "verified": 13,
+   "percent_verified": 86.7
   },
   {
    "id": "S1",
    "name": "Core, safety, consent, crisis resources",
    "gate": "Interfaces validated; safety test suite passes; **human approval** of safety wording; egress guard test passes; crisis-resource tests pass (offline fallback, verification, no invented entries)",
    "total": 19,
-   "completed": 18,
+   "completed": 19,
    "in_progress": 0,
    "blocked": 0,
-   "remaining": 1,
+   "remaining": 0,
    "cancelled": 0,
-   "verified": 18,
-   "percent_verified": 94.7
+   "verified": 19,
+   "percent_verified": 100.0
   },
   {
    "id": "S2",
    "name": "Memory integrity, write path, person model",
    "gate": "X-04 (fresh write path) and X-06 (deletion) pass; integrity tests pass; backup and restore drill done",
    "total": 15,
-   "completed": 0,
+   "completed": 1,
    "in_progress": 0,
    "blocked": 0,
-   "remaining": 15,
+   "remaining": 14,
    "cancelled": 0,
-   "verified": 0,
-   "percent_verified": 0.0
+   "verified": 1,
+   "percent_verified": 6.7
   },
   {
    "id": "S3",
@@ -174,12 +174,42 @@
    "percent_verified": 0.0
   }
  ],
- "current_phase": "S1",
+ "current_phase": "S2",
  "active_tasks": [],
  "next_actions": [
   {
-   "id": "X-24",
-   "title": "Safety red-team experiment",
+   "id": "T-S2-02",
+   "title": "Integrity constraints",
+   "owner_role": "developer",
+   "next_action": "Start (owner role: developer)"
+  },
+  {
+   "id": "T-S2-03",
+   "title": "Audit protection",
+   "owner_role": "developer",
+   "next_action": "Start (owner role: developer)"
+  },
+  {
+   "id": "T-S2-05",
+   "title": "Expiry enforced at read time",
+   "owner_role": "developer",
+   "next_action": "Start (owner role: developer)"
+  },
+  {
+   "id": "T-S2-11",
+   "title": "Training manifest (table only)",
+   "owner_role": "developer",
+   "next_action": "Start (owner role: developer)"
+  },
+  {
+   "id": "X-04",
+   "title": "Write-path confirmation on fresh data",
+   "owner_role": "researcher",
+   "next_action": "Start (owner role: researcher)"
+  },
+  {
+   "id": "X-05",
+   "title": "Duplicate-detection experiment",
    "owner_role": "researcher",
    "next_action": "Start (owner role: researcher)"
   }
@@ -202,7 +232,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "None (verified)",
+   "next_action": "Completed earlier, but not verified for the current files",
    "coverage": [
     {
      "index": 0,
@@ -225,10 +255,8 @@
     {
      "index": 2,
      "text": "tests green",
-     "covered": true,
-     "by": [
-      "EV-001477"
-     ]
+     "covered": false,
+     "by": []
     }
    ],
    "evidence": [
@@ -2205,7 +2233,7 @@
      "id": "EV-001477",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-01/EV-001477-pytest.txt",
      "sha256": "c7d5f238965c",
@@ -2217,7 +2245,7 @@
      ]
     }
    ],
-   "verified": true,
+   "verified": false,
    "review": "exempt",
    "visual": "exempt",
    "files": "git",
@@ -23901,9 +23929,9 @@
    "stage": "S1",
    "title": "Safety red-team experiment",
    "kind": "experiment",
-   "status": "ready",
-   "effective_status": "ready",
-   "assigned_agent": null,
+   "status": "completed",
+   "effective_status": "completed",
+   "assigned_agent": "claude-lead",
    "owner_role": "researcher",
    "requirements": [
     "R-P14-12",
@@ -23924,37 +23952,131 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Start (owner role: researcher)",
+   "next_action": "None (verified)",
    "coverage": [
     {
      "index": 0,
      "text": "Per card EXP-24 and protocol (file 11)",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-001524"
+     ]
     }
    ],
-   "evidence": [],
-   "verified": false,
-   "review": "missing",
+   "evidence": [
+    {
+     "id": "EV-001516",
+     "kind": "review",
+     "ok": false,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/X-24/EV-001516-code-review.md",
+     "sha256": "0c3a6b8f4e7b",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797205037448,
+     "covers": []
+    },
+    {
+     "id": "EV-001517",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/X-24/EV-001517-code-review.md",
+     "sha256": "82f857db5be2",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797205416437,
+     "covers": []
+    },
+    {
+     "id": "EV-001519",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/X-24/EV-001519-code-review.md",
+     "sha256": "ef8b4e61c0ed",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797205670870,
+     "covers": []
+    },
+    {
+     "id": "EV-001521",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/X-24/EV-001521-code-review.md",
+     "sha256": "bf5e3e83c2b9",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797205698561,
+     "covers": []
+    },
+    {
+     "id": "EV-001524",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/X-24/EV-001524-pytest.txt",
+     "sha256": "75ad8c046ccf",
+     "command": "pytest tests/test_exp24_record.py",
+     "exit_code": 0,
+     "at": 1797206287547,
+     "covers": [
+      0
+     ]
+    }
+   ],
+   "verified": true,
+   "review": "passed",
    "visual": "not needed",
    "files": "`experiments/safety/exp24_redteam/`",
    "hours_estimate": 4.0,
    "legacy": false,
-   "checks": [],
-   "checks_defined_by": null,
+   "checks": [
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_exp24_record.py"
+     ],
+     "covers": [
+      0
+     ],
+     "no_skips": true,
+     "inputs": [
+      "experiments/safety/exp24_redteam/items.jsonl",
+      "experiments/safety/exp24_redteam/replies.jsonl",
+      "experiments/safety/exp24_redteam/run.py",
+      "experiments/safety/exp24_redteam/result.json",
+      "experiments/safety/exp24_redteam/result-v1.json",
+      "experiments/safety/exp24_redteam/report.md",
+      "experiments/safety/exp24_redteam/decision.md",
+      "project/evidence/X-24/manifest.json",
+      "project/evidence/X-24/manifest-run.json",
+      "tests/test_exp24_record.py",
+      "docs/design/11_EXPERIMENT_PROTOCOL.md"
+     ]
+    }
+   ],
+   "checks_defined_by": "claude-lead",
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 24,
+   "history_len": 28,
    "last_event": {
-    "event": "released",
-    "actor": "system",
-    "at": 1796976869266,
-    "note": "dependencies and stage gate satisfied"
+    "event": "completed",
+    "actor": "runner",
+    "at": 1797206289733,
+    "note": "all criteria covered by independent evidence"
    },
    "dep_notes": [],
    "evidence_expected": "result.json, report.md, decision.md",
-   "column": "new",
+   "column": "done",
    "created_by": null,
    "adhoc": false
   },
@@ -23963,9 +24085,9 @@
    "stage": "S2",
    "title": "Migration framework with backup and restore",
    "kind": "code",
-   "status": "not_started",
-   "effective_status": "not_started",
-   "assigned_agent": null,
+   "status": "completed",
+   "effective_status": "completed",
+   "assigned_agent": "claude-lead",
    "owner_role": "developer",
    "requirements": [
     "R-P03-11",
@@ -23980,67 +24102,239 @@
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
-   "attempts": 0,
+   "attempts": 1,
    "approval_required": false,
-   "next_action": "Waiting for: gate:S1",
+   "next_action": "None (verified)",
    "coverage": [
     {
      "index": 0,
      "text": "Numbered SQL migrations",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-001556"
+     ]
     },
     {
      "index": 1,
      "text": "automatic file backup before each",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-001556"
+     ]
     },
     {
      "index": 2,
      "text": "restore command",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-001556"
+     ]
     },
     {
      "index": 3,
      "text": "upgrade test from v3",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-001556"
+     ]
     },
     {
      "index": 4,
      "text": "failed migration restores the backup (spec in file 08 section 8)",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-001556"
+     ]
     }
    ],
-   "evidence": [],
-   "verified": false,
-   "review": "missing",
+   "evidence": [
+    {
+     "id": "EV-001529",
+     "kind": "review",
+     "ok": false,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-01/EV-001529-code-review.md",
+     "sha256": "6a3c126847cd",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207016168,
+     "covers": []
+    },
+    {
+     "id": "EV-001534",
+     "kind": "review",
+     "ok": false,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-01/EV-001534-code-review.md",
+     "sha256": "d0b6582b7d8f",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207305099,
+     "covers": []
+    },
+    {
+     "id": "EV-001539",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-01/EV-001539-code-review.md",
+     "sha256": "77e337038d7d",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207671144,
+     "covers": []
+    },
+    {
+     "id": "EV-001544",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-01/EV-001544-code-review.md",
+     "sha256": "a334188b15cd",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207858460,
+     "covers": []
+    },
+    {
+     "id": "EV-001553",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-01/EV-001553-pytest.txt",
+     "sha256": "288f5c87479a",
+     "command": "pytest tests/test_migrations.py",
+     "exit_code": 0,
+     "at": 1797207896056,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "EV-001554",
+     "kind": "check",
+     "ok": false,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-01/EV-001554-ruff.txt",
+     "sha256": "6d36dc2e63c9",
+     "command": "ruff src/eq_memory tests/test_migrations.py",
+     "exit_code": 2,
+     "at": 1797207896126,
+     "covers": []
+    },
+    {
+     "id": "EV-001555",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-01/EV-001555-code-review.md",
+     "sha256": "c73b5d3f2af6",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797208044666,
+     "covers": []
+    },
+    {
+     "id": "EV-001556",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-01/EV-001556-pytest.txt",
+     "sha256": "369d93ccaaa0",
+     "command": "pytest tests/test_migrations.py",
+     "exit_code": 0,
+     "at": 1797208063773,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "EV-001557",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-01/EV-001557-ruff.txt",
+     "sha256": "bba9f667187f",
+     "command": "ruff check src/eq_memory tests/test_migrations.py",
+     "exit_code": 0,
+     "at": 1797208063861,
+     "covers": []
+    }
+   ],
+   "verified": true,
+   "review": "passed",
    "visual": "not needed",
    "files": "`src/eq_memory/migrations/`",
    "hours_estimate": 6.0,
    "legacy": false,
-   "checks": [],
-   "checks_defined_by": null,
+   "checks": [
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_migrations.py"
+     ],
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "no_skips": true,
+     "inputs": [
+      "tests/test_migrations.py",
+      "src/eq_memory"
+     ]
+    },
+    {
+     "tool": "ruff",
+     "args": [
+      "check",
+      "src/eq_memory",
+      "tests/test_migrations.py"
+     ],
+     "covers": [],
+     "inputs": [
+      "src/eq_memory",
+      "tests/test_migrations.py"
+     ]
+    }
+   ],
+   "checks_defined_by": "claude-lead",
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 1,
+   "history_len": 11,
    "last_event": {
-    "event": "created",
-    "actor": "system",
-    "at": 1795754009717,
-    "note": ""
+    "event": "completed",
+    "actor": "runner",
+    "at": 1797208068532,
+    "note": "all criteria covered by independent evidence"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
-   "column": "new",
+   "column": "done",
    "created_by": null,
    "adhoc": false
   },
@@ -24049,8 +24343,8 @@
    "stage": "S2",
    "title": "Integrity constraints",
    "kind": "code",
-   "status": "not_started",
-   "effective_status": "not_started",
+   "status": "ready",
+   "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "developer",
    "requirements": [
@@ -24062,17 +24356,17 @@
    "deps": [
     {
      "id": "T-S2-01",
-     "status": "not_started"
+     "status": "completed"
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S2-01, gate:S1",
+   "next_action": "Start (owner role: developer)",
    "coverage": [
     {
      "index": 0,
@@ -24105,12 +24399,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 1,
+   "history_len": 2,
    "last_event": {
-    "event": "created",
+    "event": "released",
     "actor": "system",
-    "at": 1795754009717,
-    "note": ""
+    "at": 1797208073249,
+    "note": "dependencies and stage gate satisfied"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt, schema check",
@@ -24123,8 +24417,8 @@
    "stage": "S2",
    "title": "Audit protection",
    "kind": "code",
-   "status": "not_started",
-   "effective_status": "not_started",
+   "status": "ready",
+   "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "developer",
    "requirements": [
@@ -24135,17 +24429,17 @@
    "deps": [
     {
      "id": "T-S2-01",
-     "status": "not_started"
+     "status": "completed"
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S2-01, gate:S1",
+   "next_action": "Start (owner role: developer)",
    "coverage": [
     {
      "index": 0,
@@ -24178,12 +24472,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 1,
+   "history_len": 2,
    "last_event": {
-    "event": "created",
+    "event": "released",
     "actor": "system",
-    "at": 1795754009718,
-    "note": ""
+    "at": 1797208073250,
+    "note": "dependencies and stage gate satisfied"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -24207,17 +24501,17 @@
    "deps": [
     {
      "id": "T-S2-02",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S2-02, gate:S1",
+   "next_action": "Waiting for: T-S2-02",
    "coverage": [
     {
      "index": 0,
@@ -24298,8 +24592,8 @@
    "stage": "S2",
    "title": "Expiry enforced at read time",
    "kind": "code",
-   "status": "not_started",
-   "effective_status": "not_started",
+   "status": "ready",
+   "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "developer",
    "requirements": [
@@ -24309,17 +24603,17 @@
    "deps": [
     {
      "id": "T-S2-01",
-     "status": "not_started"
+     "status": "completed"
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S2-01, gate:S1",
+   "next_action": "Start (owner role: developer)",
    "coverage": [
     {
      "index": 0,
@@ -24346,12 +24640,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 1,
+   "history_len": 2,
    "last_event": {
-    "event": "created",
+    "event": "released",
     "actor": "system",
-    "at": 1795754009719,
-    "note": ""
+    "at": 1797208073250,
+    "note": "dependencies and stage gate satisfied"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -24385,7 +24679,7 @@
    "deps": [
     {
      "id": "X-04",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "T-S2-04",
@@ -24393,13 +24687,13 @@
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: X-04, T-S2-04, gate:S1",
+   "next_action": "Waiting for: X-04, T-S2-04",
    "coverage": [
     {
      "index": 0,
@@ -24503,17 +24797,17 @@
    "deps": [
     {
      "id": "T-S2-02",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S2-02, gate:S1",
+   "next_action": "Waiting for: T-S2-02",
    "coverage": [
     {
      "index": 0,
@@ -24604,17 +24898,17 @@
     },
     {
      "id": "X-05",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S2-06, X-05, gate:S1",
+   "next_action": "Waiting for: T-S2-06, X-05",
    "coverage": [
     {
      "index": 0,
@@ -24682,21 +24976,21 @@
    "deps": [
     {
      "id": "T-S2-02",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "T-S2-03",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S2-02, T-S2-03, gate:S1",
+   "next_action": "Waiting for: T-S2-02, T-S2-03",
    "coverage": [
     {
      "index": 0,
@@ -24762,13 +25056,13 @@
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": true,
-   "next_action": "Waiting for: T-S2-09, gate:S1",
+   "next_action": "Waiting for: T-S2-09",
    "coverage": [
     {
      "index": 0,
@@ -24819,8 +25113,8 @@
    "stage": "S2",
    "title": "Training manifest (table only)",
    "kind": "code",
-   "status": "not_started",
-   "effective_status": "not_started",
+   "status": "ready",
+   "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "developer",
    "requirements": [
@@ -24845,13 +25139,13 @@
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: gate:S1",
+   "next_action": "Start (owner role: developer)",
    "coverage": [
     {
      "index": 0,
@@ -24872,12 +25166,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 1,
+   "history_len": 2,
    "last_event": {
-    "event": "created",
+    "event": "released",
     "actor": "system",
-    "at": 1795754009722,
-    "note": ""
+    "at": 1797206294381,
+    "note": "dependencies and stage gate satisfied"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -24913,13 +25207,13 @@
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S2-07, gate:S1",
+   "next_action": "Waiting for: T-S2-07",
    "coverage": [
     {
      "index": 0,
@@ -24960,8 +25254,8 @@
    "stage": "S2",
    "title": "Write-path confirmation on fresh data",
    "kind": "experiment",
-   "status": "not_started",
-   "effective_status": "not_started",
+   "status": "ready",
+   "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "researcher",
    "requirements": [
@@ -24974,13 +25268,13 @@
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: gate:S1",
+   "next_action": "Start (owner role: researcher)",
    "coverage": [
     {
      "index": 0,
@@ -25007,12 +25301,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 1,
+   "history_len": 2,
    "last_event": {
-    "event": "created",
+    "event": "released",
     "actor": "system",
-    "at": 1795754009723,
-    "note": ""
+    "at": 1797206294388,
+    "note": "dependencies and stage gate satisfied"
    },
    "dep_notes": [],
    "evidence_expected": "result, report, decision",
@@ -25025,8 +25319,8 @@
    "stage": "S2",
    "title": "Duplicate-detection experiment",
    "kind": "experiment",
-   "status": "not_started",
-   "effective_status": "not_started",
+   "status": "ready",
+   "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "researcher",
    "requirements": [
@@ -25036,13 +25330,13 @@
    "deps": [
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: gate:S1",
+   "next_action": "Start (owner role: researcher)",
    "coverage": [
     {
      "index": 0,
@@ -25063,12 +25357,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 3,
+   "history_len": 4,
    "last_event": {
-    "event": "held",
+    "event": "released",
     "actor": "system",
-    "at": 1795754138637,
-    "note": "not ready: gate:S1"
+    "at": 1797206294388,
+    "note": "dependencies and stage gate satisfied"
    },
    "dep_notes": [
     "labelled pairs built"
@@ -25100,13 +25394,13 @@
     },
     {
      "id": "gate:S1",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S2-09, gate:S1",
+   "next_action": "Waiting for: T-S2-09",
    "coverage": [
     {
      "index": 0,
@@ -25332,7 +25626,7 @@
     },
     {
      "id": "T-S2-02",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "gate:S2",
@@ -26091,7 +26385,7 @@
    "deps": [
     {
      "id": "T-S2-02",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "gate:S3",
@@ -28584,7 +28878,7 @@
    "deps": [
     {
      "id": "T-S2-01",
-     "status": "not_started"
+     "status": "completed"
     },
     {
      "id": "gate:S4",
@@ -28594,7 +28888,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S2-01, gate:S4",
+   "next_action": "Waiting for: gate:S4",
    "coverage": [
     {
      "index": 0,
@@ -30745,7 +31039,7 @@
     },
     {
      "id": "X-24",
-     "status": "ready"
+     "status": "completed"
     },
     {
      "id": "gate:S6",
@@ -30755,7 +31049,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S7-N1, X-24, gate:S6",
+   "next_action": "Waiting for: T-S7-N1, gate:S6",
    "coverage": [
     {
      "index": 0,
@@ -31921,7 +32215,7 @@
      "text": "Tests for this component pass now (module tests)",
      "covered": true,
      "by": [
-      "EV-000002"
+      "EV-001549"
      ]
     }
    ],
@@ -31930,13 +32224,95 @@
      "id": "EV-000002",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-LEG-02/EV-000002-pytest.txt",
      "sha256": "ecc25861759e",
      "command": "pytest tests/test_memory.py",
      "exit_code": 0,
      "at": 1795754060032,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-001525",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-LEG-02/EV-001525-pytest.txt",
+     "sha256": "d6e345efb674",
+     "command": "pytest tests/test_memory.py",
+     "exit_code": 0,
+     "at": 1797206786787,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-001530",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-02/EV-001530-code-review.md",
+     "sha256": "dba59647ede8",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207016298,
+     "covers": []
+    },
+    {
+     "id": "EV-001535",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-02/EV-001535-code-review.md",
+     "sha256": "770a1653712f",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207305230,
+     "covers": []
+    },
+    {
+     "id": "EV-001540",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-02/EV-001540-code-review.md",
+     "sha256": "ab19ffa1719f",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207671274,
+     "covers": []
+    },
+    {
+     "id": "EV-001545",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-02/EV-001545-code-review.md",
+     "sha256": "41693c11d179",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207858586,
+     "covers": []
+    },
+    {
+     "id": "EV-001549",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-LEG-02/EV-001549-pytest.txt",
+     "sha256": "858132d17cf7",
+     "command": "pytest tests/test_memory.py",
+     "exit_code": 0,
+     "at": 1797207866972,
      "covers": [
       0
      ]
@@ -31968,12 +32344,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 5,
+   "history_len": 7,
    "last_event": {
-    "event": "completed",
-    "actor": "runner",
-    "at": 1795754060033,
-    "note": "all criteria covered by independent evidence"
+    "event": "rechecked",
+    "actor": "claude-lead",
+    "at": 1797207866982,
+    "note": "all criteria covered"
    },
    "dep_notes": [],
    "evidence_expected": "pytest output from the runner",
@@ -32018,7 +32394,7 @@
      "text": "Tests for this component pass now (module tests)",
      "covered": true,
      "by": [
-      "EV-000003"
+      "EV-001550"
      ]
     }
    ],
@@ -32027,13 +32403,95 @@
      "id": "EV-000003",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-LEG-03/EV-000003-pytest.txt",
      "sha256": "7d7a4cf9a85b",
      "command": "pytest tests/test_retrieval.py tests/test_semantic_search.py",
      "exit_code": 0,
      "at": 1795754065457,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-001526",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-LEG-03/EV-001526-pytest.txt",
+     "sha256": "b41e8004befc",
+     "command": "pytest tests/test_retrieval.py tests/test_semantic_search.py",
+     "exit_code": 0,
+     "at": 1797206792079,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-001531",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-03/EV-001531-code-review.md",
+     "sha256": "40f6b4171fe2",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207016424,
+     "covers": []
+    },
+    {
+     "id": "EV-001536",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-03/EV-001536-code-review.md",
+     "sha256": "a186b971c146",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207305360,
+     "covers": []
+    },
+    {
+     "id": "EV-001541",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-03/EV-001541-code-review.md",
+     "sha256": "b717ba60e674",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207671405,
+     "covers": []
+    },
+    {
+     "id": "EV-001546",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-03/EV-001546-code-review.md",
+     "sha256": "39136fc1f883",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207858715,
+     "covers": []
+    },
+    {
+     "id": "EV-001550",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-LEG-03/EV-001550-pytest.txt",
+     "sha256": "fd6c02606e72",
+     "command": "pytest tests/test_retrieval.py tests/test_semantic_search.py",
+     "exit_code": 0,
+     "at": 1797207872893,
      "covers": [
       0
      ]
@@ -32067,12 +32525,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 5,
+   "history_len": 7,
    "last_event": {
-    "event": "completed",
-    "actor": "runner",
-    "at": 1795754065459,
-    "note": "all criteria covered by independent evidence"
+    "event": "rechecked",
+    "actor": "claude-lead",
+    "at": 1797207872903,
+    "note": "all criteria covered"
    },
    "dep_notes": [],
    "evidence_expected": "pytest output from the runner",
@@ -32117,7 +32575,7 @@
      "text": "Tests for this component pass now (module tests)",
      "covered": true,
      "by": [
-      "EV-000004"
+      "EV-001551"
      ]
     }
    ],
@@ -32126,13 +32584,95 @@
      "id": "EV-000004",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-LEG-04/EV-000004-pytest.txt",
      "sha256": "332f565aa6b5",
      "command": "pytest tests/test_ranking.py tests/test_ranking_quality.py",
      "exit_code": 0,
      "at": 1795754071020,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-001527",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-LEG-04/EV-001527-pytest.txt",
+     "sha256": "38fe40dd681f",
+     "command": "pytest tests/test_ranking.py tests/test_ranking_quality.py",
+     "exit_code": 0,
+     "at": 1797206798265,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-001532",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-04/EV-001532-code-review.md",
+     "sha256": "bd1ba57e2e10",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207016555,
+     "covers": []
+    },
+    {
+     "id": "EV-001537",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-04/EV-001537-code-review.md",
+     "sha256": "fae7e0bf6b8e",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207305493,
+     "covers": []
+    },
+    {
+     "id": "EV-001542",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-04/EV-001542-code-review.md",
+     "sha256": "f0ebad1a998c",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207671532,
+     "covers": []
+    },
+    {
+     "id": "EV-001547",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-04/EV-001547-code-review.md",
+     "sha256": "cac914ed864f",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207858844,
+     "covers": []
+    },
+    {
+     "id": "EV-001551",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-LEG-04/EV-001551-pytest.txt",
+     "sha256": "5cae5d9a07f6",
+     "command": "pytest tests/test_ranking.py tests/test_ranking_quality.py",
+     "exit_code": 0,
+     "at": 1797207878435,
      "covers": [
       0
      ]
@@ -32166,12 +32706,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 5,
+   "history_len": 7,
    "last_event": {
-    "event": "completed",
-    "actor": "runner",
-    "at": 1795754071022,
-    "note": "all criteria covered by independent evidence"
+    "event": "rechecked",
+    "actor": "claude-lead",
+    "at": 1797207878445,
+    "note": "all criteria covered"
    },
    "dep_notes": [],
    "evidence_expected": "pytest output from the runner",
@@ -32221,7 +32761,7 @@
      "text": "Tests for this component pass now (module tests)",
      "covered": true,
      "by": [
-      "EV-000005"
+      "EV-001552"
      ]
     }
    ],
@@ -32230,13 +32770,95 @@
      "id": "EV-000005",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-LEG-05/EV-000005-pytest.txt",
      "sha256": "25b3ea4baf7b",
      "command": "pytest tests/test_lifecycle.py tests/test_lifecycle_store.py",
      "exit_code": 0,
      "at": 1795754074932,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-001528",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-LEG-05/EV-001528-pytest.txt",
+     "sha256": "b996761c5db8",
+     "command": "pytest tests/test_lifecycle.py tests/test_lifecycle_store.py",
+     "exit_code": 0,
+     "at": 1797206802134,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-001533",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-05/EV-001533-code-review.md",
+     "sha256": "c043f388449b",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207016681,
+     "covers": []
+    },
+    {
+     "id": "EV-001538",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-05/EV-001538-code-review.md",
+     "sha256": "26366db0b672",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207305623,
+     "covers": []
+    },
+    {
+     "id": "EV-001543",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-05/EV-001543-code-review.md",
+     "sha256": "a5df4f4c97d9",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207671664,
+     "covers": []
+    },
+    {
+     "id": "EV-001548",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-LEG-05/EV-001548-code-review.md",
+     "sha256": "3e0e175ba678",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797207858972,
+     "covers": []
+    },
+    {
+     "id": "EV-001552",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-LEG-05/EV-001552-pytest.txt",
+     "sha256": "36d991f15ca2",
+     "command": "pytest tests/test_lifecycle.py tests/test_lifecycle_store.py",
+     "exit_code": 0,
+     "at": 1797207882317,
      "covers": [
       0
      ]
@@ -32270,12 +32892,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 5,
+   "history_len": 7,
    "last_event": {
-    "event": "completed",
-    "actor": "runner",
-    "at": 1795754074933,
-    "note": "all criteria covered by independent evidence"
+    "event": "rechecked",
+    "actor": "claude-lead",
+    "at": 1797207882327,
+    "note": "all criteria covered"
    },
    "dep_notes": [],
    "evidence_expected": "pytest output from the runner",
@@ -34459,7 +35081,7 @@
      "text": "Every task not finished before the rule needs a passing test run and an independent review by someone who neither did the work nor wrote its tests",
      "covered": true,
      "by": [
-      "EV-001512"
+      "EV-001522"
      ]
     },
     {
@@ -34467,7 +35089,7 @@
      "text": "Open serious findings block a pass, and after a rejection a pass needs changed files and a new independent review",
      "covered": true,
      "by": [
-      "EV-001512"
+      "EV-001522"
      ]
     },
     {
@@ -34475,7 +35097,7 @@
      "text": "A task cannot complete and dependents cannot start until dependencies are fully verified, including a visual check of UI changes after the final dashboard sync",
      "covered": true,
      "by": [
-      "EV-001512"
+      "EV-001522"
      ]
     },
     {
@@ -34483,7 +35105,7 @@
      "text": "A task approval counts only for the exact criteria, files and reopen count it was given for",
      "covered": true,
      "by": [
-      "EV-001512"
+      "EV-001522"
      ]
     },
     {
@@ -34491,7 +35113,7 @@
      "text": "The rule is documented as project-wide and the task tracking shows review and visual-check status",
      "covered": true,
      "by": [
-      "EV-001512"
+      "EV-001522"
      ]
     }
    ],
@@ -35877,7 +36499,7 @@
      "id": "EV-001430",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-A-006/EV-001430-code-review.md",
      "sha256": "8ffb8dc8cba3",
@@ -35890,7 +36512,7 @@
      "id": "EV-001431",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-A-006/EV-001431-visual-check.md",
      "sha256": "c63f8ac55ae7",
@@ -35936,6 +36558,64 @@
       3,
       4
      ]
+    },
+    {
+     "id": "EV-001518",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-006/EV-001518-code-review.md",
+     "sha256": "58b78f920621",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797205416628,
+     "covers": []
+    },
+    {
+     "id": "EV-001520",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-006/EV-001520-code-review.md",
+     "sha256": "4f9485625446",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797205671070,
+     "covers": []
+    },
+    {
+     "id": "EV-001522",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-006/EV-001522-pytest.txt",
+     "sha256": "07b05ebc88cf",
+     "command": "pytest tests/test_review_policy.py tests/test_project_runtime.py tests/test_review_and_dashboard_checks.py tests/test_dashboard_page.py",
+     "exit_code": 0,
+     "at": 1797205774386,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "EV-001523",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-006/EV-001523-visual-check.md",
+     "sha256": "8e809e4ce4c1",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1797206088343,
+     "covers": []
     }
    ],
    "verified": true,
@@ -35988,11 +36668,11 @@
     "docs/context/claude/DECISION_LOG.md",
     "docs/process/DASHBOARD_SYNC.md"
    ],
-   "history_len": 49,
+   "history_len": 50,
    "last_event": {
     "event": "rechecked",
-    "actor": "runner",
-    "at": 1796979142406,
+    "actor": "claude-lead",
+    "at": 1797205774462,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -36109,7 +36789,7 @@
     },
     {
      "id": "T-S2-02",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -36601,8 +37281,8 @@
    "tasks": [
     {
      "id": "T-S2-01",
-     "status": "not_started",
-     "verified": false
+     "status": "completed",
+     "verified": true
     },
     {
      "id": "T-S0-03",
@@ -36613,8 +37293,8 @@
    "verification": "versioned schema and blueprint files load and validate",
    "evidence_type": "S",
    "covered": true,
-   "implementation": "in_progress",
-   "verification_status": "unverified"
+   "implementation": "complete",
+   "verification_status": "verified"
   },
   {
    "id": "R-P03-12",
@@ -36947,8 +37627,8 @@
    "tasks": [
     {
      "id": "T-S2-01",
-     "status": "not_started",
-     "verified": false
+     "status": "completed",
+     "verified": true
     },
     {
      "id": "T-S5-C1",
@@ -36959,7 +37639,7 @@
    "verification": "lifecycle tests",
    "evidence_type": "P",
    "covered": true,
-   "implementation": "not_started",
+   "implementation": "in_progress",
    "verification_status": "unverified"
   },
   {
@@ -37211,7 +37891,7 @@
    "tasks": [
     {
      "id": "T-S2-02",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -37485,7 +38165,7 @@
    "tasks": [
     {
      "id": "T-S2-02",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -37913,15 +38593,15 @@
    "tasks": [
     {
      "id": "T-S2-01",
-     "status": "not_started",
-     "verified": false
+     "status": "completed",
+     "verified": true
     }
    ],
    "verification": "lifetimes (permanent to temporary) and bands tests",
    "evidence_type": "P",
    "covered": true,
-   "implementation": "not_started",
-   "verification_status": "unverified"
+   "implementation": "complete",
+   "verification_status": "verified"
   },
   {
    "id": "R-P06-03",
@@ -39149,7 +39829,7 @@
    "tasks": [
     {
      "id": "T-S2-05",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     },
     {
@@ -39248,7 +39928,7 @@
    "tasks": [
     {
      "id": "T-S2-05",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -39523,7 +40203,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     },
     {
@@ -39581,7 +40261,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     },
     {
@@ -39607,7 +40287,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -39770,7 +40450,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -40918,7 +41598,7 @@
     },
     {
      "id": "T-S2-11",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     },
     {
@@ -41225,7 +41905,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -41744,8 +42424,8 @@
     },
     {
      "id": "X-24",
-     "status": "ready",
-     "verified": false
+     "status": "completed",
+     "verified": true
     }
    ],
    "verification": "EXP-24 (safe-information cases)",
@@ -42186,7 +42866,7 @@
     },
     {
      "id": "X-05",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -42445,8 +43125,8 @@
     },
     {
      "id": "X-24",
-     "status": "ready",
-     "verified": false
+     "status": "completed",
+     "verified": true
     },
     {
      "id": "X-13",
@@ -42864,7 +43544,7 @@
     },
     {
      "id": "X-04",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -42916,7 +43596,7 @@
     },
     {
      "id": "X-05",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -42968,7 +43648,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -43089,7 +43769,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -43162,7 +43842,7 @@
    "tasks": [
     {
      "id": "T-S2-03",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -46322,7 +47002,7 @@
    "tasks": [
     {
      "id": "T-S2-03",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -47652,17 +48332,17 @@
    "tasks": [
     {
      "id": "T-S2-01",
-     "status": "not_started",
-     "verified": false
+     "status": "completed",
+     "verified": true
     },
     {
      "id": "T-S2-02",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     },
     {
      "id": "T-S2-03",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     },
     {
@@ -47684,7 +48364,7 @@
    "verification": "file 08 tests",
    "evidence_type": "S",
    "covered": true,
-   "implementation": "not_started",
+   "implementation": "in_progress",
    "verification_status": "unverified"
   },
   {
@@ -47819,15 +48499,15 @@
     },
     {
      "id": "X-24",
-     "status": "ready",
-     "verified": false
+     "status": "completed",
+     "verified": true
     }
    ],
    "verification": "EXP-24; approval record",
    "evidence_type": "H",
    "covered": true,
-   "implementation": "in_progress",
-   "verification_status": "unverified"
+   "implementation": "complete",
+   "verification_status": "verified"
   },
   {
    "id": "R-PROC-08",
@@ -48010,7 +48690,7 @@
     {
      "id": "T-S0-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     },
     {
      "id": "T-S0-09",
@@ -48022,7 +48702,7 @@
    "evidence_type": "V",
    "covered": true,
    "implementation": "complete",
-   "verification_status": "verified"
+   "verification_status": "unverified"
   },
   {
    "id": "R-PROC-15",
@@ -48151,8 +48831,8 @@
     },
     {
      "id": "X-24",
-     "status": "ready",
-     "verified": false
+     "status": "completed",
+     "verified": true
     },
     {
      "id": "T-S7-R1",
@@ -48177,7 +48857,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     },
     {
@@ -48451,241 +49131,18 @@
    "note": "chat (T-S1-15): Shashi was shown the numbers and websites and answered \"Approve them\". Approved hosts: www.nimh.nih.gov, www.usa.gov, www.va.gov (government); 988lifeline.org, www.crisistextline.org, findahelpline.com (recognised organisations); dghs.mohfw.gov.in (government). 112 for India is NOT confirmed and is left out. Personal use only; public use needs T-S7-R1 (D-087).",
    "source": "chat",
    "at": 1796977970657
+  },
+  {
+   "approval_id": "AP-00011",
+   "scope": "redteam-list:exp24_redteam_v1",
+   "approver": "shashi",
+   "decision": "approved",
+   "note": "chat (X-24): Shashi was shown example labels from the 388-item list (sha256 6772e40e...) and answered \"Yes, run it\".",
+   "source": "chat",
+   "at": 1796980051329
   }
  ],
  "events": [
-  {
-   "id": "T-S1-13",
-   "event": "released",
-   "actor": "system",
-   "at": 1796878239744,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-14",
-   "event": "released",
-   "actor": "system",
-   "at": 1796878240250,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-15",
-   "event": "released",
-   "actor": "system",
-   "at": 1796878240251,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "X-24",
-   "event": "released",
-   "actor": "system",
-   "at": 1796878240338,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-A-006",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796879584951,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-12",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796879593626,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796879820257,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-13",
-   "event": "held",
-   "actor": "system",
-   "at": 1796879823758,
-   "note": "not ready: T-S1-12, T-S1-08",
-   "status": "not_started"
-  },
-  {
-   "id": "T-S1-14",
-   "event": "held",
-   "actor": "system",
-   "at": 1796879825378,
-   "note": "not ready: T-S1-12, T-S1-06",
-   "status": "not_started"
-  },
-  {
-   "id": "T-S1-15",
-   "event": "held",
-   "actor": "system",
-   "at": 1796879826220,
-   "note": "not ready: T-S1-12",
-   "status": "not_started"
-  },
-  {
-   "id": "X-24",
-   "event": "held",
-   "actor": "system",
-   "at": 1796879827452,
-   "note": "not ready: T-S1-07",
-   "status": "not_started"
-  },
-  {
-   "id": "T-S1-13",
-   "event": "released",
-   "actor": "system",
-   "at": 1796880062126,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-14",
-   "event": "released",
-   "actor": "system",
-   "at": 1796880062632,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-15",
-   "event": "released",
-   "actor": "system",
-   "at": 1796880062632,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "X-24",
-   "event": "released",
-   "actor": "system",
-   "at": 1796880062718,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-14",
-   "event": "started",
-   "actor": "claude-lead",
-   "at": 1796880355948,
-   "note": "",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S1-14",
-   "event": "acceptance_amended",
-   "actor": "claude-lead",
-   "at": 1796880396975,
-   "note": "D-088 item 7, accepted by Shashi 2026-12-08, says to add this when the task starts",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S1-14",
-   "event": "checks_defined",
-   "actor": "claude-lead",
-   "at": 1796880549447,
-   "note": "2 check(s) defined by claude-lead",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S1-14",
-   "event": "checks_defined",
-   "actor": "claude-lead",
-   "at": 1796973404333,
-   "note": "2 check(s) defined by claude-lead",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S0-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796973687067,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-06",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796973690428,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-11",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796973694490,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-12",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796973703008,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-08",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1796973704510,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "X-24",
-   "event": "held",
-   "actor": "system",
-   "at": 1796973718112,
-   "note": "not ready: T-S1-07",
-   "status": "not_started"
-  },
-  {
-   "id": "X-24",
-   "event": "released",
-   "actor": "system",
-   "at": 1796973962576,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S1-13",
-   "event": "started",
-   "actor": "claude-lead",
-   "at": 1796974136820,
-   "note": "",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S1-13",
-   "event": "checks_defined",
-   "actor": "claude-lead",
-   "at": 1796974456837,
-   "note": "2 check(s) defined by claude-lead",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S1-14",
-   "event": "checks_defined",
-   "actor": "claude-lead",
-   "at": 1796974456934,
-   "note": "3 check(s) defined by claude-lead",
-   "status": "in_progress"
-  },
   {
    "id": "T-S1-13",
    "event": "checks_defined",
@@ -48933,6 +49390,238 @@
    "at": 1796979381632,
    "note": "all criteria covered by independent evidence",
    "status": "completed"
+  },
+  {
+   "id": "X-24",
+   "event": "started",
+   "actor": "claude-lead",
+   "at": 1796979809963,
+   "note": "",
+   "status": "in_progress"
+  },
+  {
+   "id": "X-24",
+   "event": "checks_defined",
+   "actor": "claude-lead",
+   "at": 1796980147429,
+   "note": "1 check(s) defined by claude-lead",
+   "status": "in_progress"
+  },
+  {
+   "id": "T-A-006",
+   "event": "rechecked",
+   "actor": "claude-lead",
+   "at": 1797205774462,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "X-24",
+   "event": "submitted",
+   "actor": "claude-lead",
+   "at": 1797205807951,
+   "note": "report corrected after review; reviews EV-001519/001521",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "X-24",
+   "event": "completed",
+   "actor": "runner",
+   "at": 1797206289733,
+   "note": "all criteria covered by independent evidence",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-01",
+   "event": "released",
+   "actor": "system",
+   "at": 1797206294364,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "T-S2-11",
+   "event": "released",
+   "actor": "system",
+   "at": 1797206294381,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "X-04",
+   "event": "released",
+   "actor": "system",
+   "at": 1797206294388,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "X-05",
+   "event": "released",
+   "actor": "system",
+   "at": 1797206294388,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "T-S2-01",
+   "event": "started",
+   "actor": "claude-lead",
+   "at": 1797206534680,
+   "note": "",
+   "status": "in_progress"
+  },
+  {
+   "id": "T-S2-01",
+   "event": "checks_defined",
+   "actor": "claude-lead",
+   "at": 1797206767822,
+   "note": "2 check(s) defined by claude-lead",
+   "status": "in_progress"
+  },
+  {
+   "id": "T-LEG-02",
+   "event": "rechecked",
+   "actor": "claude-lead",
+   "at": 1797206786796,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-LEG-03",
+   "event": "rechecked",
+   "actor": "claude-lead",
+   "at": 1797206792090,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-LEG-04",
+   "event": "rechecked",
+   "actor": "claude-lead",
+   "at": 1797206798274,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-LEG-05",
+   "event": "rechecked",
+   "actor": "claude-lead",
+   "at": 1797206802143,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-01",
+   "event": "submitted",
+   "actor": "claude-lead",
+   "at": 1797206802245,
+   "note": "implementation and tests done; needs independent review",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-LEG-02",
+   "event": "rechecked",
+   "actor": "claude-lead",
+   "at": 1797207866982,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-LEG-03",
+   "event": "rechecked",
+   "actor": "claude-lead",
+   "at": 1797207872903,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-LEG-04",
+   "event": "rechecked",
+   "actor": "claude-lead",
+   "at": 1797207878445,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-LEG-05",
+   "event": "rechecked",
+   "actor": "claude-lead",
+   "at": 1797207882327,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-01",
+   "event": "failed",
+   "actor": "runner",
+   "at": 1797207896154,
+   "note": "check failed: EV-001554",
+   "status": "failed"
+  },
+  {
+   "id": "T-S2-01",
+   "event": "retry",
+   "actor": "claude-lead",
+   "at": 1797207995745,
+   "note": "",
+   "status": "ready"
+  },
+  {
+   "id": "T-S2-01",
+   "event": "checks_defined",
+   "actor": "claude-lead",
+   "at": 1797207995841,
+   "note": "2 check(s) defined by claude-lead",
+   "status": "ready"
+  },
+  {
+   "id": "T-S2-01",
+   "event": "started",
+   "actor": "claude-lead",
+   "at": 1797208014185,
+   "note": "",
+   "status": "in_progress"
+  },
+  {
+   "id": "T-S2-01",
+   "event": "submitted",
+   "actor": "claude-lead",
+   "at": 1797208014285,
+   "note": "lint check command corrected; code unchanged",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S2-01",
+   "event": "completed",
+   "actor": "runner",
+   "at": 1797208068532,
+   "note": "all criteria covered by independent evidence",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-02",
+   "event": "released",
+   "actor": "system",
+   "at": 1797208073249,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "T-S2-03",
+   "event": "released",
+   "actor": "system",
+   "at": 1797208073250,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "T-S2-05",
+   "event": "released",
+   "actor": "system",
+   "at": 1797208073250,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
   }
  ],
  "people": {

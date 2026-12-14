@@ -1,0 +1,8 @@
+$ ruff src/eq_memory tests/test_migrations.py
+(exit 2, 0.1s)
+
+error: unrecognized subcommand 'src/eq_memory'
+
+Usage: ruff [OPTIONS] <COMMAND>
+
+For more information, try '--help'.

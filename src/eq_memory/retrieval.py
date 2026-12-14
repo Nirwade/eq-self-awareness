@@ -99,7 +99,11 @@ class MemorySearch:
     ) -> MemorySearch:
         store = SqliteMemoryStore.open(base_dir, namespace)
         path = Path(base_dir) / namespace.user_id / f"{namespace.memory_space}.tvim"
-        return cls(MemoryService(store), embedder, backend, path, ranking)
+        try:
+            return cls(MemoryService(store), embedder, backend, path, ranking)
+        except BaseException:
+            store.close()  # a failed open must not keep the database locked
+            raise
 
     # --- setup ----------------------------------------------------------------
 

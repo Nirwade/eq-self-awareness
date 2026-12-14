@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import os
 import sqlite3
+import weakref
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
 
+from eq_memory import migrations
 from eq_memory.model import (
     SCHEMA_VERSION,
     Actor,
@@ -218,9 +220,12 @@ def _migrate_2_to_3(db: sqlite3.Connection) -> None:
 
 
 class SqliteMemoryStore:
-    def __init__(self, namespace: Namespace, connection: sqlite3.Connection) -> None:
+    def __init__(self, namespace: Namespace, connection: sqlite3.Connection, path: Path | None = None) -> None:
         self.namespace = namespace
         self._db = connection
+        self._path = path
+        self._lock: weakref.finalize | None = None  # held while open, so no restore can swap the file
+        self._deleted = False  # a delete in the open transaction: backups are brought in line after it commits
         self._depth = 0
 
     @classmethod
@@ -229,6 +234,18 @@ class SqliteMemoryStore:
         user_dir.mkdir(parents=True, exist_ok=True)
         os.chmod(user_dir, 0o700)
         path = user_dir / f"{namespace.memory_space}.db"
+        lock = migrations.use_lock(path)
+        try:
+            db = cls._connect(path, namespace, lock)
+        except BaseException:
+            os.close(lock)
+            raise
+        store = cls(namespace, db, path)
+        store._lock = weakref.finalize(store, os.close, lock)  # released on close, or if never closed
+        return store
+
+    @staticmethod
+    def _connect(path: Path, namespace: Namespace, lock: int) -> sqlite3.Connection:
         is_new = not path.exists()
         db = sqlite3.connect(path, isolation_level=None)  # we manage transactions
         db.row_factory = sqlite3.Row
@@ -250,9 +267,12 @@ class SqliteMemoryStore:
                     f"not {str(namespace)!r}"
                 )
             found = int(meta.get("schema_version", 0))
-            if found not in (1, 2, SCHEMA_VERSION):
+            if not 1 <= found <= migrations.latest_version():
                 db.close()
                 raise ValueError("Unsupported schema version; migration needed")
+            if found < SCHEMA_VERSION:  # the two older upgrades below also get a backup first
+                migrations.check_health(db)
+                migrations.make_backup(path)
             if found == 1:  # v1 -> v2: add the embeddings table
                 db.execute("BEGIN")
                 db.execute(_EMBEDDINGS_SCHEMA.strip())
@@ -260,7 +280,13 @@ class SqliteMemoryStore:
                 found = 2
             if found == 2:  # v2 -> v3: start time, identical-content key, idempotency
                 _migrate_2_to_3(db)
-        return cls(namespace, db)
+        try:
+            migrations.upgrade(db, path, take_backup=not is_new, lock=lock)
+            migrations.tidy(path)
+        except BaseException:
+            db.close()
+            raise
+        return db
 
     @contextmanager
     def transaction(self) -> Iterator[None]:
@@ -276,10 +302,12 @@ class SqliteMemoryStore:
         try:
             yield
         except BaseException:
+            self._deleted = False
             self._db.execute("ROLLBACK")
             raise
         else:
             self._db.execute("COMMIT")
+            self._wipe_backups()
         finally:
             self._depth = 0
 
@@ -366,6 +394,14 @@ class SqliteMemoryStore:
 
     def purge_versions(self, memory_id: str) -> None:
         self._db.execute("DELETE FROM memory_versions WHERE memory_id = ?", (memory_id,))
+        self._deleted = True  # only called by delete: a backup must not keep what was deleted
+        if not self._depth:
+            self._wipe_backups()
+
+    def _wipe_backups(self) -> None:
+        if self._deleted and self._path is not None:
+            migrations.reconcile_backups(self._path)
+        self._deleted = False
 
     def add_use(self, row: UseRow) -> None:
         self._db.execute(
@@ -533,3 +569,5 @@ class SqliteMemoryStore:
 
     def close(self) -> None:
         self._db.close()
+        if self._lock is not None:
+            self._lock()

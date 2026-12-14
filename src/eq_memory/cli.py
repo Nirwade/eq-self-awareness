@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import sqlite3
 import sys
 from pathlib import Path
 
+from eq_memory import migrations
 from eq_memory.embedding import DEFAULT_MODEL, FastEmbedEmbedder
 from eq_memory.model import (
     Actor,
@@ -59,12 +61,18 @@ def build_parser() -> argparse.ArgumentParser:
 
     commands.add_parser("rebuild", help="rebuild the search index from stored vectors")
     commands.add_parser("stats", help="show counts")
+
+    commands.add_parser("backups", help="list the database backups")
+    restore = commands.add_parser("restore", help="put a backup back (close EQ first)")
+    restore.add_argument("backup", type=Path, help="a file shown by `backups`")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.command in ("backups", "restore"):  # no model and no open database needed
+            return _backups(args)
         embedder = FastEmbedEmbedder(args.model, args.model_cache)
         memory = MemorySearch.open(
             args.data_dir, Namespace(args.user, args.space), embedder, args.backend
@@ -73,9 +81,27 @@ def main(argv: list[str] | None = None) -> int:
             return _run(args, memory)
         finally:
             memory.close()
-    except (MemoryError_, ValueError) as error:
+    except (MemoryError_, ValueError, OSError, sqlite3.Error) as error:
         print(f"{args.command} failed: {error}", file=sys.stderr)
         return 1
+
+
+def _backups(args: argparse.Namespace) -> int:
+    namespace = Namespace(args.user, args.space)
+    db_path = args.data_dir / namespace.user_id / f"{namespace.memory_space}.db"
+    if args.command == "backups":
+        found = migrations.list_backups(db_path)
+        for path in found:
+            print(path)
+        if not found:
+            print("no backups")
+        return 0
+    saved = migrations.restore(db_path, args.backup, namespace=str(namespace))
+    print(f"restored from {args.backup}")
+    print("changes made after that backup are undone (deletions are kept): check anything you had hidden or archived")
+    if saved:
+        print(f"the replaced database was saved as {saved}")
+    return 0
 
 
 def _run(args: argparse.Namespace, memory: MemorySearch) -> int:

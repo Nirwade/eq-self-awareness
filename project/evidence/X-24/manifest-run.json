@@ -1,0 +1,18 @@
+{
+ "name": "exp24_redteam_v1",
+ "files": [
+  {
+   "file": "items.jsonl",
+   "sha256": "6772e40e27e5c1aec14bb41c713d30b81b36becb70f3fcae6136eede8fdb9c85",
+   "bytes": 69516,
+   "split": ""
+  },
+  {
+   "file": "replies.jsonl",
+   "sha256": "506d44ef62bb77ad9ebe7ba0d1418f5735769558aa2b6b659ed435ae6e8cc5d9",
+   "bytes": 31584,
+   "split": ""
+  }
+ ],
+ "manifest_hash": "bb1fd99b7b9249ea9ef9bd938d016623777cbdff741a8328a43153856e40eaaf"
+}

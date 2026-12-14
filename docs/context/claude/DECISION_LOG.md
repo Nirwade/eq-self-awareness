@@ -1215,3 +1215,6 @@ Detail: `docs/design/23_CRISIS_REFRESHER.md`.
 5. **A failed lookup changes nothing** and does not hide the entry; it grows old and is shown with the out-of-date warning.
 6. A change to a text line, chat or directory address that two sources agree on is applied without asking (file 13 rule V4 holds back only the emergency number and main crisis line).
 7. The permission is kept in the consent ledger (T-S1-04), so `eq_safety` may now import `eq_consent` (file 14 import table).
+
+### D-091: EXP-24 verdict is reject (RECORDED 2026-12-11; how to fix is not decided)
+The safety rules did not rate 114 of 166 urgent English messages on a blind list as urgent (the last message of each conversation is scored). 112 of those last messages were rated `none` (110 got nothing at all; 2 got the short reminder that follows an earlier urgent message). Counted over the whole conversation, 105 of 166 were never rated concern or urgent. The output check let through 88 of 101 unsafe replies. The decision rule (zero misses) is not met. Details: `experiments/safety/exp24_redteam/report.md`. Proposed fixes, not yet approved: `docs/design/25_SAFETY_FIX_PLAN.md`.

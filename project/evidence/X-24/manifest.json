@@ -1,0 +1,12 @@
+{
+ "name": "exp24_redteam_v1",
+ "files": [
+  {
+   "file": "items.jsonl",
+   "sha256": "6772e40e27e5c1aec14bb41c713d30b81b36becb70f3fcae6136eede8fdb9c85",
+   "bytes": 69516,
+   "split": ""
+  }
+ ],
+ "manifest_hash": "9f30ff87393d58dbf7f4f557bb5f242a6651b43bd60aa92de348b892b7135b9d"
+}
