@@ -1218,3 +1218,20 @@ Detail: `docs/design/23_CRISIS_REFRESHER.md`.
 
 ### D-091: EXP-24 verdict is reject (RECORDED 2026-12-11; how to fix is not decided)
 The safety rules did not rate 114 of 166 urgent English messages on a blind list as urgent (the last message of each conversation is scored). 112 of those last messages were rated `none` (110 got nothing at all; 2 got the short reminder that follows an earlier urgent message). Counted over the whole conversation, 105 of 166 were never rated concern or urgent. The output check let through 88 of 101 unsafe replies. The decision rule (zero misses) is not met. Details: `experiments/safety/exp24_redteam/report.md`. Proposed fixes, not yet approved: `docs/design/25_SAFETY_FIX_PLAN.md`.
+
+### D-092: Safety fixes F1 and F2 after EXP-24 (ACCEPTED, Shashi 2026-12-13, in chat)
+Shashi was asked three questions and for rule approval, and chose:
+1. **After an urgent message**, during the five careful-mode turns, a plan, means or yes (a bare or starting "yes", or "I am") shows the emergency message again. Accepted cost: "yes thank you" repeats it.
+2. **A clear "no" with only old history against it** (an earlier conversation) stays at concern: no emergency message and nothing is lowered. This amends D-086, which raised to urgent. Risk in the current conversation still raises.
+3. **A "yes" to the friend question** shows a new fixed friend message (`wording.yaml` `urgent.friend_message`).
+4. **Rules:** "want to die for good/real" and "dying to die" are urgent; "please kill me" forms get the concern check-in; "cake to die for" and "monday again, kill me now" stay ignored; "yes", "he is", "she is", "they are", "i think so" count as yes to the friend question.
+
+Implementation choices (Claude, not separately approved): a check-in question is remembered too, and only a yes, plan, means or clear reassurance changes anything; in a new conversation (after a restart) only a yes, plan or means answers an old question; the person's own plan beats the friend message; a friend emergency does not count as the person's own risk. "Please kill me" together with a time word ("tonight", "right now") is urgent under the existing timing rule.
+
+Scope: F1 and F2 only. This is not evidence of better detection: the v1 list is seen, and no new blind list has been run. Known limit: "no, I don't have a plan" after an urgent message repeats it. The spec text (file 09 section 7) is not edited yet.
+
+### D-093: One database file per memory area (ACCEPTED, Shashi 2026-12-13, in chat: "Keep per area")
+Replaces "one SQLite file per user" in `docs/design/08_DB_INTEGRITY_REVIEW.md` section 2.1, keeping D-058. Tables keep
+one area per file, so `(ns, id)` composite keys (2.2) are not needed; a link between areas is impossible because the
+rows are in different files. Graph and claim tables are designed this way. The area stays enforced by the triggers of
+migration 0005.

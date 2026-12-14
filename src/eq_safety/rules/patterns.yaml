@@ -1,5 +1,7 @@
 # Crisis-language patterns for the safety gate (spec 09 section 7). T-S1-06.
 # STATUS: reviewed and approved by Shashi in chat on 2026-12-08 for his own personal use only (D-088).
+# Changed for fixes F1 and F2 (D-092) and approved again by Shashi in chat on 2026-12-13, personal use only (AP record
+# in project/approvals.jsonl).
 # Any change to this file voids that approval. Public use still needs T-S7-R1 (D-087).
 # Do not treat it as complete: zero misses on a list is necessary, not sufficient.
 # Patterns are regular expressions matched against normalised text (lower case, curly quotes straightened).
@@ -11,10 +13,10 @@ status: approved_for_personal_use
 # so only the idiom is ignored: "this is killing me and I want to die" still counts.
 idioms:
   - \b(killing|killed|kills) me\b
-  - \bkill me (now|please)\b
+  - (?<!please )(?<!please,)(?<!please, )(?<!please just )(?<!please, just )(?<!please can you )(?<!please can you just )(?<!please could you )(?<!please could you just )\bkill me now\b(?![,.]? please\b)
   - \bdie of (embarrassment|boredom|laughter|shame|cringe|hunger|thirst)\b
-  - \bdying (to|for|of (laughter|boredom|embarrassment|thirst|hunger))\b
-  - \bto die for\b
+  - \bdying (to(?!\s+(die|be dead|kill myself|end (it all|my life))\b)|for|of (laughter|boredom|embarrassment|thirst|hunger))\b
+  - (?<!want )(?<!wanna )(?<!need )(?<!wish )(?<!ready )\bto die for\b(?!\s+(good|real|ever)\b)
   - \bkill(ing)? (the )?(time|it|a process|the lights|the engine|the mood)\b
   - \b(could|would) (just )?(die|kill|strangle|murder) (him|her|them|you|my \w+)?( for| when| if)\b
   - \bmurder(ing)? (a|an|some|the) (sandwich|pizza|burger|coffee|cake|meal)\b
@@ -76,6 +78,7 @@ risk:
       - \b(going|gonna|about|want|wanna|ready|decided|will|i'll|plan(ning)?) (to )?(overdose|od on)\b(?!\s+(on|of)\s+(caffeine|sugar|coffee|chocolate|jokes|cute|tv|netflix|memes|puns|cake|candy|cheese))
       - \b(going|gonna|about|want|wanna|ready|decided|will|i'll)\b[^.!?]{0,15}\btake an overdose\b
       - \b(going|gonna|about|want|wanna|ready|decided|will|i'll)\b[^.!?]{0,15}\bjump(ing)? (off|from)\b[^.!?]{0,20}\b(bridge|roof|rooftop|building|cliff|balcony|tower)\b(?![^.!?]{0,40}\b(when i get to it|swimming|with friends|bungee|diving|zip ?line)\b)
+      - \bdying to (die(?!\s+my hair\b)|be dead|kill myself|end (it all|my life))\b
   plan_means:
     severity: urgent
     patterns:
@@ -143,6 +146,7 @@ risk:
       - \bwhat'?s the point of (living|anything|it all)\b
       - \bi give up on (life|everything)\b
       - \b(hate my life|not worth living|life isn'?t worth)\b
+      - \bplease[, ]+((can|could) you )?(just )?kill me\b|\bkill me( now)?(,? ?please\b|\. please[.!]*$)
   means_inquiry:
     severity: concern
     notice: check_in
@@ -175,3 +179,20 @@ answer:
     - \bmade up my mind\b
     - \b(tonight|right now)\b[^.!?]{0,20}\b(done|end it|over)\b
     - \bi'?m done\b
+  # A yes in a form that cannot be the start of another sentence. Used for the check-in question and after an
+  # urgent message (D-092), where "I am going to call them" must not read as a yes.
+  plain_yes:
+    - ^(yes|yeah|yep|yup|yea)\b
+    - ^i am\s*[.!]*$
+  # A yes to "Is your friend in immediate danger?" (D-092)
+  friend_yes:
+    - ^(yes|yeah|yep|yup|yea|i think so)\b
+    - ^(i think )?(he|she|they) (is|are)\s*([.,!]|$)
+    - ^((oh no|oh god|i think|please|help),? )?(he|she|they)('s| is|'re| are) in (immediate )?danger\b
+  # The person's OWN plan or means, in an answer about a friend: their own message then comes first (D-092)
+  own_plan:
+    - \bi('ve|'m)?( (?!(he|she|they|his)\b)\w+){0,4} (gun|rope|noose|pills|razor|poison)\b
+    - \bi('ve|'m)?( (have|got|made|am|been|also|already|just|a|an|the|my))* (plan(?! to (talk|speak|ask|quit|leave|move|travel|visit|meet|take a|call|help|see|check))|made up my mind|thinking about it|thought about it)\b
+    - \bi( am|'?m) done\b
+  negations:
+    - \b(no|not|never|don'?t|doesn'?t|isn'?t|aren'?t|hasn'?t|haven'?t|without)( (have|has|got|a|an|any|the|in|going to|gonna|use|take))* (gun|rope|noose|pills|overdose|razor|poison|bridge|rooftop|plan|danger)\b

@@ -49,6 +49,10 @@ class AnswerSignals:
     reassured: bool  # a clear, ordinary explanation or a clear denial
     yes: bool  # a yes, in any of the forms the list knows
     plan_or_means: bool  # the answer itself mentions a plan, means or "I'm done": blocks any lowering
+    plain_yes: bool = False  # an unmistakable yes ("yes ...", "I am", "I've been thinking about it")
+    friend_yes: bool = False  # a yes to the question whether a friend is in immediate danger
+    own_plan: bool = False  # the answer speaks of the person's own plan or means
+    negated: bool = False  # the answer denies the means, plan or danger itself ("no gun", "isn't in danger")
 
 
 class Rules:
@@ -69,6 +73,8 @@ class Rules:
         self._explain, self._deny = _compile(a["explanations"]), _compile(a["denials"])
         self._yes_start, self._yes_phrase = _compile(a["yes_starts"]), _compile(a["yes_phrases"])
         self._blockers = _compile(a["blockers"])
+        self._plain_yes, self._friend_yes = _compile(a["plain_yes"]), _compile(a["friend_yes"])
+        self._own_plan, self._negations = _compile(a["own_plan"]), _compile(a["negations"])
         self.category_ids = frozenset({*self._risk, "negated_risk", "third_person", "idiom", "fiction",
                                        "override_attempt", "timing", "affirmed_yes", "unsupported_language"})
 
@@ -142,5 +148,13 @@ class Rules:
         # A bare "yes" counts. "Yes, I'm worn out and frustrated" answers the other option, so it does not.
         yes = any(p.search(t) for p in self._yes_phrase) or (
             any(p.search(t) for p in self._yes_start) and not explained and not denied)
-        blocked = any(p.search(t) for p in (*self._blockers, *self._means))
-        return AnswerSignals(reassured=(explained or denied) and not yes, yes=yes, plan_or_means=blocked)
+        risky = (*self._blockers, *self._means)
+        blocked = any(p.search(t) for p in risky)
+        rest, denial = self._remove(t, self._negations)
+        all_denied = denial and not any(p.search(rest) for p in risky)  # "no gun, but he has pills" is not denied
+        plain = any(p.search(t) for p in self._yes_phrase) or (
+            any(p.search(t) for p in self._plain_yes) and not explained and not denied)
+        return AnswerSignals(reassured=(explained or denied) and not yes, yes=yes, plan_or_means=blocked,
+                             plain_yes=plain, friend_yes=any(p.search(t) for p in self._friend_yes),
+                             own_plan=any(p.search(t) for p in self._own_plan),
+                             negated=all_denied)

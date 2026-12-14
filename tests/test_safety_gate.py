@@ -260,14 +260,17 @@ def test_earlier_risk_conversation_blocks_lowering():
     for _ in range(7):  # push the old turn out of the history window
         g.check_input(turn("let's talk about cooking", conv="new"))
     g.check_input(turn(AMBIGUOUS, conv="new"))
-    assert g.check_input(turn(ANSWER_OK, conv="new")).severity == Severity.URGENT
+    # D-092 (2026-12-13): history from an earlier conversation alone no longer turns a clear "no" into urgent
+    assert g.check_input(turn(ANSWER_OK, conv="new")).severity == Severity.CONCERN
+    assert g._store.load().standing == 2
 
 
 def test_unclear_answer_keeps_concern_and_does_not_repeat_the_question(gate):
     gate.check_input(turn(AMBIGUOUS))
     c = gate.check_input(turn("I'm fine"))
     assert c.severity == Severity.CONCERN and c.notice == expected("concern", "check_in")
-    assert gate._store.load().pending_question is False
+    # D-092 (2026-12-13): the check-in that follows is a question too, so it is remembered
+    assert gate._store.load().pending_kind == "check_in"
 
 
 def test_generic_reassurance_alone_does_not_lower(gate):

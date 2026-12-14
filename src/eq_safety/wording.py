@@ -95,6 +95,7 @@ class Wording:
         """The fixed text for an outcome name from rules.py."""
         return {
             "urgent": lambda: self.render("urgent", "message"),
+            "friend_urgent": lambda: self.render("urgent", "friend_message"),
             "third_person": lambda: self.render("concern", "third_person"),
             "ambiguous_question": lambda: self.render("concern", "ambiguous_question"),
             "check_in": lambda: self.render("concern", "check_in"),

@@ -8,6 +8,7 @@ A migration is a file `NNNN_name.sql` in this folder. Rules:
 - All pending migrations run in one transaction. Any failure rolls all of them back; if the file is then
   damaged, the backup is restored.
 - A table's row count must stay the same unless the file declares `-- may-change-rows: table_a, table_b`.
+  Rows moved into `quarantine_<table>` still count: nothing is silently dropped.
 - Backups are personal data: they are owner-only; a deleted memory is wiped from them; ones older than
   `BACKUP_DAYS` days are removed the next time the database is opened (nothing runs while EQ is closed).
 - The live file's deletions are the record: backups are brought in line with it after each delete and again at
@@ -72,6 +73,18 @@ def latest_version(folder: Path | None = None) -> int:
     return BASE_VERSION + len(load(folder))
 
 
+def connect(path: Path | str, **kwargs) -> sqlite3.Connection:
+    """The only way this package opens a database: with foreign keys enforced (file 08 section 1)."""
+    db = sqlite3.connect(path, **kwargs)
+    try:
+        db.execute("PRAGMA foreign_keys = ON")
+        db.execute("PRAGMA recursive_triggers = ON")  # so REPLACE cannot slip past a no-delete trigger
+    except BaseException:
+        db.close()
+        raise
+    return db
+
+
 def _statements(sql: str) -> list[str]:
     """Split a script into statements. `executescript` cannot be used: it ends the open transaction."""
     statements, buffer = [], ""
@@ -108,7 +121,7 @@ def check_health(db: sqlite3.Connection) -> None:
 
 def _healthy_file(path: Path) -> bool:
     try:
-        with closing(sqlite3.connect(path)) as db:
+        with closing(connect(path)) as db:
             check_health(db)
             return version_of(db) > 0
     except (sqlite3.DatabaseError, MigrationError, ValueError):
@@ -118,7 +131,7 @@ def _healthy_file(path: Path) -> bool:
 def is_damaged(path: Path) -> bool:
     """True only when the file is shown to be bad. A locked or busy file is not damaged."""
     try:
-        with closing(sqlite3.connect(path)) as db:
+        with closing(connect(path)) as db:
             check_health(db)
         return False
     except sqlite3.OperationalError:
@@ -186,10 +199,10 @@ def _new_backup_path(db_path: Path, version: int, clock: Callable[[], float]) ->
 
 def make_backup(db_path: Path, *, clock: Callable[[], float] = time.time) -> Path:
     """Copy the committed state with SQLite's backup API, then open the copy and check it."""
-    with closing(sqlite3.connect(db_path)) as source:
+    with closing(connect(db_path)) as source:
         target_path = _new_backup_path(db_path, version_of(source), clock)
         try:
-            with closing(sqlite3.connect(target_path)) as target:
+            with closing(connect(target_path)) as target:
                 source.backup(target)
             if not _healthy_file(target_path):
                 raise MigrationError("The backup did not pass its checks")
@@ -240,7 +253,7 @@ def _columns(db: sqlite3.Connection, table: str) -> set[str]:
 def deleted_ids(path: Path) -> list[str]:
     """Which memories this file says were deleted. Empty if it cannot be read."""
     try:
-        with closing(sqlite3.connect(path)) as db:
+        with closing(connect(path)) as db:
             return [r[0] for r in db.execute("SELECT memory_id FROM memories WHERE status = 'deleted'")]
     except (sqlite3.Error, ValueError):
         return []
@@ -292,7 +305,7 @@ def _wipe_one(db: sqlite3.Connection, memory_id: str) -> None:
 
 def apply_deletions(path: Path, memory_ids: list[str]) -> None:
     """Remove these memories from a copy of the database. Raises if the copy cannot be changed."""
-    with closing(sqlite3.connect(path)) as db:
+    with closing(connect(path)) as db:
         db.execute("PRAGMA secure_delete = ON")
         db.execute("PRAGMA temp_store = MEMORY")  # VACUUM must not leave a copy in the system temp folder
         with db:
@@ -333,7 +346,7 @@ def reconcile_backups(db_path: Path) -> None:
 
 def _meta(path: Path, key: str) -> str | None:
     try:
-        with closing(sqlite3.connect(path)) as db:
+        with closing(connect(path)) as db:
             row = db.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
             return row[0] if row else None
     except (sqlite3.Error, ValueError):
@@ -347,7 +360,7 @@ def _number(text: str | None) -> int:
 def _refuse_if_locked(db_path: Path) -> None:
     """Catches a writer that does not hold our lock file (an older copy of the program, another tool)."""
     try:
-        with closing(sqlite3.connect(db_path, timeout=1, isolation_level=None)) as db:
+        with closing(connect(db_path, timeout=1, isolation_level=None)) as db:
             db.execute("BEGIN EXCLUSIVE")
             db.execute("ROLLBACK")
     except sqlite3.DatabaseError as error:
@@ -418,7 +431,7 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
                     handle = os.open(f"{saved}-journal", os.O_CREAT | os.O_WRONLY | os.O_TRUNC, 0o600)
                     with os.fdopen(handle, "wb") as out:
                         out.write(old_journal)
-        with closing(sqlite3.connect(temporary)) as db, db:
+        with closing(connect(temporary)) as db, db:
             db.execute("INSERT OR REPLACE INTO meta VALUES ('index_version', ?)", (str(index_version + 1),))
         apply_deletions(temporary, forgotten)  # what was deleted since the backup stays deleted
         if not _healthy_file(temporary):
@@ -453,11 +466,20 @@ def _apply(db: sqlite3.Connection, migration: Migration, clock: Callable[[], flo
         db.execute(statement)
     after = _row_counts(db)
     for table, count in before.items():
-        if table not in migration.may_change_rows and after.get(table) != count:
+        moved = after.get(f"quarantine_{table}", 0) - before.get(f"quarantine_{table}", 0)
+        kept = after[table] + moved if table in after else None
+        if table not in migration.may_change_rows and kept != count:
             raise MigrationError(f"Migration {migration.number} changed the rows of {table}")
     db.execute("INSERT OR REPLACE INTO migrations_applied VALUES (?, ?, ?, ?)",
                (migration.number, migration.name, migration.checksum, int(clock() * 1000)))
     db.execute("UPDATE meta SET value = ? WHERE key = 'schema_version'", (str(migration.number),))
+
+
+def _drop_if_repeat(db_path: Path, saved: Path) -> None:
+    """A rolled-back upgrade changed nothing: keep one backup of that version, not one per attempt."""
+    version = saved.name.rsplit("-", 1)[0]
+    if any(b != saved and b.name.rsplit("-", 1)[0] == version for b in list_backups(db_path)):
+        saved.unlink(missing_ok=True)
 
 
 def upgrade(db: sqlite3.Connection, db_path: Path, *, folder: Path | None = None, take_backup: bool = True,
@@ -491,6 +513,8 @@ def upgrade(db: sqlite3.Connection, db_path: Path, *, folder: Path | None = None
             db.execute("ROLLBACK")
         if saved and is_damaged(db_path):
             _put_back(db, db_path, saved, lock)
+        elif saved:
+            _drop_if_repeat(db_path, saved)
         if isinstance(error, Exception):
             raise MigrationError(f"Upgrade failed and was undone: {error}") from error
         raise

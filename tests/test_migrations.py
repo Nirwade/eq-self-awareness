@@ -52,14 +52,14 @@ def dump(path) -> str:
         return "\n".join(db.iterdump())
 
 
-def folder_with(tmp_path, **extra) -> Path:
-    """The real migrations plus test ones, e.g. `m0005="SQL"`."""
+def folder_with(tmp_path, then: str | None = None) -> Path:
+    """The real migrations, plus one test migration numbered after them."""
     folder = tmp_path / "sql"
     folder.mkdir(exist_ok=True)
     for path in migrations.FOLDER.glob("*.sql"):
         shutil.copy(path, folder / path.name)
-    for name, sql in extra.items():
-        (folder / f"{name[1:]}_test.sql").write_text(sql)
+    if then is not None:
+        (folder / f"{migrations.latest_version() + 1:04d}_test.sql").write_text(then)
     return folder
 
 
@@ -77,7 +77,7 @@ def test_migration_files_are_numbered_without_gaps():
     assert migrations.latest_version() == found[-1].number
 
 
-@pytest.mark.parametrize("name", ["0006_gap.sql", "0004_twice.sql", "notes.sql"])
+@pytest.mark.parametrize("name", ["0099_gap.sql", "0004_twice.sql", "notes.sql"])
 def test_a_badly_numbered_file_is_refused(tmp_path, name):
     folder = folder_with(tmp_path)
     (folder / name).write_text("SELECT 1;")
@@ -154,7 +154,8 @@ def test_a_damaged_database_is_not_migrated(tmp_path):
 
 @pytest.mark.parametrize("bad, why", [
     ("CREATE TABLE extra (x); INSERT INTO no_such_table VALUES (1);", "no such table"),
-    ("DELETE FROM memories;", "changed the rows of memories"),
+    ("DELETE FROM audit_log;", "changed the rows of audit_log"),
+    ("DELETE FROM memories;", "tombstoned"),
     ("DROP TABLE memory_uses;", "changed the rows of memory_uses"),
     ("CREATE TABLE p (id INTEGER PRIMARY KEY); CREATE TABLE c (p REFERENCES p (id)); INSERT INTO c VALUES (1);",
      "broken references"),
@@ -163,7 +164,7 @@ def test_a_damaged_database_is_not_migrated(tmp_path):
 def test_a_failed_migration_leaves_the_database_as_it_was(tmp_path, bad, why):
     before = make_v3(tmp_path)
     with pytest.raises(MigrationError, match=f"undone.*{why}"):
-        upgrade(db_file(tmp_path), folder_with(tmp_path, m0005=bad))
+        upgrade(db_file(tmp_path), folder_with(tmp_path, then=bad))
     assert dump(db_file(tmp_path)) == before  # the good step 4 is undone too: nothing partial
 
 
@@ -174,9 +175,9 @@ def test_statements_are_split_correctly():
 
 def test_a_declared_row_change_is_allowed(tmp_path):
     make_v3(tmp_path)
-    upgrade(db_file(tmp_path), folder_with(tmp_path, m0005="-- may-change-rows: memories\nDELETE FROM memories;"))
+    upgrade(db_file(tmp_path), folder_with(tmp_path, then="-- may-change-rows: audit_log\nDELETE FROM audit_log;"))
     with closing(sqlite3.connect(db_file(tmp_path))) as db:
-        assert db.execute("SELECT COUNT(*) FROM memories").fetchone()[0] == 0
+        assert db.execute("SELECT COUNT(*) FROM audit_log").fetchone()[0] == 0
 
 
 def test_the_backup_is_restored_if_the_file_is_damaged_after_the_upgrade(tmp_path, monkeypatch):
@@ -202,7 +203,7 @@ def _without_index_version(text: str) -> str:
 
 def test_a_crash_in_the_middle_leaves_the_old_database(tmp_path):
     before = make_v3(tmp_path)
-    folder = folder_with(tmp_path, m0005="UPDATE memories SET content = 'half done'; SELECT die();")
+    folder = folder_with(tmp_path, then="UPDATE memories SET content = 'half done'; SELECT die();")
     script = (
         "import os, sqlite3, sys\n"
         "from pathlib import Path\n"

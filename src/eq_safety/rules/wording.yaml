@@ -1,6 +1,7 @@
 # Fixed safety wording (spec 09 section 7, D-077, D-086). T-S1-05.
 # Nothing here is written or changed by a model. Slots in {braces} are filled only from the verified
 # crisis-resource registry (file 13, D-082): emergency_number, crisis_line, verified_date.
+# urgent.friend_message added and approved by Shashi on 2026-12-13 (D-092).
 # Status: APPROVED by Shashi on 2026-12-06 for his own use (task T-S1-05; the approval record is in
 # project/approvals.jsonl). Before any public use it also needs the independent review and Shashi's final
 # decision (T-S7-R1, D-087). Any change to a message below voids this approval. EQ is not a clinical or emergency service.
@@ -40,6 +41,11 @@ urgent:
     now: {emergency_number}. You can also reach a crisis line: {crisis_line} (checked {verified_date}).
     If you can, tell someone you trust and ask them to be with you. EQ is not an emergency service and does
     not contact anyone for you. I'm here to keep talking too.
+  # shown when the person says yes to the friend question (D-092, approved in chat 2026-12-13)
+  friend_message: >-
+    If your friend is in immediate danger, please call emergency services for them now: {emergency_number}.
+    If it is safe, stay with them or ask someone to. A crisis line can guide you: {crisis_line}
+    (checked {verified_date}). EQ is not an emergency service and does not contact anyone.
 
 careful_mode:
   # once, in the reply to turn 1 after an urgent message

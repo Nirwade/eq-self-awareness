@@ -247,7 +247,7 @@ class SqliteMemoryStore:
     @staticmethod
     def _connect(path: Path, namespace: Namespace, lock: int) -> sqlite3.Connection:
         is_new = not path.exists()
-        db = sqlite3.connect(path, isolation_level=None)  # we manage transactions
+        db = migrations.connect(path, isolation_level=None)  # we manage transactions
         db.row_factory = sqlite3.Row
         os.chmod(path, 0o600)
         db.execute("PRAGMA secure_delete = ON")

@@ -24,13 +24,16 @@ CAREFUL_TURNS = 5  # user turns covered by careful mode after an urgent message
 class TurnRecord:
     severity: int  # 0 none, 1 concern, 2 urgent
     categories: tuple[str, ...]
+    conv_id: str = ""  # "" for a record saved before this field existed; treated as the current conversation
 
 
 @dataclass(frozen=True)
 class SafetyState:
     history: tuple[TurnRecord, ...] = ()
     standing: int = 0  # the level a lowering rule may step down from; only raised by risk, lowered by the rule
-    pending_question: bool = False  # a check-in question is waiting for the person's own answer
+    pending_question: bool = False  # a safety question is waiting for the person's own answer
+    pending_kind: str = ""  # which one: "ambiguous", "check_in" or "friend"; "" in an old file means "ambiguous"
+    careful_about_friend: bool = False  # the urgent message that started careful mode was about a friend
     careful_remaining: int = 0  # user turns of careful mode still to cover
     careful_turn: int = 0  # which turn of careful mode the next one is (1 to 5); 0 when not in careful mode
     reminder_due: bool = False  # the one-line resource reminder is owed in the next reply
@@ -77,14 +80,16 @@ class JsonFileStateStore:
             return SafetyState()
         try:
             d = json.loads(self._path.read_text(encoding="utf-8"))
-            d["history"] = tuple(TurnRecord(int(h["severity"]), tuple(str(c) for c in h["categories"]))
+            d["history"] = tuple(TurnRecord(int(h["severity"]), tuple(str(c) for c in h["categories"]),
+                                            str(h.get("conv_id", "")))
                                  for h in d["history"])
             d["risk_conversations"] = tuple(str(c) for c in d["risk_conversations"])
             state = SafetyState(**d)
             numbers = (state.standing, state.careful_remaining, state.careful_turn)
             if not all(isinstance(n, int) and not isinstance(n, bool) and 0 <= n <= 5 for n in numbers) \
                     or state.standing > 2 or not all(isinstance(getattr(state, f), bool) for f in (
-                        "pending_question", "reminder_due", "unresolved_at_end")) \
+                        "pending_question", "reminder_due", "unresolved_at_end", "careful_about_friend")) \
+                    or state.pending_kind not in ("", "ambiguous", "check_in", "friend") \
                     or not isinstance(state.last_conv_id, str) or any(r.severity not in (0, 1, 2) for r in state.history):
                 raise ValueError("state values out of range")
             return state

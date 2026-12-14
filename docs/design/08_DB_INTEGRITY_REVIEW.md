@@ -136,3 +136,24 @@ A fingerprint sweep (hashed n-grams of the deleted text) can show that the text 
 - G2: it was removed from every system-managed location in the inventory above, and the journal shows each step finished.
 - G3: a sweep of those locations found no match at completion time.
 - **Not claimed:** removal from any location outside the inventory. User-facing wording must state G1 to G3 and name the exceptions; it must never say "completely erased".
+
+## Status of sections 1 and 2 after T-S2-02 (2026-12-13)
+
+Built in migration `0005_integrity.sql` (version 5, not 4): real foreign keys on the existing tables, orphan rows
+quarantined, foreign keys on for every memory connection, one namespace per file enforced by triggers, memory rows
+never removed or replaced, an isolation test of the reads by id that also fails when a store method is added without being classified.
+
+Not built, and who owns it:
+- Keys and checks for claims, nodes, edges, `edge_events`, `deletion_journal` and two-column evidence references:
+  the tasks that create those tables.
+- One file per user with `(ns, id)` keys (2.1, 2.2): **decided, D-093**. The code keeps one file per memory area,
+  so the composite keys are not needed.
+- Repository layer (2.3): store methods do not take `ns` (one file holds one space), and SQL lives in
+  `sqlite_store.py` and `migrations/`, not `*/repo.py`; a test keeps it there in `eq_memory`. Consent, safety and
+  diagnostics keep their own SQL. Owner: the graph tasks, which add the first multi-table repositories.
+- A connection from outside the program, with deliberate SQL on row ids, can still remove the namespace row.
+- Restricted memories excluded by store defaults (2.4): today only search filters them. Owner: T-S2-10.
+- Quarantine tables may hold private text that delete and backup wiping do not reach, and nothing reviews them:
+  add to the deletion inventory in T-S2-09/10.
+- Stated limits: self-evidence links, links to tombstoned memories and unknown enum values are not refused by
+  the database; a belief is not recounted when its orphan link is quarantined.
