@@ -157,3 +157,20 @@ Not built, and who owns it:
   add to the deletion inventory in T-S2-09/10.
 - Stated limits: self-evidence links, links to tombstoned memories and unknown enum values are not refused by
   the database; a belief is not recounted when its orphan link is quarantined.
+
+## Status of section 5 after T-S2-03 (2026-12-13)
+
+Built in migration `0006_audit_chain.sql`: append-only triggers on `audit_log`, a hash chain, an anchor file
+`<database>.anchor` (read-only) written after each commit and at close, and `eq-memory audit-verify`.
+
+Not built, or limits:
+- `edge_events` does not exist yet. Its triggers and chain moved to T-S5-G3 (Shashi, 2026-12-13).
+- Item 4 (reasons from fixed lists) holds for deletion (D-065). Update and archive reasons are still free text
+  from the caller.
+- The anchor is written after each commit and at close; a crash between the two leaves the last rows unanchored.
+- A power loss that undoes the last commit but keeps the newer anchor would be reported as broken until the anchor
+  is removed by hand. Two processes writing at once can leave the anchor at a slightly older row.
+- `restore` writes no audit row saying history was rolled back. A new database beside an old anchor is reported
+  as broken until the anchor file is removed by hand.
+- Deleting the anchor file, or restoring a backup, removes the protection against cutting off the newest rows
+  until the next session.

@@ -32,6 +32,8 @@ from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
 
+from eq_memory import audit
+
 log = logging.getLogger("eq_memory")
 BASE_VERSION = 3  # the last version made by the older code in sqlite_store.py
 BACKUP_DAYS = 7
@@ -441,6 +443,7 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
         for suffix in (".tvim", ".tvim.ver"):
             db_path.with_suffix(suffix).unlink(missing_ok=True)
         journal.unlink(missing_ok=True)  # it belongs to the file being replaced
+        audit.remove_anchor(db_path)  # first: a crash must not leave a newer anchor beside the older log
         os.replace(temporary, db_path)
         _sync(db_path.parent)
     finally:
@@ -497,6 +500,7 @@ def upgrade(db: sqlite3.Connection, db_path: Path, *, folder: Path | None = None
     if current == latest:
         return None
     check_health(db)
+    db.create_function("audit_hash", 7, audit.row_hash, deterministic=True)  # used by 0006
     saved = None
     db.execute("BEGIN IMMEDIATE")  # no one else can write between the backup and the change
     try:

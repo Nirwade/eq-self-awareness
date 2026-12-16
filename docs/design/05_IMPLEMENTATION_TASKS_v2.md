@@ -69,7 +69,7 @@ Adopted through the normal lifecycle: each becomes `completed` only if its tests
 |---|---|---|---|---|---|---|
 | T-S2-01 | Migration framework with backup and restore | `src/eq_memory/migrations/` | Numbered SQL migrations; automatic file backup before each; restore command; upgrade test from v3; failed migration restores the backup (spec in file 08 section 8) | pytest.txt | T-S1-03 | 6 |
 | T-S2-02 | Integrity constraints | migrations, `tests/test_integrity.py` | Foreign keys on, `PRAGMA foreign_key_check` clean; namespace-consistency triggers; checks per file 08 sections 1 and 2 | pytest.txt, schema check | T-S2-01 | 6 |
-| T-S2-03 | Audit protection | migrations | Triggers reject UPDATE and DELETE on `audit_log` and `edge_events`; hash chain per file 08 section 5; tamper test detected | pytest.txt | T-S2-01 | 3 |
+| T-S2-03 | Audit protection | migrations | Triggers reject UPDATE and DELETE on `audit_log` (`edge_events` moved to T-S5-G3, Shashi 2026-12-13); hash chain per file 08 section 5; tamper test detected | pytest.txt | T-S2-01 | 3 |
 | T-S2-04 | Turn log, retention setting and expiry | `src/eq_memory/turns.py` | Retention states (keep, redacted, erased, expired); setting `conversation_text_retention_days` (default 90, range 7 to 365, changeable); expiry job at startup and daily; pinned conversations; shortening asks for confirmation with the count; **a memory, claim or edge still works after its source turn text expires** (test); memory text is self-contained (test); policy in file 08 section 6 (D-076) | pytest.txt | T-S2-02 | 8 |
 | T-S2-05 | Expiry enforced at read time | `retrieval.py` | An expired memory is never returned even if cleanup has not run; test fails if the filter is removed | pytest.txt | T-S2-01 | 2 |
 | T-S2-06 | Write path integration | `src/eq_memory/write.py` | Steps of 04 M08; classifier loaded from versioned file; idempotency key; contract tests with scenarios | pytest.txt | X-04 passed, T-S2-04 | 8 |
@@ -127,7 +127,7 @@ Adopted through the normal lifecycle: each becomes `completed` only if its tests
 |---|---|---|---|---|---|
 | T-S5-G1 | Entity extraction and node creation | Spec 09 section 8.1: nodes only from accepted memories; spans verified; types per file 04b | pytest.txt | T-S2-06 | 6 |
 | T-S5-G2 | Entity resolution and aliases | Exact then alias then embedding (>= 0.9 start, same type); merge and split operations logged; wrong-merge test set | pytest.txt | T-S5-G1 | 6 |
-| T-S5-G3 | Edge creation | Edge types and source rules of 8.2; duplicate edges collapse; AI hypotheses flagged | pytest.txt | T-S5-G2 | 6 |
+| T-S5-G3 | Edge creation | Edge types and source rules of 8.2; duplicate edges collapse; AI hypotheses flagged; `edge_events` rejects UPDATE and DELETE and is hash chained like `audit_log` (file 08 section 5) | pytest.txt | T-S5-G2 | 6 |
 | T-S5-G4 | Evidence independence ledger | 8.3: every edge strengthening cites an independent evidence unit; re-use of the same memory or inference never counts; retrieval never counts as evidence | pytest.txt | T-S5-G3 | 6 |
 | T-S5-G5 | Edge weights and decay | 8.4 formula implemented exactly; hand-worked cases; AI-only edges capped | pytest.txt | T-S5-G4 | 4 |
 | T-S5-G6 | Conflict handling | 8.5: contradictions create conflicted or superseding edges, never overwrite; ask-the-user flag | pytest.txt | T-S5-G5 | 6 |

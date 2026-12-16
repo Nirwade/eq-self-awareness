@@ -42,6 +42,10 @@ def make_v3(tmp_path) -> str:
     memory.store.close()
     with closing(sqlite3.connect(db_file(tmp_path))) as db, db:
         db.execute("DROP TABLE migrations_applied")
+        for trigger in ("audit_no_update", "audit_no_delete", "audit_append_only"):
+            db.execute(f"DROP TRIGGER {trigger}")
+        db.execute("ALTER TABLE audit_log DROP COLUMN prev_hash")
+        db.execute("ALTER TABLE audit_log DROP COLUMN row_hash")
         db.execute("UPDATE meta SET value = '3' WHERE key = 'schema_version'")
     shutil.rmtree(tmp_path / "shashi" / "backups", ignore_errors=True)
     return dump(db_file(tmp_path))
@@ -154,7 +158,8 @@ def test_a_damaged_database_is_not_migrated(tmp_path):
 
 @pytest.mark.parametrize("bad, why", [
     ("CREATE TABLE extra (x); INSERT INTO no_such_table VALUES (1);", "no such table"),
-    ("DELETE FROM audit_log;", "changed the rows of audit_log"),
+    ("DROP TRIGGER audit_no_delete; DELETE FROM audit_log;", "changed the rows of audit_log"),
+    ("DELETE FROM audit_log;", "append-only"),
     ("DELETE FROM memories;", "tombstoned"),
     ("DROP TABLE memory_uses;", "changed the rows of memory_uses"),
     ("CREATE TABLE p (id INTEGER PRIMARY KEY); CREATE TABLE c (p REFERENCES p (id)); INSERT INTO c VALUES (1);",
@@ -175,7 +180,7 @@ def test_statements_are_split_correctly():
 
 def test_a_declared_row_change_is_allowed(tmp_path):
     make_v3(tmp_path)
-    upgrade(db_file(tmp_path), folder_with(tmp_path, then="-- may-change-rows: audit_log\nDELETE FROM audit_log;"))
+    upgrade(db_file(tmp_path), folder_with(tmp_path, then="-- may-change-rows: audit_log\nDROP TRIGGER audit_no_delete;\nDELETE FROM audit_log;"))
     with closing(sqlite3.connect(db_file(tmp_path))) as db:
         assert db.execute("SELECT COUNT(*) FROM audit_log").fetchone()[0] == 0
 

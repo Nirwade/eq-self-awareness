@@ -217,6 +217,10 @@ def test_namespaces_have_separate_indexes(tmp_path):
 def downgrade(store, version):
     """Turn a fresh current-schema file into a genuine older one, as an old install left it."""
     db = store._db
+    for trigger in ("audit_no_update", "audit_no_delete", "audit_append_only"):
+        db.execute(f"DROP TRIGGER {trigger}")
+    db.execute("ALTER TABLE audit_log DROP COLUMN prev_hash")
+    db.execute("ALTER TABLE audit_log DROP COLUMN row_hash")
     db.execute("DROP TABLE idempotency")
     db.execute("DROP INDEX memories_content_key")
     db.execute("ALTER TABLE memories DROP COLUMN start_time")

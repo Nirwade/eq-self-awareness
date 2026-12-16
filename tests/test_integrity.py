@@ -214,6 +214,12 @@ def test_sql_stays_in_the_store_and_the_migrations():
 # --- upgrading a file that already has data ----------------------------------
 
 
+def _add_audit_v4(store, row) -> None:
+    """How the release before the hash chain wrote an audit row."""
+    store._db.execute("INSERT INTO audit_log (memory_id, action, actor, reason, at) VALUES (?, ?, ?, ?, ?)",
+                      (row.memory_id, row.action, row.actor.value, row.reason, row.at))
+
+
 def make_v4_with(tmp_path, *statements) -> None:
     """A file as the previous step left it (no foreign keys), with extra rows in it."""
     folder = tmp_path / "v4"
@@ -222,6 +228,8 @@ def make_v4_with(tmp_path, *statements) -> None:
         shutil.copy(path, folder / path.name)
     real = migrations.FOLDER
     migrations.FOLDER = folder
+    real_add_audit = SqliteMemoryStore.add_audit
+    SqliteMemoryStore.add_audit = _add_audit_v4
     try:
         memory = open_memory(tmp_path)
         belief = memory.add_memory("Shashi is a morning person", Kind.SEMANTIC, SourceType.AI_INFERENCE, Actor.SYSTEM)
@@ -231,6 +239,7 @@ def make_v4_with(tmp_path, *statements) -> None:
         memory.store.close()
     finally:
         migrations.FOLDER = real
+        SqliteMemoryStore.add_audit = real_add_audit
     with closing(sqlite3.connect(db_file(tmp_path))) as db, db:
         for statement in statements:
             db.execute(statement)

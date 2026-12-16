@@ -12,12 +12,12 @@ import os
 import sqlite3
 import weakref
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 import numpy as np
 
-from eq_memory import migrations
+from eq_memory import audit, migrations
 from eq_memory.model import (
     SCHEMA_VERSION,
     Actor,
@@ -297,7 +297,7 @@ class SqliteMemoryStore:
             finally:
                 self._depth -= 1
             return
-        self._db.execute("BEGIN")
+        self._db.execute("BEGIN IMMEDIATE")  # wait for other writers now; a later upgrade would fail at once
         self._depth = 1
         try:
             yield
@@ -307,6 +307,7 @@ class SqliteMemoryStore:
             raise
         else:
             self._db.execute("COMMIT")
+            self._anchor()  # per commit, not only at close: not every program closes its store
             self._wipe_backups()
         finally:
             self._depth = 0
@@ -475,11 +476,16 @@ class SqliteMemoryStore:
         return [(r["label"], r["at"], r["by"]) for r in rows]
 
     def add_audit(self, row: AuditRow) -> None:
-        self._db.execute(
-            "INSERT INTO audit_log (memory_id, action, actor, reason, at) "
-            "VALUES (?, ?, ?, ?, ?)",
-            (row.memory_id, row.action, row.actor.value, row.reason, row.at),
-        )
+        with self.transaction():  # read the last hash and append under one lock
+            last = self._db.execute(
+                "SELECT audit_id, row_hash FROM audit_log ORDER BY audit_id DESC LIMIT 1").fetchone()
+            audit_id, prev = (last["audit_id"] + 1, last["row_hash"]) if last else (1, audit.FIRST)
+            values = (audit_id, row.memory_id, row.action, row.actor.value, row.reason, row.at)
+            self._db.execute(
+                "INSERT INTO audit_log (audit_id, memory_id, action, actor, reason, at, prev_hash, row_hash) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (*values, prev, audit.row_hash(prev, *values)),
+            )
 
     def list_audit(self, memory_id: str | None = None) -> list[AuditRow]:
         if memory_id is None:
@@ -567,7 +573,57 @@ class SqliteMemoryStore:
     def count_embeddings(self) -> int:
         return self._db.execute("SELECT COUNT(*) FROM embeddings").fetchone()[0]
 
+    def _anchor(self) -> None:
+        """Note the newest audit row outside the database. Never moves past a log that no longer matches."""
+        try:
+            if self._path is None or self._db.in_transaction:
+                return
+            last = self._db.execute(
+                "SELECT audit_id, row_hash FROM audit_log ORDER BY audit_id DESC LIMIT 1").fetchone()
+            old = audit.read_anchor(self._path)
+            if old is not None:
+                kept = self._db.execute("SELECT row_hash FROM audit_log WHERE audit_id = ?", (old[0],)).fetchone()
+                if kept is None or kept["row_hash"] != old[1]:
+                    return  # leave the evidence for `audit-verify`
+            if last is not None and old != (last["audit_id"], last["row_hash"]):
+                audit.write_anchor(self._path, last["audit_id"], last["row_hash"])
+        except (OSError, ValueError, sqlite3.Error):
+            return  # closing must not fail; `audit-verify` still checks the chain
+
     def close(self) -> None:
+        self._anchor()
         self._db.close()
         if self._lock is not None:
             self._lock()
+
+
+def check_audit(db_path: Path) -> str | None:
+    """Recompute the audit chain. Returns the first problem, or None."""
+    if not db_path.is_file():
+        return "there is no database"
+    try:
+        anchor = audit.read_anchor(db_path)  # before the rows, so a session ending meanwhile is no alarm
+    except (OSError, ValueError) as error:
+        return f"the anchor file cannot be read ({error})"
+    # mode=rw, not ro: after a crash SQLite must be able to finish its own recovery. Only reads follow.
+    with closing(migrations.connect(f"{db_path.resolve().as_uri()}?mode=rw", uri=True)) as db:
+        if migrations.version_of(db) < 6:
+            return "the audit log is not chained yet; open EQ once to upgrade"
+        guards = db.execute("SELECT COUNT(*) FROM sqlite_master WHERE type = 'trigger' AND name IN "
+                            "('audit_no_update', 'audit_no_delete', 'audit_append_only')").fetchone()[0]
+        if guards != 3:
+            return "the append-only guard is missing"
+        prev, seen = audit.FIRST, {}
+        for audit_id, *fields, stored_prev, stored in db.execute(
+                "SELECT audit_id, memory_id, action, actor, reason, at, prev_hash, row_hash "
+                "FROM audit_log ORDER BY audit_id"):
+            try:
+                expected = audit.row_hash(prev, audit_id, *fields)
+            except (TypeError, ValueError):  # a value no release of EQ writes
+                expected = None
+            if stored_prev != prev or stored != expected:
+                return f"broken at audit row {audit_id}"
+            prev = seen[audit_id] = stored
+    if anchor is not None and seen.get(anchor[0]) != anchor[1]:
+        return f"the log no longer matches the anchor at audit row {anchor[0]}: rows were removed or rewritten"
+    return None

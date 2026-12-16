@@ -18,6 +18,7 @@ from eq_memory.model import (
     SourceType,
 )
 from eq_memory.retrieval import DEFAULT_BACKEND, MemorySearch
+from eq_memory.sqlite_store import check_audit
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -63,6 +64,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("stats", help="show counts")
 
     commands.add_parser("backups", help="list the database backups")
+    commands.add_parser("audit-verify", help="check that the audit log was not changed")
     restore = commands.add_parser("restore", help="put a backup back (close EQ first)")
     restore.add_argument("backup", type=Path, help="a file shown by `backups`")
     return parser
@@ -71,7 +73,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        if args.command in ("backups", "restore"):  # no model and no open database needed
+        if args.command in ("backups", "restore", "audit-verify"):  # no model and no open database needed
             return _backups(args)
         embedder = FastEmbedEmbedder(args.model, args.model_cache)
         memory = MemorySearch.open(
@@ -89,6 +91,10 @@ def main(argv: list[str] | None = None) -> int:
 def _backups(args: argparse.Namespace) -> int:
     namespace = Namespace(args.user, args.space)
     db_path = args.data_dir / namespace.user_id / f"{namespace.memory_space}.db"
+    if args.command == "audit-verify":
+        problem = check_audit(db_path)
+        print(problem or "audit log is intact")
+        return 1 if problem else 0
     if args.command == "backups":
         found = migrations.list_backups(db_path)
         for path in found:
