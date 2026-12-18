@@ -125,7 +125,8 @@ def test_the_anchor_follows_normal_sessions_and_an_unreadable_one_is_reported(tm
 def test_rows_written_before_this_version_are_chained_by_the_upgrade(tmp_path):
     session(tmp_path, "one", "two", "three")
     tamper(tmp_path, "ALTER TABLE audit_log DROP COLUMN prev_hash", "ALTER TABLE audit_log DROP COLUMN row_hash",
-           "DELETE FROM migrations_applied WHERE number = 6", "UPDATE meta SET value = '5' WHERE key = 'schema_version'")
+           "DROP TABLE turns", "DROP TABLE settings", "DROP TABLE pinned_conversations",
+           "DELETE FROM migrations_applied WHERE number >= 6", "UPDATE meta SET value = '5' WHERE key = 'schema_version'")
     audit.remove_anchor(db_file(tmp_path))
     assert "not chained yet" in check_audit(db_file(tmp_path))
     memory = open_memory(tmp_path)

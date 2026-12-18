@@ -227,3 +227,37 @@ class AuditRow:
     actor: Actor
     reason: str
     at: int
+
+
+class TurnRole(StrEnum):
+    USER = "user"
+    ASSISTANT = "assistant"
+    SYSTEM = "system"
+
+
+class Retention(StrEnum):
+    """What state a turn's text is in (D-076). Erased and expired never go back to keep."""
+
+    KEEP = "keep"
+    REDACTED = "redacted"
+    ERASED = "erased"
+    EXPIRED = "expired"
+
+
+class ErasedReason(StrEnum):
+    USER = "user"
+    RETENTION = "retention"
+    CONVERSATION_DELETED = "conversation_deleted"
+
+
+@dataclass(frozen=True)
+class TurnRow:
+    turn_id: str
+    conv_id: str
+    role: TurnRole
+    text: str  # empty once erased or expired
+    at: int  # UTC milliseconds
+    day: str  # UTC date, YYYY-MM-DD; stays after the text is gone
+    retention: Retention = Retention.KEEP
+    erased_at: int | None = None
+    erased_reason: ErasedReason | None = None

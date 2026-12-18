@@ -167,13 +167,15 @@ def test_repeated_failed_upgrades_keep_one_backup(tmp_path):
 
 # Every public method of the store is named here, so a new one cannot be added without an isolation answer.
 READS_BY_ID = {"get", "list_versions", "list_uses", "list_labels", "list_audit", "evidence_for", "beliefs_using"}
-READS_BY_OTHER = {"find_by_content_key", "get_idempotency", "get_by_slots", "uses_for", "get_embeddings"}
+READS_BY_OTHER = {"find_by_content_key", "get_idempotency", "get_by_slots", "uses_for", "get_embeddings",
+                  "get_turn", "list_turns", "get_setting"}
 READS_ALL = {"iter_ids", "count", "iter_records", "iter_embeddings", "count_embeddings",
-             "index_version", "embedding_model"}
+             "index_version", "embedding_model", "count_expirable_turns", "list_pinned"}
 NOT_A_READ = {"open", "close", "transaction", "insert", "replace", "put_idempotency", "scrub_idempotency",
               "add_version", "purge_versions", "add_use", "put_evidence", "add_label", "add_audit",
               "bump_index_version", "set_embedding_model", "put_embedding", "delete_embedding",
-              "clear_embeddings"}
+              "clear_embeddings", "insert_turn", "redact_turn", "erase_turn", "erase_conversation_turns",
+              "expire_turns", "put_setting", "pin_conversation", "unpin_conversation"}
 
 
 def test_every_store_method_is_covered_by_the_isolation_test():

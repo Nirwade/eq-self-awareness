@@ -1,0 +1,3 @@
+T-S2-04 re-check. 192 tests pass across the five files, ruff clean.
+Mutations (a) redact audit text, (b) turn_erased audit missing, (c) delete_conversation skipping redacted, (d) settings update trigger dropped, (e) would_erase <=, (f) role/conv_id/at/pin CHECKs removed, id checks off in add_turn and pin, confirm_erasing=True, re-add of a redacted turn raising: all now fail a test.
+Remaining, not serious: TurnLog.delete_conversation does not validate conv_id and always audits it, so delete_conversation("any text") writes that string into the permanent audit log (probe: reason "my password is hunter2 ... 0 turn(s)"). Add _check_id there (and a test). erase_turn and unpin only audit ids of rows that exist, so they are covered. File 08 limits updated as described.

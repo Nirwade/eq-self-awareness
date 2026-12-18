@@ -1,0 +1,5 @@
+$ pytest tests/test_expiry_read_time.py
+(exit 0, 2.0s)
+
+...............                                                          [100%]
+15 passed in 1.63s

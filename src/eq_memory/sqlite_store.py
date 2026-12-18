@@ -24,6 +24,7 @@ from eq_memory.model import (
     AuditRow,
     ConfidenceBand,
     EmotionalLabel,
+    ErasedReason,
     EvidenceKind,
     EvidenceLink,
     EvidenceRole,
@@ -34,9 +35,12 @@ from eq_memory.model import (
     MemoryRecord,
     ModelMismatch,
     Namespace,
+    Retention,
     SourceType,
     Status,
     Strength,
+    TurnRole,
+    TurnRow,
     UseKind,
     UseRow,
     VersionRow,
@@ -573,6 +577,80 @@ class SqliteMemoryStore:
     def count_embeddings(self) -> int:
         return self._db.execute("SELECT COUNT(*) FROM embeddings").fetchone()[0]
 
+    # --- turn log, settings and pins (file 08 section 6, D-076) -------------------
+
+    def insert_turn(self, turn: TurnRow) -> None:
+        self._db.execute(
+            "INSERT INTO turns (turn_id, conv_id, role, text, at, day, retention, erased_at, erased_reason) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (turn.turn_id, turn.conv_id, turn.role.value, turn.text, turn.at, turn.day, turn.retention.value,
+             turn.erased_at, turn.erased_reason.value if turn.erased_reason else None),
+        )
+
+    def get_turn(self, turn_id: str) -> TurnRow | None:
+        row = self._db.execute("SELECT * FROM turns WHERE turn_id = ?", (turn_id,)).fetchone()
+        return _turn_from_row(row) if row else None
+
+    def list_turns(self, conv_id: str) -> list[TurnRow]:
+        rows = self._db.execute("SELECT * FROM turns WHERE conv_id = ? ORDER BY at, rowid", (conv_id,)).fetchall()
+        return [_turn_from_row(r) for r in rows]
+
+    def redact_turn(self, turn_id: str, text: str) -> bool:
+        """Replace the text of a turn that still has text. False if it is erased, expired or missing."""
+        cursor = self._db.execute(
+            "UPDATE turns SET text = ?, retention = 'redacted' WHERE turn_id = ? AND retention IN ('keep', 'redacted')",
+            (text, turn_id))
+        return cursor.rowcount == 1
+
+    def erase_turn(self, turn_id: str, reason: ErasedReason, now: int) -> bool:
+        """Empty the text of one turn. False if it has no text left or does not exist."""
+        cursor = self._db.execute(
+            "UPDATE turns SET text = '', retention = 'erased', erased_at = ?, erased_reason = ? "
+            "WHERE turn_id = ? AND retention IN ('keep', 'redacted')", (now, reason.value, turn_id))
+        return cursor.rowcount == 1
+
+    def erase_conversation_turns(self, conv_id: str, now: int) -> int:
+        cursor = self._db.execute(
+            "UPDATE turns SET text = '', retention = 'erased', erased_at = ?, erased_reason = 'conversation_deleted' "
+            "WHERE conv_id = ? AND retention IN ('keep', 'redacted')", (now, conv_id))
+        return cursor.rowcount
+
+    def count_expirable_turns(self, older_than: int) -> int:
+        """Turns with text, older than the moment given, in conversations that are not pinned."""
+        return self._db.execute(
+            "SELECT COUNT(*) FROM turns WHERE at < ? AND retention IN ('keep', 'redacted') "
+            "AND conv_id NOT IN (SELECT conv_id FROM pinned_conversations)", (older_than,)).fetchone()[0]
+
+    def expire_turns(self, older_than: int, now: int) -> int:
+        cursor = self._db.execute(
+            "UPDATE turns SET text = '', retention = 'expired', erased_at = ?, erased_reason = 'retention' "
+            "WHERE at < ? AND retention IN ('keep', 'redacted') "
+            "AND conv_id NOT IN (SELECT conv_id FROM pinned_conversations)", (now, older_than))
+        return cursor.rowcount
+
+    def get_setting(self, key: str) -> str | None:
+        row = self._db.execute("SELECT value FROM settings WHERE key = ?", (key,)).fetchone()
+        return row["value"] if row else None
+
+    def put_setting(self, key: str, value: str) -> None:
+        self._db.execute(
+            "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value",
+            (key, value))
+
+    def pin_conversation(self, conv_id: str, now: int) -> bool:
+        """True if it was not pinned before."""
+        cursor = self._db.execute(
+            "INSERT INTO pinned_conversations (conv_id, pinned_at) VALUES (?, ?) ON CONFLICT (conv_id) DO NOTHING",
+            (conv_id, now))
+        return cursor.rowcount == 1
+
+    def unpin_conversation(self, conv_id: str) -> bool:
+        return self._db.execute("DELETE FROM pinned_conversations WHERE conv_id = ?", (conv_id,)).rowcount == 1
+
+    def list_pinned(self) -> list[tuple[str, int]]:
+        rows = self._db.execute("SELECT conv_id, pinned_at FROM pinned_conversations ORDER BY pinned_at, conv_id")
+        return [(r["conv_id"], r["pinned_at"]) for r in rows]
+
     def _anchor(self) -> None:
         """Note the newest audit row outside the database. Never moves past a log that no longer matches."""
         try:
@@ -595,6 +673,12 @@ class SqliteMemoryStore:
         self._db.close()
         if self._lock is not None:
             self._lock()
+
+
+def _turn_from_row(row: sqlite3.Row) -> TurnRow:
+    return TurnRow(row["turn_id"], row["conv_id"], TurnRole(row["role"]), row["text"], row["at"], row["day"],
+                   Retention(row["retention"]), row["erased_at"],
+                   ErasedReason(row["erased_reason"]) if row["erased_reason"] else None)
 
 
 def check_audit(db_path: Path) -> str | None:

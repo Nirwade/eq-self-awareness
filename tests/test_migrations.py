@@ -42,6 +42,11 @@ def make_v3(tmp_path) -> str:
     memory.store.close()
     with closing(sqlite3.connect(db_file(tmp_path))) as db, db:
         db.execute("DROP TABLE migrations_applied")
+        for trigger in ("settings_retention_range_insert", "settings_retention_range_update", "turns_identity_fixed",
+                        "turns_erased_stays", "turns_no_delete", "turns_no_overwrite"):
+            db.execute(f"DROP TRIGGER {trigger}")
+        for table in ("turns", "settings", "pinned_conversations"):
+            db.execute(f"DROP TABLE {table}")
         for trigger in ("audit_no_update", "audit_no_delete", "audit_append_only"):
             db.execute(f"DROP TRIGGER {trigger}")
         db.execute("ALTER TABLE audit_log DROP COLUMN prev_hash")

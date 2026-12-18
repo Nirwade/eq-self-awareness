@@ -1,0 +1,1 @@
+T-S2-04 final check: delete_conversation now validates conv_id first; free-text id refused and nothing audited (probe); removing the check fails a test. 193 tests pass, ruff clean. No serious findings; all earlier should-fix items closed.
