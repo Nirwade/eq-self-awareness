@@ -1,6 +1,6 @@
 {
- "generated_at": 1797578835556,
- "git_commit": "d19b829",
+ "generated_at": 1797580779389,
+ "git_commit": "0b5a0be",
  "git_dirty_tracked": true,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
@@ -26,7 +26,7 @@
   "blocked": 0,
   "remaining": 107,
   "cancelled": 2,
-  "ready": 4,
+  "ready": 5,
   "awaiting_approval": 0,
   "verified": 51
  },
@@ -196,6 +196,12 @@
    "next_action": "Start (owner role: developer)"
   },
   {
+   "id": "X-04",
+   "title": "Write-path confirmation on fresh data",
+   "owner_role": "researcher",
+   "next_action": "Start (owner role: researcher)"
+  },
+  {
    "id": "X-05",
    "title": "Duplicate-detection experiment",
    "owner_role": "researcher",
@@ -227,7 +233,8 @@
      "text": "`git status` clean",
      "covered": true,
      "by": [
-      "EV-000240"
+      "EV-000240",
+      "EV-001666"
      ]
     },
     {
@@ -235,7 +242,8 @@
      "text": "no tracked file under the private-data folder",
      "covered": true,
      "by": [
-      "EV-000240"
+      "EV-000240",
+      "EV-001666"
      ]
     },
     {
@@ -243,7 +251,7 @@
      "text": "tests green",
      "covered": true,
      "by": [
-      "EV-001655"
+      "EV-001667"
      ]
     }
    ],
@@ -2355,6 +2363,37 @@
      "covers": [
       2
      ]
+    },
+    {
+     "id": "EV-001666",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-01/EV-001666-script.txt",
+     "sha256": "cdfe4c75a90b",
+     "command": "script project_runtime/checks/git_clean.py",
+     "exit_code": 0,
+     "at": 1797580600107,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-001667",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-01/EV-001667-pytest.txt",
+     "sha256": "df2f17cea946",
+     "command": "pytest tests",
+     "exit_code": 0,
+     "at": 1797580706435,
+     "covers": [
+      2
+     ]
     }
    ],
    "verified": true,
@@ -2399,11 +2438,11 @@
    "artifacts": [
     "git log: dbe491c, 0469c05, 2e3a5e6, d3a63f8, e53d487"
    ],
-   "history_len": 73,
+   "history_len": 74,
    "last_event": {
     "event": "rechecked",
     "actor": "claude-lead",
-    "at": 1797578396912,
+    "at": 1797580706466,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -6318,7 +6357,7 @@
    "deps": [
     {
      "id": "T-S0-01",
-     "status": "completed_not_verified"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -7017,7 +7056,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -10168,7 +10207,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -11667,7 +11706,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -11983,7 +12022,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -12659,7 +12698,7 @@
    "deps": [
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -13269,7 +13308,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -14434,7 +14473,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -15034,7 +15073,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -19904,7 +19943,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -20507,7 +20546,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -21301,7 +21340,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -22037,7 +22076,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -23304,7 +23343,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -23622,7 +23661,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -24113,7 +24152,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -24324,7 +24363,7 @@
     },
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -26124,7 +26163,7 @@
    "deps": [
     {
      "id": "X-04",
-     "status": "not_started"
+     "status": "ready"
     },
     {
      "id": "T-S2-04",
@@ -26705,8 +26744,8 @@
    "stage": "S2",
    "title": "Write-path confirmation on fresh data",
    "kind": "experiment",
-   "status": "not_started",
-   "effective_status": "not_started",
+   "status": "ready",
+   "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "researcher",
    "requirements": [
@@ -26715,7 +26754,7 @@
    "deps": [
     {
      "id": "T-S0-01",
-     "status": "completed_not_verified"
+     "status": "completed"
     },
     {
      "id": "gate:S1",
@@ -26725,7 +26764,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S0-01",
+   "next_action": "Start (owner role: researcher)",
    "coverage": [
     {
      "index": 0,
@@ -26752,12 +26791,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 5,
+   "history_len": 6,
    "last_event": {
-    "event": "held",
+    "event": "released",
     "actor": "system",
-    "at": 1797578122969,
-    "note": "not ready: gate:S1"
+    "at": 1797580711820,
+    "note": "dependencies and stage gate satisfied"
    },
    "dep_notes": [],
    "evidence_expected": "result, report, decision",
@@ -31150,7 +31189,7 @@
    "deps": [
     {
      "id": "T-S0-01",
-     "status": "completed_not_verified"
+     "status": "completed"
     },
     {
      "id": "gate:S4",
@@ -31160,7 +31199,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S0-01, gate:S4",
+   "next_action": "Waiting for: gate:S4",
    "coverage": [
     {
      "index": 0,
@@ -36038,7 +36077,7 @@
    "deps": [
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -36311,7 +36350,7 @@
    "deps": [
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -36815,7 +36854,7 @@
    "deps": [
     {
      "id": "gate:S0",
-     "status": "not_started"
+     "status": "completed"
     }
    ],
    "prerequisites": [],
@@ -45317,7 +45356,7 @@
     },
     {
      "id": "X-04",
-     "status": "not_started",
+     "status": "ready",
      "verified": false
     }
    ],
@@ -50954,22 +50993,6 @@
  ],
  "events": [
   {
-   "id": "T-S2-03",
-   "event": "started",
-   "actor": "claude-lead",
-   "at": 1797215618855,
-   "note": "",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S2-03",
-   "event": "acceptance_amended",
-   "actor": "claude-lead",
-   "at": 1797270302008,
-   "note": "Shashi 2026-12-13 in chat: \"Yes, move it\" (edge_events does not exist until the graph tasks)",
-   "status": "in_progress"
-  },
-  {
    "id": "T-S5-G3",
    "event": "acceptance_amended",
    "actor": "claude-lead",
@@ -51430,6 +51453,22 @@
    "event": "released",
    "actor": "system",
    "at": 1797578765135,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "rechecked",
+   "actor": "claude-lead",
+   "at": 1797580706466,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "X-04",
+   "event": "released",
+   "actor": "system",
+   "at": 1797580711820,
    "note": "dependencies and stage gate satisfied",
    "status": "ready"
   }
