@@ -1,6 +1,6 @@
 {
- "generated_at": 1797575732414,
- "git_commit": "dac0c1d",
+ "generated_at": 1797576159040,
+ "git_commit": "f091cad",
  "git_dirty_tracked": true,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
@@ -28,7 +28,7 @@
   "cancelled": 2,
   "ready": 6,
   "awaiting_approval": 0,
-  "verified": 49
+  "verified": 50
  },
  "requirements_totals": {
   "total": 471,
@@ -51,8 +51,8 @@
   },
   "verification": {
    "n/a": 22,
-   "verified": 56,
-   "unverified": 371,
+   "verified": 57,
+   "unverified": 370,
    "legacy_verified": 22
   },
   "plan_implementation": {
@@ -79,8 +79,8 @@
    "blocked": 0,
    "remaining": 0,
    "cancelled": 1,
-   "verified": 13,
-   "percent_verified": 86.7
+   "verified": 14,
+   "percent_verified": 93.3
   },
   {
    "id": "S1",
@@ -232,7 +232,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Completed earlier, but not verified for the current files",
+   "next_action": "None (verified)",
    "coverage": [
     {
      "index": 0,
@@ -240,7 +240,7 @@
      "covered": true,
      "by": [
       "EV-000240",
-      "EV-001611"
+      "EV-001617"
      ]
     },
     {
@@ -249,14 +249,16 @@
      "covered": true,
      "by": [
       "EV-000240",
-      "EV-001611"
+      "EV-001617"
      ]
     },
     {
      "index": 2,
      "text": "tests green",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-001618"
+     ]
     }
    ],
    "evidence": [
@@ -2305,9 +2307,40 @@
      "covers": [
       2
      ]
+    },
+    {
+     "id": "EV-001617",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-01/EV-001617-script.txt",
+     "sha256": "cdfe4c75a90b",
+     "command": "script project_runtime/checks/git_clean.py",
+     "exit_code": 0,
+     "at": 1797575987660,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-001618",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-01/EV-001618-pytest.txt",
+     "sha256": "ce2c0a33835b",
+     "command": "pytest tests",
+     "exit_code": 0,
+     "at": 1797576090674,
+     "covers": [
+      2
+     ]
     }
    ],
-   "verified": false,
+   "verified": true,
    "review": "exempt",
    "visual": "exempt",
    "files": "git",
@@ -2349,11 +2382,11 @@
    "artifacts": [
     "git log: dbe491c, 0469c05, 2e3a5e6, d3a63f8, e53d487"
    ],
-   "history_len": 71,
+   "history_len": 72,
    "last_event": {
     "event": "rechecked",
     "actor": "claude-lead",
-    "at": 1797386591780,
+    "at": 1797576090706,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -49646,7 +49679,7 @@
     {
      "id": "T-S0-01",
      "status": "completed",
-     "verified": false
+     "verified": true
     },
     {
      "id": "T-S0-09",
@@ -49658,7 +49691,7 @@
    "evidence_type": "V",
    "covered": true,
    "implementation": "complete",
-   "verification_status": "unverified"
+   "verification_status": "verified"
   },
   {
    "id": "R-PROC-15",
@@ -50127,14 +50160,6 @@
   }
  ],
  "events": [
-  {
-   "id": "T-S2-01",
-   "event": "completed",
-   "actor": "runner",
-   "at": 1797208068532,
-   "note": "all criteria covered by independent evidence",
-   "status": "completed"
-  },
   {
    "id": "T-S2-02",
    "event": "released",
@@ -50605,6 +50630,14 @@
    "actor": "runner",
    "at": 1797575664540,
    "note": "all criteria covered by independent evidence",
+   "status": "completed"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "rechecked",
+   "actor": "claude-lead",
+   "at": 1797576090706,
+   "note": "all criteria covered",
    "status": "completed"
   }
  ],
