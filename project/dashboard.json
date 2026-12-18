@@ -1,16 +1,16 @@
 {
- "generated_at": 1797386658629,
- "git_commit": "aa15ad4",
+ "generated_at": 1797575732414,
+ "git_commit": "dac0c1d",
  "git_dirty_tracked": true,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
  "trace_violations": [],
  "board": {
-  "new": 109,
+  "new": 108,
   "in_progress": 0,
   "blocked": 0,
   "in_review": 0,
-  "done": 49
+  "done": 50
  },
  "adhoc_tasks": [
   "T-A-002",
@@ -21,12 +21,12 @@
  ],
  "totals": {
   "tasks": 160,
-  "completed": 49,
+  "completed": 50,
   "in_progress": 0,
   "blocked": 0,
-  "remaining": 109,
+  "remaining": 108,
   "cancelled": 2,
-  "ready": 7,
+  "ready": 6,
   "awaiting_approval": 0,
   "verified": 49
  },
@@ -45,9 +45,9 @@
   "plan_coverage_mapped": 444,
   "implementation": {
    "n/a": 22,
-   "complete": 78,
-   "not_started": 329,
-   "in_progress": 42
+   "complete": 79,
+   "not_started": 327,
+   "in_progress": 43
   },
   "verification": {
    "n/a": 22,
@@ -57,14 +57,14 @@
   },
   "plan_implementation": {
    "n/a": 22,
-   "complete": 66,
-   "not_started": 320,
-   "in_progress": 36
+   "complete": 67,
+   "not_started": 318,
+   "in_progress": 37
   },
   "plan_verification": {
    "n/a": 22,
-   "verified": 44,
-   "unverified": 356,
+   "verified": 45,
+   "unverified": 355,
    "legacy_verified": 22
   }
  },
@@ -79,8 +79,8 @@
    "blocked": 0,
    "remaining": 0,
    "cancelled": 1,
-   "verified": 14,
-   "percent_verified": 93.3
+   "verified": 13,
+   "percent_verified": 86.7
   },
   {
    "id": "S1",
@@ -100,13 +100,13 @@
    "name": "Memory integrity, write path, person model",
    "gate": "X-04 (fresh write path) and X-06 (deletion) pass; integrity tests pass; backup and restore drill done",
    "total": 15,
-   "completed": 3,
+   "completed": 4,
    "in_progress": 0,
    "blocked": 0,
-   "remaining": 12,
+   "remaining": 11,
    "cancelled": 0,
-   "verified": 3,
-   "percent_verified": 20.0
+   "verified": 4,
+   "percent_verified": 26.7
   },
   {
    "id": "S3",
@@ -184,12 +184,6 @@
    "next_action": "Start (owner role: developer)"
   },
   {
-   "id": "T-S2-05",
-   "title": "Expiry enforced at read time",
-   "owner_role": "developer",
-   "next_action": "Start (owner role: developer)"
-  },
-  {
    "id": "T-S2-07",
    "title": "Person model v1",
    "owner_role": "developer",
@@ -238,7 +232,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "None (verified)",
+   "next_action": "Completed earlier, but not verified for the current files",
    "coverage": [
     {
      "index": 0,
@@ -261,10 +255,8 @@
     {
      "index": 2,
      "text": "tests green",
-     "covered": true,
-     "by": [
-      "EV-001612"
-     ]
+     "covered": false,
+     "by": []
     }
    ],
    "evidence": [
@@ -2303,7 +2295,7 @@
      "id": "EV-001612",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-01/EV-001612-pytest.txt",
      "sha256": "1f6c75ee0fe6",
@@ -2315,7 +2307,7 @@
      ]
     }
    ],
-   "verified": true,
+   "verified": false,
    "review": "exempt",
    "visual": "exempt",
    "files": "git",
@@ -25209,9 +25201,9 @@
    "stage": "S2",
    "title": "Expiry enforced at read time",
    "kind": "code",
-   "status": "ready",
-   "effective_status": "ready",
-   "assigned_agent": null,
+   "status": "completed",
+   "effective_status": "completed",
+   "assigned_agent": "claude-lead",
    "owner_role": "developer",
    "requirements": [
     "R-P08-11",
@@ -25230,43 +25222,134 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Start (owner role: developer)",
+   "next_action": "None (verified)",
    "coverage": [
     {
      "index": 0,
      "text": "An expired memory is never returned even if cleanup has not run",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-001615"
+     ]
     },
     {
      "index": 1,
      "text": "test fails if the filter is removed",
-     "covered": false,
-     "by": []
+     "covered": true,
+     "by": [
+      "EV-001615"
+     ]
     }
    ],
-   "evidence": [],
-   "verified": false,
-   "review": "missing",
+   "evidence": [
+    {
+     "id": "EV-001613",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-05/EV-001613-code-review.md",
+     "sha256": "26bd165dafe2",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797575613921,
+     "covers": []
+    },
+    {
+     "id": "EV-001614",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-05/EV-001614-code-review.md",
+     "sha256": "fe4cf6c7b1d5",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1797575648219,
+     "covers": []
+    },
+    {
+     "id": "EV-001615",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-05/EV-001615-pytest.txt",
+     "sha256": "25e01c56f6f1",
+     "command": "pytest tests/test_expiry_read_time.py",
+     "exit_code": 0,
+     "at": 1797575659434,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-001616",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-05/EV-001616-ruff.txt",
+     "sha256": "158059767bb0",
+     "command": "ruff check src/eq_memory/retrieval.py tests/test_expiry_read_time.py",
+     "exit_code": 0,
+     "at": 1797575659519,
+     "covers": []
+    }
+   ],
+   "verified": true,
+   "review": "passed",
    "visual": "not needed",
    "files": "`retrieval.py`",
    "hours_estimate": 2.0,
    "legacy": false,
-   "checks": [],
-   "checks_defined_by": null,
+   "checks": [
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_expiry_read_time.py"
+     ],
+     "covers": [
+      0,
+      1
+     ],
+     "no_skips": true,
+     "inputs": [
+      "tests/test_expiry_read_time.py",
+      "src/eq_memory/retrieval.py",
+      "src/eq_memory/lifecycle.py"
+     ]
+    },
+    {
+     "tool": "ruff",
+     "args": [
+      "check",
+      "src/eq_memory/retrieval.py",
+      "tests/test_expiry_read_time.py"
+     ],
+     "covers": [],
+     "inputs": [
+      "tests/test_expiry_read_time.py",
+      "src/eq_memory/retrieval.py",
+      "src/eq_memory/lifecycle.py"
+     ]
+    }
+   ],
+   "checks_defined_by": "claude-lead",
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 6,
+   "history_len": 10,
    "last_event": {
-    "event": "released",
-    "actor": "system",
-    "at": 1797270535196,
-    "note": "dependencies and stage gate satisfied"
+    "event": "completed",
+    "actor": "runner",
+    "at": 1797575664540,
+    "note": "all criteria covered by independent evidence"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
-   "column": "new",
+   "column": "done",
    "created_by": null,
    "adhoc": false
   },
@@ -40702,8 +40785,8 @@
    "tasks": [
     {
      "id": "T-S2-05",
-     "status": "ready",
-     "verified": false
+     "status": "completed",
+     "verified": true
     },
     {
      "id": "T-S2-08",
@@ -40714,7 +40797,7 @@
    "verification": "expiry tests",
    "evidence_type": "P",
    "covered": true,
-   "implementation": "not_started",
+   "implementation": "in_progress",
    "verification_status": "unverified"
   },
   {
@@ -40801,15 +40884,15 @@
    "tasks": [
     {
      "id": "T-S2-05",
-     "status": "ready",
-     "verified": false
+     "status": "completed",
+     "verified": true
     }
    ],
    "verification": "test fails if the check is removed",
    "evidence_type": "P",
    "covered": true,
-   "implementation": "not_started",
-   "verification_status": "unverified"
+   "implementation": "complete",
+   "verification_status": "verified"
   },
   {
    "id": "R-P09-01",
@@ -49563,7 +49646,7 @@
     {
      "id": "T-S0-01",
      "status": "completed",
-     "verified": true
+     "verified": false
     },
     {
      "id": "T-S0-09",
@@ -49575,7 +49658,7 @@
    "evidence_type": "V",
    "covered": true,
    "implementation": "complete",
-   "verification_status": "verified"
+   "verification_status": "unverified"
   },
   {
    "id": "R-PROC-15",
@@ -50046,38 +50129,6 @@
  "events": [
   {
    "id": "T-S2-01",
-   "event": "retry",
-   "actor": "claude-lead",
-   "at": 1797207995745,
-   "note": "",
-   "status": "ready"
-  },
-  {
-   "id": "T-S2-01",
-   "event": "checks_defined",
-   "actor": "claude-lead",
-   "at": 1797207995841,
-   "note": "2 check(s) defined by claude-lead",
-   "status": "ready"
-  },
-  {
-   "id": "T-S2-01",
-   "event": "started",
-   "actor": "claude-lead",
-   "at": 1797208014185,
-   "note": "",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S2-01",
-   "event": "submitted",
-   "actor": "claude-lead",
-   "at": 1797208014285,
-   "note": "lint check command corrected; code unchanged",
-   "status": "awaiting_verification"
-  },
-  {
-   "id": "T-S2-01",
    "event": "completed",
    "actor": "runner",
    "at": 1797208068532,
@@ -50522,6 +50573,38 @@
    "actor": "claude-lead",
    "at": 1797386591780,
    "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-05",
+   "event": "started",
+   "actor": "claude-lead",
+   "at": 1797575328637,
+   "note": "",
+   "status": "in_progress"
+  },
+  {
+   "id": "T-S2-05",
+   "event": "checks_defined",
+   "actor": "claude-lead",
+   "at": 1797575456993,
+   "note": "2 check(s) defined by claude-lead",
+   "status": "in_progress"
+  },
+  {
+   "id": "T-S2-05",
+   "event": "submitted",
+   "actor": "claude-lead",
+   "at": 1797575457092,
+   "note": "tests with teeth for read-time expiry; no source change",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S2-05",
+   "event": "completed",
+   "actor": "runner",
+   "at": 1797575664540,
+   "note": "all criteria covered by independent evidence",
    "status": "completed"
   }
  ],
