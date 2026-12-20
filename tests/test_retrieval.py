@@ -5,6 +5,7 @@ Uses a deterministic stand-in embedder, so no model files are needed.
 
 import numpy as np
 import pytest
+from old_files import drop_newer_tables
 
 from eq_memory.embedding import HashEmbedder
 from eq_memory.model import (
@@ -219,11 +220,7 @@ def downgrade(store, version):
     db = store._db
     for trigger in ("audit_no_update", "audit_no_delete", "audit_append_only"):
         db.execute(f"DROP TRIGGER {trigger}")
-    for trigger in ("settings_retention_range_insert", "settings_retention_range_update", "turns_identity_fixed",
-                    "turns_erased_stays", "turns_no_delete", "turns_no_overwrite"):
-        db.execute(f"DROP TRIGGER {trigger}")
-    for table in ("turns", "settings", "pinned_conversations"):
-        db.execute(f"DROP TABLE {table}")
+    drop_newer_tables(db)
     db.execute("ALTER TABLE audit_log DROP COLUMN prev_hash")
     db.execute("ALTER TABLE audit_log DROP COLUMN row_hash")
     db.execute("DROP TABLE idempotency")

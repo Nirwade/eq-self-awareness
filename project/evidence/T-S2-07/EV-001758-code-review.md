@@ -1,0 +1,1 @@
+No file under src/eq_person, src/eq_memory or tests is newer than the last review (EV-001670); person tests pass. New 9b and the 9a sentences read as future work (T-S2-12/13/14 not built; the 9 note still lists the pending candidate as not built). Only cosmetic note: 9b sits before 9a. Stands.

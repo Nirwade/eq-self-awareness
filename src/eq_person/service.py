@@ -1,0 +1,261 @@
+"""Person model v1 (M11): evidence-backed claims in three layers (spec 09 section 9).
+
+A claim says "this is true of the person" and carries a confidence built only from evidence. Evidence counts once
+per source type per day. A claim moves up (current, evolving, stable) only on repeated evidence, and the top layer
+needs the person's own confirmation. Nothing is ever deleted: closed claims, evidence and history stay.
+"""
+
+from __future__ import annotations
+
+import secrets
+from collections.abc import Callable
+from dataclasses import replace
+
+from eq_memory.model import Actor, AuditRow, NotFound, RuleViolation
+from eq_memory.service import _now_ms
+from eq_memory.sqlite_store import SqliteMemoryStore
+from eq_person import repo
+from eq_person.model import (
+    DEMOTE_BELOW,
+    EXCLUSIVE_KEYS,
+    TRANSIENT_LIFETIME_MS,
+    Claim,
+    ClaimStatus,
+    Event,
+    EvidenceRow,
+    HistoryRow,
+    Layer,
+    Polarity,
+    SourceType,
+    confidence,
+    day_of,
+    evidence_weight,
+    next_layer,
+)
+
+FUTURE_SKEW_MS = 5 * 60_000  # evidence may be dated a little ahead of the clock, never further
+_TEXT_MAX = 500  # key, value and context are short labels, not conversation text
+
+
+def _check_text(value: object, what: str, *, allow_empty: bool = False) -> str:
+    if not isinstance(value, str) or len(value) > _TEXT_MAX or (not allow_empty and not value.strip()):
+        raise RuleViolation(f"A claim {what} is a short piece of text")
+    return value.strip()
+
+
+class PersonModel:
+    def __init__(self, store: SqliteMemoryStore, clock: Callable[[], int] = _now_ms) -> None:
+        self.store = store
+        self._clock = clock  # the only source of time: tests move it, nothing reads the system clock here
+
+    @property
+    def _db(self):
+        return self.store.connection
+
+    # --- adding evidence ------------------------------------------------------------
+
+    def observe(self, key: str, value: str, source: SourceType, *, turn_id: str | None = None,
+                memory_id: str | None = None, context: str = "", at: int | None = None,
+                transient: bool = False, exclusive: bool | None = None) -> Claim:
+        """Evidence that supports the claim (key, value, context). Creates the claim if there is none.
+
+        `transient` marks a passing state ("I'm tired today"): it expires 48 hours after its last support and is
+        never promoted. Every other claim is a lasting fact and stays until it is changed, contradicted or removed.
+        `exclusive` (by default true for keys like employer) means the key holds one value at a time: when the
+        person states a different value, the old claim is closed as superseded, keeps its history and points at the
+        new one. Weaker evidence (observed or inferred) for a different value only counts against the old claim.
+        """
+        key, value, context = (_check_text(key, "key"), _check_text(value, "value"),
+                               _check_text(context, "context", allow_empty=True))
+        when = self._when(at)
+        self._check_source(turn_id, memory_id)
+        slot = key in EXCLUSIVE_KEYS if exclusive is None else exclusive
+        if slot and transient:
+            raise RuleViolation("A passing state cannot hold a one-value slot such as an employer")
+        with self.store.transaction():
+            self._close_timed_out(self._clock())  # by the clock, never by a time the caller names
+            claim = repo.find_active(self._db, key, value, context)
+            if claim is not None and (claim.transient != transient or claim.exclusive != slot):
+                raise RuleViolation("This claim already exists as a different kind (passing or lasting, one-value or not)")
+            if claim is None:
+                holder = repo.find_active_slot(self._db, key, context) if slot else None
+                if holder is None and not slot and repo.find_active_slot(self._db, key, context) is not None:
+                    raise RuleViolation("This key holds one value at a time; pass exclusive=True")
+                if holder is not None and source is not SourceType.USER_STATED:
+                    return self._record(holder, source, Polarity.CONTRADICT, turn_id, memory_id, when)
+                if holder is not None and when < (repo.last_user_statement_at(self._db, holder.claim_id) or 0):
+                    raise RuleViolation("This statement is older than the current value, so it cannot replace it")
+                claim = self._create(key, value, context, when, transient, slot, replacing=holder)
+            return self._record(claim, source, Polarity.SUPPORT, turn_id, memory_id, when)
+
+    def contradict(self, key: str, value: str, source: SourceType, *, turn_id: str | None = None,
+                   memory_id: str | None = None, context: str = "", sibling_value: str | None = None,
+                   at: int | None = None) -> Claim:
+        """Evidence against the active claim (key, value).
+
+        If the contradiction names a context ("not when I'm tired") the claim itself is not weakened: a sibling
+        claim for that context is created from `sibling_value` and returned instead.
+        """
+        key, value = _check_text(key, "key"), _check_text(value, "value")
+        context = _check_text(context, "context", allow_empty=True)
+        when = self._when(at)
+        self._check_source(turn_id, memory_id)
+        with self.store.transaction():
+            self._close_timed_out(self._clock())
+            claim = repo.find_active(self._db, key, value, "")
+            if claim is None:
+                raise NotFound(f"no active claim {key!r} = {value!r}")
+            if context:
+                if sibling_value is None:
+                    raise RuleViolation("A contradiction with a context needs the value that holds in that context")
+                return self.observe(key, sibling_value, source, turn_id=turn_id, memory_id=memory_id,
+                                    context=context, at=when)
+            return self._record(claim, source, Polarity.CONTRADICT, turn_id, memory_id, when)
+
+    # --- what only the person decides -----------------------------------------------
+
+    def confirm(self, claim_id: str, actor: Actor) -> Claim:
+        """The person confirms a claim. Only a human can: this is what lets a claim become stable."""
+        self._human_only(actor, "confirm")
+        with self.store.transaction():
+            claim = self._open_claim(claim_id)
+            if claim.user_confirmed:
+                return claim
+            now = self._clock()
+            claim = replace(claim, user_confirmed=True, updated_at=now)
+            repo.update_claim(self._db, claim)
+            repo.add_history(self._db, claim, Event.CONFIRMED, now)
+            self.store.add_audit(AuditRow(None, "claim_confirmed", actor, claim.claim_id, now))
+            return self._promote(claim, now)
+
+    def retract(self, claim_id: str, actor: Actor) -> Claim:
+        """The person says the claim is wrong. It closes at once, whatever its layer."""
+        self._human_only(actor, "retract")
+        with self.store.transaction():
+            claim = self._open_claim(claim_id)
+            now = self._clock()
+            claim = replace(claim, status=ClaimStatus.RETRACTED, updated_at=now)
+            repo.update_claim(self._db, claim)
+            repo.add_history(self._db, claim, Event.RETRACTED, now)
+            self.store.add_audit(AuditRow(None, "claim_retracted", actor, claim.claim_id, now))
+            return claim
+
+    # --- reading --------------------------------------------------------------------
+
+    def get(self, claim_id: str) -> Claim:
+        claim = repo.get_claim(self._db, claim_id)
+        if claim is None:
+            raise NotFound(claim_id)
+        return claim
+
+    def active_claims(self, key: str | None = None, now: int | None = None) -> list[Claim]:
+        """Claims in force now. A passing state past its 48 hours is hidden even if no sweep has run."""
+        moment = self._clock() if now is None else now
+        return [c for c in repo.list_claims(self._db, key)
+                if c.status is ClaimStatus.ACTIVE and (c.expires_at is None or c.expires_at > moment)]
+
+    def all_claims(self, key: str | None = None) -> list[Claim]:
+        """Every claim including closed ones: the history of what was believed."""
+        return repo.list_claims(self._db, key)
+
+    def evidence(self, claim_id: str) -> list[EvidenceRow]:
+        self.get(claim_id)
+        return repo.list_evidence(self._db, claim_id)
+
+    def history(self, claim_id: str) -> list[HistoryRow]:
+        self.get(claim_id)
+        return repo.list_history(self._db, claim_id)
+
+    def expire_current(self, now: int | None = None) -> int:
+        """Close passing states nobody supported within 48 hours. Returns how many."""
+        moment = self._clock() if now is None else now
+        with self.store.transaction():
+            return self._close_timed_out(moment)
+
+    # --- inside ---------------------------------------------------------------------
+
+    def _when(self, at: int | None) -> int:
+        now = self._clock()
+        when = now if at is None else at
+        if isinstance(when, bool) or not isinstance(when, int) or not 0 <= when <= now + FUTURE_SKEW_MS:
+            raise RuleViolation("Evidence time must be milliseconds since 1970 and cannot be in the future")
+        # A timestamp says when evidence was recorded. Up to 5 minutes ahead is clock drift and is accepted, but it
+        # counts as "now": a time ahead of the clock never makes evidence newer or a claim last longer.
+        return min(when, now)
+
+    def _check_source(self, turn_id: str | None, memory_id: str | None) -> None:
+        if (turn_id is None) == (memory_id is None):
+            raise RuleViolation("Evidence must point at exactly one turn or one memory")
+        if turn_id is not None and self.store.get_turn(turn_id) is None:
+            raise NotFound(f"turn {turn_id}")
+        if memory_id is not None and self.store.get(memory_id) is None:
+            raise NotFound(f"memory {memory_id}")
+
+    @staticmethod
+    def _human_only(actor: Actor, what: str) -> None:
+        if actor is not Actor.HUMAN:
+            raise RuleViolation(f"Only the person can {what} a claim")
+
+    def _open_claim(self, claim_id: str) -> Claim:
+        claim = self.get(claim_id)
+        if claim.status is not ClaimStatus.ACTIVE:
+            raise RuleViolation(f"This claim is {claim.status.value}")
+        return claim
+
+    def _create(self, key: str, value: str, context: str, when: int, transient: bool, exclusive: bool,
+                replacing: Claim | None = None) -> Claim:
+        claim_id = f"clm_{when:012x}{secrets.token_hex(6)}"
+        if replacing is not None:  # close the old value first: the slot holds one active claim
+            self._db.execute("PRAGMA defer_foreign_keys = ON")  # the old row points at the new row, written next
+            closed = replace(replacing, status=ClaimStatus.SUPERSEDED, updated_at=when, replaced_by=claim_id)
+            repo.update_claim(self._db, closed)
+            repo.add_history(self._db, closed, Event.SUPERSEDED, when, replaced_by=claim_id)
+        claim = Claim(claim_id, key, value, context, transient, exclusive, Layer.CURRENT, ClaimStatus.ACTIVE,
+                      1.0, 1.0, False, when, when, when + TRANSIENT_LIFETIME_MS if transient else None)
+        repo.insert_claim(self._db, claim)
+        repo.add_history(self._db, claim, Event.CREATED, when)
+        return claim
+
+    def _record(self, claim: Claim, source: SourceType, polarity: Polarity, turn_id: str | None,
+                memory_id: str | None, when: int) -> Claim:
+        day = day_of(when)
+        counted = not repo.counted_already(self._db, claim.claim_id, source, polarity, day)
+        weight = evidence_weight(source, polarity, claim.layer)
+        repo.add_evidence(self._db, claim.claim_id, source, polarity, weight, day, when, counted, turn_id, memory_id)
+        alpha, beta = repo.totals(self._db, claim.claim_id)
+        expires = claim.expires_at
+        if claim.transient and polarity is Polarity.SUPPORT:
+            expires = max(expires or 0, when + TRANSIENT_LIFETIME_MS)  # supported again: the 48 hours start over
+        claim = replace(claim, alpha=alpha, beta=beta, updated_at=when, expires_at=expires)
+        repo.update_claim(self._db, claim)
+        repo.add_history(self._db, claim, Event.SUPPORT if polarity is Polarity.SUPPORT else Event.CONTRADICT, when)
+        if confidence(alpha, beta) < DEMOTE_BELOW:
+            return self._demote(claim, when)
+        return self._promote(claim, when)
+
+    def _promote(self, claim: Claim, now: int) -> Claim:
+        if claim.transient:
+            return claim  # a passing state never becomes a lasting layer
+        days = repo.support_days(self._db, claim.claim_id)
+        while True:
+            layer = next_layer(claim.layer, claim.confidence, claim.user_confirmed, days)
+            if layer is claim.layer:
+                return claim
+            claim = replace(claim, layer=layer, updated_at=now)
+            repo.update_claim(self._db, claim)
+            repo.add_history(self._db, claim, Event.PROMOTED, now)
+
+    def _demote(self, claim: Claim, now: int) -> Claim:
+        claim = replace(claim, status=ClaimStatus.SUPERSEDED, updated_at=now)
+        repo.update_claim(self._db, claim)
+        repo.add_history(self._db, claim, Event.DEMOTED, now)
+        return claim
+
+    def _close_timed_out(self, now: int) -> int:
+        closed = 0
+        for claim_id in repo.timed_out_ids(self._db, now):
+            claim = replace(self.get(claim_id), status=ClaimStatus.EXPIRED, updated_at=now)
+            repo.update_claim(self._db, claim)
+            repo.add_history(self._db, claim, Event.EXPIRED, now)
+            closed += 1
+        return closed

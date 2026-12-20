@@ -469,7 +469,7 @@ def test_a_database_from_the_previous_release_upgrades_and_keeps_its_memories(tm
     old = tmp_path / "sql"
     old.mkdir()
     for path in migrations.FOLDER.glob("*.sql"):
-        if not path.name.startswith("0007_"):
+        if int(path.name[:4]) < 7:
             shutil.copy(path, old / path.name)
     real = migrations.FOLDER
     migrations.FOLDER = old

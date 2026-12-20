@@ -430,6 +430,7 @@ ALLOWED_IMPORTS: dict[str, set[str]] = {
     "eq_core": set(),  # adapters.py may reach eq_memory lazily (checked separately)
     "eq_layer": set(),
     "eq_memory": set(),
+    "eq_person": {"eq_memory"},  # claims live in the memory database; it reads turns and uses the store
     "eq_quantum": set(),
     "eq_safety": {"eq_consent", "eq_core"},
     "eq_self": {"eq_core"},

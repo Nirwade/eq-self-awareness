@@ -649,7 +649,12 @@
    "same-day repeats count once",
    "stable needs user confirmation",
    "history kept",
-   "clock injected"
+   "clock injected",
+   "a claim still works after its source turn text expires (test); the memory and evidence-link version is tested in T-S2-04",
+   "only passing (transient) states expire after 48 hours; lasting facts stay until changed or removed (test)",
+   "a changed fact in a one-value slot (employer) replaces the old one, keeps its history and never leaves two active (test)",
+   "evidence up to 5 minutes ahead of the clock is accepted and counted as now, later is refused, and a future time is never proof of newer (test)",
+   "a derived fact outlives the deletion of its source conversation text (test)"
   ],
   "evidence_expected": "pytest.txt",
   "deps": [
@@ -688,7 +693,8 @@
   "acceptance": [
    "Plan in file 08 section 7: write-ahead deletion journal, resumable after a crash at any step",
    "layer registry",
-   "sweep"
+   "sweep",
+   "deleting a turn never deletes the claims or memories derived from it; deleting a memory follows its own rules and decides whether claims resting only on it are forgotten; person_claims text is removed from the live file and backups when that happens (test)"
   ],
   "evidence_expected": "pytest.txt (crash tests at every step)",
   "deps": [
@@ -707,7 +713,8 @@
   "acceptance": [
    "Policy and tooling in file 08 section 9",
    "the sweep covers every location the policy lists",
-   "honest statement of what cannot be proven"
+   "honest statement of what cannot be proven",
+   "the sweep covers person_claims, claim_evidence and claim_history in the live file and in backups"
   ],
   "evidence_expected": "pytest.txt, approval.md",
   "deps": [
@@ -732,6 +739,79 @@
   ],
   "dep_notes": [],
   "hours": 2.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-12",
+  "stage": "S2",
+  "title": "Ongoing activity continuity",
+  "files": "`src/eq_person/activities.py`",
+  "acceptance": [
+   "Spec 09 section 9a",
+   "a mention of work in progress is stored as an ongoing activity with a status",
+   "later mentions (day 3, day 7) are matched to the same activity by semantic similarity, project context, previous status and time gap, and the previous context is retrieved",
+   "a gap of several days does not break continuity; a different activity starts a new one",
+   "unclear matches ask the person",
+   "'almost done' records progress only; 'I finished' sets completion_claimed, never completed",
+   "tested with the real embedding model (synonyms and rephrasings)",
+   "clock injected",
+   "history kept",
+   "retrieves the previous activity's actual context: what was completed, what remains, and where the person left off, not only that a message looks similar (test)",
+   "stores per activity what is done, what remains and the last stopping point, updated from each later mention (test)"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-07",
+   "T-S2-04"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-13",
+  "stage": "S2",
+  "title": "Project progress evidence check",
+  "files": "`src/eq_person/progress.py`",
+  "acceptance": [
+   "Spec 09 section 9a",
+   "with the person's read-only permission (consent ledger), inspects commits, completed tasks, tests and deployment status and reports what the evidence shows",
+   "completed is never set from wording alone",
+   "inaccessible or insufficient evidence asks the person to confirm and keeps completion_claimed",
+   "no access control is bypassed and nothing is run without its own consent",
+   "timestamp validation stays separate: a future timestamp is never proof of progress",
+   "keeps 'completion claimed by the person' and 'completion verified from project evidence' as two separate states; only verified evidence or the person's own later confirmation after being shown the evidence gap sets completed (test)",
+   "a message saying the work is finished never marks a project complete on its own, with or without accessible files (test)"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-12",
+   "T-S1-04"
+  ],
+  "dep_notes": [],
+  "hours": 8.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-14",
+  "stage": "S2",
+  "title": "Pending candidate claims",
+  "files": "`src/eq_person/candidates.py`",
+  "acceptance": [
+   "Spec 09 section 9b",
+   "an inferred or observed new value for a one-value slot is saved as a pending candidate with its evidence, never active",
+   "the person is asked once to confirm, correct or reject it",
+   "confirming makes it the active claim and supersedes the old one with history kept",
+   "a rejection is kept so the same evidence does not ask again",
+   "candidates never change what the system says about the person until confirmed",
+   "clock injected"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-07"
+  ],
+  "dep_notes": [],
+  "hours": 5.0,
   "kind": "code"
  },
  {

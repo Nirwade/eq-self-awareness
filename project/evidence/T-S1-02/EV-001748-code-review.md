@@ -1,0 +1,1 @@
+Doc 09 changed only in the hunk at section 9 (line 177 on); section 7 (safety, line 125) and src/eq_safety, src/eq_core, src/eq_ui and their tests are untouched (git diff). Tests pass, ruff clean. All three tasks stand.

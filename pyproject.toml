@@ -23,7 +23,7 @@ eq-chat = "eq_ui.server:main"
 eq-diag = "eq_core.diagnostics:main"
 
 [tool.uv.build-backend]
-module-name = ["ai_data_worker", "eq_memory", "eq_layer", "eq_eval", "eq_ui", "eq_quantum", "eq_core", "eq_self", "eq_safety", "eq_consent"]
+module-name = ["ai_data_worker", "eq_memory", "eq_layer", "eq_eval", "eq_ui", "eq_quantum", "eq_core", "eq_self", "eq_safety", "eq_consent", "eq_person"]
 
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]

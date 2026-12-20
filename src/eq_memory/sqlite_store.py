@@ -292,6 +292,11 @@ class SqliteMemoryStore:
             raise
         return db
 
+    @property
+    def connection(self) -> sqlite3.Connection:
+        """The open connection, for the repository of another package (the person model). Keep SQL in repo.py files."""
+        return self._db
+
     @contextmanager
     def transaction(self) -> Iterator[None]:
         if self._depth:  # nested: join the outer transaction

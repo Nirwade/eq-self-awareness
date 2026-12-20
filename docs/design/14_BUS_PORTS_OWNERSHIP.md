@@ -37,6 +37,7 @@ Rule: the owner is the only writer. Everyone else reads or asks through a port o
 |---|---|---|
 | Signals, links, bus history, clock, uncertainty | `eq_core` | direct import (shared atoms) |
 | Memory records, versions, evidence links, uses, labels, embeddings, memory audit rows | `eq_memory` | `MemoryPort` |
+| Person claims, claim evidence, claim history (tables created by `eq_memory` migration 0008, one file per memory area) | `eq_person` | `PersonModel` |
 | Consent grants, revocations, the consent log, training-manifest candidate rows | `eq_consent` | `ConsentLedger.check` and `TrainingManifestGate` |
 | Safety verdicts, safety state, safety rules and wording | `eq_safety` | the gate function and its result object |
 | Self-awareness steps (observe, recognise, analyse, evaluate, adjust) and their messages | `eq_self` | bus signals |
@@ -56,6 +57,7 @@ Rule: the owner is the only writer. Everyone else reads or asks through a port o
 | `eq_layer` | nothing | |
 | `eq_memory` | nothing | memory knows no other package |
 | `eq_quantum` | nothing | isolated |
+| `eq_person` | `eq_memory` | uses the memory store and its turn log; SQL only in `eq_person/repo.py` |
 | `eq_safety` | `eq_consent`, `eq_core` | consent: only the crisis lookup permission (D-090) |
 | `eq_self` | `eq_core` | |
 | `eq_eval` | `eq_layer`, `eq_memory` | outer layer: runs scenarios |

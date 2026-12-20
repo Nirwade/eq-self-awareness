@@ -1,0 +1,6 @@
+$ pytest tests/test_integrity.py tests/test_migrations.py tests/test_audit.py tests/test_retrieval.py
+(exit 0, 15.6s)
+
+........................................................................ [ 56%]
+.......................................................                  [100%]
+127 passed in 15.45s

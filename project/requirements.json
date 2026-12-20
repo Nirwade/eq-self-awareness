@@ -1121,7 +1121,8 @@
   "evidence_type": "P",
   "tasks": [
    "T-S2-07",
-   "T-S3-06"
+   "T-S3-06",
+   "T-S2-12"
   ],
   "verification_text": "update tests"
  },
@@ -1444,7 +1445,8 @@
   "evidence_type": "R",
   "tasks": [
    "T-S2-07",
-   "X-03"
+   "X-03",
+   "T-S2-12"
   ],
   "verification_text": "pattern tests; EXP-03"
  },
@@ -3459,7 +3461,8 @@
   "tasks": [
    "T-S2-07",
    "T-LEG-02",
-   "T-LEG-05"
+   "T-LEG-05",
+   "T-S2-12"
   ],
   "verification_text": "tests"
  },
@@ -3625,7 +3628,9 @@
   "evidence_type": "P",
   "tasks": [
    "T-S2-07",
-   "T-S3-07"
+   "T-S3-07",
+   "T-S2-13",
+   "T-S2-14"
   ],
   "verification_text": "user-confirm tests"
  },
@@ -3702,7 +3707,9 @@
   "tasks": [
    "T-S2-07",
    "T-LEG-02",
-   "T-LEG-05"
+   "T-LEG-05",
+   "T-S2-13",
+   "T-S2-14"
   ],
   "verification_text": "tests: source field and display rule"
  },

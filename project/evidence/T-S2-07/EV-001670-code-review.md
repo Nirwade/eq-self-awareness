@@ -1,0 +1,1 @@
+T-S2-07 final delta: the older rule now compares with the latest user_stated support of the holder. Probes: old Globant replay still refused; statement 2 min before a confirm and a day-5 statement after a day-10 observed contradiction are now accepted; in-order backfill and other-context holders fine. Tests pass, ruff clean. No serious findings.

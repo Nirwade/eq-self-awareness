@@ -9,6 +9,7 @@ from contextlib import closing
 from pathlib import Path
 
 import pytest
+from old_files import NEWER_TABLES
 
 from eq_memory import migrations
 from eq_memory.model import (
@@ -58,7 +59,8 @@ def test_every_child_table_is_listed_here(tmp_path):
     db = open_memory(tmp_path).store._db
     with_keys = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")
                  if db.execute(f"PRAGMA foreign_key_list({r[0]})").fetchall()}
-    assert with_keys == set(CHILD_TABLES) == set(ORPHANS)
+    # the person model tables (version 8) have their own foreign-key tests in test_person_model.py
+    assert with_keys - set(NEWER_TABLES) == set(CHILD_TABLES) == set(ORPHANS)
 
 
 def test_foreign_keys_are_on_and_clean(tmp_path):
@@ -175,7 +177,7 @@ NOT_A_READ = {"open", "close", "transaction", "insert", "replace", "put_idempote
               "add_version", "purge_versions", "add_use", "put_evidence", "add_label", "add_audit",
               "bump_index_version", "set_embedding_model", "put_embedding", "delete_embedding",
               "clear_embeddings", "insert_turn", "redact_turn", "erase_turn", "erase_conversation_turns",
-              "expire_turns", "put_setting", "pin_conversation", "unpin_conversation"}
+              "expire_turns", "put_setting", "pin_conversation", "unpin_conversation", "connection"}
 
 
 def test_every_store_method_is_covered_by_the_isolation_test():
