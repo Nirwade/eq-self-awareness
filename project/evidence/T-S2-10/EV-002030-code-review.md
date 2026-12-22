@@ -1,0 +1,1 @@
+Doc 08 section 9a activities row checked against code and probes: open questions blanked always (live and backups), activities forgotten only when asked and otherwise kept and reported, sweep bytes only for forgotten, turn-sourced question not blanked on erase. All correct. Serious 0.

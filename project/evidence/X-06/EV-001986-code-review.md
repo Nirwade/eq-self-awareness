@@ -1,0 +1,1 @@
+X-06 re-review: activity and activity_crash arms (result-v5 126/126). Positive control checks activity words live and in backups; kill points verified by exit code 9; keep mode checks words stay; 5 mutations caught on the new arms. Limit stated in report: reader stubbed, no language model.

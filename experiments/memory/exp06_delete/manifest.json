@@ -1,12 +1,12 @@
 {
- "name": "exp06-v4",
+ "name": "exp06-v5",
  "files": [
   {
    "file": "items.jsonl",
-   "sha256": "3c83c23b6a6adf91a55dad581d41d2aa97ad022d9d2ad1232a17a3b2a7280265",
-   "bytes": 47462,
+   "sha256": "93c30441846b88451ca27e15d802e6eb9b19ddff2ad22748b125478a1fa95f1a",
+   "bytes": 64725,
    "split": ""
   }
  ],
- "manifest_hash": "77442e2d24003e85b26d2acd6ecff1a73de5b05445f2925d8c4be7474bd293fd"
+ "manifest_hash": "25122074e481d9b74354ef3b51ffc6577a8db2d8bcb5aeeadf84fc16d9d572c5"
 }

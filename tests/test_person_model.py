@@ -789,7 +789,9 @@ def test_a_time_just_past_midnight_but_within_the_tolerance_counts_for_today(wor
 
 def test_the_time_rule_only_judges_the_timestamp_not_what_the_evidence_says(world):
     # nothing in the person model reads project status; a timestamp is the time something was recorded
-    source = "\n".join(path.read_text(encoding="utf-8") for path in Path("src/eq_person").glob("*.py"))
+    # (ongoing activities, spec 09 section 9a, are a separate part of the package and are not claims)
+    source = "\n".join(Path("src/eq_person", name).read_text(encoding="utf-8")
+                       for name in ("model.py", "repo.py", "service.py"))
     assert "project" not in source.lower() and "complete" not in source.lower()
 
 

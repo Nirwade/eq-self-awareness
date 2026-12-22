@@ -1,0 +1,1 @@
+X-06 re-review after T-S2-12. The experiment (result-v4, 96/96) predates activities and has no activity arm; activity removal is covered by unit tests only (forget via memory deletion, forget(), restore of old backup, which I probed by hand: clean). Stated limit: extend the experiment with an activity arm. Existing claims remain true. Serious 0.

@@ -701,6 +701,35 @@ class SqliteMemoryStore:
     def path(self) -> Path | None:
         return self._path
 
+    def forget_activity(self, activity_id: str, now: int) -> bool:
+        """Remove an activity's words here and, once committed, from the backups."""
+        done = migrations.wipe_activity(self._db, activity_id, now)
+        self._turn_text_removed(int(done))
+        return done
+
+    def activities_resting_only_on(self, memory_id: str) -> list[str]:
+        """Activities every mention of which came from this memory alone."""
+        rows = self._db.execute(
+            "SELECT a.activity_id FROM activities a WHERE a.forgotten_at IS NULL "
+            "AND EXISTS (SELECT 1 FROM activity_mentions m WHERE m.activity_id = a.activity_id AND m.memory_id = ?) "
+            "AND NOT EXISTS (SELECT 1 FROM activity_mentions m WHERE m.activity_id = a.activity_id "
+            "AND (m.memory_id IS NOT ? OR m.turn_id IS NOT NULL)) ORDER BY a.activity_id",
+            (memory_id, memory_id)).fetchall()
+        return [r[0] for r in rows]
+
+    def activity_words(self, activity_id: str) -> str:
+        row = self._db.execute("SELECT name, project, stopped_at FROM activities WHERE activity_id = ?",
+                               (activity_id,)).fetchone()
+        items = self._db.execute("SELECT text FROM activity_items WHERE activity_id = ? ORDER BY item_id",
+                                 (activity_id,)).fetchall()
+        return " ".join([*(row or ()), *(r[0] for r in items)])
+
+    def forget_open_questions(self, memory_id: str) -> None:
+        """Blank what was read from this memory and is still waiting for the person's answer."""
+        cursor = self._db.execute("UPDATE activity_mentions SET reading = '' WHERE memory_id = ? "
+                                  "AND activity_id IS NULL AND reading <> ''", (memory_id,))
+        self._turn_text_removed(cursor.rowcount)
+
     def claim_words(self, claim_id: str) -> str:
         row = self._db.execute("SELECT key, value, context FROM person_claims WHERE claim_id = ?",
                                (claim_id,)).fetchone()

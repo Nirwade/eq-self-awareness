@@ -1,0 +1,1 @@
+T-S2-12 re-review. Serious 0. Real-model probes: false-finished 1 of 29 negatives (part named 'week'); injections no longer set finished; 0 of 5 different-activity pairs merged; 4 of 12 true continuations asked (safe cost), 1 split. Limits: project fragmentation, unanswered questions keep read text, near-duplicate item wording, linear cost per activity.

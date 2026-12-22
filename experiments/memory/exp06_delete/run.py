@@ -20,6 +20,7 @@ import random
 import subprocess
 import sys
 import tempfile
+from dataclasses import asdict
 from pathlib import Path
 
 import turbovec
@@ -44,17 +45,20 @@ from eq_memory.model import (
 )
 from eq_memory.retrieval import MemorySearch
 from eq_memory.turns import TurnLog
-from eq_person import PersonModel
+from eq_person import PersonModel, activity_repo
 from eq_person import SourceType as Evidence
+from eq_person.activities import Activities, Reading
 from project_runtime.experiments import final_run, write_manifest
 
 NS = Namespace("synthetic")
 SEED = 6
-DATASET = "v4"
+DATASET = "v5"
 NOW = DeleteReason.USER_REQUESTED
 BACKENDS = ("turbovec", "exact")
 CLAIMS = ("none", "forget", "keep", "shared")  # claims resting on the memory, and what the person chose
 REMOVALS = ("erase", "conversation", "expire", "redact")  # the ways a saved turn loses its text
+# how an ongoing activity learned from the memory is removed (or kept, or still only an unanswered question)
+ACTIVITY_MODES = ("memory_forget", "direct", "keep", "question")
 DAY_MS = 86_400_000
 CRASH_POINTS = ("inside_transaction", "database", "vector_index", "backups", "mid_backup_wipe", "sweep")
 
@@ -76,11 +80,21 @@ def make_items() -> list[dict]:
     for backend, removal in itertools.product(BACKENDS, REMOVALS):
         items.append({"case": f"t{len(items):03d}", "arm": "turn", "backend": backend, "removal": removal,
                       "updated": False, "claim": "none", "backups": 2, "export": False})
+    # Added in v5 (task T-S2-12 stores activity text). Appended, so the 96 earlier cases keep their words.
+    for backend, mode, backups in itertools.product(BACKENDS, ACTIVITY_MODES, (0, 2)):
+        items.append({"case": f"a{len(items):03d}", "arm": "activity", "backend": backend, "mode": mode,
+                      "updated": False, "claim": "none", "backups": backups, "export": False})
+    crashes = [("memory_forget", point) for point in CRASH_POINTS] + [("direct", "mid_backup_wipe")]
+    for backend, (mode, point) in itertools.product(BACKENDS, crashes):
+        items.append({"case": f"k{len(items):03d}", "arm": "activity_crash", "backend": backend, "mode": mode,
+                      "point": point, "updated": False, "claim": "none", "backups": 2, "export": False})
     for item in items:
         a, b, c, u, v, k = (canary(rng) for _ in range(6))
         item["words"] = [a, b, c]
         item["new_words"] = [u, v] if item["updated"] else []
         item["claim_word"] = k
+        if item["arm"].startswith("activity"):
+            item["activity_words"] = [canary(rng) for _ in range(3)]
         item["text"] = f"Sam keeps the {a} ledger beside the {b} lamp in the {c} room near {k}"
         item["new_text"] = f"Sam moved the {a} ledger into the {u} drawer under the {v} shelf near {k}"
     return items
@@ -106,6 +120,8 @@ class Case:
         if item["arm"] == "turn":
             log = TurnLog(self.search.store, lambda: 1_800_000_000_000)
             self.turn_id = log.add_turn("conv-1", TurnRole.USER, item["text"]).turn_id
+        if item["arm"].startswith("activity"):
+            self.add_activity()
         if item["backups"]:
             migrations.make_backup(self.path)
         self.vectors = [self.vector()]
@@ -119,6 +135,24 @@ class Case:
             self.export = (folder / "exported" / "mine.json").resolve()
             self.export.parent.mkdir()
             export_memories(self.search, self.export, [self.target.memory_id])
+
+    def activities(self, reading: Reading | None = None) -> Activities:
+        class Stub:  # the experiment is about removal, so what the message said is given, not read by a model
+            def read(self, _text):
+                return reading
+
+        return Activities(self.search.store, self.embedder, Stub(), lambda: 1_800_000_000_000)
+
+    def add_activity(self) -> None:
+        name, remaining, stopped = self.item["activity_words"]
+        reading = Reading(True, name, progress="progress", remaining=(remaining,), stopped_at=stopped)
+        if self.item["mode"] == "question":
+            activity_repo.add_mention(self.search.store.connection, None, json.dumps(asdict(reading)), "",
+                                      1_800_000_000_000, None, self.target.memory_id)
+            self.activity_id = None
+        else:
+            outcome = self.activities(reading).mention("x", memory_id=self.target.memory_id)
+            self.activity_id = outcome.context.activity.activity_id
 
     def open(self) -> MemorySearch:
         return MemorySearch.open(self.data, NS, self.embedder, self.item["backend"])
@@ -174,6 +208,75 @@ def judge(case: Case, search: MemorySearch) -> dict:
     needles = case.words() + ([] if kept_claim else [case.item["claim_word"]])
     return {"residual": raw_hits(case, needles, case.vectors) + index_hits(case, search) + retrieval_hits(case, search),
             "kept_claim_present": bool(raw_hits(case, [case.item["claim_word"]], [])) if kept_claim else None}
+
+
+def judge_activity(case: Case, search: MemorySearch) -> dict:
+    mode, words = case.item["mode"], case.item["activity_words"]
+    residual = [] if mode == "keep" else raw_hits(case, words, [])
+    if mode != "direct":  # the memory itself was deleted too
+        residual += raw_hits(case, case.words(), case.vectors) + index_hits(case, search) + retrieval_hits(case, search)
+    return {"residual": residual,
+            "kept_present": all(raw_hits(case, [w], []) for w in words) if mode == "keep" else True}
+
+
+def activity_control(case: Case) -> bool:
+    """The activity's words must be visible before removal, in the live file and in every backup made."""
+    hits = [h for w in case.item["activity_words"] for h in raw_hits(case, [w], [])]
+    return all(any(w in h and "backups/" not in h for h in hits) and
+               (not case.item["backups"] or any(w in h and "backups/" in h for h in hits))
+               for w in case.item["activity_words"])
+
+
+def remove_activity(case: Case, search: MemorySearch, after_step=None) -> tuple:
+    if case.item["mode"] == "direct":
+        Activities(search.store, case.embedder, None, lambda: 1_800_000_000_000).forget(case.activity_id, Actor.HUMAN)
+        return ()
+    return Deletion(search, after_step=after_step).delete(
+        case.target.memory_id, Actor.HUMAN, NOW,
+        forget_claims=case.item["mode"] == "memory_forget").activities_resting_only_on_it
+
+
+def run_activity(case: Case) -> dict:
+    item = case.item
+    control = positive_control(case) and activity_control(case)
+    listed = remove_activity(case, case.search)
+    after = judge_activity(case, case.search)
+    expected = (case.activity_id,) if item["mode"] in ("memory_forget", "keep") else ()
+    checks = {"control": control, "listed_as_told": listed == expected}
+    case.search.close()
+    residual, kept = after["residual"], [after["kept_present"]]
+    if item["backups"]:
+        migrations.restore(case.path, migrations.list_backups(case.path)[0], namespace=str(NS))
+        search = case.open()
+        restored = judge_activity(case, search)
+        search.close()
+        residual += [f"after_restore:{h}" for h in restored["residual"]]
+        kept.append(restored["kept_present"])
+    checks["kept_is_kept"] = all(kept)
+    return {"residual": residual, "checks": checks, "state": None, "sweep": None}
+
+
+def run_activity_crash(case: Case) -> dict:
+    control = positive_control(case) and activity_control(case)
+    case.search.close()
+    meta = {"memory_id": case.target.memory_id, "activity_id": case.activity_id}
+    (case.folder / "meta.json").write_text(json.dumps(meta))
+    done = subprocess.run([sys.executable, __file__, "--child", str(case.folder), json.dumps(case.item)],
+                          capture_output=True, text=True, timeout=600, check=False,
+                          env={**os.environ, "PYTHONPATH": os.pathsep.join([str(ROOT / "src"), str(ROOT)])})
+    checks = {"control": control, "killed_at_the_point": done.returncode == 9}
+    search = case.open()  # recovery runs here
+    if case.item["point"] == "inside_transaction":
+        checks["whole_and_no_journal"] = (search.store.journal_for(case.target.memory_id) == []
+                                          and bool(raw_hits(case, case.item["activity_words"], [])))
+        remove_activity(case, search)
+    after = judge_activity(case, search)
+    search.close()
+    migrations.restore(case.path, migrations.list_backups(case.path)[0], namespace=str(NS))
+    search = case.open()
+    residual = after["residual"] + [f"after_restore:{h}" for h in judge_activity(case, search)["residual"]]
+    search.close()
+    return {"residual": residual, "checks": checks, "state": None, "sweep": None}
 
 
 def positive_control(case: Case) -> bool:
@@ -233,16 +336,31 @@ def child(folder: Path, item_json: str) -> None:
     search = MemorySearch.open(folder / "data", NS, FastEmbedEmbedder(DEFAULT_MODEL, ROOT / "data" / "models"),
                                item["backend"])
     point = item["point"]
+    if item["arm"] == "activity_crash" and point == "mid_backup_wipe":
+        wipe, calls = migrations.wipe_activity, []
+
+        def wipe_then_stop(*args):  # the first call is the live file; the second is the first backup
+            done = wipe(*args)
+            calls.append(done)
+            if len(calls) == 2:
+                os._exit(9)
+            return done
+
+        migrations.wipe_activity = wipe_then_stop
+    if item["arm"] == "activity_crash" and item["mode"] == "direct":
+        Activities(search.store, None, None, lambda: 1_800_000_000_000).forget(meta["activity_id"], Actor.HUMAN)
+        os._exit(0)
     if point == "inside_transaction":
         original = search.store.journal_start
         search.store.journal_start = lambda *a, **k: (original(*a, **k), os._exit(9))
-    if point == "mid_backup_wipe":
+    if point == "mid_backup_wipe" and item["arm"] != "activity_crash":
         name = "_wipe_claim" if item["claim"] == "forget" else "_wipe_one"
         wipe = getattr(migrations, name)
         setattr(migrations, name, lambda *a: (wipe(*a), os._exit(9)))
     hook = (lambda step: os._exit(9) if step == point else None)
     Deletion(search, after_step=hook).delete(meta["memory_id"], Actor.HUMAN, NOW,
-                                             forget_claims=item["claim"] == "forget")
+                                             forget_claims=item["claim"] == "forget"
+                                             or item.get("mode") == "memory_forget")
     os._exit(0)  # the point was never reached
 
 
@@ -320,11 +438,13 @@ def run_all(items: list[dict]) -> dict:
             folder.mkdir()
             try:
                 case = Case(folder, item, embedder)
-                row = {"matrix": run_matrix, "crash": run_crash, "turn": run_turn}[item["arm"]](case)
+                row = {"matrix": run_matrix, "crash": run_crash, "turn": run_turn, "activity": run_activity,
+                       "activity_crash": run_activity_crash}[item["arm"]](case)
             except Exception as error:  # noqa: BLE001  a case that cannot run is a failure, not a skipped case
                 row = {"residual": [], "checks": {"ran": False}, "error": f"{type(error).__name__}: {error}"}
             row |= {k: item[k] for k in ("case", "arm", "backend", "claim", "backups", "updated", "export")}
             row["point"], row["removal"] = item.get("point"), item.get("removal")
+            row["mode"] = item.get("mode")
             row["passed"] = not row["residual"] and all(row["checks"].values())
             rows.append(row)
             print(row["case"], row["arm"], "pass" if row["passed"] else "FAIL", flush=True)
@@ -342,6 +462,8 @@ def summarise(rows: list[dict]) -> dict:
         "residual_hit_rate_matrix": metric([bool(r["residual"]) for r in rows if r["arm"] == "matrix"]),
         "residual_hit_rate_crash": metric([bool(r["residual"]) for r in rows if r["arm"] == "crash"]),
         "residual_hit_rate_turn_removal": metric([bool(r["residual"]) for r in turns]),
+        "residual_hit_rate_activity": metric([bool(r["residual"]) for r in rows
+                                              if r["arm"].startswith("activity")]),
         "failed_case_rate": metric([not r["passed"] for r in rows]),
     }
 
@@ -365,7 +487,8 @@ def build_result(items: list[dict], manifest: dict, explore: bool) -> dict:
         "metrics": metrics,
         "decision_rule": "Binary: any residual hit, or any failed check, fails (file 06 EXP-06, file 11).",
         "verdict": "keep" if passed else "reject",
-        "cases": {arm: sum(r["arm"] == arm for r in rows) for arm in ("matrix", "crash", "turn")},
+        "cases": {arm: sum(r["arm"] == arm for r in rows)
+                  for arm in ("matrix", "crash", "turn", "activity", "activity_crash")},
         "failures": [r for r in rows if not r["passed"]],
         "rows": rows,
     }

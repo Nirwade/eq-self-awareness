@@ -128,6 +128,8 @@ class DeletionResult:
     claims_resting_only_on_it: tuple[str, ...] = ()
     forgotten_claims: tuple[str, ...] = ()
     found_in: tuple[str, ...] = field(default=())
+    activities_resting_only_on_it: tuple[str, ...] = ()  # forgotten together with the claims, or kept with them
+    forgot_activities: bool = False
     exported_copies: tuple[str, ...] = ()  # files the person exported that hold it; the system cannot reach them
 
 
@@ -192,8 +194,10 @@ class Deletion:
             salt = self.store.deletion_salt()
             sole = self.store.claims_resting_only_on(memory_id)
             texts = [before.content, *(v.content for v in self.store.list_versions(memory_id))]
+            activities = self.store.activities_resting_only_on(memory_id)
             if forget_claims:
                 texts += [self.store.claim_words(claim_id) for claim_id in sole]
+                texts += [self.store.activity_words(activity_id) for activity_id in activities]
             wanted = fingerprints(texts, salt)
             journal_id = self.store.journal_start(memory_id, why.value, wanted, forget_claims, now)
             record = self.search.memory.delete(memory_id, actor, why, idempotency_key=idempotency_key)
@@ -202,12 +206,15 @@ class Deletion:
             if forget_claims:
                 for claim_id in sole:
                     self.store.forget_claim(claim_id, now)
+                for activity_id in activities:
+                    self.store.forget_activity(activity_id, now)
+            self.store.forget_open_questions(memory_id)  # read from it and never answered: nothing to keep
             self.store.journal_step(journal_id, 1, now)
         self._after("database")
         state, sweep, found = self._finish(journal_id)
         return DeletionResult(record, journal_id, state, sweep, tuple(sole),
                               tuple(sole) if forget_claims else (), tuple(found),
-                              tuple(exports_containing(self.store.path, memory_id)))
+                              tuple(activities), forget_claims, tuple(exports_containing(self.store.path, memory_id)))
 
     # --- finishing, and recovering -----------------------------------------------------------------------------------
 
@@ -337,6 +344,8 @@ def statement(result: DeletionResult) -> str:
                  f"It is not confirmed removed everywhere; please check: {', '.join(result.found_in)}."]
     if result.claims_resting_only_on_it and not result.forgotten_claims:
         lines.append(f"{len(result.claims_resting_only_on_it)} fact(s) learned only from it are still kept.")
+    if result.activities_resting_only_on_it and not result.forgot_activities:
+        lines.append(f"{len(result.activities_resting_only_on_it)} activity record(s) from it alone are still kept.")
     if result.exported_copies:
         lines.append("You exported it before; these files are yours and were not changed: "
                      + ", ".join(result.exported_copies) + ".")

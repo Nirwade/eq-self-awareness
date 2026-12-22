@@ -289,6 +289,40 @@ def forgotten_claim_ids(path: Path) -> list[str]:
         return []
 
 
+def forgotten_activity_ids(path: Path) -> list[str]:
+    """Which activities this file says were forgotten. Empty if it cannot be read."""
+    try:
+        with closing(connect(path)) as db:
+            if not _columns(db, "activities"):
+                return []
+            return [r[0] for r in db.execute("SELECT activity_id FROM activities WHERE forgotten_at IS NOT NULL")]
+    except (sqlite3.Error, ValueError):
+        return []
+
+
+def blanked_mention_ids(path: Path) -> list[int]:
+    """Activity mentions whose text this file has removed: a forgotten activity, or a question from a deleted memory."""
+    try:
+        with closing(connect(path)) as db:
+            if not _columns(db, "activity_mentions"):
+                return []
+            return [r[0] for r in db.execute("SELECT mention_id FROM activity_mentions WHERE reading = ''")]
+    except (sqlite3.Error, ValueError):
+        return []
+
+
+def wipe_activity(db: sqlite3.Connection, activity_id: str, now: int) -> bool:
+    """Remove an activity's words, keeping its row and its history entries. False if there was nothing to do."""
+    row = db.execute("SELECT 1 FROM activities WHERE activity_id = ? AND forgotten_at IS NULL", (activity_id,)).fetchone()
+    if row is None:
+        return False
+    db.execute("DELETE FROM activity_items WHERE activity_id = ?", (activity_id,))
+    db.execute("UPDATE activity_mentions SET reading = '' WHERE activity_id = ?", (activity_id,))
+    db.execute("UPDATE activities SET name = 'forgotten', project = '', stopped_at = '', status = 'unknown', "
+               "updated_at = ?, forgotten_at = ? WHERE activity_id = ?", (now, now, activity_id))
+    return True
+
+
 def removed_turns(path: Path) -> list[tuple]:
     """Turns whose text was erased, expired or redacted in this file: its backups must match. Empty if it cannot
     be read."""
@@ -381,7 +415,8 @@ def _wipe_one(db: sqlite3.Connection, memory_id: str) -> None:
 
 
 def apply_deletions(path: Path, memory_ids: list[str], claim_ids: list[str] | None = None,
-                    turns: list[tuple] | None = None) -> None:
+                    turns: list[tuple] | None = None, activity_ids: list[str] | None = None,
+                    mention_ids: list[int] | None = None) -> None:
     """Remove these memories, forget these claims and remove this turn text in a copy of the database. Raises if the
     copy cannot be changed."""
     with closing(connect(path)) as db:
@@ -399,6 +434,11 @@ def apply_deletions(path: Path, memory_ids: list[str], claim_ids: list[str] | No
             for claim_id in claims:
                 _wipe_claim(db, claim_id)
             changed = _apply_turns(db, turns or [])
+            if activity_ids and _columns(db, "activities"):
+                changed += sum(wipe_activity(db, a, 0) for a in activity_ids)
+            if mention_ids and _columns(db, "activity_mentions"):  # a question older than its activity, or unanswered
+                changed += sum(db.execute("UPDATE activity_mentions SET reading = '' WHERE mention_id = ? "
+                                          "AND reading <> ''", (m,)).rowcount for m in mention_ids)
             db.execute("COMMIT")
         except BaseException:
             db.execute("ROLLBACK")
@@ -417,14 +457,16 @@ def reconcile_backups(db_path: Path) -> None:
     memory_ids = deleted_ids(db_path) if backups else []
     claim_ids = forgotten_claim_ids(db_path) if backups else []
     turns = removed_turns(db_path) if backups else []
-    if not memory_ids and not claim_ids and not turns:
+    activity_ids = forgotten_activity_ids(db_path) if backups else []
+    mention_ids = blanked_mention_ids(db_path) if backups else []
+    if not memory_ids and not claim_ids and not turns and not activity_ids and not mention_ids:
         return
     for path in backups:
         try:
             if Path(f"{path}-journal").exists() and is_damaged(path):
                 _remove_copy(path)  # a damaged file kept with its journal cannot be wiped
                 continue
-            apply_deletions(path, memory_ids, claim_ids, turns)
+            apply_deletions(path, memory_ids, claim_ids, turns, activity_ids, mention_ids)
         except (sqlite3.OperationalError, OSError):
             log.warning("a backup could not be wiped yet; it will be tried again")
         except Exception:  # noqa: BLE001  damaged: it cannot be wiped, so it must not be kept
@@ -508,6 +550,8 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
     forgotten = deleted_ids(db_path) if db_path.exists() else []
     forgotten_claims = forgotten_claim_ids(db_path) if db_path.exists() else []
     turns = removed_turns(db_path) if db_path.exists() else []
+    activity_ids = forgotten_activity_ids(db_path) if db_path.exists() else []
+    mention_ids = blanked_mention_ids(db_path) if db_path.exists() else []
     discard_leftover(db_path)
     os.close(os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
     try:
@@ -528,7 +572,7 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
                         out.write(old_journal)
         with closing(connect(temporary)) as db, db:
             db.execute("INSERT OR REPLACE INTO meta VALUES ('index_version', ?)", (str(index_version + 1),))
-        apply_deletions(temporary, forgotten, forgotten_claims, turns)  # what was deleted since the backup stays deleted
+        apply_deletions(temporary, forgotten, forgotten_claims, turns, activity_ids, mention_ids)  # what was deleted since the backup stays deleted
         if not _healthy_file(temporary):
             raise MigrationError("The restored copy did not pass its checks; nothing was changed")
         _sync(temporary)
