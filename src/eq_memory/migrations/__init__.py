@@ -261,6 +261,38 @@ def deleted_ids(path: Path) -> list[str]:
         return []
 
 
+def forgotten_claim_ids(path: Path) -> list[str]:
+    """Which claims this file says were forgotten (their words replaced by a marker). Empty if it cannot be read."""
+    try:
+        with closing(connect(path)) as db:
+            if "forgotten_at" not in _columns(db, "person_claims"):
+                return []
+            return [r[0] for r in db.execute("SELECT claim_id FROM person_claims WHERE forgotten_at IS NOT NULL")]
+    except (sqlite3.Error, ValueError):
+        return []
+
+
+def _claim_still_holds(db: sqlite3.Connection, claim_id: str) -> bool:
+    row = db.execute("SELECT value, status FROM person_claims WHERE claim_id = ?", (claim_id,)).fetchone()
+    return row is not None and (row[0] != "forgotten" or row[1] == "active")
+
+
+def _wipe_claim(db: sqlite3.Connection, claim_id: str) -> None:
+    """Forget a claim in a copy. The copy's own guards are taken off for this one change and put back."""
+    guards = db.execute("SELECT name, sql FROM sqlite_master WHERE type = 'trigger' AND tbl_name = 'person_claims' "
+                        "AND name <> 'person_claims_no_delete'").fetchall()
+    for name, _sql in guards:
+        db.execute(f'DROP TRIGGER "{name}"')
+    try:
+        sets = "key = 'forgotten', value = 'forgotten', context = '', status = CASE WHEN status = 'active' THEN 'retracted' ELSE status END"
+        if "forgotten_at" in _columns(db, "person_claims"):
+            sets += ", forgotten_at = COALESCE(forgotten_at, updated_at)"
+        db.execute(f"UPDATE person_claims SET {sets} WHERE claim_id = ?", (claim_id,))
+    finally:
+        for _name, sql in guards:
+            db.execute(sql)
+
+
 def _still_holds(db: sqlite3.Connection, memory_id: str) -> bool:
     row = db.execute("SELECT status, content FROM memories WHERE memory_id = ?", (memory_id,)).fetchone()
     if row is not None and (row[0] != "deleted" or row[1] != ""):
@@ -305,16 +337,27 @@ def _wipe_one(db: sqlite3.Connection, memory_id: str) -> None:
         _recount(db, belief_id)
 
 
-def apply_deletions(path: Path, memory_ids: list[str]) -> None:
-    """Remove these memories from a copy of the database. Raises if the copy cannot be changed."""
+def apply_deletions(path: Path, memory_ids: list[str], claim_ids: list[str] | None = None) -> None:
+    """Remove these memories, and forget these claims, in a copy of the database. Raises if the copy cannot be changed."""
     with closing(connect(path)) as db:
         db.execute("PRAGMA secure_delete = ON")
         db.execute("PRAGMA temp_store = MEMORY")  # VACUUM must not leave a copy in the system temp folder
-        with db:
+        # One explicit transaction, DDL included: a stop in the middle must not leave the copy without its guard
+        # triggers (the claim wipe takes them off for one change and puts them back).
+        db.execute("BEGIN IMMEDIATE")
+        try:
             found = [m for m in memory_ids if _still_holds(db, m)]
             for memory_id in found:
                 _wipe_one(db, memory_id)
-        if found:
+            claims = ([c for c in claim_ids if _claim_still_holds(db, c)]
+                      if claim_ids and _columns(db, "person_claims") else [])
+            for claim_id in claims:
+                _wipe_claim(db, claim_id)
+            db.execute("COMMIT")
+        except BaseException:
+            db.execute("ROLLBACK")
+            raise
+        if found or claims:
             db.execute("VACUUM")  # leave no copy of it in free pages
 
 
@@ -326,14 +369,15 @@ def reconcile_backups(db_path: Path) -> None:
     """
     backups = list_backups(db_path)
     memory_ids = deleted_ids(db_path) if backups else []
-    if not memory_ids:
+    claim_ids = forgotten_claim_ids(db_path) if backups else []
+    if not memory_ids and not claim_ids:
         return
     for path in backups:
         try:
             if Path(f"{path}-journal").exists() and is_damaged(path):
                 _remove_copy(path)  # a damaged file kept with its journal cannot be wiped
                 continue
-            apply_deletions(path, memory_ids)
+            apply_deletions(path, memory_ids, claim_ids)
         except (sqlite3.OperationalError, OSError):
             log.warning("a backup could not be wiped yet; it will be tried again")
         except Exception:  # noqa: BLE001  damaged: it cannot be wiped, so it must not be kept
@@ -415,6 +459,7 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
     saved = None
     index_version = _number(_meta(backup_path, "index_version"))
     forgotten = deleted_ids(db_path) if db_path.exists() else []
+    forgotten_claims = forgotten_claim_ids(db_path) if db_path.exists() else []
     _discard_leftover(db_path)
     os.close(os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
     try:
@@ -435,7 +480,7 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
                         out.write(old_journal)
         with closing(connect(temporary)) as db, db:
             db.execute("INSERT OR REPLACE INTO meta VALUES ('index_version', ?)", (str(index_version + 1),))
-        apply_deletions(temporary, forgotten)  # what was deleted since the backup stays deleted
+        apply_deletions(temporary, forgotten, forgotten_claims)  # what was deleted since the backup stays deleted
         if not _healthy_file(temporary):
             raise MigrationError("The restored copy did not pass its checks; nothing was changed")
         _sync(temporary)

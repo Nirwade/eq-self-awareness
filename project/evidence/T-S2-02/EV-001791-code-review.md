@@ -1,0 +1,1 @@
+Re-review after T-S2-09 changes (journal-routed delete, open() recover, migration 0009, backup wipe/restore, new person_claims triggers). Full suite 3630 passed; old-file upgrade v2/v4/v5/v8 to v9 probed clean; restore keeps deletions; no change to this task's behaviour found. Serious 0.

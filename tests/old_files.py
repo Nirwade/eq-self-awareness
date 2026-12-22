@@ -1,6 +1,6 @@
 """Helper for tests that fake a database written by an older release: take away what newer migrations added."""
 
-NEWER_TABLES = ("claim_history", "claim_evidence", "person_claims", "turns", "settings", "pinned_conversations")
+NEWER_TABLES = ("deletion_journal", "claim_history", "claim_evidence", "person_claims", "turns", "settings", "pinned_conversations")
 
 
 def drop_newer_tables(db) -> None:

@@ -8,6 +8,7 @@ in free pages.
 
 from __future__ import annotations
 
+import json
 import os
 import sqlite3
 import weakref
@@ -23,6 +24,7 @@ from eq_memory.model import (
     Actor,
     AuditRow,
     ConfidenceBand,
+    DeleteReason,
     EmotionalLabel,
     ErasedReason,
     EvidenceKind,
@@ -30,6 +32,8 @@ from eq_memory.model import (
     EvidenceRole,
     IdempotencyRow,
     ImportanceBy,
+    JournalRow,
+    JournalState,
     Kind,
     Lifetime,
     MemoryRecord,
@@ -678,6 +682,83 @@ class SqliteMemoryStore:
         self._db.close()
         if self._lock is not None:
             self._lock()
+
+    # --- deletion journal and forgotten claims (file 08 section 7, task T-S2-09) ------------------------------------------
+
+    @property
+    def path(self) -> Path | None:
+        return self._path
+
+    def deletion_salt(self) -> str:
+        """A secret random value for this file, so fingerprints of deleted text cannot be looked up in a word list."""
+        row = self._db.execute("SELECT value FROM meta WHERE key = 'deletion_salt'").fetchone()
+        if row:
+            return row[0]
+        salt = os.urandom(16).hex()
+        self._db.execute("INSERT INTO meta VALUES ('deletion_salt', ?)", (salt,))
+        return salt
+
+    def journal_start(self, memory_id: str, reason: str, fingerprints: list[str], forgot_claims: bool, now: int) -> int:
+        cursor = self._db.execute(
+            "INSERT INTO deletion_journal (memory_id, reason, fingerprints, forgot_claims, started_at, updated_at) "
+            "VALUES (?, ?, ?, ?, ?, ?)", (memory_id, reason, json.dumps(fingerprints), int(forgot_claims), now, now))
+        return int(cursor.lastrowid)
+
+    def journal_step(self, journal_id: int, step: int, now: int) -> None:
+        # Never backwards, and not on a finished row: another connection's recovery may have got further already.
+        self._db.execute("UPDATE deletion_journal SET step = MAX(step, ?), updated_at = ? "
+                         "WHERE journal_id = ? AND state = 'started'", (step, now, journal_id))
+
+    def journal_finish(self, journal_id: int, state: JournalState, sweep: str, step: int, now: int) -> None:
+        self._db.execute("UPDATE deletion_journal SET state = ?, sweep = ?, step = ?, fingerprints = '[]', "
+                         "updated_at = ? WHERE journal_id = ?", (state.value, sweep, step, now, journal_id))
+
+    @staticmethod
+    def _journal_row(r: sqlite3.Row) -> JournalRow:
+        return JournalRow(r["journal_id"], r["memory_id"], DeleteReason(r["reason"]), JournalState(r["state"]),
+                          r["step"], tuple(json.loads(r["fingerprints"])), bool(r["forgot_claims"]), r["sweep"],
+                          r["started_at"], r["updated_at"])
+
+    def journal_open(self) -> list[JournalRow]:
+        rows = self._db.execute("SELECT * FROM deletion_journal WHERE state = 'started' ORDER BY journal_id").fetchall()
+        return [self._journal_row(r) for r in rows]
+
+    def journal_get(self, journal_id: int) -> JournalRow | None:
+        row = self._db.execute("SELECT * FROM deletion_journal WHERE journal_id = ?", (journal_id,)).fetchone()
+        return self._journal_row(row) if row else None
+
+    def journal_for(self, memory_id: str) -> list[JournalRow]:
+        rows = self._db.execute("SELECT * FROM deletion_journal WHERE memory_id = ? ORDER BY journal_id",
+                                (memory_id,)).fetchall()
+        return [self._journal_row(r) for r in rows]
+
+    def claims_resting_only_on(self, memory_id: str) -> list[str]:
+        """Claims whose every piece of evidence is this memory (and that still hold their words)."""
+        rows = self._db.execute(
+            "SELECT c.claim_id FROM person_claims c WHERE c.forgotten_at IS NULL "
+            "AND EXISTS (SELECT 1 FROM claim_evidence e WHERE e.claim_id = c.claim_id AND e.memory_id = ?) "
+            "AND NOT EXISTS (SELECT 1 FROM claim_evidence e WHERE e.claim_id = c.claim_id "
+            "AND (e.memory_id IS NOT ? OR e.turn_id IS NOT NULL)) ORDER BY c.claim_id", (memory_id, memory_id)).fetchall()
+        return [r[0] for r in rows]
+
+    def forget_claim(self, claim_id: str, now: int) -> None:
+        """Replace a claim's words by a marker. An active claim is closed as retracted. Its id, evidence ids and
+        history stay."""
+        row = self._db.execute("SELECT status, layer, alpha, beta FROM person_claims WHERE claim_id = ?",
+                               (claim_id,)).fetchone()
+        if row is None:
+            raise KeyError(claim_id)
+        if row["status"] == "active":
+            self._db.execute(
+                "UPDATE person_claims SET key = 'forgotten', value = 'forgotten', context = '', status = 'retracted', "
+                "updated_at = ?, forgotten_at = ? WHERE claim_id = ?", (now, now, claim_id))
+            self._db.execute(
+                "INSERT INTO claim_history (claim_id, event, at, layer, alpha, beta) VALUES (?, 'retracted', ?, ?, ?, ?)",
+                (claim_id, now, row["layer"], row["alpha"], row["beta"]))
+        else:
+            self._db.execute(
+                "UPDATE person_claims SET key = 'forgotten', value = 'forgotten', context = '', forgotten_at = ? "
+                "WHERE claim_id = ?", (now, claim_id))
 
 
 def _turn_from_row(row: sqlite3.Row) -> TurnRow:

@@ -261,3 +261,25 @@ class TurnRow:
     retention: Retention = Retention.KEEP
     erased_at: int | None = None
     erased_reason: ErasedReason | None = None
+
+
+class JournalState(StrEnum):
+    STARTED = "started"
+    DONE = "done"
+    NEEDS_REVIEW = "needs_review"  # every layer was cleaned, but the sweep still found the words somewhere
+
+
+@dataclass(frozen=True)
+class JournalRow:
+    """One deletion, and how far it got (file 08 section 7)."""
+
+    journal_id: int
+    memory_id: str
+    reason: DeleteReason
+    state: JournalState
+    step: int
+    fingerprints: tuple[str, ...]
+    forgot_claims: bool
+    sweep: str
+    started_at: int
+    updated_at: int

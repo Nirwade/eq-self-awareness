@@ -1,0 +1,3 @@
+T-S2-09 review. Serious: 0. Fixed and re-probed: hard stop inside _wipe_claim now leaves all 7 guard triggers (rc 9 probe), retry and restore keep them and edits are refused.
+Passed: crash at every step, claim forgetting across contexts/slots, backups, restore, upgrade of v2/v4/v5/v8 files, 166 related tests, ruff clean.
+Should-fix (not serious): open() now runs recover(), so a second connection can finish a live deleter's row; the first deleter then gets IntegrityError at journal_finish although the deletion completed (9 of 12 parallel rounds). journal_finish should accept an already-done row.

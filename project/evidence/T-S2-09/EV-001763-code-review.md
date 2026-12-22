@@ -1,0 +1,1 @@
+T-S2-09 re-review. Serious 0. Hard-stop wipe atomic (all guard triggers kept), sweep tolerates vanished journal file, recover at open, finish/step races fixed: 24 rounds of 6 parallel deleters, 0 exceptions, no open journal rows. 34 tests, ruff clean.

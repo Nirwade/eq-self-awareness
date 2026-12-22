@@ -11,6 +11,7 @@ Rules (D-048, D-044, D-031):
 
 from __future__ import annotations
 
+import logging
 import os
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -45,6 +46,8 @@ from eq_memory.ranking import (
 from eq_memory.service import MemoryService, _now_ms
 from eq_memory.sqlite_store import SqliteMemoryStore
 from eq_memory.vector_index import VectorIndex, make_index
+
+log = logging.getLogger(__name__)
 
 DEFAULT_BACKEND = "turbovec"
 
@@ -100,12 +103,24 @@ class MemorySearch:
         store = SqliteMemoryStore.open(base_dir, namespace)
         path = Path(base_dir) / namespace.user_id / f"{namespace.memory_space}.tvim"
         try:
-            return cls(MemoryService(store), embedder, backend, path, ranking)
+            search = cls(MemoryService(store), embedder, backend, path, ranking)
+            search._finish_interrupted_deletions()
+            return search
         except BaseException:
             store.close()  # a failed open must not keep the database locked
             raise
 
     # --- setup ----------------------------------------------------------------
+
+    def _finish_interrupted_deletions(self) -> None:
+        """A deletion cut short by a stop is finished at the next open (file 08 section 7 item 5). A failure here is
+        logged, not raised: the row stays open and is tried again next time."""
+        from eq_memory.delete import Deletion
+
+        try:
+            Deletion(self).recover()
+        except Exception:  # noqa: BLE001
+            log.warning("an interrupted deletion could not be finished yet; it will be tried again")
 
     def _check_model(self) -> None:
         current = self.store.embedding_model()
@@ -118,7 +133,10 @@ class MemorySearch:
 
     def _source(self, slot_ids: Sequence[int]) -> np.ndarray:
         found = self.store.get_embeddings(list(slot_ids))
-        return np.stack([found[s] for s in slot_ids])
+        # A slot whose vector was deleted but is still in the index file (a deletion not yet finished) scores
+        # zero here and is dropped later, because its memory is deleted: a stop in the middle must not break search.
+        blank = np.zeros(self.embedder.dim, dtype=np.float32)
+        return np.stack([found.get(s, blank) for s in slot_ids])
 
     @property
     def _version_file(self) -> Path | None:
@@ -212,13 +230,10 @@ class MemorySearch:
         self, memory_id: str, actor: Actor, reason: DeleteReason | str,
         *, idempotency_key: str | None = None,
     ) -> MemoryRecord:
-        with self.store.transaction():
-            record = self.memory.delete(memory_id, actor, reason, idempotency_key=idempotency_key)
-            self.store.delete_embedding(record.slot_id)
-            self.store.bump_index_version()
-        self.index.remove(record.slot_id)
-        self._save_index()
-        return record
+        """Delete a memory through the journal (see `eq_memory.delete`). Claims that rest only on it are kept."""
+        from eq_memory.delete import Deletion
+
+        return Deletion(self).delete(memory_id, actor, reason, idempotency_key=idempotency_key).record
 
     def purge_expired(self, now: int | None = None, grace_ms: int = 0) -> int:
         """Delete memories expired for at least `grace_ms`. Returns how many were removed."""
