@@ -1,0 +1,5 @@
+$ script project_runtime/checks/git_clean.py
+(exit 1, 0.1s)
+
+uncommitted (excluding runtime-managed files): [' M docs/design/08_DB_INTEGRITY_REVIEW.md', ' M src/eq_memory/cli.py', ' M src/eq_memory/delete.py', ' M src/eq_memory/migrations/__init__.py', ' M src/eq_memory/sqlite_store.py', ' M tests/old_files.py', ' M tests/test_audit.py', ' M tests/test_integrity.py', '?? src/eq_memory/export.py', '?? src/eq_memory/migrations/0010_exports.sql', '?? tests/conftest.py', '?? tests/test_deletion_coverage.py']
+tracked files under the private-data folder: none

@@ -259,6 +259,7 @@ class SqliteMemoryStore:
         db.row_factory = sqlite3.Row
         os.chmod(path, 0o600)
         db.execute("PRAGMA secure_delete = ON")
+        db.execute("PRAGMA temp_store = MEMORY")  # sorting and indexing never write text to a system temp folder
         db.execute("PRAGMA journal_mode = DELETE")
         if is_new:
             db.executescript(_SCHEMA + _IDEMPOTENCY_SCHEMA + _EMBEDDINGS_SCHEMA)
@@ -688,6 +689,11 @@ class SqliteMemoryStore:
     @property
     def path(self) -> Path | None:
         return self._path
+
+    def claim_words(self, claim_id: str) -> str:
+        row = self._db.execute("SELECT key, value, context FROM person_claims WHERE claim_id = ?",
+                               (claim_id,)).fetchone()
+        return " ".join(row) if row else ""
 
     def deletion_salt(self) -> str:
         """A secret random value for this file, so fingerprints of deleted text cannot be looked up in a word list."""

@@ -8,7 +8,9 @@ import sys
 from pathlib import Path
 
 from eq_memory import migrations
+from eq_memory.delete import Deletion, statement
 from eq_memory.embedding import DEFAULT_MODEL, FastEmbedEmbedder
+from eq_memory.export import export_memories
 from eq_memory.model import (
     Actor,
     DeleteReason,
@@ -59,6 +61,10 @@ def build_parser() -> argparse.ArgumentParser:
     delete = commands.add_parser("delete", help="delete one memory and its vector")
     delete.add_argument("memory_id")
     delete.add_argument("--reason", choices=[r.value for r in DeleteReason], default=DeleteReason.USER_REQUESTED.value)
+
+    export = commands.add_parser("export", help="write memories to a new file (recorded)")
+    export.add_argument("--out", type=Path, required=True, help="the new file")
+    export.add_argument("--id", action="append", dest="ids", help="only this memory (repeatable)")
 
     commands.add_parser("rebuild", help="rebuild the search index from stored vectors")
     commands.add_parser("stats", help="show counts")
@@ -141,8 +147,12 @@ def _run(args: argparse.Namespace, memory: MemorySearch) -> int:
             print(f"{accessibility:.3f}  {record.memory_id}  {record.content}")
         print("(listing only; nothing was changed)")
     elif args.command == "delete":
-        memory.delete(args.memory_id, Actor.HUMAN, args.reason)
+        result = Deletion(memory).delete(args.memory_id, Actor.HUMAN, args.reason)
         print(f"deleted {args.memory_id}")
+        print(statement(result))
+    elif args.command == "export":
+        count = export_memories(memory, args.out, args.ids)
+        print(f"wrote {count} memories to {args.out}; a later deletion cannot reach this file")
     elif args.command == "rebuild":
         memory.rebuild_index()
         print(f"index rebuilt: {len(memory.index)} vectors")

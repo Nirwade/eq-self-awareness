@@ -169,7 +169,7 @@ def test_repeated_failed_upgrades_keep_one_backup(tmp_path):
 
 # Every public method of the store is named here, so a new one cannot be added without an isolation answer.
 READS_BY_ID = {"get", "list_versions", "list_uses", "list_labels", "list_audit", "evidence_for", "beliefs_using",
-                "journal_for", "claims_resting_only_on"}
+                "journal_for", "claims_resting_only_on", "claim_words"}
 READS_BY_OTHER = {"find_by_content_key", "get_idempotency", "get_by_slots", "uses_for", "get_embeddings",
                   "get_turn", "list_turns", "get_setting", "journal_get"}
 READS_ALL = {"iter_ids", "count", "iter_records", "iter_embeddings", "count_embeddings",

@@ -134,6 +134,32 @@ Everything that can hold personal text or vectors, and what the system does abou
 | macOS Time Machine, Spotlight, swap, shell history, screenshots | possible copies | **not controlled by the system.** Mitigations: full-disk encryption (FileVault) on, data folder excluded from Time Machine and Spotlight, documented for the user |
 | Git history | must never contain personal data | pre-commit and CI path guard (built); if data is ever committed, the history-rewrite procedure is documented |
 
+### 9a. The policy as built (T-S2-10)
+The table above was the design. This is what the code does now. Where they differ, this list is correct.
+| Location | Covered by deletion | Checked by the sweep |
+|---|---|---|
+| Live database and its journal file (no WAL is used) | words, vector and evidence removed; forgotten claims blanked | rows and bytes |
+| `person_claims`, `claim_evidence`, `claim_history` | evidence of the memory removed; claims forgotten only if asked | rows and bytes, live file and backups |
+| Migration backups, a restore's leftover copy | same wipe as the live file; a leftover is removed at the next open | rows and bytes |
+| Vector index files | entry removed, file rewritten | bytes |
+| Any other file in the data folder (safety state, egress log, stray temporary or cache files) | not changed | bytes |
+| User exports | **not changed**; each export is recorded and the deletion result names the files that hold the memory | left out on purpose |
+| Diagnostics file (outside the data folder) | holds no content by design | bytes, read only |
+| Model server logs (`~/.ollama/logs`) | not changed; the server runs at log level INFO here, and the app sets no prompt log | bytes, read only |
+| Temporary files | - | covered as files in the data folder |
+| Caches | none exist yet; a new one must register a layer | - |
+| Evaluation runs | synthetic data only | not swept |
+| Training data and adapters | not built yet (T-S2-11, T-S7-L4) | not swept |
+| Time Machine, Spotlight, swap, shell history, screenshots, Git | **not controlled** | not swept |
+
+- [DECISION] Temporary files are written beside their target, inside the data folder, instead of in one dedicated temp directory. The memory database and the backup wipe sort in memory (`temp_store = MEMORY`); other SQLite files (diagnostics) are not set so.
+- [DECISION] Export is a command (`eq-memory export`). The exported file belongs to the person; the program never edits or deletes it.
+- [DECISION] The export record is a file beside the database (paths and memory ids, no memory text), not a table, so restoring an older backup cannot lose it.
+- [DECISION] Other memory areas' databases are not swept: they may rightly hold the same words.
+- [NOT DONE] The program does not exclude the data folder from Time Machine or Spotlight. That is the person's step (System Settings, or `tmutil addexclusion`).
+- [LIMIT] The byte check looks for runs of six words, or the whole text when it has three to five. An excerpt of fewer than six words from a longer memory is not found, and the deletion can still end as clean. Runs that a kept memory also contains are skipped. Shorter text, and text without spaces, is checked in database rows only. Summaries, paraphrases and other encodings (for example UTF-16) are not found. An export recorded before a file was moved or copied cannot be followed.
+- [LIMIT] If the same words are also in a saved conversation turn or a kept claim, the sweep reports the database and the deletion ends as `needs_review`.
+
 ## 10. What the sweep can and cannot show
 A fingerprint sweep (hashed n-grams of the deleted text) can show that the text is absent **from the places it searches**. It cannot prove absence from: copies made by the user, Time Machine or other backups, swap or SSD remnants, memorised weights in a trained model, other applications, or any external service. It can also miss text that was paraphrased by a summary.
 **What the system will claim, and no more:**

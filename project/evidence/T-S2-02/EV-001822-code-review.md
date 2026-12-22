@@ -1,0 +1,1 @@
+Re-review after T-S2-10 changes (sweep rework, exports table 0010, temp_store). Full suite 3660 passed; old files v2/v5/v8 upgrade to v10 clean (fk ok, rows kept); no change to this task's behaviour found. Serious 0.

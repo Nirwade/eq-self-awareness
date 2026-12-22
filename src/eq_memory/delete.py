@@ -15,7 +15,9 @@ What the sweep cannot show is in file 08 section 10; this module never says "com
 from __future__ import annotations
 
 import hashlib
+import os
 import re
+import sqlite3
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
@@ -23,6 +25,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from eq_memory import migrations
+from eq_memory.export import export_paths, exports_containing
 from eq_memory.model import (
     Actor,
     DeleteReason,
@@ -36,33 +39,61 @@ from eq_memory.model import (
 if TYPE_CHECKING:
     from eq_memory.retrieval import MemorySearch
 
-WORDS_PER_FINGERPRINT = 3  # shorter text has no fingerprint of its own: a word or two is found everywhere
+SHORTEST_RUN = 3  # words
+LONGEST_RUN = 6
 MAX_FINGERPRINTS = 5000
 _WORD = re.compile(r"\w+", re.UNICODE)
+_DATABASE_LIKE = re.compile(r"\.(db|db-journal|db-wal|db-shm|tvim|tvim\.ver)$|\.restoring")
 
 
 def _hash(salt: str, words: Sequence[str]) -> str:
     return hashlib.sha256((salt + "|" + " ".join(words)).encode("utf-8")).hexdigest()[:20]
 
 
+def _run_length(words: int) -> int:
+    """Six words, or the whole text when it is shorter; nothing under three."""
+    return min(words, LONGEST_RUN) if words >= SHORTEST_RUN else 0
+
+
 def fingerprints(texts: Sequence[str], salt: str) -> list[str]:
-    """Salted hashes of every run of three words. They stand in for the text, so a sweep can still look for it
-    after a restart, and do not reveal it to anyone who lacks the salt."""
+    """Salted hashes of runs of words ("length:hash"). They stand in for the text, so a sweep can still look for it
+    after a restart, and do not reveal it to anyone who lacks the salt. Runs are long on purpose: short ones such
+    as "in the morning" are everywhere and would raise false alarms."""
     found: dict[str, None] = {}
     for text in texts:
         words = _WORD.findall(text.lower())
-        for i in range(len(words) - WORDS_PER_FINGERPRINT + 1):
-            found[_hash(salt, words[i : i + WORDS_PER_FINGERPRINT])] = None
+        n = _run_length(len(words))
+        for i in range(len(words) - n + 1 if n else 0):
+            found[f"{n}:{_hash(salt, words[i : i + n])}"] = None
             if len(found) >= MAX_FINGERPRINTS:
                 return list(found)
     return list(found)
 
 
+def _sizes(wanted: set[str]) -> dict[int, set[str]]:
+    sizes: dict[int, set[str]] = {}
+    for item in wanted:
+        length, _, digest = item.rpartition(":")
+        sizes.setdefault(int(length or SHORTEST_RUN), set()).add(digest)  # no length: written by the first version
+    return sizes
+
+
 def matches_in(data: bytes, salt: str, wanted: set[str]) -> int:
-    """How many places in this file's text hold a run of three words that is in `wanted`."""
+    """How many places in this file's text hold a run of words that is in `wanted`."""
     words = _WORD.findall(data.decode("utf-8", errors="ignore").lower())
-    n = WORDS_PER_FINGERPRINT
-    return sum(1 for i in range(len(words) - n + 1) if _hash(salt, words[i : i + n]) in wanted)
+    return sum(1 for n, digests in _sizes(wanted).items()
+               for i in range(len(words) - n + 1) if _hash(salt, words[i : i + n]) in digests)
+
+
+def not_shared_with(wanted: set[str], texts: Sequence[str], salt: str) -> set[str]:
+    """`wanted` without the runs that also occur in `texts` (kept memories may rightly say the same thing)."""
+    kept: set[str] = set()
+    for n, digests in _sizes(wanted).items():
+        for text in texts:
+            words = _WORD.findall(text.lower())
+            kept.update(f"{n}:{h}" for i in range(len(words) - n + 1)
+                        if (h := _hash(salt, words[i : i + n])) in digests)
+    return wanted - kept
 
 
 @dataclass(frozen=True)
@@ -97,6 +128,25 @@ class DeletionResult:
     claims_resting_only_on_it: tuple[str, ...] = ()
     forgotten_claims: tuple[str, ...] = ()
     found_in: tuple[str, ...] = field(default=())
+    exported_copies: tuple[str, ...] = ()  # files the person exported that hold it; the system cannot reach them
+
+
+def _diagnostics_path() -> Path:
+    """The same answer as `eq_core.diagnostics.default_path` (a test keeps them equal; this package may not import
+    eq_core)."""
+    override = os.environ.get("EQ_DIAG_DB")
+    if override:
+        return Path(override)
+    root = next((p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").exists()), Path.cwd())
+    return root / "data" / "diagnostics.noindex" / "diagnostics.db"
+
+
+def outside_locations() -> list[Path]:
+    """Places the policy lists that are not in the data folder: the diagnostics file and the model server's logs.
+    They are only read, never changed."""
+    diagnostics = _diagnostics_path()
+    logs = sorted((Path.home() / ".ollama" / "logs").glob("*.log"))
+    return [diagnostics, Path(f"{diagnostics}-journal"), *logs]
 
 
 class Deletion:
@@ -112,6 +162,7 @@ class Deletion:
         self.layers = list(default_layers() if layers is None else layers)
         self._after = after_step or (lambda _name: None)
         self._clock = clock or (lambda: int(time.time() * 1000))
+        self.extra_locations: list[Path] = outside_locations()
 
     def register(self, layer: Layer) -> None:
         """Add a place that can hold deleted text (a cache, a summary table). It runs after the existing layers."""
@@ -139,9 +190,11 @@ class Deletion:
         now = self._clock()
         with self.store.transaction():
             salt = self.store.deletion_salt()
-            texts = [before.content, *(v.content for v in self.store.list_versions(memory_id))]
-            wanted = fingerprints(texts, salt)
             sole = self.store.claims_resting_only_on(memory_id)
+            texts = [before.content, *(v.content for v in self.store.list_versions(memory_id))]
+            if forget_claims:
+                texts += [self.store.claim_words(claim_id) for claim_id in sole]
+            wanted = fingerprints(texts, salt)
             journal_id = self.store.journal_start(memory_id, why.value, wanted, forget_claims, now)
             record = self.search.memory.delete(memory_id, actor, why, idempotency_key=idempotency_key)
             self.store.delete_embedding(record.slot_id)
@@ -153,7 +206,8 @@ class Deletion:
         self._after("database")
         state, sweep, found = self._finish(journal_id)
         return DeletionResult(record, journal_id, state, sweep, tuple(sole),
-                              tuple(sole) if forget_claims else (), tuple(found))
+                              tuple(sole) if forget_claims else (), tuple(found),
+                              tuple(exports_containing(self.store.path, memory_id)))
 
     # --- finishing, and recovering -----------------------------------------------------------------------------------
 
@@ -180,10 +234,14 @@ class Deletion:
             with self.store.transaction():
                 self.store.journal_step(journal_id, step, self._clock())
             self._after(layer.name)
-        found = self._sweep(set(row.fingerprints))
+        stored = set(row.fingerprints)
+        wanted = not_shared_with(stored, self._kept_texts(), self.store.deletion_salt()) if stored else stored
+        found = self._sweep(row.memory_id, wanted)
         state = JournalState.NEEDS_REVIEW if found else JournalState.DONE
         sweep = ("found in: " + ", ".join(found)) if found else (
-            "clean" if row.fingerprints else "not run: the deleted text was too short to fingerprint")
+            "clean" if wanted
+            else "not run: the same words are in a kept memory (the database rows were checked)" if stored
+            else "not run: the deleted text was too short to fingerprint (the database rows were checked)")
         with self.store.transaction():
             current = self.store.journal_get(journal_id)
             if current is not None and current.state is not JournalState.STARTED:
@@ -194,25 +252,94 @@ class Deletion:
 
     # --- the sweep ---------------------------------------------------------------------------------------------------
 
-    def _locations(self) -> list[tuple[str, Path]]:
+    def _kept_texts(self) -> list[str]:
+        texts: list[str] = []
+        for memory_id in self.store.iter_ids():
+            record = self.store.get(memory_id)
+            if record is not None and record.status is not Status.DELETED:
+                texts.append(record.content)
+                texts += [v.content for v in self.store.list_versions(memory_id)]
+        return texts
+
+    def _database_files(self) -> list[tuple[str, Path]]:
+        """This memory area's database, a restore's leftover copy, and its backups."""
         path = self.store.path
         if path is None:
             return []
-        places = [("database", path), ("database journal", Path(f"{path}-journal"))]
+        places = [("database", path), ("restore leftover", migrations.leftover_path(path))]
         places += [(f"backup {p.name}", p) for p in migrations.list_backups(path)]
         return [(name, p) for name, p in places if p.exists()]
 
-    def _sweep(self, wanted: set[str]) -> list[str]:
-        """Look for the deleted words in every place we manage. Returns the places that still hold some."""
-        if not wanted:
+    def _locations(self) -> list[tuple[str, Path]]:
+        """Every file under the data folder that can hold text of this memory area, plus any extra ones.
+
+        Left out: other memory areas' databases (they may rightly say the same words), and files the person
+        exported (they are theirs; the result names them)."""
+        path = self.store.path
+        if path is None:
             return []
-        salt = self.store.deletion_salt()
-        found = []
-        for name, path in self._locations():
+        places = self._database_files()
+        places += [(f"{name} journal", Path(f"{p}-journal")) for name, p in places]
+        ours = {p.resolve() for _name, p in places}
+        exported = {Path(p) for p in export_paths(path)}
+        folder = path.parent.parent
+        for file in sorted(folder.rglob("*")):
+            if not file.is_file() or file.resolve() in ours or file.resolve() in exported:
+                continue
+            if _DATABASE_LIKE.search(file.name) and not (file.parent == path.parent and file.name.startswith(
+                    f"{path.stem}.tvim")):
+                continue
+            places.append((str(file.relative_to(folder)), file))
+        places += [(str(extra), extra) for extra in self.extra_locations]
+        return [(name, p) for name, p in places if p.exists()]
+
+    def _sweep(self, memory_id: str, wanted: set[str]) -> list[str]:
+        """Two looks in every place we manage: the database rows themselves (exact, whatever the length of the
+        text), and the files' bytes for runs of the deleted words. Returns the places that still hold something."""
+        found: dict[str, None] = {}
+        path = self.store.path
+        claims = migrations.forgotten_claim_ids(path) if path is not None else []
+        for name, file in self._database_files():
             try:
-                data = path.read_bytes()
+                if migrations.holds_deleted(file, [memory_id], claims):
+                    found[name] = None
             except FileNotFoundError:
-                continue  # another connection finished with its journal file between the check and the read
-            if matches_in(data, salt, wanted):
-                found.append(name)
-        return found
+                continue
+            except (sqlite3.Error, ValueError, OSError):
+                found[f"{name} (cannot be read)"] = None
+        if wanted:
+            salt = self.store.deletion_salt()
+            for name, file in self._locations():
+                try:
+                    data = file.read_bytes()
+                except FileNotFoundError:
+                    continue  # another connection finished with its journal file between the check and the read
+                except OSError:
+                    found[f"{name} (cannot be read)"] = None
+                    continue
+                if matches_in(data, salt, wanted):
+                    found[name] = None
+        return list(found)
+
+
+def statement(result: DeletionResult) -> str:
+    """What may be told to the person after a deletion (file 08 section 10: G1 to G3, and the exceptions)."""
+    if result.journal_id is None:
+        return "That memory had already been deleted."
+    lines = ["It can no longer be found or shown.",
+             "It was removed from the database, the search index and the backups this program manages."]
+    if result.state is JournalState.DONE and result.sweep == "clean":
+        lines.append("A check of those places found no copy of its text. Small fragments of it could be missed.")
+    elif result.state is JournalState.DONE:
+        lines.append("Its words could not be searched for on their own, so only the database records were checked.")
+    else:
+        lines = ["It can no longer be found or shown.",
+                 f"It is not confirmed removed everywhere; please check: {', '.join(result.found_in)}."]
+    if result.claims_resting_only_on_it and not result.forgotten_claims:
+        lines.append(f"{len(result.claims_resting_only_on_it)} fact(s) learned only from it are still kept.")
+    if result.exported_copies:
+        lines.append("You exported it before; these files are yours and were not changed: "
+                     + ", ".join(result.exported_copies) + ".")
+    lines.append("This does not cover copies outside this program: Time Machine or other backups, your own copies, "
+                 "what another program still holds in memory, or what the disk may still hold.")
+    return " ".join(lines)

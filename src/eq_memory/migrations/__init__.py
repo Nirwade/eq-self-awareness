@@ -224,7 +224,7 @@ def _leftover(db_path: Path) -> Path:
     return Path(f"{db_path}.restoring")
 
 
-def _discard_leftover(db_path: Path) -> None:
+def discard_leftover(db_path: Path) -> None:
     """A crashed restore can leave the working copy and its journal; both may hold deleted text."""
     _remove_copy(_leftover(db_path))
 
@@ -242,7 +242,7 @@ def purge_backups(db_path: Path, *, older_than_days: float = 0, clock: Callable[
 
 def tidy(db_path: Path, *, clock: Callable[[], float] = time.time) -> None:
     """Run at open. Old backups go only while the live file is sound: otherwise they may be all there is."""
-    _discard_leftover(db_path)
+    discard_leftover(db_path)
     if list_backups(db_path) and _healthy_file(db_path):  # locked or unreadable: not checked, so keep all
         purge_backups(db_path, older_than_days=BACKUP_DAYS, clock=clock)
     reconcile_backups(db_path)
@@ -259,6 +259,23 @@ def deleted_ids(path: Path) -> list[str]:
             return [r[0] for r in db.execute("SELECT memory_id FROM memories WHERE status = 'deleted'")]
     except (sqlite3.Error, ValueError):
         return []
+
+
+def leftover_path(db_path: Path) -> Path:
+    return _leftover(db_path)
+
+
+def holds_deleted(path: Path, memory_ids: list[str], claim_ids: list[str]) -> bool:
+    """Whether this database file still has anything of these deleted memories or forgotten claims in its rows.
+    Raises if it cannot be read, so a caller never takes an unreadable file for a clean one. Opened read-only: a
+    file that has just vanished must not be created again, empty, and then reported as clean."""
+    if not os.path.isfile(path):
+        raise FileNotFoundError(path)
+    with closing(connect(f"{Path(path).resolve().as_uri()}?mode=ro", uri=True)) as db:
+        if any(_still_holds(db, m) for m in memory_ids):
+            return True
+        return bool(claim_ids) and bool(_columns(db, "person_claims")) and any(
+            _claim_still_holds(db, c) for c in claim_ids)
 
 
 def forgotten_claim_ids(path: Path) -> list[str]:
@@ -460,7 +477,7 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
     index_version = _number(_meta(backup_path, "index_version"))
     forgotten = deleted_ids(db_path) if db_path.exists() else []
     forgotten_claims = forgotten_claim_ids(db_path) if db_path.exists() else []
-    _discard_leftover(db_path)
+    discard_leftover(db_path)
     os.close(os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
     try:
         shutil.copyfile(backup_path, temporary)
@@ -492,7 +509,7 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
         os.replace(temporary, db_path)
         _sync(db_path.parent)
     finally:
-        _discard_leftover(db_path)
+        discard_leftover(db_path)
     return saved
 
 
