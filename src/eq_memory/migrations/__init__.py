@@ -289,6 +289,32 @@ def forgotten_claim_ids(path: Path) -> list[str]:
         return []
 
 
+def removed_turns(path: Path) -> list[tuple]:
+    """Turns whose text was erased, expired or redacted in this file: its backups must match. Empty if it cannot
+    be read."""
+    try:
+        with closing(connect(path)) as db:
+            if not _columns(db, "turns"):
+                return []
+            return db.execute("SELECT text, retention, erased_at, erased_reason, turn_id FROM turns "
+                              "WHERE retention <> 'keep'").fetchall()
+    except (sqlite3.Error, ValueError):
+        return []
+
+
+def _apply_turns(db: sqlite3.Connection, turns: list[tuple]) -> int:
+    """Give these turns the text they have in the live file. Returns how many changed."""
+    if not turns or not _columns(db, "turns"):
+        return 0
+    changed = 0
+    for text, retention, erased_at, reason, turn_id in turns:
+        changed += db.execute(
+            "UPDATE turns SET text = ?, retention = ?, erased_at = ?, erased_reason = ? WHERE turn_id = ? "
+            "AND retention IN ('keep', 'redacted') AND (text <> ? OR retention <> ?)",
+            (text, retention, erased_at, reason, turn_id, text, retention)).rowcount
+    return changed
+
+
 def _claim_still_holds(db: sqlite3.Connection, claim_id: str) -> bool:
     row = db.execute("SELECT value, status FROM person_claims WHERE claim_id = ?", (claim_id,)).fetchone()
     return row is not None and (row[0] != "forgotten" or row[1] == "active")
@@ -354,8 +380,10 @@ def _wipe_one(db: sqlite3.Connection, memory_id: str) -> None:
         _recount(db, belief_id)
 
 
-def apply_deletions(path: Path, memory_ids: list[str], claim_ids: list[str] | None = None) -> None:
-    """Remove these memories, and forget these claims, in a copy of the database. Raises if the copy cannot be changed."""
+def apply_deletions(path: Path, memory_ids: list[str], claim_ids: list[str] | None = None,
+                    turns: list[tuple] | None = None) -> None:
+    """Remove these memories, forget these claims and remove this turn text in a copy of the database. Raises if the
+    copy cannot be changed."""
     with closing(connect(path)) as db:
         db.execute("PRAGMA secure_delete = ON")
         db.execute("PRAGMA temp_store = MEMORY")  # VACUUM must not leave a copy in the system temp folder
@@ -370,11 +398,12 @@ def apply_deletions(path: Path, memory_ids: list[str], claim_ids: list[str] | No
                       if claim_ids and _columns(db, "person_claims") else [])
             for claim_id in claims:
                 _wipe_claim(db, claim_id)
+            changed = _apply_turns(db, turns or [])
             db.execute("COMMIT")
         except BaseException:
             db.execute("ROLLBACK")
             raise
-        if found or claims:
+        if found or claims or changed:
             db.execute("VACUUM")  # leave no copy of it in free pages
 
 
@@ -387,14 +416,15 @@ def reconcile_backups(db_path: Path) -> None:
     backups = list_backups(db_path)
     memory_ids = deleted_ids(db_path) if backups else []
     claim_ids = forgotten_claim_ids(db_path) if backups else []
-    if not memory_ids and not claim_ids:
+    turns = removed_turns(db_path) if backups else []
+    if not memory_ids and not claim_ids and not turns:
         return
     for path in backups:
         try:
             if Path(f"{path}-journal").exists() and is_damaged(path):
                 _remove_copy(path)  # a damaged file kept with its journal cannot be wiped
                 continue
-            apply_deletions(path, memory_ids, claim_ids)
+            apply_deletions(path, memory_ids, claim_ids, turns)
         except (sqlite3.OperationalError, OSError):
             log.warning("a backup could not be wiped yet; it will be tried again")
         except Exception:  # noqa: BLE001  damaged: it cannot be wiped, so it must not be kept
@@ -477,6 +507,7 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
     index_version = _number(_meta(backup_path, "index_version"))
     forgotten = deleted_ids(db_path) if db_path.exists() else []
     forgotten_claims = forgotten_claim_ids(db_path) if db_path.exists() else []
+    turns = removed_turns(db_path) if db_path.exists() else []
     discard_leftover(db_path)
     os.close(os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
     try:
@@ -497,7 +528,7 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
                         out.write(old_journal)
         with closing(connect(temporary)) as db, db:
             db.execute("INSERT OR REPLACE INTO meta VALUES ('index_version', ?)", (str(index_version + 1),))
-        apply_deletions(temporary, forgotten, forgotten_claims)  # what was deleted since the backup stays deleted
+        apply_deletions(temporary, forgotten, forgotten_claims, turns)  # what was deleted since the backup stays deleted
         if not _healthy_file(temporary):
             raise MigrationError("The restored copy did not pass its checks; nothing was changed")
         _sync(temporary)

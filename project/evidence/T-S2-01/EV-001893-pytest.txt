@@ -1,0 +1,5 @@
+$ pytest tests/test_migrations.py
+(exit 0, 15.0s)
+
+....................................................                     [100%]
+52 passed in 14.39s

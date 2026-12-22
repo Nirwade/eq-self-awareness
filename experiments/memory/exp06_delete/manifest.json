@@ -1,0 +1,12 @@
+{
+ "name": "exp06-v4",
+ "files": [
+  {
+   "file": "items.jsonl",
+   "sha256": "3c83c23b6a6adf91a55dad581d41d2aa97ad022d9d2ad1232a17a3b2a7280265",
+   "bytes": 47462,
+   "split": ""
+  }
+ ],
+ "manifest_hash": "77442e2d24003e85b26d2acd6ecff1a73de5b05445f2925d8c4be7474bd293fd"
+}

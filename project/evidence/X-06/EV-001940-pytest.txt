@@ -1,0 +1,5 @@
+$ pytest tests/test_exp06_record.py tests/test_turn_backups.py
+(exit 0, 1.9s)
+
+.....................                                                    [100%]
+21 passed in 1.30s

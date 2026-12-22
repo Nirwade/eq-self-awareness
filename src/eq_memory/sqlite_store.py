@@ -413,6 +413,13 @@ class SqliteMemoryStore:
         if not self._depth:
             self._wipe_backups()
 
+    def _turn_text_removed(self, rows: int) -> None:
+        """A backup must not keep turn text that was removed. Wiped once the transaction has committed."""
+        if rows:
+            self._deleted = True
+            if not self._depth:
+                self._wipe_backups()
+
     def _wipe_backups(self) -> None:
         if self._deleted and self._path is not None:
             migrations.reconcile_backups(self._path)
@@ -610,6 +617,7 @@ class SqliteMemoryStore:
         cursor = self._db.execute(
             "UPDATE turns SET text = ?, retention = 'redacted' WHERE turn_id = ? AND retention IN ('keep', 'redacted')",
             (text, turn_id))
+        self._turn_text_removed(cursor.rowcount)
         return cursor.rowcount == 1
 
     def erase_turn(self, turn_id: str, reason: ErasedReason, now: int) -> bool:
@@ -617,12 +625,14 @@ class SqliteMemoryStore:
         cursor = self._db.execute(
             "UPDATE turns SET text = '', retention = 'erased', erased_at = ?, erased_reason = ? "
             "WHERE turn_id = ? AND retention IN ('keep', 'redacted')", (now, reason.value, turn_id))
+        self._turn_text_removed(cursor.rowcount)
         return cursor.rowcount == 1
 
     def erase_conversation_turns(self, conv_id: str, now: int) -> int:
         cursor = self._db.execute(
             "UPDATE turns SET text = '', retention = 'erased', erased_at = ?, erased_reason = 'conversation_deleted' "
             "WHERE conv_id = ? AND retention IN ('keep', 'redacted')", (now, conv_id))
+        self._turn_text_removed(cursor.rowcount)
         return cursor.rowcount
 
     def count_expirable_turns(self, older_than: int) -> int:
@@ -636,6 +646,7 @@ class SqliteMemoryStore:
             "UPDATE turns SET text = '', retention = 'expired', erased_at = ?, erased_reason = 'retention' "
             "WHERE at < ? AND retention IN ('keep', 'redacted') "
             "AND conv_id NOT IN (SELECT conv_id FROM pinned_conversations)", (now, older_than))
+        self._turn_text_removed(cursor.rowcount)
         return cursor.rowcount
 
     def get_setting(self, key: str) -> str | None:

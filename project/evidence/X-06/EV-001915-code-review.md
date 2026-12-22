@@ -1,0 +1,2 @@
+X-06 review. Serious 0. Fix probes: perf (6 backups x 4000 removed turns, 0.04s per erase), kill mid turn-wipe rolls back and next open finishes, redact/erase/restore, pinned, damaged and locked backup, 4 concurrent erasers: no loss or wrong overwrite. Mutations on the experiment: 5 of 6 caught.
+Should-fix: judge cannot see a stale vector-index file entry (mutation 'index layer no-op' survived 88 cases); report says every layer. Positive control does not check backups or the index file.

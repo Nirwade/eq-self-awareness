@@ -141,6 +141,7 @@ The table above was the design. This is what the code does now. Where they diffe
 | Live database and its journal file (no WAL is used) | words, vector and evidence removed; forgotten claims blanked | rows and bytes |
 | `person_claims`, `claim_evidence`, `claim_history` | evidence of the memory removed; claims forgotten only if asked | rows and bytes, live file and backups |
 | Migration backups, a restore's leftover copy | same wipe as the live file; a leftover is removed at the next open | rows and bytes |
+| Conversation text erased, expired or redacted | removed from the live file, then from every backup; a restore applies it again (found by X-06) | not part of a memory deletion's sweep |
 | Vector index files | entry removed, file rewritten | bytes |
 | Any other file in the data folder (safety state, egress log, stray temporary or cache files) | not changed | bytes |
 | User exports | **not changed**; each export is recorded and the deletion result names the files that hold the memory | left out on purpose |
