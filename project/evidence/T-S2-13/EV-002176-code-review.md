@@ -1,0 +1,1 @@
+Commit feb9d9f re-check: git diff e35c131..feb9d9f shows no change to any file in this task's scope (src, project_runtime, policy, page, docs/process, docs/design, task tests). Only new files: experiments/write_path/exp04_fresh, tests/test_exp04_record.py, D-094, evidence and task log rows. Related tests pass (274). No serious findings.
