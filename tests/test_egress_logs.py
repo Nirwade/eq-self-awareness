@@ -305,7 +305,9 @@ def test_network_modules_are_imported_only_by_the_files_meant_to_reach_the_netwo
     # eq_core/startup_checks.py runs only the fixed read-only command /usr/bin/fdesetup status (T-S1-11): no network
     # eq_safety/resources/signing.py runs only /usr/bin/ssh-keygen to check a signature (T-S1-12): no network
     # eq_safety/resources/refresh.py fetches approved crisis pages, only with the person's permission (T-S1-13)
-    assert set(found) <= {"eq_core/egress.py", "eq_core/secrets.py", "eq_core/startup_checks.py", "eq_layer/llm.py",
+    # eq_person/git_read.py runs git to read a folder the person linked, and eq_person/github_fetch.py asks GitHub behind
+    # the egress guard and the person's yes (T-S2-13, both approved by Shashi 2026-12-22, see docs/design/26)
+    assert set(found) <= {"eq_person/git_read.py", "eq_person/github_fetch.py", "eq_core/egress.py", "eq_core/secrets.py", "eq_core/startup_checks.py", "eq_layer/llm.py",
                           "eq_safety/resources/signing.py", "eq_safety/resources/refresh.py", "eq_ui/server.py"}, found
-    for local_only in ("eq_core/secrets.py", "eq_core/startup_checks.py", "eq_safety/resources/signing.py"):
+    for local_only in ("eq_person/git_read.py", "eq_core/secrets.py", "eq_core/startup_checks.py", "eq_safety/resources/signing.py"):
         assert set(found.get(local_only, [])) <= {"import subprocess", "from subprocess"}, found

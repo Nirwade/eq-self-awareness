@@ -1,0 +1,1 @@
+Re-review after T-S2-13 shared changes (scopes FAMILIES gains project, egress allowlist test adds git_read/github_fetch, migration 0011 and wipe, activities reopen rule, test helpers). Full suite 3806 passed, ruff clean; real old files v2/v5/v8 upgrade to v11 clean; no behaviour change found for this task. Serious 0.

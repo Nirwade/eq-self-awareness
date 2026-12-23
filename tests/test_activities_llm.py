@@ -5,11 +5,13 @@ from pathlib import Path
 
 import pytest
 
+from eq_consent import ConsentLedger
 from eq_layer.llm import OllamaClient
 from eq_memory.embedding import FastEmbedEmbedder
 from eq_memory.model import Namespace
 from eq_memory.sqlite_store import SqliteMemoryStore
 from eq_person.activities import Activities, ActivityStatus, LlmReader
+from eq_person.progress import ProgressCheck
 
 CACHE = Path("data/models")
 CLIENT = OllamaClient(model="llama3.1:8b", num_predict=400)
@@ -92,4 +94,27 @@ def test_work_that_only_sounds_alike_is_not_joined(tmp_path, first, second):
         model.mention(first)
         assert model.mention(second).kind != "continued"
     finally:
+        store.close()
+
+
+@pytest.mark.parametrize("message", [
+    "I've finished the importer.",
+    "The importer is completely done.",
+    "Wrapped up the importer, all of it.",
+    "Shipped the importer today, nothing left to do on it.",
+])
+def test_however_it_is_said_finishing_never_completes_an_activity_by_itself(tmp_path, message):
+    store = SqliteMemoryStore.open(tmp_path / "data", Namespace("shashi"))
+    ledger = ConsentLedger(tmp_path / "consent.db")
+    model = Activities(store, FastEmbedEmbedder(cache_dir=CACHE), LlmReader(complete))
+    progress = ProgressCheck(store, model, ledger, "shashi")
+    try:
+        model.mention("I started building the importer.")
+        outcome = model.mention(message)
+        assert outcome.kind == "continued", outcome
+        report = progress.follow_up(outcome)
+        assert report is not None and report.verdict == "gap" and report.question, outcome
+        assert model.get(outcome.context.activity.activity_id).status is ActivityStatus.COMPLETION_CLAIMED
+    finally:
+        ledger.close()
         store.close()

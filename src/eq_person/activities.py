@@ -372,7 +372,7 @@ class Activities:
                   mention_id: int | None = None) -> Outcome:
         previous = self.context(activity.activity_id)
         late = at < activity.updated_at  # an old question answered after newer messages: it only fills gaps
-        status = activity.status if late else _next_status(activity.status, reading.progress)
+        status = activity.status if late else _next_status(activity.status, reading.progress, reading.remaining)
         self._merge_items(activity.activity_id, reading, at, keep_known=late)
         stopped_at = activity.stopped_at if late else reading.stopped_at or activity.stopped_at
         repo.update_activity(self._db, activity.activity_id, activity.project or reading.project, status.value,
@@ -410,10 +410,11 @@ class Activities:
         return rows[best][0] if scores[best] >= SAME_ITEM else None
 
 
-def _next_status(current: ActivityStatus, progress: str) -> ActivityStatus:
+def _next_status(current: ActivityStatus, progress: str, remaining: tuple[str, ...] = ()) -> ActivityStatus:
     said = PROGRESS[progress]
     if current is ActivityStatus.COMPLETED:
-        return current
+        # Only the person naming work that is still to do reopens verified or confirmed completion.
+        return said if remaining and said in (ActivityStatus.IN_PROGRESS, ActivityStatus.NEARLY_DONE) else current
     if said is ActivityStatus.UNKNOWN:
         return current
     if said is ActivityStatus.STARTED and current is not ActivityStatus.UNKNOWN:

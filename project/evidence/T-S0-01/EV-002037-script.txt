@@ -1,0 +1,5 @@
+$ script project_runtime/checks/git_clean.py
+(exit 1, 0.1s)
+
+uncommitted (excluding runtime-managed files): [' M docs/design/15_CONSENT.md', ' M src/eq_consent/scopes.py', ' M src/eq_memory/migrations/__init__.py', ' M src/eq_person/activities.py', ' M tests/old_files.py', ' M tests/test_activities_llm.py', ' M tests/test_audit.py', ' M tests/test_egress_logs.py', '?? docs/design/26_PROGRESS_EVIDENCE.md', '?? src/eq_memory/migrations/0011_project_evidence.sql', '?? src/eq_person/evidence.py', '?? src/eq_person/git_read.py', '?? src/eq_person/github_fetch.py', '?? src/eq_person/progress.py', '?? src/eq_person/progress_repo.py', '?? tests/test_progress.py']
+tracked files under the private-data folder: none

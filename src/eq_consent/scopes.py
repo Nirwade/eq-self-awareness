@@ -6,7 +6,7 @@ import re
 
 LOCAL_SCOPES = frozenset({"store_memory", "use_in_training", "desktop_control", "crisis_resource_lookup"})
 # Families whose scope looks like "family:name". Connecting an app creates none of them (D-083).
-FAMILIES = frozenset({"connect", "ai_share", "drive", "docs", "calendar", "gmail"})
+FAMILIES = frozenset({"connect", "ai_share", "drive", "docs", "calendar", "gmail", "project"})
 # These always need the person's confirmation for the specific action, even when granted.
 ALWAYS_CONFIRM_SCOPES = frozenset({"desktop_control"})
 ALWAYS_CONFIRM_FAMILIES = frozenset({"connect", "ai_share"})

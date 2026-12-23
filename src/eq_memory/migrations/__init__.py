@@ -318,6 +318,9 @@ def wipe_activity(db: sqlite3.Connection, activity_id: str, now: int) -> bool:
         return False
     db.execute("DELETE FROM activity_items WHERE activity_id = ?", (activity_id,))
     db.execute("UPDATE activity_mentions SET reading = '' WHERE activity_id = ?", (activity_id,))
+    if _columns(db, "activity_projects"):  # an older backup has no project links
+        db.execute("UPDATE activity_projects SET folder = '', github = '', rule = '' WHERE activity_id = ?",
+                   (activity_id,))
     db.execute("UPDATE activities SET name = 'forgotten', project = '', stopped_at = '', status = 'unknown', "
                "updated_at = ?, forgotten_at = ? WHERE activity_id = ?", (now, now, activity_id))
     return True
