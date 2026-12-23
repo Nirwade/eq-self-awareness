@@ -1235,3 +1235,6 @@ Replaces "one SQLite file per user" in `docs/design/08_DB_INTEGRITY_REVIEW.md` s
 one area per file, so `(ns, id)` composite keys (2.2) are not needed; a link between areas is impossible because the
 rows are in different files. Graph and claim tables are designed this way. The area stays enforced by the triggers of
 migration 0005.
+
+### D-094: EXP-04 verdict is fail; write path not integrated (RECORDED 2026-12-23; delete safeguard not decided)
+The frozen C2 classifier was run once on fresh dataset v3 (760 items): macro-F1 0.751 (needed 0.80), delete recall 0.706 (needed 0.98). B4 and B4 + signals are lower on both. Per the card, no classifier is integrated on its own and T-S2-06 waits until Shashi decides how deletes are safeguarded. The earlier v2.1 figures do not carry over to new wording. Detail: `experiments/write_path/exp04_fresh/`.

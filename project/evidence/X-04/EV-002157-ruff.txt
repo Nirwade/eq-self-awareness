@@ -1,0 +1,4 @@
+$ ruff check experiments/write_path/exp04_fresh tests/test_exp04_record.py
+(exit 0, 0.0s)
+
+All checks passed!

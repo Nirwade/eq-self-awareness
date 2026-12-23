@@ -1,0 +1,29 @@
+{
+ "files": {
+  "card.md": "bf14816efab1cfa4549904a3b31bccccfeb413a29d013da34f3af56331773915",
+  "c2.py": "2d84450c6b2ced9738b570d0970a8ba450355fb8917f2d3dbfe1b2f067726b6a",
+  "generate_v3.py": "77006049ea83bfe13b53f0c231fad286c76d0b862907903ee98c141daf296995",
+  "freeze_c2.py": "2c0eed286bf4555de8c343f1171a06455a95ba08af829bccaec0a09a401fd8de",
+  "run.py": "7f93c2b1bb862a00a22355fe48183e42ccecb49e396040321704042b96375dc9",
+  "dataset_v3.jsonl": "ca070fb72b76a8a9f0108f0b9c55d781a6ad0a85d6fe089f2ec1a2e7eacefd87",
+  "c2_model.npz": "c84133930b68b8b85c79ace1986716fd5bad3f689aa3a14fb3f8c7258cc7ab35"
+ },
+ "train_data": {
+  "train": "8be77080571c4781f0584c7282167691dc02ab74df856bf16c019fb3426f3825"
+ },
+ "embedding_model": "nomic-ai/nomic-embed-text-v1.5-Q",
+ "v2_1_test_reproduction": {
+  "B4": {
+   "macro_f1": 0.8344,
+   "delete_recall": 1.0
+  },
+  "B4 + signals": {
+   "macro_f1": 0.8463,
+   "delete_recall": 0.875
+  },
+  "C2": {
+   "macro_f1": 0.8638,
+   "delete_recall": 1.0
+  }
+ }
+}
