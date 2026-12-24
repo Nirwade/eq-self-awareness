@@ -1238,3 +1238,18 @@ migration 0005.
 
 ### D-094: EXP-04 verdict is fail; write path not integrated (RECORDED 2026-12-23; delete safeguard not decided)
 The frozen C2 classifier was run once on fresh dataset v3 (760 items): macro-F1 0.751 (needed 0.80), delete recall 0.706 (needed 0.98). B4 and B4 + signals are lower on both. Per the card, no classifier is integrated on its own and T-S2-06 waits until Shashi decides how deletes are safeguarded. The earlier v2.1 figures do not carry over to new wording. Detail: `experiments/write_path/exp04_fresh/`.
+
+### D-095: Memory lineage is designed now; rules for history, forgetting and use (RECORDED 2026-12-23; design PROPOSED)
+Shashi, in chat: "Write it up, Memory lineage should be designed now, not treated as an optional future feature", because relationships are hard to reconstruct once many memories exist. Earlier in the same chat: a change in life updates history, forgetting and limiting use are separate requests, and linked information is confirmed with the person. The design (`docs/design/27_MEMORY_RULES_AND_LINEAGE.md`) is a proposal until Shashi approves it; no code, schema or task has changed. D-094 still holds: T-S2-06 waits.
+
+### D-096: Memory rules and lineage design approved; delete safeguard decided (ACCEPTED, Shashi 2026-12-23, in chat: "Approve proposals")
+Answer to "Approve the design with my proposed answers to the four questions?". Approves `docs/design/27_MEMORY_RULES_AND_LINEAGE.md`: (1) erasing a chat message removes its text, unrelated facts learned from it stay and are shown; (2) one preview, with listed items held until confirmed; (3) erased messages are never reprocessed, the same fact from a new source may be learned again; (4) memory saving (T-S2-06) is unblocked once steps L1 to L3 are built and tested, and the classifier only suggests deletions. Supersedes the open point in D-094. No code yet. Added to the task list the same day at Shashi's "Yes, add them": T-S2-15 (L1), T-S2-16 (L2), T-S2-17 (L3), T-S3-09 (L4).
+What was asked, verbatim (chat, 2026-12-23), before the answer "Approve proposals" (the other option was "Change something"):
+"1. **If an erased chat message also said unrelated things, what happens to them?** The message text goes, but the unrelated facts stay and are shown to you.
+2. **Should EQ erase at once, or show a preview first?** Show one preview, and stop using everything listed until you confirm.
+3. **Is it enough never to re-read erased messages?** Yes. If the same fact arrives later from a new source, EQ may learn it again. Blocking that would mean keeping a trace of what you erased.
+4. **Does this unblock memory saving?** Yes, once the first three build steps (lineage, correct recounting and the Forget control) are built and tested. The classifier would only suggest deletions."
+
+### D-097: Deletion stages need independent tests (ACCEPTED, Shashi 2026-12-24, in chat)
+Verbatim: "Passing a design review does not prove deletion works. The three implementation stages still need independent tests, especially deletion propagation and verification across all memory representations". Applies to T-S2-15, T-S2-16 and T-S2-17: added to their acceptance criteria and to section 12 of design 27. Detail of the test conditions is Claude's proposal for meeting it.
+Note on records: the AP-00026 note is inaccurate. Its hash (f6ab47cb...) is of design 27 as it stood with the approved status line and answers already written in. Section 12 changed afterwards to add this requirement; no other approval of the changed text is recorded.

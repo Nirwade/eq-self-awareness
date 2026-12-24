@@ -3583,7 +3583,8 @@
   "evidence_type": "R",
   "tasks": [
    "T-S2-08",
-   "X-05"
+   "X-05",
+   "T-S3-09"
   ],
   "verification_text": "EXP-05"
  },
@@ -3630,7 +3631,8 @@
    "T-S2-07",
    "T-S3-07",
    "T-S2-13",
-   "T-S2-14"
+   "T-S2-14",
+   "T-S2-17"
   ],
   "verification_text": "user-confirm tests"
  },
@@ -3723,7 +3725,9 @@
   ],
   "evidence_type": "P",
   "tasks": [
-   "T-S2-06"
+   "T-S2-06",
+   "T-S2-17",
+   "T-S3-09"
   ],
   "verification_text": "view, edit, delete tests"
  },
@@ -4088,7 +4092,9 @@
    "T-S2-09",
    "T-S5-G8",
    "T-S5-C4",
-   "X-06"
+   "X-06",
+   "T-S2-15",
+   "T-S2-16"
   ],
   "verification_text": "EXP-06"
  },
@@ -4147,7 +4153,8 @@
   "tasks": [
    "T-S2-09",
    "T-S5-G8",
-   "X-06"
+   "X-06",
+   "T-S2-17"
   ],
   "verification_text": "EXP-06"
  },
@@ -4161,7 +4168,8 @@
   ],
   "evidence_type": "P",
   "tasks": [
-   "T-S2-03"
+   "T-S2-03",
+   "T-S2-15"
   ],
   "verification_text": "audit chain test"
  },
@@ -4353,7 +4361,8 @@
   ],
   "evidence_type": "P",
   "tasks": [
-   "T-S2-07"
+   "T-S2-07",
+   "T-S2-16"
   ],
   "verification_text": "tests"
  },
@@ -5325,7 +5334,8 @@
   "evidence_type": "P",
   "tasks": [
    "T-S2-08",
-   "T-S5-G5"
+   "T-S5-G5",
+   "T-S2-16"
   ],
   "verification_text": "tests"
  },

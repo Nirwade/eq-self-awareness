@@ -1,12 +1,12 @@
 {
- "generated_at": 1798045137496,
- "git_commit": "feb9d9f",
+ "generated_at": 1798089233348,
+ "git_commit": "74fb838",
  "git_dirty_tracked": true,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
  "trace_violations": [],
  "board": {
-  "new": 102,
+  "new": 106,
   "in_progress": 0,
   "blocked": 1,
   "in_review": 0,
@@ -20,11 +20,11 @@
   "T-A-006"
  ],
  "totals": {
-  "tasks": 163,
+  "tasks": 167,
   "completed": 58,
   "in_progress": 0,
   "blocked": 1,
-  "remaining": 102,
+  "remaining": 106,
   "cancelled": 2,
   "ready": 4,
   "awaiting_approval": 0,
@@ -45,28 +45,28 @@
   "plan_coverage_mapped": 444,
   "implementation": {
    "n/a": 22,
-   "complete": 98,
+   "complete": 96,
    "not_started": 286,
-   "in_progress": 53,
+   "in_progress": 55,
    "blocked": 12
   },
   "verification": {
    "n/a": 22,
-   "verified": 76,
-   "unverified": 351,
+   "verified": 74,
+   "unverified": 353,
    "legacy_verified": 22
   },
   "plan_implementation": {
    "n/a": 22,
-   "complete": 84,
+   "complete": 82,
    "not_started": 278,
-   "in_progress": 48,
+   "in_progress": 50,
    "blocked": 12
   },
   "plan_verification": {
    "n/a": 22,
-   "verified": 62,
-   "unverified": 338,
+   "verified": 60,
+   "unverified": 340,
    "legacy_verified": 22
   }
  },
@@ -101,24 +101,24 @@
    "id": "S2",
    "name": "Memory integrity, write path, person model",
    "gate": "X-04 (fresh write path) and X-06 (deletion) pass; integrity tests pass; backup and restore drill done",
-   "total": 18,
+   "total": 21,
    "completed": 12,
    "in_progress": 0,
    "blocked": 1,
-   "remaining": 5,
+   "remaining": 8,
    "cancelled": 0,
    "verified": 12,
-   "percent_verified": 66.7
+   "percent_verified": 57.1
   },
   {
    "id": "S3",
    "name": "Self-awareness and affect",
    "gate": "X-01 and X-13 pass their decision rules; no safety regression",
-   "total": 12,
+   "total": 13,
    "completed": 0,
    "in_progress": 0,
    "blocked": 0,
-   "remaining": 12,
+   "remaining": 13,
    "cancelled": 0,
    "verified": 0,
    "percent_verified": 0.0
@@ -180,14 +180,14 @@
  "active_tasks": [],
  "next_actions": [
   {
-   "id": "T-S2-11",
-   "title": "Training manifest (table only)",
+   "id": "T-S2-14",
+   "title": "Pending candidate claims",
    "owner_role": "developer",
    "next_action": "Start (owner role: developer)"
   },
   {
-   "id": "T-S2-14",
-   "title": "Pending candidate claims",
+   "id": "T-S2-15",
+   "title": "Memory lineage",
    "owner_role": "developer",
    "next_action": "Start (owner role: developer)"
   },
@@ -3060,7 +3060,7 @@
      "text": "From file 07: every requirement has module, task(s), verification and evidence type",
      "covered": true,
      "by": [
-      "EV-001738"
+      "EV-002181"
      ]
     },
     {
@@ -3068,7 +3068,7 @@
      "text": "**checker fails** if a requirement has none, if a task cites no requirement, or if a module has no requirement",
      "covered": true,
      "by": [
-      "EV-001739"
+      "EV-002182"
      ]
     }
    ],
@@ -3317,7 +3317,7 @@
      "id": "EV-001738",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:script",
      "path": "project/evidence/T-S0-03/EV-001738-script.txt",
      "sha256": "01f00052fc04",
@@ -3339,6 +3339,36 @@
      "command": "pytest tests/test_project_runtime.py -k trace_flags or source_lock",
      "exit_code": 0,
      "at": 1797658729185,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-002181",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-03/EV-002181-script.txt",
+     "sha256": "e15a934c9c16",
+     "command": "script project_runtime/checks/trace_check.py",
+     "exit_code": 0,
+     "at": 1798088462165,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002182",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-03/EV-002182-pytest.txt",
+     "sha256": "41145d5435c9",
+     "command": "pytest tests/test_project_runtime.py -k trace_flags or source_lock",
+     "exit_code": 0,
+     "at": 1798088463047,
      "covers": [
       1
      ]
@@ -3387,11 +3417,11 @@
    "artifacts": [
     "project_runtime/"
    ],
-   "history_len": 15,
+   "history_len": 16,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1797658729194,
+    "at": 1798088463057,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -30023,11 +30053,23 @@
    ],
    "deps": [
     {
-     "id": "X-04",
+     "id": "T-S2-04",
      "status": "completed"
     },
     {
-     "id": "T-S2-04",
+     "id": "T-S2-15",
+     "status": "not_started"
+    },
+    {
+     "id": "T-S2-16",
+     "status": "not_started"
+    },
+    {
+     "id": "T-S2-17",
+     "status": "not_started"
+    },
+    {
+     "id": "X-04",
      "status": "completed"
     },
     {
@@ -30038,7 +30080,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Human decision needed: X-04 failed (D-094): no classifier meets delete recall 0.98. Waits for Shashi's decision on how deletes are safeguarded.",
+   "next_action": "Human decision needed: X-04 failed (D-094). Delete safeguard decided (D-096): waits until lineage, recounting and the Forget control (T-S2-15, T-S2-16, T-S2-17) are built and tested. Unblock by hand once those three are verified.",
    "coverage": [
     {
      "index": 0,
@@ -30063,6 +30105,36 @@
      "text": "contract tests with scenarios",
      "covered": false,
      "by": []
+    },
+    {
+     "index": 4,
+     "text": "recognising a delete or limit request runs before anything is learned from the message and the recognised request is repeated back for confirmation",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 5,
+     "text": "the classifier only suggests a deletion and never deletes by itself",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 6,
+     "text": "nothing is learned from a forget request or its preview",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 7,
+     "text": "a message with removal-style words that names something already known is not learned from until the person is asked",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 8,
+     "text": "recognition and wrong-action targets are fixed before a run on fresh data and test wordings are never reworded to pass",
+     "covered": false,
+     "by": []
     }
    ],
    "evidence": [],
@@ -30075,14 +30147,14 @@
    "checks": [],
    "checks_defined_by": null,
    "escalated": false,
-   "blocked_reason": "X-04 failed (D-094): no classifier meets delete recall 0.98. Waits for Shashi's decision on how deletes are safeguarded.",
+   "blocked_reason": "X-04 failed (D-094). Delete safeguard decided (D-096): waits until lineage, recounting and the Forget control (T-S2-15, T-S2-16, T-S2-17) are built and tested. Unblock by hand once those three are verified.",
    "artifacts": [],
-   "history_len": 2,
+   "history_len": 13,
    "last_event": {
     "event": "blocked",
     "actor": "claude-lead",
-    "at": 1798004202596,
-    "note": "X-04 failed (D-094): no classifier meets delete recall 0.98. Waits for Shashi's decision on how deletes are safeguarded."
+    "at": 1798088453866,
+    "note": "X-04 failed (D-094). Delete safeguard decided (D-096): waits until lineage, recounting and the Forget control (T-S2-15, T-S2-16, T-S2-17) are built and tested. Unblock by hand once those three are verified."
    },
    "dep_notes": [
     "X-04 passed"
@@ -31346,8 +31418,12 @@
      "status": "blocked"
     },
     {
+     "id": "T-S2-15",
+     "status": "not_started"
+    },
+    {
      "id": "X-05",
-     "status": "ready"
+     "status": "not_started"
     },
     {
      "id": "gate:S1",
@@ -31357,7 +31433,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S2-06, X-05",
+   "next_action": "Waiting for: T-S2-06, T-S2-15, X-05",
    "coverage": [
     {
      "index": 0,
@@ -31390,12 +31466,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 1,
+   "history_len": 2,
    "last_event": {
-    "event": "created",
-    "actor": "system",
-    "at": 1795754009720,
-    "note": ""
+    "event": "dependency_added",
+    "actor": "claude-lead",
+    "at": 1798088321627,
+    "note": "T-S2-15: Design 27 section 11 and D-096"
    },
    "dep_notes": [
     "X-05 passed"
@@ -32818,8 +32894,8 @@
    "stage": "S2",
    "title": "Training manifest (table only)",
    "kind": "code",
-   "status": "ready",
-   "effective_status": "ready",
+   "status": "not_started",
+   "effective_status": "not_started",
    "assigned_agent": null,
    "owner_role": "developer",
    "requirements": [
@@ -32835,12 +32911,16 @@
    ],
    "deps": [
     {
+     "id": "T-S0-07",
+     "status": "completed"
+    },
+    {
      "id": "T-S1-04",
      "status": "completed"
     },
     {
-     "id": "T-S0-07",
-     "status": "completed"
+     "id": "T-S2-15",
+     "status": "not_started"
     },
     {
      "id": "gate:S1",
@@ -32850,7 +32930,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Start (owner role: developer)",
+   "next_action": "Waiting for: T-S2-15",
    "coverage": [
     {
      "index": 0,
@@ -32871,12 +32951,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 12,
+   "history_len": 14,
    "last_event": {
-    "event": "released",
-    "actor": "system",
-    "at": 1798044972542,
-    "note": "dependencies and stage gate satisfied"
+    "event": "dependency_added",
+    "actor": "claude-lead",
+    "at": 1798088325851,
+    "note": "T-S2-15: Design 27 section 11 and D-096"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -32889,7 +32969,7 @@
    "stage": "S2",
    "title": "Pattern vs passing state experiment",
    "kind": "experiment",
-   "status": "ready",
+   "status": "not_started",
    "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "researcher",
@@ -32939,12 +33019,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 10,
+   "history_len": 11,
    "last_event": {
-    "event": "released",
+    "event": "held",
     "actor": "system",
-    "at": 1798044973080,
-    "note": "dependencies and stage gate satisfied"
+    "at": 1798088304172,
+    "note": "not ready: T-S2-07, gate:S1"
    },
    "dep_notes": [
     "T-S2-07 (prototype of rule)"
@@ -33242,7 +33322,7 @@
    "stage": "S2",
    "title": "Duplicate-detection experiment",
    "kind": "experiment",
-   "status": "ready",
+   "status": "not_started",
    "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "researcher",
@@ -33280,12 +33360,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 14,
+   "history_len": 15,
    "last_event": {
-    "event": "released",
+    "event": "held",
     "actor": "system",
-    "at": 1798044973080,
-    "note": "dependencies and stage gate satisfied"
+    "at": 1798088305445,
+    "note": "not ready: gate:S1"
    },
    "dep_notes": [
     "labelled pairs built"
@@ -33874,6 +33954,10 @@
      "status": "blocked"
     },
     {
+     "id": "T-S3-09",
+     "status": "not_started"
+    },
+    {
      "id": "X-02",
      "status": "not_started"
     },
@@ -33885,7 +33969,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S2-06, X-02, gate:S2",
+   "next_action": "Waiting for: T-S2-06, T-S3-09, X-02, gate:S2",
    "coverage": [
     {
      "index": 0,
@@ -33912,12 +33996,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 1,
+   "history_len": 2,
    "last_event": {
-    "event": "created",
-    "actor": "system",
-    "at": 1795754009726,
-    "note": ""
+    "event": "dependency_added",
+    "actor": "claude-lead",
+    "at": 1798088330064,
+    "note": "T-S3-09: Design 27 section 11 and D-096"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -35839,6 +35923,10 @@
      "status": "blocked"
     },
     {
+     "id": "T-S2-15",
+     "status": "not_started"
+    },
+    {
      "id": "gate:S4",
      "status": "not_started"
     }
@@ -35846,7 +35934,7 @@
    "prerequisites": [],
    "attempts": 0,
    "approval_required": false,
-   "next_action": "Waiting for: T-S2-06, gate:S4",
+   "next_action": "Waiting for: T-S2-06, T-S2-15, gate:S4",
    "coverage": [
     {
      "index": 0,
@@ -35879,12 +35967,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 1,
+   "history_len": 2,
    "last_event": {
-    "event": "created",
-    "actor": "system",
-    "at": 1795754009746,
-    "note": ""
+    "event": "dependency_added",
+    "actor": "claude-lead",
+    "at": 1798088334244,
+    "note": "T-S2-15: Design 27 section 11 and D-096"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -44160,7 +44248,7 @@
      "text": "Every task not finished before the rule needs a passing test run and an independent review by someone who neither did the work nor wrote its tests",
      "covered": true,
      "by": [
-      "EV-002170"
+      "EV-002183"
      ]
     },
     {
@@ -44168,7 +44256,7 @@
      "text": "Open serious findings block a pass, and after a rejection a pass needs changed files and a new independent review",
      "covered": true,
      "by": [
-      "EV-002170"
+      "EV-002183"
      ]
     },
     {
@@ -44176,7 +44264,7 @@
      "text": "A task cannot complete and dependents cannot start until dependencies are fully verified, including a visual check of UI changes after the final dashboard sync",
      "covered": true,
      "by": [
-      "EV-002170"
+      "EV-002183"
      ]
     },
     {
@@ -44184,7 +44272,7 @@
      "text": "A task approval counts only for the exact criteria, files and reopen count it was given for",
      "covered": true,
      "by": [
-      "EV-002170"
+      "EV-002183"
      ]
     },
     {
@@ -44192,7 +44280,7 @@
      "text": "The rule is documented as project-wide and the task tracking shows review and visual-check status",
      "covered": true,
      "by": [
-      "EV-002170"
+      "EV-002183"
      ]
     }
    ],
@@ -45764,7 +45852,7 @@
      "id": "EV-002175",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-A-006/EV-002175-code-review.md",
      "sha256": "bec009a42223",
@@ -45777,13 +45865,58 @@
      "id": "EV-002177",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-A-006/EV-002177-visual-check.md",
      "sha256": "c152b7b79cb7",
      "command": "visual-check",
      "exit_code": null,
      "at": 1798044527533,
+     "covers": []
+    },
+    {
+     "id": "EV-002183",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-006/EV-002183-pytest.txt",
+     "sha256": "75eddad24b46",
+     "command": "pytest tests/test_review_policy.py tests/test_project_runtime.py tests/test_review_and_dashboard_checks.py tests/test_dashboard_page.py",
+     "exit_code": 0,
+     "at": 1798088472095,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "EV-002184",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-006/EV-002184-code-review.md",
+     "sha256": "f74fc5b4053e",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798088606224,
+     "covers": []
+    },
+    {
+     "id": "EV-002185",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-006/EV-002185-visual-check.md",
+     "sha256": "7a15e7a3a065",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1798088773252,
      "covers": []
     }
    ],
@@ -45837,11 +45970,11 @@
     "docs/context/claude/DECISION_LOG.md",
     "docs/process/DASHBOARD_SYNC.md"
    ],
-   "history_len": 52,
+   "history_len": 53,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798012380760,
+    "at": 1798088472182,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -47012,7 +47145,7 @@
    "stage": "S2",
    "title": "Pending candidate claims",
    "kind": "code",
-   "status": "ready",
+   "status": "not_started",
    "effective_status": "ready",
    "assigned_agent": null,
    "owner_role": "developer",
@@ -47090,12 +47223,576 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 11,
+   "history_len": 12,
    "last_event": {
-    "event": "released",
+    "event": "held",
     "actor": "system",
-    "at": 1798044973796,
-    "note": "dependencies and stage gate satisfied"
+    "at": 1798088308567,
+    "note": "not ready: T-S2-07, gate:S1"
+   },
+   "dep_notes": [],
+   "evidence_expected": "pytest.txt",
+   "column": "new",
+   "created_by": null,
+   "adhoc": false
+  },
+  {
+   "id": "T-S2-15",
+   "stage": "S2",
+   "title": "Memory lineage",
+   "kind": "code",
+   "status": "not_started",
+   "effective_status": "ready",
+   "assigned_agent": null,
+   "owner_role": "developer",
+   "requirements": [
+    "R-P17-08",
+    "R-P17-13"
+   ],
+   "deps": [
+    {
+     "id": "T-S2-07",
+     "status": "completed"
+    },
+    {
+     "id": "T-S2-09",
+     "status": "completed"
+    },
+    {
+     "id": "T-S2-12",
+     "status": "completed"
+    },
+    {
+     "id": "T-S2-13",
+     "status": "completed"
+    },
+    {
+     "id": "gate:S1",
+     "status": "completed"
+    }
+   ],
+   "prerequisites": [],
+   "attempts": 0,
+   "approval_required": false,
+   "next_action": "Start (owner role: developer)",
+   "coverage": [
+    {
+     "index": 0,
+     "text": "Design 27 section 5: a lineage view over the existing link tables plus lineage_links holding IDs only",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 1,
+     "text": "groups keep inputs needed together apart from independent support",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 2,
+     "text": "a derived item and its lineage are written in one transaction through one shared function",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 3,
+     "text": "every table of derived items is registered and a test fails on an item without lineage",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 4,
+     "text": "existing items are linked before anything more is deleted and untraceable ones are marked origin unknown",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 5,
+     "text": "links are never edited or deleted",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 6,
+     "text": "contradicting evidence is linked but never forms a support group",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 7,
+     "text": "deletion tests follow design 27 section 12 and are written from these criteria before the implementation by an author recorded in the evidence who did not build the stage (D-097)",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 8,
+     "text": "for each representation the stage touches the tests first show the planted made-up fact is there and a variant with that wipe or check disabled makes them fail",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 9,
+     "text": "the tests extend the EXP-06 deletion harness",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 10,
+     "text": "lineage exists for every representation in design 27 section 12 and the walk from a planted fact returns exactly the expected set, also after a restart and a restore from backup",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 11,
+     "text": "a scan of the database schema and the data folder fails on any table, column or file not registered as covered or as holding no content",
+     "covered": false,
+     "by": []
+    }
+   ],
+   "evidence": [],
+   "verified": false,
+   "review": "missing",
+   "visual": "not needed",
+   "files": "`src/eq_memory/lineage.py`, migration",
+   "hours_estimate": 6.0,
+   "legacy": false,
+   "checks": [],
+   "checks_defined_by": null,
+   "escalated": false,
+   "blocked_reason": "",
+   "artifacts": [],
+   "history_len": 4,
+   "last_event": {
+    "event": "acceptance_amended",
+    "actor": "claude-lead",
+    "at": 1798088573455,
+    "note": "Review of D-097: criteria scoped per stage"
+   },
+   "dep_notes": [],
+   "evidence_expected": "pytest.txt",
+   "column": "new",
+   "created_by": null,
+   "adhoc": false
+  },
+  {
+   "id": "T-S2-16",
+   "stage": "S2",
+   "title": "Recount and ended facts",
+   "kind": "code",
+   "status": "not_started",
+   "effective_status": "not_started",
+   "assigned_agent": null,
+   "owner_role": "developer",
+   "requirements": [
+    "R-P17-08",
+    "R-P18-09",
+    "R-P22-08"
+   ],
+   "deps": [
+    {
+     "id": "T-S2-15",
+     "status": "not_started"
+    },
+    {
+     "id": "gate:S1",
+     "status": "completed"
+    }
+   ],
+   "prerequisites": [],
+   "attempts": 0,
+   "approval_required": false,
+   "next_action": "Waiting for: T-S2-15",
+   "coverage": [
+    {
+     "index": 0,
+     "text": "Design 27 sections 6 and 8: support from erased sources is listed by ID and no longer counted",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 1,
+     "text": "an ended state with ends_at keeps what was true without calling it current",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 2,
+     "text": "a clear statement by the person ends a claim and weaker hints never mark it ended",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 3,
+     "text": "a restored backup gives the same counts",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 4,
+     "text": "spec 09 section 9 amended",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 5,
+     "text": "clock injected",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 6,
+     "text": "the claims table is rebuilt and the lineage view recreated",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 7,
+     "text": "a passed ends_at hides the claim as current on read and the next write closes it",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 8,
+     "text": "support below 0.4 still supersedes",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 9,
+     "text": "deletion tests follow design 27 section 12 and are written from these criteria before the implementation by an author recorded in the evidence who did not build the stage (D-097)",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 10,
+     "text": "for each representation the stage touches the tests first show the planted made-up fact is there and a variant with that wipe or check disabled makes them fail",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 11,
+     "text": "the tests extend the EXP-06 deletion harness",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 12,
+     "text": "after a source is erased no recount includes it and ended claims stay correct after a restart, a stop partway and a restore from backup",
+     "covered": false,
+     "by": []
+    }
+   ],
+   "evidence": [],
+   "verified": false,
+   "review": "missing",
+   "visual": "not needed",
+   "files": "migration, `src/eq_person/`",
+   "hours_estimate": 6.0,
+   "legacy": false,
+   "checks": [],
+   "checks_defined_by": null,
+   "escalated": false,
+   "blocked_reason": "",
+   "artifacts": [],
+   "history_len": 4,
+   "last_event": {
+    "event": "acceptance_amended",
+    "actor": "claude-lead",
+    "at": 1798088573485,
+    "note": "Review of D-097: criteria scoped per stage"
+   },
+   "dep_notes": [],
+   "evidence_expected": "pytest.txt",
+   "column": "new",
+   "created_by": null,
+   "adhoc": false
+  },
+  {
+   "id": "T-S2-17",
+   "stage": "S2",
+   "title": "Forget control",
+   "kind": "code",
+   "status": "not_started",
+   "effective_status": "not_started",
+   "assigned_agent": null,
+   "owner_role": "developer",
+   "requirements": [
+    "R-P15-06",
+    "R-P15-12",
+    "R-P17-12"
+   ],
+   "deps": [
+    {
+     "id": "T-S2-15",
+     "status": "not_started"
+    },
+    {
+     "id": "T-S2-16",
+     "status": "not_started"
+    },
+    {
+     "id": "gate:S1",
+     "status": "completed"
+    }
+   ],
+   "prerequisites": [],
+   "attempts": 0,
+   "approval_required": false,
+   "next_action": "Waiting for: T-S2-15, T-S2-16",
+   "coverage": [
+    {
+     "index": 0,
+     "text": "Design 27 section 6: a visible Forget control",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 1,
+     "text": "everything it could mean is held at once and stays held after a restart",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 2,
+     "text": "one preview of what goes and what stays",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 3,
+     "text": "no automatic erase or restore",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 4,
+     "text": "source messages lose their text only",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 5,
+     "text": "the request and preview leave no words behind",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 6,
+     "text": "one journal for the whole set resumes after a stop at any step",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 7,
+     "text": "the person is told what could not be reached",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 8,
+     "text": "held items are not returned by search, the person model or advice",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 9,
+     "text": "held items appear in a waiting list raised again next session",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 10,
+     "text": "the walk is repeated at confirmation and shown again if it changed",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 11,
+     "text": "an item that survives but mentions the erased fact is held until rewritten or erased",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 12,
+     "text": "possibly related items are shown and never erased by themselves",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 13,
+     "text": "keeping a linked item saves a new memory marked as the person's choice",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 14,
+     "text": "unanswered activity questions read from an erased message are blanked",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 15,
+     "text": "deletion tests follow design 27 section 12 and are written from these criteria before the implementation by an author recorded in the evidence who did not build the stage (D-097)",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 16,
+     "text": "for each representation the stage touches the tests first show the planted made-up fact is there and a variant with that wipe or check disabled makes them fail",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 17,
+     "text": "the tests extend the EXP-06 deletion harness",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 18,
+     "text": "after a confirmed forget no representation in design 27 section 12 that exists when the stage is built (later ones are tested when built) holds the planted fact or anything resting only on it by recorded lineage, checked after a restart, a stop at every step and a restore from backup",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 19,
+     "text": "reworded and inferred items are checked by following lineage and not by word search alone, and the guarantee is stated as covering recorded lineage only",
+     "covered": false,
+     "by": []
+    }
+   ],
+   "evidence": [],
+   "verified": false,
+   "review": "missing",
+   "visual": "not needed",
+   "files": "`src/eq_memory/forget.py`, app screen",
+   "hours_estimate": 10.0,
+   "legacy": false,
+   "checks": [],
+   "checks_defined_by": null,
+   "escalated": false,
+   "blocked_reason": "",
+   "artifacts": [],
+   "history_len": 5,
+   "last_event": {
+    "event": "acceptance_amended",
+    "actor": "claude-lead",
+    "at": 1798088618909,
+    "note": "Review nit: representations that do not exist yet"
+   },
+   "dep_notes": [],
+   "evidence_expected": "pytest.txt",
+   "column": "new",
+   "created_by": null,
+   "adhoc": false
+  },
+  {
+   "id": "T-S3-09",
+   "stage": "S3",
+   "title": "Limits on how memories are used",
+   "kind": "code",
+   "status": "not_started",
+   "effective_status": "not_started",
+   "assigned_agent": null,
+   "owner_role": "developer",
+   "requirements": [
+    "R-P15-03",
+    "R-P15-12"
+   ],
+   "deps": [
+    {
+     "id": "T-S2-15",
+     "status": "not_started"
+    },
+    {
+     "id": "gate:S2",
+     "status": "not_started"
+    }
+   ],
+   "prerequisites": [],
+   "attempts": 0,
+   "approval_required": false,
+   "next_action": "Waiting for: T-S2-15, gate:S2",
+   "coverage": [
+    {
+     "index": 0,
+     "text": "Design 27 section 7: a visible Limit control",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 1,
+     "text": "a limit names what and which use",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 2,
+     "text": "any limited input limits the item",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 3,
+     "text": "a standing rule covers items made later",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 4,
+     "text": "code filters before anything reaches a model",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 5,
+     "text": "a caller that states no purpose gets nothing limited",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 6,
+     "text": "an uncertain subject match is treated as limited",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 7,
+     "text": "saying a limited fact again does not escape the limit",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 8,
+     "text": "erasing the subject removes its standing rule",
+     "covered": false,
+     "by": []
+    },
+    {
+     "index": 9,
+     "text": "person-set restricted and dont_raise flags map to limits while archiving stays its own state",
+     "covered": false,
+     "by": []
+    }
+   ],
+   "evidence": [],
+   "verified": false,
+   "review": "missing",
+   "visual": "not needed",
+   "files": "`src/eq_memory/limits.py`, app screen",
+   "hours_estimate": 6.0,
+   "legacy": false,
+   "checks": [],
+   "checks_defined_by": null,
+   "escalated": false,
+   "blocked_reason": "",
+   "artifacts": [],
+   "history_len": 2,
+   "last_event": {
+    "event": "acceptance_amended",
+    "actor": "claude-lead",
+    "at": 1798088453837,
+    "note": "Independent review: criteria now cover design 27 (D-096)"
    },
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
@@ -50562,7 +51259,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "ready",
+     "status": "not_started",
      "verified": false
     },
     {
@@ -50620,7 +51317,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "ready",
+     "status": "not_started",
      "verified": false
     },
     {
@@ -50646,7 +51343,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "ready",
+     "status": "not_started",
      "verified": false
     }
    ],
@@ -50809,7 +51506,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "ready",
+     "status": "not_started",
      "verified": false
     }
    ],
@@ -51957,7 +52654,7 @@
     },
     {
      "id": "T-S2-11",
-     "status": "ready",
+     "status": "not_started",
      "verified": false
     },
     {
@@ -52264,7 +52961,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "ready",
+     "status": "not_started",
      "verified": false
     }
    ],
@@ -53232,6 +53929,11 @@
      "id": "X-05",
      "status": "ready",
      "verified": false
+    },
+    {
+     "id": "T-S3-09",
+     "status": "not_started",
+     "verified": false
     }
    ],
    "verification": "EXP-05",
@@ -53319,6 +54021,11 @@
     {
      "id": "T-S2-14",
      "status": "ready",
+     "verified": false
+    },
+    {
+     "id": "T-S2-17",
+     "status": "not_started",
      "verified": false
     }
    ],
@@ -53478,6 +54185,16 @@
     {
      "id": "T-S2-06",
      "status": "blocked",
+     "verified": false
+    },
+    {
+     "id": "T-S2-17",
+     "status": "not_started",
+     "verified": false
+    },
+    {
+     "id": "T-S3-09",
+     "status": "not_started",
      "verified": false
     }
    ],
@@ -54032,7 +54749,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "ready",
+     "status": "not_started",
      "verified": false
     }
    ],
@@ -54112,6 +54829,16 @@
      "id": "X-06",
      "status": "completed",
      "verified": true
+    },
+    {
+     "id": "T-S2-15",
+     "status": "ready",
+     "verified": false
+    },
+    {
+     "id": "T-S2-16",
+     "status": "not_started",
+     "verified": false
     }
    ],
    "verification": "EXP-06",
@@ -54153,7 +54880,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "ready",
+     "status": "not_started",
      "verified": false
     }
    ],
@@ -54207,6 +54934,11 @@
      "id": "X-06",
      "status": "completed",
      "verified": true
+    },
+    {
+     "id": "T-S2-17",
+     "status": "not_started",
+     "verified": false
     }
    ],
    "verification": "EXP-06",
@@ -54228,13 +54960,18 @@
      "id": "T-S2-03",
      "status": "completed",
      "verified": true
+    },
+    {
+     "id": "T-S2-15",
+     "status": "ready",
+     "verified": false
     }
    ],
    "verification": "audit chain test",
    "evidence_type": "P",
    "covered": true,
-   "implementation": "complete",
-   "verification_status": "verified"
+   "implementation": "in_progress",
+   "verification_status": "unverified"
   },
   {
    "id": "R-P17-14",
@@ -54543,13 +55280,18 @@
      "id": "T-S2-07",
      "status": "completed",
      "verified": true
+    },
+    {
+     "id": "T-S2-16",
+     "status": "not_started",
+     "verified": false
     }
    ],
    "verification": "tests",
    "evidence_type": "P",
    "covered": true,
-   "implementation": "complete",
-   "verification_status": "verified"
+   "implementation": "in_progress",
+   "verification_status": "unverified"
   },
   {
    "id": "R-P18-10",
@@ -56124,6 +56866,11 @@
     },
     {
      "id": "T-S5-G5",
+     "status": "not_started",
+     "verified": false
+    },
+    {
+     "id": "T-S2-16",
      "status": "not_started",
      "verified": false
     }
@@ -59241,7 +59988,7 @@
    "tasks": [
     {
      "id": "T-S2-11",
-     "status": "ready",
+     "status": "not_started",
      "verified": false
     },
     {
@@ -59649,265 +60396,27 @@
    "source": "session question 2026-12-22",
    "at": 1797998460337,
    "snapshot": "cc44720bef327b99c56c4ea735ce6c16f5ea1e01ff11cd7885dbbb102d5b7542"
+  },
+  {
+   "approval_id": "AP-00025",
+   "scope": "scope-add:T-S2-15-T-S2-16-T-S2-17-T-S3-09",
+   "approver": "shashi",
+   "decision": "approved",
+   "note": "Shashi, chat 2026-12-23 (\"Yes, add them\"): add the four build steps of design 27 (D-096) to the task list.",
+   "source": "chat",
+   "at": 1798088286808
+  },
+  {
+   "approval_id": "AP-00026",
+   "scope": "design:27-memory-rules-and-lineage",
+   "approver": "shashi",
+   "decision": "approved",
+   "note": "Shashi, chat 2026-12-23 (\"Approve proposals\"), D-096. Document sha256 f6ab47cb2c3c5db08b4d7098a0a0be40f14ea2bb67b74460ba6ff1027e5b46a9; after approval only the status line, the decided answers and the task numbers were written in.",
+   "source": "chat",
+   "at": 1798088453950
   }
  ],
  "events": [
-  {
-   "id": "T-S2-09",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797996088112,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-10",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797996115719,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "X-06",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797996117366,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-02",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797996118691,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-03",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797996126869,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-04",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797996133546,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-05",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797996138451,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-12",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797996249471,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-13",
-   "event": "checks_defined",
-   "actor": "claude-lead",
-   "at": 1797996272152,
-   "note": "2 check(s) defined by claude-lead",
-   "status": "not_started"
-  },
-  {
-   "id": "T-S0-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997722303,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-13",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997727590,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997744526,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-02",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997746820,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-03",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997749045,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-04",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997770095,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-07",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997792926,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-09",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997817669,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-10",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997846549,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-02",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997848043,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-03",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997854279,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-04",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997860940,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-05",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997866871,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-12",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1797997974375,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-11",
-   "event": "released",
-   "actor": "system",
-   "at": 1797999067884,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "X-03",
-   "event": "released",
-   "actor": "system",
-   "at": 1797999068160,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "X-05",
-   "event": "released",
-   "actor": "system",
-   "at": 1797999068170,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S2-13",
-   "event": "released",
-   "actor": "system",
-   "at": 1797999068854,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S2-14",
-   "event": "released",
-   "actor": "system",
-   "at": 1797999068854,
-   "note": "dependencies and stage gate satisfied",
-   "status": "ready"
-  },
-  {
-   "id": "T-S2-13",
-   "event": "started",
-   "actor": "claude-lead",
-   "at": 1797999075203,
-   "note": "",
-   "status": "in_progress"
-  },
-  {
-   "id": "T-S2-13",
-   "event": "submitted",
-   "actor": "claude-lead",
-   "at": 1797999075305,
-   "note": "",
-   "status": "awaiting_verification"
-  },
-  {
-   "id": "T-S2-13",
-   "event": "verify_incomplete",
-   "actor": "runner",
-   "at": 1797999184945,
-   "note": "waiting for an independent visual check of the UI change",
-   "status": "awaiting_verification"
-  },
-  {
-   "id": "T-S2-13",
-   "event": "completed",
-   "actor": "runner",
-   "at": 1797999385134,
-   "note": "all criteria covered by independent evidence",
-   "status": "completed"
-  },
   {
    "id": "T-S2-13",
    "event": "rechecked",
@@ -60131,6 +60640,262 @@
    "at": 1798044973796,
    "note": "dependencies and stage gate satisfied",
    "status": "ready"
+  },
+  {
+   "id": "T-S2-06",
+   "event": "unblocked",
+   "actor": "claude-lead",
+   "at": 1798088219798,
+   "note": "",
+   "status": "ready"
+  },
+  {
+   "id": "T-S2-06",
+   "event": "blocked",
+   "actor": "claude-lead",
+   "at": 1798088219900,
+   "note": "X-04 failed (D-094). Delete safeguard decided (D-096): waits until lineage, recounting and the Forget control (design 27, steps L1 to L3) are built and tested.",
+   "status": "blocked"
+  },
+  {
+   "id": "T-S2-06",
+   "event": "unblocked",
+   "actor": "claude-lead",
+   "at": 1798088296334,
+   "note": "",
+   "status": "ready"
+  },
+  {
+   "id": "T-S2-06",
+   "event": "held",
+   "actor": "system",
+   "at": 1798088300351,
+   "note": "not ready: T-S2-04, gate:S1",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-11",
+   "event": "held",
+   "actor": "system",
+   "at": 1798088301959,
+   "note": "not ready: T-S1-04, gate:S1",
+   "status": "not_started"
+  },
+  {
+   "id": "X-03",
+   "event": "held",
+   "actor": "system",
+   "at": 1798088304172,
+   "note": "not ready: T-S2-07, gate:S1",
+   "status": "not_started"
+  },
+  {
+   "id": "X-05",
+   "event": "held",
+   "actor": "system",
+   "at": 1798088305445,
+   "note": "not ready: gate:S1",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-14",
+   "event": "held",
+   "actor": "system",
+   "at": 1798088308567,
+   "note": "not ready: T-S2-07, gate:S1",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-06",
+   "event": "dependency_added",
+   "actor": "claude-lead",
+   "at": 1798088309125,
+   "note": "T-S2-15: Design 27 section 11 and D-096",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-06",
+   "event": "dependency_added",
+   "actor": "claude-lead",
+   "at": 1798088313301,
+   "note": "T-S2-16: Design 27 section 11 and D-096",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-06",
+   "event": "dependency_added",
+   "actor": "claude-lead",
+   "at": 1798088317451,
+   "note": "T-S2-17: Design 27 section 11 and D-096",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-08",
+   "event": "dependency_added",
+   "actor": "claude-lead",
+   "at": 1798088321627,
+   "note": "T-S2-15: Design 27 section 11 and D-096",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-11",
+   "event": "dependency_added",
+   "actor": "claude-lead",
+   "at": 1798088325851,
+   "note": "T-S2-15: Design 27 section 11 and D-096",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S3-04",
+   "event": "dependency_added",
+   "actor": "claude-lead",
+   "at": 1798088330064,
+   "note": "T-S3-09: Design 27 section 11 and D-096",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S5-G1",
+   "event": "dependency_added",
+   "actor": "claude-lead",
+   "at": 1798088334244,
+   "note": "T-S2-15: Design 27 section 11 and D-096",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-06",
+   "event": "blocked",
+   "actor": "claude-lead",
+   "at": 1798088338379,
+   "note": "X-04 failed (D-094). Delete safeguard decided (D-096): waits until lineage, recounting and the Forget control (design 27, steps L1 to L3) are built and tested.",
+   "status": "blocked"
+  },
+  {
+   "id": "T-S2-06",
+   "event": "acceptance_amended",
+   "actor": "claude-lead",
+   "at": 1798088453780,
+   "note": "Independent review: criteria now cover design 27 (D-096)",
+   "status": "blocked"
+  },
+  {
+   "id": "T-S2-15",
+   "event": "acceptance_amended",
+   "actor": "claude-lead",
+   "at": 1798088453794,
+   "note": "Independent review: criteria now cover design 27 (D-096)",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-16",
+   "event": "acceptance_amended",
+   "actor": "claude-lead",
+   "at": 1798088453808,
+   "note": "Independent review: criteria now cover design 27 (D-096)",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-17",
+   "event": "acceptance_amended",
+   "actor": "claude-lead",
+   "at": 1798088453824,
+   "note": "Independent review: criteria now cover design 27 (D-096)",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S3-09",
+   "event": "acceptance_amended",
+   "actor": "claude-lead",
+   "at": 1798088453837,
+   "note": "Independent review: criteria now cover design 27 (D-096)",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-06",
+   "event": "unblocked",
+   "actor": "claude-lead",
+   "at": 1798088453853,
+   "note": "",
+   "status": "ready"
+  },
+  {
+   "id": "T-S2-06",
+   "event": "blocked",
+   "actor": "claude-lead",
+   "at": 1798088453866,
+   "note": "X-04 failed (D-094). Delete safeguard decided (D-096): waits until lineage, recounting and the Forget control (T-S2-15, T-S2-16, T-S2-17) are built and tested. Unblock by hand once those three are verified.",
+   "status": "blocked"
+  },
+  {
+   "id": "T-S0-03",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798088463057,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-A-006",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798088472182,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-15",
+   "event": "acceptance_amended",
+   "actor": "claude-lead",
+   "at": 1798088499423,
+   "note": "Shashi, D-097: independent deletion tests",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-16",
+   "event": "acceptance_amended",
+   "actor": "claude-lead",
+   "at": 1798088499452,
+   "note": "Shashi, D-097: independent deletion tests",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-17",
+   "event": "acceptance_amended",
+   "actor": "claude-lead",
+   "at": 1798088499485,
+   "note": "Shashi, D-097: independent deletion tests",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-15",
+   "event": "acceptance_amended",
+   "actor": "claude-lead",
+   "at": 1798088573455,
+   "note": "Review of D-097: criteria scoped per stage",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-16",
+   "event": "acceptance_amended",
+   "actor": "claude-lead",
+   "at": 1798088573485,
+   "note": "Review of D-097: criteria scoped per stage",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-17",
+   "event": "acceptance_amended",
+   "actor": "claude-lead",
+   "at": 1798088573515,
+   "note": "Review of D-097: criteria scoped per stage",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-17",
+   "event": "acceptance_amended",
+   "actor": "claude-lead",
+   "at": 1798088618909,
+   "note": "Review nit: representations that do not exist yet",
+   "status": "not_started"
   }
  ],
  "people": {

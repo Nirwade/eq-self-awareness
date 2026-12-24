@@ -1,0 +1,1 @@
+T-A-006 re-check: no file in this task's scope changed (project_runtime, policy, page, docs/process, its tests); only the decision log, task plan, tasks and design 27 changed. Tests pass. No serious findings.

@@ -626,12 +626,20 @@
    "Steps of 04 M08",
    "classifier loaded from versioned file",
    "idempotency key",
-   "contract tests with scenarios"
+   "contract tests with scenarios",
+   "recognising a delete or limit request runs before anything is learned from the message and the recognised request is repeated back for confirmation",
+   "the classifier only suggests a deletion and never deletes by itself",
+   "nothing is learned from a forget request or its preview",
+   "a message with removal-style words that names something already known is not learned from until the person is asked",
+   "recognition and wrong-action targets are fixed before a run on fresh data and test wordings are never reworded to pass"
   ],
   "evidence_expected": "pytest.txt",
   "deps": [
    "X-04",
-   "T-S2-04"
+   "T-S2-04",
+   "T-S2-15",
+   "T-S2-16",
+   "T-S2-17"
   ],
   "dep_notes": [
    "X-04 passed"
@@ -677,7 +685,8 @@
   "evidence_expected": "pytest.txt",
   "deps": [
    "T-S2-06",
-   "X-05"
+   "X-05",
+   "T-S2-15"
   ],
   "dep_notes": [
    "X-05 passed"
@@ -735,7 +744,8 @@
   "evidence_expected": "pytest.txt",
   "deps": [
    "T-S1-04",
-   "T-S0-07"
+   "T-S0-07",
+   "T-S2-15"
   ],
   "dep_notes": [],
   "hours": 2.0,
@@ -812,6 +822,100 @@
   ],
   "dep_notes": [],
   "hours": 5.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-15",
+  "stage": "S2",
+  "title": "Memory lineage",
+  "files": "`src/eq_memory/lineage.py`, migration",
+  "acceptance": [
+   "Design 27 section 5: a lineage view over the existing link tables plus lineage_links holding IDs only",
+   "groups keep inputs needed together apart from independent support",
+   "a derived item and its lineage are written in one transaction through one shared function",
+   "every table of derived items is registered and a test fails on an item without lineage",
+   "existing items are linked before anything more is deleted and untraceable ones are marked origin unknown",
+   "links are never edited or deleted",
+   "contradicting evidence is linked but never forms a support group",
+   "deletion tests follow design 27 section 12 and are written from these criteria before the implementation by an author recorded in the evidence who did not build the stage (D-097)",
+   "for each representation the stage touches the tests first show the planted made-up fact is there and a variant with that wipe or check disabled makes them fail",
+   "the tests extend the EXP-06 deletion harness",
+   "lineage exists for every representation in design 27 section 12 and the walk from a planted fact returns exactly the expected set, also after a restart and a restore from backup",
+   "a scan of the database schema and the data folder fails on any table, column or file not registered as covered or as holding no content"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-07",
+   "T-S2-09",
+   "T-S2-12",
+   "T-S2-13"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-16",
+  "stage": "S2",
+  "title": "Recount and ended facts",
+  "files": "migration, `src/eq_person/`",
+  "acceptance": [
+   "Design 27 sections 6 and 8: support from erased sources is listed by ID and no longer counted",
+   "an ended state with ends_at keeps what was true without calling it current",
+   "a clear statement by the person ends a claim and weaker hints never mark it ended",
+   "a restored backup gives the same counts",
+   "spec 09 section 9 amended",
+   "clock injected",
+   "the claims table is rebuilt and the lineage view recreated",
+   "a passed ends_at hides the claim as current on read and the next write closes it",
+   "support below 0.4 still supersedes",
+   "deletion tests follow design 27 section 12 and are written from these criteria before the implementation by an author recorded in the evidence who did not build the stage (D-097)",
+   "for each representation the stage touches the tests first show the planted made-up fact is there and a variant with that wipe or check disabled makes them fail",
+   "the tests extend the EXP-06 deletion harness",
+   "after a source is erased no recount includes it and ended claims stay correct after a restart, a stop partway and a restore from backup"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-15"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S2-17",
+  "stage": "S2",
+  "title": "Forget control",
+  "files": "`src/eq_memory/forget.py`, app screen",
+  "acceptance": [
+   "Design 27 section 6: a visible Forget control",
+   "everything it could mean is held at once and stays held after a restart",
+   "one preview of what goes and what stays",
+   "no automatic erase or restore",
+   "source messages lose their text only",
+   "the request and preview leave no words behind",
+   "one journal for the whole set resumes after a stop at any step",
+   "the person is told what could not be reached",
+   "held items are not returned by search, the person model or advice",
+   "held items appear in a waiting list raised again next session",
+   "the walk is repeated at confirmation and shown again if it changed",
+   "an item that survives but mentions the erased fact is held until rewritten or erased",
+   "possibly related items are shown and never erased by themselves",
+   "keeping a linked item saves a new memory marked as the person's choice",
+   "unanswered activity questions read from an erased message are blanked",
+   "deletion tests follow design 27 section 12 and are written from these criteria before the implementation by an author recorded in the evidence who did not build the stage (D-097)",
+   "for each representation the stage touches the tests first show the planted made-up fact is there and a variant with that wipe or check disabled makes them fail",
+   "the tests extend the EXP-06 deletion harness",
+   "after a confirmed forget no representation in design 27 section 12 that exists when the stage is built (later ones are tested when built) holds the planted fact or anything resting only on it by recorded lineage, checked after a restart, a stop at every step and a restore from backup",
+   "reworded and inferred items are checked by following lineage and not by word search alone, and the guarantee is stated as covering recorded lineage only"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-15",
+   "T-S2-16"
+  ],
+  "dep_notes": [],
+  "hours": 10.0,
   "kind": "code"
  },
  {
@@ -948,7 +1052,8 @@
   "evidence_expected": "pytest.txt",
   "deps": [
    "T-S2-06",
-   "X-02"
+   "X-02",
+   "T-S3-09"
   ],
   "dep_notes": [],
   "hours": 6.0,
@@ -1023,6 +1128,31 @@
   "evidence_expected": "pytest.txt",
   "deps": [
    "T-S3-07"
+  ],
+  "dep_notes": [],
+  "hours": 6.0,
+  "kind": "code"
+ },
+ {
+  "id": "T-S3-09",
+  "stage": "S3",
+  "title": "Limits on how memories are used",
+  "files": "`src/eq_memory/limits.py`, app screen",
+  "acceptance": [
+   "Design 27 section 7: a visible Limit control",
+   "a limit names what and which use",
+   "any limited input limits the item",
+   "a standing rule covers items made later",
+   "code filters before anything reaches a model",
+   "a caller that states no purpose gets nothing limited",
+   "an uncertain subject match is treated as limited",
+   "saying a limited fact again does not escape the limit",
+   "erasing the subject removes its standing rule",
+   "person-set restricted and dont_raise flags map to limits while archiving stays its own state"
+  ],
+  "evidence_expected": "pytest.txt",
+  "deps": [
+   "T-S2-15"
   ],
   "dep_notes": [],
   "hours": 6.0,
@@ -1409,7 +1539,8 @@
   ],
   "evidence_expected": "pytest.txt",
   "deps": [
-   "T-S2-06"
+   "T-S2-06",
+   "T-S2-15"
   ],
   "dep_notes": [],
   "hours": 6.0,
