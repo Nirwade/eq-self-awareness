@@ -143,6 +143,7 @@ The table above was the design. This is what the code does now. Where they diffe
 | Migration backups, a restore's leftover copy | same wipe as the live file; a leftover is removed at the next open | rows and bytes |
 | Conversation text erased, expired or redacted | removed from the live file, then from every backup; a restore applies it again (found by X-06) | not part of a memory deletion's sweep |
 | Ongoing activities read from the memory (T-S2-12) | a question still waiting on the person is always blanked; an activity that rests only on the memory is forgotten only if asked (with the claims), otherwise kept and reported; live file and backups | bytes, only for what is forgotten; rows are not checked. A question read from a conversation turn is not blanked when the turn is erased |
+| Pending candidate claims and their evidence (T-S2-14) | the words of a guess left with no other source are always blanked, answered or not; ids and evidence rows stay; a guess from a conversation turn is not blanked when the turn is erased | rows, live file and backups; a guess's words are not part of the byte check |
 | Lineage links and "origin unknown" marks (T-S2-15) | **kept**: which item was built from which, as ids, codes and times only, never words | database bytes, like the rest of the live file and backups |
 | Vector index files | entry removed, file rewritten | bytes |
 | Any other file in the data folder (safety state, egress log, stray temporary or cache files) | not changed | bytes |
@@ -162,6 +163,7 @@ The table above was the design. This is what the code does now. Where they diffe
 - [DECISION] Other memory areas' databases are not swept: they may rightly hold the same words.
 - [NOT DONE] The program does not exclude the data folder from Time Machine or Spotlight. That is the person's step (System Settings, or `tmutil addexclusion`).
 - [LIMIT] The byte check looks for runs of six words, or the whole text when it has three to five. An excerpt of fewer than six words from a longer memory is not found, and the deletion can still end as clean. Runs that a kept memory also contains are skipped. Shorter text, and text without spaces, is checked in database rows only. Summaries, paraphrases and other encodings (for example UTF-16) are not found. An export recorded before a file was moved or copied cannot be followed.
+- [OPEN DEFECT] A fact (claim) that rests on two or more memories is not forgotten when they are deleted one after another, even when the person asks: it stays active with its words. Activities follow the same rule in code (not probed). Found 2026-12-24 during T-S2-14; not fixed yet. No real facts exist, since nothing in the app saves them.
 - [LIMIT] If the same words are also in a saved conversation turn or a kept claim, the sweep reports the database and the deletion ends as `needs_review`.
 
 ## 10. What the sweep can and cannot show

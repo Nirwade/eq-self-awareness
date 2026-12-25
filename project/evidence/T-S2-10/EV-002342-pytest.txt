@@ -1,0 +1,5 @@
+$ pytest tests/test_deletion_coverage.py tests/test_deletion.py
+(exit 0, 3.4s)
+
+.......................................................................  [100%]
+71 passed in 3.07s

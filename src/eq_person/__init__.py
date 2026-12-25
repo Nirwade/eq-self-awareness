@@ -1,6 +1,9 @@
 """Person model v1 (M11): evidence-backed claims about the person, in three layers."""
 
 from .model import (
+           Candidate,
+           CandidateEvidence,
+           CandidateStatus,
            Claim,
            ClaimStatus,
            EvidenceRow,
@@ -12,5 +15,5 @@ from .model import (
 )
 from .service import PersonModel
 
-__all__ = ["Claim", "ClaimStatus", "EvidenceRow", "HistoryRow", "Layer", "PersonModel", "Polarity", "SourceType",
+__all__ = ["Candidate", "CandidateEvidence", "CandidateStatus", "Claim", "ClaimStatus", "EvidenceRow", "HistoryRow", "Layer", "PersonModel", "Polarity", "SourceType",
            "confidence"]

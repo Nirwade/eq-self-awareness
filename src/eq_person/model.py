@@ -82,6 +82,37 @@ class Claim:
         return confidence(self.alpha, self.beta)
 
 
+class CandidateStatus(StrEnum):
+    PENDING = "pending"
+    CONFIRMED = "confirmed"
+    CORRECTED = "corrected"  # the person gave another value
+    REJECTED = "rejected"
+    FORGOTTEN = "forgotten"  # its only source was deleted
+
+
+@dataclass(frozen=True)
+class Candidate:
+    """A guessed new value for a one-value slot, waiting for the person (spec 09 section 9b). Not a claim."""
+
+    candidate_id: str
+    key: str
+    value: str
+    context: str
+    status: CandidateStatus
+    created_at: int
+    updated_at: int
+    asked_at: int | None = None
+    claim_id: str | None = None
+
+
+@dataclass(frozen=True)
+class CandidateEvidence:
+    source_type: SourceType
+    at: int
+    turn_id: str | None
+    memory_id: str | None
+
+
 @dataclass(frozen=True)
 class EvidenceRow:
     evidence_id: int

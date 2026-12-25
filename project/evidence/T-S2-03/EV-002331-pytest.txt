@@ -1,0 +1,5 @@
+$ pytest tests/test_audit.py
+(exit 0, 1.5s)
+
+..............................                                           [100%]
+30 passed in 1.21s

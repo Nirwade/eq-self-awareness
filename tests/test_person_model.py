@@ -681,7 +681,7 @@ def test_the_person_can_replace_even_a_confirmed_stable_fact_but_nothing_weaker_
     old = world.model.confirm(old.claim_id, Actor.HUMAN)
     assert old.layer is Layer.STABLE
     weak = employer(world, "Acme", OBSERVED, day=101)  # a guess from behaviour does not replace it
-    assert weak.claim_id == old.claim_id and weak.beta == 1.0 + 0.5 * 2  # counted against it, doubled for stable
+    assert weak.claim_id == old.claim_id and weak.beta == 1.0  # nor count against it while the person has not answered
     guess = employer(world, "Acme", AI, day=102)
     assert guess.claim_id == old.claim_id and world.model.get(old.claim_id).status is ClaimStatus.ACTIVE
     assert {c.value for c in world.model.all_claims("employer")} == {"Globant"}
@@ -693,7 +693,8 @@ def test_the_person_can_replace_even_a_confirmed_stable_fact_but_nothing_weaker_
 def test_enough_weak_evidence_against_a_fact_closes_it_and_leaves_the_slot_empty(world):
     old = employer(world, "Globant", day=0)
     for day in range(1, 8):  # observed evidence is worth 0.5: it takes more than four days to get below 0.4
-        employer(world, "Acme", OBSERVED, day=day)
+        world.clock.day(day)
+        world.model.contradict("employer", "Globant", OBSERVED, turn_id=world.turn())
         old = world.model.get(old.claim_id)
         if old.status is not ClaimStatus.ACTIVE:
             break

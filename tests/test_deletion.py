@@ -263,7 +263,7 @@ def test_matching_finds_the_words_whatever_surrounds_them_and_nothing_else():
 
 def claim_on(search, clock, memory_id, value=CLAIM_WORDS):
     model = PersonModel(search.store, clock)
-    return model, model.observe("employer", value, Evidence.OBSERVED, memory_id=memory_id)
+    return model, model.observe("employer", value, Evidence.USER_STATED, memory_id=memory_id)
 
 
 def test_claims_resting_only_on_the_memory_are_listed_and_kept_by_default(tmp_path, search):
@@ -296,7 +296,7 @@ def test_a_claim_with_other_evidence_is_never_forgotten_with_the_memory(tmp_path
     clock = Clock()
     record, other = add(search), add(search, OTHER)
     model, claim = claim_on(search, clock, record.memory_id)
-    model.observe("employer", CLAIM_WORDS, Evidence.OBSERVED, memory_id=other.memory_id, at=clock.now + 1)
+    model.observe("employer", CLAIM_WORDS, Evidence.USER_STATED, memory_id=other.memory_id, at=clock.now + 1)
     result = Deletion(search).delete(record.memory_id, Actor.HUMAN, DeleteReason.USER_REQUESTED, forget_claims=True)
     assert result.claims_resting_only_on_it == () and result.forgotten_claims == ()
     assert model.get(claim.claim_id).value == CLAIM_WORDS

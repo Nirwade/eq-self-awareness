@@ -181,7 +181,7 @@ NOT_A_READ = {"open", "close", "transaction", "insert", "replace", "put_idempote
               "clear_embeddings", "insert_turn", "redact_turn", "erase_turn", "erase_conversation_turns",
               "expire_turns", "put_setting", "pin_conversation", "unpin_conversation", "connection",
               "deletion_salt", "journal_start", "journal_step", "journal_finish", "forget_claim",
-              "forget_activity", "forget_open_questions"}
+              "forget_activity", "forget_open_questions", "forget_candidates"}
 
 
 def test_every_store_method_is_covered_by_the_isolation_test():

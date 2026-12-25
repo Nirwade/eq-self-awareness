@@ -1,0 +1,5 @@
+$ pytest tests/test_deletion.py
+(exit 0, 2.0s)
+
+..................................                                       [100%]
+34 passed in 1.66s

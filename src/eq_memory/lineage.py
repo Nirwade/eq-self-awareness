@@ -27,6 +27,7 @@ METHODS = frozenset({"said", "observed", "inferred", "merged", "corrected", "cop
 DERIVED = {
     "memory": ("memories", "memory_id", "status <> 'deleted'"),
     "claim": ("person_claims", "claim_id", "forgotten_at IS NULL"),
+    "candidate": ("claim_candidates", "candidate_id", "status <> 'forgotten'"),
     "activity": ("activities", "activity_id", "forgotten_at IS NULL"),
     "activity_item": ("activity_items", "item_id", "1"),
 }
@@ -165,6 +166,8 @@ _COLUMNS_REGISTERED = {
     "activity_mentions": ("reading", "mention_id activity_id status_after at turn_id memory_id"),
     "activity_projects": ("folder github rule", "activity_id linked_at"),
     "audit_log": ("", "audit_id memory_id action actor reason at prev_hash row_hash"),
+    "claim_candidate_evidence": ("", "evidence_id candidate_id source_type at turn_id memory_id"),
+    "claim_candidates": ("key value context", "candidate_id status created_at updated_at asked_at claim_id"),
     "claim_evidence": ("", "evidence_id claim_id source_type polarity weight day at counted turn_id memory_id"),
     "claim_history": ("", "history_id claim_id event at layer alpha beta replaced_by"),
     "deletion_journal": ("fingerprints", ("journal_id memory_id reason state step forgot_claims sweep started_at "

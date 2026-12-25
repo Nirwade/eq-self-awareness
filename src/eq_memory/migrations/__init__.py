@@ -373,7 +373,31 @@ def _wipe_claim(db: sqlite3.Connection, claim_id: str) -> None:
             db.execute(sql)
 
 
+# Candidates that used this memory and have no other source left (a turn, or a memory not deleted), and that still
+# hold their words. Sources deleted one after another count: the last deletion takes the words.
+_CANDIDATES_ONLY_ON = (
+    "status <> 'forgotten' "
+    "AND EXISTS (SELECT 1 FROM claim_candidate_evidence e WHERE e.candidate_id = claim_candidates.candidate_id "
+    "AND e.memory_id = ?) "
+    "AND NOT EXISTS (SELECT 1 FROM claim_candidate_evidence e WHERE e.candidate_id = claim_candidates.candidate_id "
+    "AND (e.turn_id IS NOT NULL OR (e.memory_id IS NOT ? AND EXISTS (SELECT 1 FROM memories m "
+    "WHERE m.memory_id = e.memory_id AND m.status <> 'deleted'))))")
+
+
+def wipe_candidates(db: sqlite3.Connection, memory_id: str) -> int:
+    """Remove the words of every candidate left without a source once this memory goes. A candidate is a guess nobody confirmed, so
+    it never outlives its only source."""
+    if not _columns(db, "claim_candidates"):  # an older backup
+        return 0
+    return db.execute(
+        "UPDATE claim_candidates SET key = 'forgotten', value = 'forgotten', context = '', status = 'forgotten' "
+        f"WHERE {_CANDIDATES_ONLY_ON}", (memory_id, memory_id)).rowcount
+
+
 def _still_holds(db: sqlite3.Connection, memory_id: str) -> bool:
+    if _columns(db, "claim_candidates") and db.execute(
+            f"SELECT 1 FROM claim_candidates WHERE {_CANDIDATES_ONLY_ON}", (memory_id, memory_id)).fetchone():
+        return True
     row = db.execute("SELECT status, content FROM memories WHERE memory_id = ?", (memory_id,)).fetchone()
     if row is not None and (row[0] != "deleted" or row[1] != ""):
         return True
@@ -407,6 +431,7 @@ def _wipe_one(db: sqlite3.Connection, memory_id: str) -> None:
                    (memory_id,))
     db.execute(f"UPDATE memories SET {sets} WHERE memory_id = ?", (memory_id,))
     db.execute("DELETE FROM memory_versions WHERE memory_id = ?", (memory_id,))
+    wipe_candidates(db, memory_id)
     if _columns(db, "idempotency"):
         db.execute("UPDATE idempotency SET fingerprint = 'deleted' WHERE memory_id = ?", (memory_id,))
     beliefs = [r[0] for r in db.execute(

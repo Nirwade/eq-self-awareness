@@ -209,6 +209,7 @@ class Deletion:
                 for activity_id in activities:
                     self.store.forget_activity(activity_id, now)
             self.store.forget_open_questions(memory_id)  # read from it and never answered: nothing to keep
+            self.store.forget_candidates(memory_id)  # a guess nobody confirmed goes with its only source
             self.store.journal_step(journal_id, 1, now)
         self._after("database")
         state, sweep, found = self._finish(journal_id)

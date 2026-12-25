@@ -1260,3 +1260,8 @@ Open for T-S2-16, to be decided before it is built: (1) two items that only supp
 
 ### D-099: Training manifest guard lives with consent (BUILT, T-S2-11, 2026-12-24)
 The task list names `src/eq_train/manifest.py`. The table already exists in `src/eq_consent/manifest.py` (T-S1-04), design 14 names `eq_consent` as its only owner, and design 15 says T-S2-11 adds the guard there. So it was built there and no `eq_train` package was made. Chosen by the implementer, not separately approved by Shashi. The table gained a namespace (key `(ns, example_id)`, as design 08 section 3); a table from before keeps its rows with no namespace, never eligible. Lineage of an example is its `source_memory_id` in that namespace; the sources behind the memory are read from the memory database's lineage. Limits are in design 15.
+
+### D-100: Pending candidate claims (BUILT, T-S2-14, 2026-12-24)
+Shashi decided in chat (AP-00028) that a waiting guess is held: it does not count against the current value. The other choices were the implementer's and are listed with the status note in spec 09 section 9b: a guess for an empty slot is also only a candidate (so older tests that made an employer claim from observed evidence now state it), and deleting the only source removes a candidate's words.
+
+**Open defect found during T-S2-14 (not fixed here):** a claim supported by two memories is never "resting only on" either of them, so deleting both one after the other, even with `forget_claims`, leaves it active with its words (probe on made-up data, 2026-12-24). Activities resting on several memories follow the same rule in code and were not probed. This is in the T-S2-09/10 deletion work. Candidates were fixed in T-S2-14.

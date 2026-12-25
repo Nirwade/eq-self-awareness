@@ -5,6 +5,9 @@ from __future__ import annotations
 import sqlite3
 
 from eq_person.model import (
+    Candidate,
+    CandidateEvidence,
+    CandidateStatus,
     Claim,
     ClaimStatus,
     Event,
@@ -134,3 +137,66 @@ def list_history(db: sqlite3.Connection, claim_id: str) -> list[HistoryRow]:
     rows = db.execute("SELECT * FROM claim_history WHERE claim_id = ? ORDER BY history_id", (claim_id,))
     return [HistoryRow(r["history_id"], r["claim_id"], Event(r["event"]), r["at"], Layer(r["layer"]), r["alpha"],
                        r["beta"], r["replaced_by"]) for r in rows]
+
+
+# --- pending candidates (spec 09 section 9b) ----------------------------------------------------------------------------
+
+
+def _candidate(row: sqlite3.Row) -> Candidate:
+    return Candidate(row["candidate_id"], row["key"], row["value"], row["context"], CandidateStatus(row["status"]),
+                     row["created_at"], row["updated_at"], row["asked_at"], row["claim_id"])
+
+
+def get_candidate(db: sqlite3.Connection, candidate_id: str) -> Candidate | None:
+    row = db.execute("SELECT * FROM claim_candidates WHERE candidate_id = ?", (candidate_id,)).fetchone()
+    return _candidate(row) if row else None
+
+
+def find_pending(db: sqlite3.Connection, key: str, value: str, context: str) -> Candidate | None:
+    row = db.execute("SELECT * FROM claim_candidates WHERE key = ? AND value = ? AND context = ? "
+                     "AND status = 'pending'", (key, value, context)).fetchone()
+    return _candidate(row) if row else None
+
+
+def rejected_from(db: sqlite3.Connection, key: str, value: str, context: str, turn_id: str | None,
+                  memory_id: str | None) -> bool:
+    """Whether the person already turned down this value on this very source."""
+    return db.execute(
+        "SELECT 1 FROM claim_candidates c JOIN claim_candidate_evidence e ON e.candidate_id = c.candidate_id "
+        "WHERE c.key = ? AND c.value = ? AND c.context = ? AND c.status = 'rejected' AND e.turn_id IS ? "
+        "AND e.memory_id IS ?", (key, value, context, turn_id, memory_id)).fetchone() is not None
+
+
+def list_candidates(db: sqlite3.Connection, status: CandidateStatus | None = None) -> list[Candidate]:
+    rows = db.execute("SELECT * FROM claim_candidates WHERE ? IS NULL OR status = ? ORDER BY created_at, rowid",
+                      (status, status)).fetchall()
+    return [_candidate(r) for r in rows]
+
+
+def insert_candidate(db: sqlite3.Connection, candidate: Candidate) -> None:
+    db.execute("INSERT INTO claim_candidates (candidate_id, key, value, context, status, created_at, updated_at) "
+               "VALUES (?, ?, ?, ?, ?, ?, ?)",
+               (candidate.candidate_id, candidate.key, candidate.value, candidate.context, candidate.status.value,
+                candidate.created_at, candidate.updated_at))
+
+
+def update_candidate(db: sqlite3.Connection, candidate: Candidate) -> None:
+    db.execute("UPDATE claim_candidates SET status = ?, updated_at = ?, asked_at = ?, claim_id = ? "
+               "WHERE candidate_id = ?", (candidate.status.value, candidate.updated_at, candidate.asked_at,
+                                          candidate.claim_id, candidate.candidate_id))
+
+
+def add_candidate_evidence(db: sqlite3.Connection, candidate_id: str, source: SourceType, at: int,
+                           turn_id: str | None, memory_id: str | None) -> None:
+    """One row per source of the guess: the same message read again adds nothing."""
+    db.execute(
+        "INSERT INTO claim_candidate_evidence (candidate_id, source_type, at, turn_id, memory_id) "
+        "SELECT ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM claim_candidate_evidence WHERE candidate_id = ? "
+        "AND source_type = ? AND turn_id IS ? AND memory_id IS ?)",
+        (candidate_id, source.value, at, turn_id, memory_id, candidate_id, source.value, turn_id, memory_id))
+
+
+def candidate_evidence(db: sqlite3.Connection, candidate_id: str) -> list[CandidateEvidence]:
+    rows = db.execute("SELECT * FROM claim_candidate_evidence WHERE candidate_id = ? ORDER BY evidence_id",
+                      (candidate_id,))
+    return [CandidateEvidence(SourceType(r["source_type"]), r["at"], r["turn_id"], r["memory_id"]) for r in rows]

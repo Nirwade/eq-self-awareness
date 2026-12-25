@@ -1,0 +1,1 @@
+Scope of this review: the only change to this task's inputs is 8 added lines in spec 09 section 9b (pending candidates); safety section, wording.yaml, patterns.yaml and src/eq_safety, eq_core, eq_ui unchanged; task tests pass. I did not re-review the task's original work or any human approval.

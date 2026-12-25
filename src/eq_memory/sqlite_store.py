@@ -730,6 +730,10 @@ class SqliteMemoryStore:
                                   "AND activity_id IS NULL AND reading <> ''", (memory_id,))
         self._turn_text_removed(cursor.rowcount)
 
+    def forget_candidates(self, memory_id: str) -> None:
+        """Blank the guesses that rest only on this memory."""
+        self._turn_text_removed(migrations.wipe_candidates(self._db, memory_id))
+
     def claim_words(self, claim_id: str) -> str:
         row = self._db.execute("SELECT key, value, context FROM person_claims WHERE claim_id = ?",
                                (claim_id,)).fetchone()

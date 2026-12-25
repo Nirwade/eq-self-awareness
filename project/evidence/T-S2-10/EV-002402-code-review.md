@@ -1,0 +1,1 @@
+Doc 08 section 9a edit (candidates row, OPEN DEFECT line) checked true; the open defect (claim on several memories deleted one after another) is disclosed in the doc and is a known gap, not changed by this edit.

@@ -15,6 +15,7 @@ from eq_memory.model import Actor, AuditRow, NotFound, RuleViolation
 from eq_memory.service import _now_ms
 from eq_memory.sqlite_store import SqliteMemoryStore
 from eq_person import repo
+from eq_person.candidates import Candidates
 from eq_person.model import (
     DEMOTE_BELOW,
     EXCLUSIVE_KEYS,
@@ -47,6 +48,7 @@ class PersonModel:
     def __init__(self, store: SqliteMemoryStore, clock: Callable[[], int] = _now_ms) -> None:
         self.store = store
         self._clock = clock  # the only source of time: tests move it, nothing reads the system clock here
+        self.candidates = Candidates(self, clock)
 
     @property
     def _db(self):
@@ -56,14 +58,16 @@ class PersonModel:
 
     def observe(self, key: str, value: str, source: SourceType, *, turn_id: str | None = None,
                 memory_id: str | None = None, context: str = "", at: int | None = None,
-                transient: bool = False, exclusive: bool | None = None) -> Claim:
+                transient: bool = False, exclusive: bool | None = None) -> Claim | None:
         """Evidence that supports the claim (key, value, context). Creates the claim if there is none.
 
         `transient` marks a passing state ("I'm tired today"): it expires 48 hours after its last support and is
         never promoted. Every other claim is a lasting fact and stays until it is changed, contradicted or removed.
         `exclusive` (by default true for keys like employer) means the key holds one value at a time: when the
         person states a different value, the old claim is closed as superseded, keeps its history and points at the
-        new one. Weaker evidence (observed or inferred) for a different value only counts against the old claim.
+        new one. Weaker evidence (observed or inferred) for a value the slot does not hold creates no claim and does
+        not count against the holder: it waits as a pending candidate (`candidates`), and what is returned is the
+        unchanged holder, or None for an empty slot.
         """
         key, value, context = (_check_text(key, "key"), _check_text(value, "value"),
                                _check_text(context, "context", allow_empty=True))
@@ -81,16 +85,20 @@ class PersonModel:
                 holder = repo.find_active_slot(self._db, key, context) if slot else None
                 if holder is None and not slot and repo.find_active_slot(self._db, key, context) is not None:
                     raise RuleViolation("This key holds one value at a time; pass exclusive=True")
-                if holder is not None and source is not SourceType.USER_STATED:
-                    return self._record(holder, source, Polarity.CONTRADICT, turn_id, memory_id, when)
+                if slot and source is not SourceType.USER_STATED:
+                    self.candidates.offer(key, value, context, source, turn_id, memory_id, when)
+                    return holder
                 if holder is not None and when < (repo.last_user_statement_at(self._db, holder.claim_id) or 0):
                     raise RuleViolation("This statement is older than the current value, so it cannot replace it")
                 claim = self._create(key, value, context, when, transient, slot, replacing=holder)
-            return self._record(claim, source, Polarity.SUPPORT, turn_id, memory_id, when)
+            claim = self._record(claim, source, Polarity.SUPPORT, turn_id, memory_id, when)
+            if slot and source is SourceType.USER_STATED:
+                self.candidates.answered_by_statement(key, value, context, claim, when)
+            return claim
 
     def contradict(self, key: str, value: str, source: SourceType, *, turn_id: str | None = None,
                    memory_id: str | None = None, context: str = "", sibling_value: str | None = None,
-                   at: int | None = None) -> Claim:
+                   at: int | None = None) -> Claim | None:
         """Evidence against the active claim (key, value).
 
         If the contradiction names a context ("not when I'm tired") the claim itself is not weakened: a sibling
@@ -109,7 +117,7 @@ class PersonModel:
                 if sibling_value is None:
                     raise RuleViolation("A contradiction with a context needs the value that holds in that context")
                 return self.observe(key, sibling_value, source, turn_id=turn_id, memory_id=memory_id,
-                                    context=context, at=when)
+                                    context=context, at=when)  # None if it is only a guess for a one-value slot
             return self._record(claim, source, Polarity.CONTRADICT, turn_id, memory_id, when)
 
     # --- what only the person decides -----------------------------------------------
