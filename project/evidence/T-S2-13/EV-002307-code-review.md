@@ -1,0 +1,1 @@
+Re-review after T-S2-11 change (manifest.py, test_training_manifest.py, design 15, D-099): reviewed; no change to this task's scope; 3978 passed per coordinator, consent tests 177 pass; no serious findings.

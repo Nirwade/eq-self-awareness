@@ -1,0 +1,5 @@
+$ script project_runtime/checks/git_clean.py
+(exit 1, 0.1s)
+
+uncommitted (excluding runtime-managed files): [' M docs/context/claude/DECISION_LOG.md', ' M docs/design/15_CONSENT.md', ' M src/eq_consent/manifest.py', '?? tests/test_training_manifest.py']
+tracked files under the private-data folder: none
