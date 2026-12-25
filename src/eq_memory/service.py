@@ -20,6 +20,7 @@ import time
 from collections.abc import Callable
 from dataclasses import replace
 
+from eq_memory import lineage
 from eq_memory.lifecycle import (
     GONE,
     check_window,
@@ -162,6 +163,8 @@ class MemoryService:
             with self.store.transaction():
                 self._remember(idempotency_key, "add", twin.memory_id, print_)
                 self._audit(twin.memory_id, "duplicate_ignored", actor, "identical content")
+                if source_ref != twin.source_ref:  # said again elsewhere: it supports the memory on its own
+                    self._link_source(twin.memory_id, source_ref, source_type, now, mark=False)
             return twin
         record = MemoryRecord(
             memory_id=new_memory_id(now),
@@ -195,6 +198,7 @@ class MemoryService:
             stored = self.store.insert(record)
             self._remember(idempotency_key, "add", stored.memory_id, print_)
             self._audit(stored.memory_id, "created", actor, f"kind={kind.value}")
+            self._link_source(stored.memory_id, source_ref, source_type, now)
         return stored
 
     def get(self, memory_id: str) -> MemoryRecord:
@@ -245,7 +249,7 @@ class MemoryService:
             )
             self.store.replace(updated)
             self._remember(idempotency_key, "update", memory_id, print_)
-            self._audit(memory_id, "updated", actor, reason)
+            self._audit(memory_id, "updated", actor, "content_changed")  # never the caller's words
         return updated
 
     def set_time_window(
@@ -354,7 +358,7 @@ class MemoryService:
                           updated_at=self._clock())
         with self.store.transaction():
             self.store.replace(updated)
-            self._audit(memory_id, "archived", actor, reason)
+            self._audit(memory_id, "archived", actor, "archived_by_request")  # never the caller's words
         return updated
 
     # --- evidence -------------------------------------------------------------
@@ -430,6 +434,19 @@ class MemoryService:
         return tombstone
 
     # --- internals ------------------------------------------------------------
+
+    def _link_source(self, memory_id: str, source_ref: str | None, source_type: SourceType, at: int,
+                     *, mark: bool = True) -> None:
+        """Keep which message a memory came from. `source_ref` is emptied on deletion; the link is not."""
+        source = lineage.sources(self.store, turn_id=source_ref)
+        if source and lineage.linked(self.store, ("memory", memory_id), source[0]):
+            return  # already supports it: the same message again adds nothing
+        if source:
+            method = {SourceType.USER: "said", SourceType.AI_INFERENCE: "inferred"}.get(source_type, "observed")
+            lineage.record(self.store, ("memory", memory_id), [source], method=method, maker="memory-service",
+                           maker_version="1", at=at)
+        elif mark:
+            lineage.mark_unknown(self.store, ("memory", memory_id), at)
 
     def _live(self, memory_id: str) -> MemoryRecord:
         record = self.store.get(memory_id)

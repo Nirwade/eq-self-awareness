@@ -143,6 +143,7 @@ The table above was the design. This is what the code does now. Where they diffe
 | Migration backups, a restore's leftover copy | same wipe as the live file; a leftover is removed at the next open | rows and bytes |
 | Conversation text erased, expired or redacted | removed from the live file, then from every backup; a restore applies it again (found by X-06) | not part of a memory deletion's sweep |
 | Ongoing activities read from the memory (T-S2-12) | a question still waiting on the person is always blanked; an activity that rests only on the memory is forgotten only if asked (with the claims), otherwise kept and reported; live file and backups | bytes, only for what is forgotten; rows are not checked. A question read from a conversation turn is not blanked when the turn is erased |
+| Lineage links and "origin unknown" marks (T-S2-15) | **kept**: which item was built from which, as ids, codes and times only, never words | database bytes, like the rest of the live file and backups |
 | Vector index files | entry removed, file rewritten | bytes |
 | Any other file in the data folder (safety state, egress log, stray temporary or cache files) | not changed | bytes |
 | User exports | **not changed**; each export is recorded and the deletion result names the files that hold the memory | left out on purpose |
@@ -154,6 +155,7 @@ The table above was the design. This is what the code does now. Where they diffe
 | Training data and adapters | not built yet (T-S2-11, T-S7-L4) | not swept |
 | Time Machine, Spotlight, swap, shell history, screenshots, Git | **not controlled** | not swept |
 
+- [DECISION] A lineage link stays after a deletion on purpose. It shows that an item with that id existed and which message or item it was built from, never what it said. Backups hold the same links; restoring an older backup brings back that backup's links, and links the upgrade can still work out are built again. A link changes nothing by itself: removing what was built from a deleted source is T-S2-16, not built yet.
 - [DECISION] Temporary files are written beside their target, inside the data folder, instead of in one dedicated temp directory. The memory database and the backup wipe sort in memory (`temp_store = MEMORY`); other SQLite files (diagnostics) are not set so.
 - [DECISION] Export is a command (`eq-memory export`). The exported file belongs to the person; the program never edits or deletes it.
 - [DECISION] The export record is a file beside the database (paths and memory ids, no memory text), not a table, so restoring an older backup cannot lose it.
@@ -198,8 +200,9 @@ Built in migration `0006_audit_chain.sql`: append-only triggers on `audit_log`, 
 
 Not built, or limits:
 - `edge_events` does not exist yet. Its triggers and chain moved to T-S5-G3 (Shashi, 2026-12-13).
-- Item 4 (reasons from fixed lists) holds for deletion (D-065). Update and archive reasons are still free text
-  from the caller.
+- Item 4 (reasons from fixed lists) holds for deletion (D-065) and, since T-S2-15 (2026-12-24), for the audit log
+  of update and archive too, which records a fixed code. The caller's update reason is kept only in
+  `memory_versions`, which deletion empties; an archive reason is not stored.
 - The anchor is written after each commit and at close; a crash between the two leaves the last rows unanchored.
 - A power loss that undoes the last commit but keeps the newer anchor would be reported as broken until the anchor
   is removed by hand. Two processes writing at once can leave the anchor at a slightly older row.

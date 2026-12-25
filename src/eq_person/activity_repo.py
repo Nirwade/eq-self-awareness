@@ -34,9 +34,9 @@ def items(db: sqlite3.Connection, activity_id: str) -> list:
                       (activity_id,)).fetchall()
 
 
-def add_item(db: sqlite3.Connection, activity_id: str, text: str, state: str, now: int) -> None:
-    db.execute("INSERT INTO activity_items (activity_id, text, state, updated_at) VALUES (?, ?, ?, ?)",
-               (activity_id, text, state, now))
+def add_item(db: sqlite3.Connection, activity_id: str, text: str, state: str, now: int) -> int:
+    return db.execute("INSERT INTO activity_items (activity_id, text, state, updated_at) VALUES (?, ?, ?, ?)",
+               (activity_id, text, state, now)).lastrowid
 
 
 def set_item(db: sqlite3.Connection, item_id: int, state: str, now: int) -> None:

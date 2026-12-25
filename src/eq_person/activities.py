@@ -16,6 +16,7 @@ from typing import Protocol
 
 import numpy as np
 
+from eq_memory import lineage
 from eq_memory.embedding import Embedder
 from eq_memory.model import Actor, NotFound, RuleViolation
 from eq_memory.sqlite_store import SqliteMemoryStore
@@ -364,7 +365,10 @@ class Activities:
         if status is ActivityStatus.UNKNOWN:
             status = ActivityStatus.STARTED
         repo.insert_activity(self._db, activity_id, reading.name, reading.project, status.value, reading.stopped_at, at)
-        self._merge_items(activity_id, reading, at)
+        source = lineage.sources(self.store, turn_id, memory_id)
+        if not source:
+            lineage.mark_unknown(self.store, ("activity", activity_id), at)
+        self._merge_items(activity_id, reading, at, source)
         mention_id = self._record(mention_id, activity_id, reading, status, at, turn_id, memory_id)
         return Outcome("new", context=self.context(activity_id), mention_id=mention_id)
 
@@ -373,7 +377,8 @@ class Activities:
         previous = self.context(activity.activity_id)
         late = at < activity.updated_at  # an old question answered after newer messages: it only fills gaps
         status = activity.status if late else _next_status(activity.status, reading.progress, reading.remaining)
-        self._merge_items(activity.activity_id, reading, at, keep_known=late)
+        self._merge_items(activity.activity_id, reading, at, lineage.sources(self.store, turn_id, memory_id),
+                          keep_known=late)
         stopped_at = activity.stopped_at if late else reading.stopped_at or activity.stopped_at
         repo.update_activity(self._db, activity.activity_id, activity.project or reading.project, status.value,
                              stopped_at, max(at, activity.updated_at))
@@ -387,7 +392,8 @@ class Activities:
         repo.attach_mention(self._db, mention_id, activity_id, status.value)
         return mention_id
 
-    def _merge_items(self, activity_id: str, reading: Reading, now: int, *, keep_known: bool = False) -> None:
+    def _merge_items(self, activity_id: str, reading: Reading, now: int, source: list, *,
+                     keep_known: bool = False) -> None:
         """A thing now said to be done moves out of "remaining"; nothing is listed twice; "done" stays done unless
         the person lists it as remaining again."""
         for state, said in (("done", reading.done), ("remaining", reading.remaining)):
@@ -395,9 +401,14 @@ class Activities:
                 rows = repo.items(self._db, activity_id)
                 match = self._same_item(text, rows)
                 if match is None:
-                    repo.add_item(self._db, activity_id, text, state, now)
+                    match = repo.add_item(self._db, activity_id, text, state, now)
+                    if not source:
+                        lineage.mark_unknown(self.store, ("activity_item", str(match)), now)
                 elif not keep_known:
                     repo.set_item(self._db, match, state, now)
+                if source:  # every message that names the item supports it on its own
+                    lineage.record(self.store, ("activity_item", str(match)), [source], method="inferred",
+                                   maker="activity-tracker", maker_version="1", at=now)
 
     def _same_item(self, text: str, rows: list) -> int | None:
         for item_id, existing, _state in rows:

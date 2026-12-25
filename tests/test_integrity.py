@@ -9,7 +9,7 @@ from contextlib import closing
 from pathlib import Path
 
 import pytest
-from old_files import NEWER_TABLES
+from old_files import NEWER_TABLES, write_no_lineage
 
 from eq_memory import migrations
 from eq_memory.model import (
@@ -238,6 +238,8 @@ def make_v4_with(tmp_path, *statements) -> None:
     migrations.FOLDER = folder
     real_add_audit = SqliteMemoryStore.add_audit
     SqliteMemoryStore.add_audit = _add_audit_v4
+    patch = pytest.MonkeyPatch()
+    write_no_lineage(patch)
     try:
         memory = open_memory(tmp_path)
         belief = memory.add_memory("Shashi is a morning person", Kind.SEMANTIC, SourceType.AI_INFERENCE, Actor.SYSTEM)
@@ -248,6 +250,7 @@ def make_v4_with(tmp_path, *statements) -> None:
     finally:
         migrations.FOLDER = real
         SqliteMemoryStore.add_audit = real_add_audit
+        patch.undo()
     with closing(sqlite3.connect(db_file(tmp_path))) as db, db:
         for statement in statements:
             db.execute(statement)

@@ -8,6 +8,7 @@ from contextlib import closing
 from pathlib import Path
 
 import pytest
+from old_files import write_no_lineage
 
 from eq_memory import migrations
 from eq_memory.embedding import HashEmbedder
@@ -473,6 +474,8 @@ def test_a_database_from_the_previous_release_upgrades_and_keeps_its_memories(tm
             shutil.copy(path, old / path.name)
     real = migrations.FOLDER
     migrations.FOLDER = old
+    patch = pytest.MonkeyPatch()
+    write_no_lineage(patch)
     try:
         search = open_search(tmp_path, clock)
         memory = search.add_memory("Shashi likes green tea", Kind.SEMANTIC, SourceType.USER, Actor.HUMAN)
@@ -482,6 +485,7 @@ def test_a_database_from_the_previous_release_upgrades_and_keeps_its_memories(tm
         search.close()
     finally:
         migrations.FOLDER = real
+        patch.undo()
     log = TurnLog.open(tmp_path, NS, clock)
     assert migrations.version_of(log.store._db) == migrations.latest_version() >= 7
     assert log.store.get(memory.memory_id).content == "Shashi likes green tea"

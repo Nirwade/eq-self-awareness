@@ -813,6 +813,35 @@ def _turn_from_row(row: sqlite3.Row) -> TurnRow:
                    ErasedReason(row["erased_reason"]) if row["erased_reason"] else None)
 
 
+# --- lineage (the rules are in lineage.py) ------------------------------------
+
+
+def insert_lineage(db: sqlite3.Connection, rows: list[tuple]) -> None:
+    db.executemany(
+        "INSERT INTO lineage_links (output_kind, output_id, input_kind, input_id, group_id, method, maker, "
+        "maker_version, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
+
+
+def insert_lineage_mark(db: sqlite3.Connection, kind: str, ident: str, at: int) -> None:
+    db.execute("INSERT INTO lineage_unknown (kind, id, at) SELECT ?, ?, ? WHERE NOT EXISTS "
+               "(SELECT 1 FROM lineage_unknown WHERE kind = ? AND id = ?)", (kind, ident, at, kind, ident))
+
+
+def lineage_support(db: sqlite3.Connection) -> list[tuple]:
+    """Every support link, from the view over all the link tables."""
+    return [tuple(r) for r in db.execute(
+        "SELECT output_kind, output_id, input_kind, input_id, group_id FROM lineage WHERE group_id IS NOT NULL")]
+
+
+def lineage_marks(db: sqlite3.Connection) -> set[tuple[str, str]]:
+    return {(r[0], r[1]) for r in db.execute("SELECT kind, id FROM lineage_unknown")}
+
+
+def live_ids(db: sqlite3.Connection, table: str, column: str, condition: str) -> list[str]:
+    """For the fixed names in `lineage.DERIVED` only, never for anything a caller was given."""
+    return [str(r[0]) for r in db.execute(f"SELECT {column} FROM {table} WHERE {condition}")]
+
+
 def check_audit(db_path: Path) -> str | None:
     """Recompute the audit chain. Returns the first problem, or None."""
     if not db_path.is_file():
