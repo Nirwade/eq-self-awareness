@@ -708,12 +708,13 @@ class SqliteMemoryStore:
         return done
 
     def activities_resting_only_on(self, memory_id: str) -> list[str]:
-        """Activities every mention of which came from this memory alone."""
+        """Activities that used this memory and have no other live source (a turn, or a memory not deleted)."""
         rows = self._db.execute(
             "SELECT a.activity_id FROM activities a WHERE a.forgotten_at IS NULL "
             "AND EXISTS (SELECT 1 FROM activity_mentions m WHERE m.activity_id = a.activity_id AND m.memory_id = ?) "
             "AND NOT EXISTS (SELECT 1 FROM activity_mentions m WHERE m.activity_id = a.activity_id "
-            "AND (m.memory_id IS NOT ? OR m.turn_id IS NOT NULL)) ORDER BY a.activity_id",
+            "AND (m.turn_id IS NOT NULL OR (m.memory_id IS NOT ? AND NOT EXISTS (SELECT 1 FROM memories s "
+            "WHERE s.memory_id = m.memory_id AND s.status = 'deleted')))) ORDER BY a.activity_id",
             (memory_id, memory_id)).fetchall()
         return [r[0] for r in rows]
 
@@ -783,12 +784,15 @@ class SqliteMemoryStore:
         return [self._journal_row(r) for r in rows]
 
     def claims_resting_only_on(self, memory_id: str) -> list[str]:
-        """Claims whose every piece of evidence is this memory (and that still hold their words)."""
+        """Claims that used this memory and have no other live source: a turn, or a memory not deleted. They still
+        hold their words. Sources deleted one after another count."""
         rows = self._db.execute(
             "SELECT c.claim_id FROM person_claims c WHERE c.forgotten_at IS NULL "
             "AND EXISTS (SELECT 1 FROM claim_evidence e WHERE e.claim_id = c.claim_id AND e.memory_id = ?) "
             "AND NOT EXISTS (SELECT 1 FROM claim_evidence e WHERE e.claim_id = c.claim_id "
-            "AND (e.memory_id IS NOT ? OR e.turn_id IS NOT NULL)) ORDER BY c.claim_id", (memory_id, memory_id)).fetchall()
+            "AND (e.turn_id IS NOT NULL OR (e.memory_id IS NOT ? AND NOT EXISTS (SELECT 1 FROM memories s "
+            "WHERE s.memory_id = e.memory_id AND s.status = 'deleted')))) ORDER BY c.claim_id",
+            (memory_id, memory_id)).fetchall()
         return [r[0] for r in rows]
 
     def forget_claim(self, claim_id: str, now: int) -> None:

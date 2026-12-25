@@ -1,0 +1,1 @@
+Sequential-deletion fix reviewed: both queries mutation-tested (37 and 38 of 91 tests fail when reverted), related tests pass, policy lines true; contradicting evidence still counts as a source (disclosed limit, should-fix). No serious findings.

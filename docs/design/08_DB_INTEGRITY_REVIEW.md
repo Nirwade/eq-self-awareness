@@ -163,7 +163,8 @@ The table above was the design. This is what the code does now. Where they diffe
 - [DECISION] Other memory areas' databases are not swept: they may rightly hold the same words.
 - [NOT DONE] The program does not exclude the data folder from Time Machine or Spotlight. That is the person's step (System Settings, or `tmutil addexclusion`).
 - [LIMIT] The byte check looks for runs of six words, or the whole text when it has three to five. An excerpt of fewer than six words from a longer memory is not found, and the deletion can still end as clean. Runs that a kept memory also contains are skipped. Shorter text, and text without spaces, is checked in database rows only. Summaries, paraphrases and other encodings (for example UTF-16) are not found. An export recorded before a file was moved or copied cannot be followed.
-- [OPEN DEFECT] A fact (claim) that rests on two or more memories is not forgotten when they are deleted one after another, even when the person asks: it stays active with its words. Activities follow the same rule in code (not probed). Found 2026-12-24 during T-S2-14; not fixed yet. No real facts exist, since nothing in the app saves them.
+- [FIXED 2026-12-25] Deleting a fact's or activity's memories one after another now counts: it "rests only on" a memory when it has no other live source (a conversation turn, erased or not, or a memory not deleted). Forgetting still happens only if the person asks, at the deletion that removes the last source.
+- [LIMIT] A memory that only contradicts a fact still counts as a source. Facts whose memories were all deleted before this fix are not cleaned up; none exist, since nothing in the app saves facts.
 - [LIMIT] If the same words are also in a saved conversation turn or a kept claim, the sweep reports the database and the deletion ends as `needs_review`.
 
 ## 10. What the sweep can and cannot show
