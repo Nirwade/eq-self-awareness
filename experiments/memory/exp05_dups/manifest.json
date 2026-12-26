@@ -1,0 +1,12 @@
+{
+ "name": "exp05-v1",
+ "files": [
+  {
+   "file": "pairs.jsonl",
+   "sha256": "fbd625d9eb7cab1e9489696b74238543351d43c74041e7c6b9d74b6bebc07ae2",
+   "bytes": 131387,
+   "split": ""
+  }
+ ],
+ "manifest_hash": "3bcdaac7af24f78ce541c5fe08a38fac3a4b9e54a82f9c25e792a322a25ecf09"
+}

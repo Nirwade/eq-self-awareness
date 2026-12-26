@@ -1,0 +1,4 @@
+$ ruff check experiments/memory/exp05_dups tests/test_exp05_record.py
+(exit 0, 0.1s)
+
+All checks passed!

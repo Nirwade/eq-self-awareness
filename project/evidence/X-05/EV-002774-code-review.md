@@ -1,0 +1,3 @@
+X-05 review: PASS, no serious findings.
+Recomputed from result rows: every number in report.md and decision.md matches (validation: 0.88 and 0.92 with NLI each merge 1 of 117 decoys, 0.96 merges none; test at 0.96 with NLI merges 0/225 decoys, 0/100 updates, 15/150 duplicates; other table cells match). Pairs hash equals manifest; result dataset hash equals manifest hash; PLAN, run.py, generate.py, pairs older than result; decide() recomputes threshold 0.96 and verdict keep. Claims worded as safe-not-useful, synthetic only, under 2% not 1%.
+Minor: git_commit is HEAD with the experiment files uncommitted; report numbers are not tested against rows (checked by hand); validation 0.92 decoy val-class-09 is an NLI false positive (teach vs have a class).
