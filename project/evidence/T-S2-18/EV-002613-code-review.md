@@ -1,0 +1,1 @@
+T-S2-18 reviewed: no path moves a claim up without confirm (mutation: removing the 'confirmed' condition fails 10 tests); 14-day and ask-once rules verified; migration adds one ids-only table; edited older tests only add the person's yes; D-104 claims only the user's words. 414 related tests pass. No serious findings.

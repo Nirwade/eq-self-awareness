@@ -88,6 +88,11 @@ def world(tmp_path, clock):
     search.close()
 
 
+def yes(world, claim):
+    """The person says it is ongoing. Since D-104 nothing moves up without this."""
+    return world.model.confirm(claim.claim_id, Actor.HUMAN)
+
+
 def ab(claim):
     return claim.alpha, claim.beta
 
@@ -166,6 +171,8 @@ def test_a_new_claim_is_current_and_three_days_inside_two_weeks_make_it_evolving
     assert world.see(USER, 0).layer is Layer.CURRENT
     assert world.see(USER, 1).layer is Layer.CURRENT
     claim = world.see(USER, 2)
+    assert claim.layer is Layer.CURRENT  # repeats alone never decide it
+    claim = yes(world, claim)
     assert claim.layer is Layer.EVOLVING and claim.expires_at is None  # no 48-hour timer any more
     assert Event.PROMOTED in [h.event for h in world.model.history(claim.claim_id)]
 
@@ -192,10 +199,11 @@ def test_a_claim_only_becomes_stable_with_the_persons_confirmation(world):
         world.see(USER, day)
     for day in (12, 25, 40, 55, 70, 85, 100):  # 10 distinct days over more than 3 months
         claim = world.see(USER, day)
-    assert claim.layer is Layer.EVOLVING and claim.confidence > 0.75  # earned everything but the confirmation
+    assert claim.layer is Layer.CURRENT and claim.confidence > 0.75  # earned everything but the confirmation
     claim = world.model.confirm(claim.claim_id, Actor.HUMAN)
     assert claim.layer is Layer.STABLE and claim.user_confirmed
-    assert [h.event for h in world.model.history(claim.claim_id)][-2:] == [Event.CONFIRMED, Event.PROMOTED]
+    assert [h.event for h in world.model.history(claim.claim_id)][-3:] == [Event.CONFIRMED, Event.PROMOTED,
+                                                                          Event.PROMOTED]
 
 
 @pytest.mark.parametrize("actor", [Actor.LLM, Actor.SYSTEM, Actor.PIPELINE])
@@ -255,6 +263,7 @@ def test_a_stable_claim_needs_twice_the_contradiction(world):
     evolving = world.see(USER, 0, value="evolving one")
     for day in (1, 2):
         evolving = world.see(USER, day, value="evolving one")
+    evolving = yes(world, evolving)
     assert evolving.layer is Layer.EVOLVING
     assert world.against(USER, 3, value="evolving one").beta == 2.0
     stable = world.see(USER, 0, value=VALUE)
@@ -267,7 +276,8 @@ def test_a_stable_claim_needs_twice_the_contradiction(world):
 
 def test_confidence_below_04_closes_the_claim_and_the_history_says_so(world):
     for day in (0, 1, 2):
-        claim = world.see(USER, day)  # evolving: no 48-hour timer, alpha 4
+        claim = world.see(USER, day)  # no 48-hour timer, alpha 4
+    claim = yes(world, claim)
     assert claim.layer is Layer.EVOLVING
     for day in range(3, 8):
         claim = world.against(USER, day)  # beta 2 to 6: 0.667, 0.571, 0.5, 0.444, exactly 0.4
@@ -347,7 +357,7 @@ def test_every_step_is_in_the_history_and_evidence_and_history_cannot_be_changed
 def test_retracting_closes_the_claim_at_once_and_keeps_everything(world):
     for day in (0, 1, 2):
         claim = world.see(USER, day)
-    assert claim.layer is Layer.EVOLVING
+    assert yes(world, claim).layer is Layer.EVOLVING
     gone = world.model.retract(claim.claim_id, Actor.HUMAN)
     assert gone.status is ClaimStatus.RETRACTED and world.model.active_claims() == []
     assert len(world.model.evidence(claim.claim_id)) == 3
@@ -414,6 +424,7 @@ def test_the_same_story_a_year_later_gives_the_same_result(tmp_path):
             clock.now = start + n * DAY_MS
             turns.add_turn("c", TurnRole.USER, "text", turn_id=f"t{n}", at=clock.now)
             claim = model.observe(KEY, VALUE, USER, turn_id=f"t{n}")
+        claim = model.confirm(claim.claim_id, Actor.HUMAN)
         results.append((claim.layer, ab(claim)))
         search.close()
     assert results[0] == results[1] == (Layer.EVOLVING, (4.0, 1.0))
@@ -442,6 +453,7 @@ def test_evidence_must_point_at_exactly_one_existing_turn_or_memory(world):
 def test_a_claim_still_works_after_its_source_turn_text_expires(world):
     for day in (0, 1, 2):
         claim = world.see(USER, day)
+    claim = yes(world, claim)
     before = (world.model.get(claim.claim_id), world.model.history(claim.claim_id),
               [(e.evidence_id, e.weight, e.day, e.counted) for e in world.model.evidence(claim.claim_id)])
     assert not any(e.source_text_expired for e in world.model.evidence(claim.claim_id))
@@ -587,8 +599,9 @@ def test_audit_rows_of_confirm_and_retract_hold_ids_only(world):
 
 def test_the_confidence_and_window_boundaries_are_exact():
     close = ["2027-01-01", "2027-01-02", "2027-01-03"]
-    assert next_layer(Layer.CURRENT, 0.65, False, close) is Layer.EVOLVING
-    assert next_layer(Layer.CURRENT, 0.6499, False, close) is Layer.CURRENT
+    assert next_layer(Layer.CURRENT, 0.65, True, close) is Layer.EVOLVING
+    assert next_layer(Layer.CURRENT, 0.65, False, close) is Layer.CURRENT  # D-104: never without the person
+    assert next_layer(Layer.CURRENT, 0.6499, True, close) is Layer.CURRENT
     far = [f"2027-{m:02d}-15" for m in range(1, 11)]
     assert next_layer(Layer.EVOLVING, 0.75, True, far) is Layer.STABLE
     assert next_layer(Layer.EVOLVING, 0.7499, True, far) is Layer.EVOLVING

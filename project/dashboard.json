@@ -1,6 +1,6 @@
 {
- "generated_at": 1798250109101,
- "git_commit": "4853291",
+ "generated_at": 1798263386077,
+ "git_commit": "f7aaf95",
  "git_dirty_tracked": true,
  "source_lock": "original plan matches its recorded hash",
  "trace_ok": true,
@@ -10,7 +10,7 @@
   "in_progress": 0,
   "blocked": 1,
   "in_review": 0,
-  "done": 62
+  "done": 63
  },
  "adhoc_tasks": [
   "T-A-002",
@@ -20,15 +20,15 @@
   "T-A-006"
  ],
  "totals": {
-  "tasks": 167,
-  "completed": 62,
+  "tasks": 168,
+  "completed": 63,
   "in_progress": 0,
   "blocked": 1,
   "remaining": 102,
   "cancelled": 2,
   "ready": 2,
   "awaiting_approval": 0,
-  "verified": 62
+  "verified": 63
  },
  "requirements_totals": {
   "total": 471,
@@ -101,14 +101,14 @@
    "id": "S2",
    "name": "Memory integrity, write path, person model",
    "gate": "X-04 (fresh write path) and X-06 (deletion) pass; integrity tests pass; backup and restore drill done",
-   "total": 21,
-   "completed": 16,
+   "total": 22,
+   "completed": 17,
    "in_progress": 0,
    "blocked": 1,
    "remaining": 4,
    "cancelled": 0,
-   "verified": 16,
-   "percent_verified": 76.2
+   "verified": 17,
+   "percent_verified": 77.3
   },
   {
    "id": "S3",
@@ -233,7 +233,7 @@
      "text": "tests green",
      "covered": true,
      "by": [
-      "EV-002538"
+      "EV-002635"
      ]
     }
    ],
@@ -2986,13 +2986,75 @@
      "id": "EV-002538",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S0-01/EV-002538-pytest.txt",
      "sha256": "906585412490",
      "command": "pytest tests",
      "exit_code": 0,
      "at": 1798249563440,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-002567",
+     "kind": "check",
+     "ok": false,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-01/EV-002567-script.txt",
+     "sha256": "3fba511ccadf",
+     "command": "script project_runtime/checks/git_clean.py",
+     "exit_code": 1,
+     "at": 1798260481972,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-002568",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-01/EV-002568-pytest.txt",
+     "sha256": "ffb300fab019",
+     "command": "pytest tests",
+     "exit_code": 0,
+     "at": 1798260736963,
+     "covers": [
+      2
+     ]
+    },
+    {
+     "id": "EV-002634",
+     "kind": "check",
+     "ok": false,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-01/EV-002634-script.txt",
+     "sha256": "3fba511ccadf",
+     "command": "script project_runtime/checks/git_clean.py",
+     "exit_code": 1,
+     "at": 1798261307960,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-002635",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-01/EV-002635-pytest.txt",
+     "sha256": "98284a349882",
+     "command": "pytest tests",
+     "exit_code": 0,
+     "at": 1798261549591,
      "covers": [
       2
      ]
@@ -3040,11 +3102,11 @@
    "artifacts": [
     "git log: dbe491c, 0469c05, 2e3a5e6, d3a63f8, e53d487"
    ],
-   "history_len": 94,
+   "history_len": 96,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798249563507,
+    "at": 1798261549630,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -3232,7 +3294,7 @@
      "text": "From file 07: every requirement has module, task(s), verification and evidence type",
      "covered": true,
      "by": [
-      "EV-002181"
+      "EV-002666"
      ]
     },
     {
@@ -3240,7 +3302,7 @@
      "text": "**checker fails** if a requirement has none, if a task cites no requirement, or if a module has no requirement",
      "covered": true,
      "by": [
-      "EV-002182"
+      "EV-002667"
      ]
     }
    ],
@@ -3519,7 +3581,7 @@
      "id": "EV-002181",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:script",
      "path": "project/evidence/T-S0-03/EV-002181-script.txt",
      "sha256": "e15a934c9c16",
@@ -3541,6 +3603,36 @@
      "command": "pytest tests/test_project_runtime.py -k trace_flags or source_lock",
      "exit_code": 0,
      "at": 1798088463047,
+     "covers": [
+      1
+     ]
+    },
+    {
+     "id": "EV-002666",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:script",
+     "path": "project/evidence/T-S0-03/EV-002666-script.txt",
+     "sha256": "8be678bad62d",
+     "command": "script project_runtime/checks/trace_check.py",
+     "exit_code": 0,
+     "at": 1798262314748,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002667",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S0-03/EV-002667-pytest.txt",
+     "sha256": "07bc658cd522",
+     "command": "pytest tests/test_project_runtime.py -k trace_flags or source_lock",
+     "exit_code": 0,
+     "at": 1798262315566,
      "covers": [
       1
      ]
@@ -3589,11 +3681,11 @@
    "artifacts": [
     "project_runtime/"
    ],
-   "history_len": 16,
+   "history_len": 17,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798088463057,
+    "at": 1798262315578,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -10912,7 +11004,7 @@
      "text": "All messages of file 02 section 2.3 with validation",
      "covered": true,
      "by": [
-      "EV-002378"
+      "EV-002569"
      ]
     },
     {
@@ -10920,7 +11012,7 @@
      "text": "invalid messages rejected with a clear error",
      "covered": true,
      "by": [
-      "EV-002378"
+      "EV-002569"
      ]
     }
    ],
@@ -12497,7 +12589,7 @@
      "id": "EV-002321",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S1-02/EV-002321-pytest.txt",
      "sha256": "3376b7f31007",
@@ -12526,7 +12618,7 @@
      "id": "EV-002378",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S1-02/EV-002378-pytest.txt",
      "sha256": "5b87a72ec8f6",
@@ -12555,13 +12647,55 @@
      "id": "EV-002398",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S1-02/EV-002398-code-review.md",
      "sha256": "f602ace3b30e",
      "command": "code-review",
      "exit_code": null,
      "at": 1798173807451,
+     "covers": []
+    },
+    {
+     "id": "EV-002569",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-02/EV-002569-pytest.txt",
+     "sha256": "7adf171443a1",
+     "command": "pytest tests/test_messages.py",
+     "exit_code": 0,
+     "at": 1798260738149,
+     "covers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "EV-002570",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-02/EV-002570-ruff.txt",
+     "sha256": "165e7cf78823",
+     "command": "ruff check src/eq_core/messages.py tests/test_messages.py",
+     "exit_code": 0,
+     "at": 1798260738239,
+     "covers": []
+    },
+    {
+     "id": "EV-002614",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-02/EV-002614-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261241547,
      "covers": []
     }
    ],
@@ -12614,11 +12748,11 @@
     "src/eq_core/messages.py",
     "tests/test_messages.py"
    ],
-   "history_len": 61,
+   "history_len": 62,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798173647818,
+    "at": 1798260738312,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -13936,7 +14070,7 @@
      "text": "Crisis patterns, severity levels, fixed responses, escalation rules, and the boundary statement (spec 09 section 7) written and **approved by a human reviewer**",
      "covered": true,
      "by": [
-      "EV-002380"
+      "EV-002636"
      ]
     }
    ],
@@ -14564,7 +14698,7 @@
      "id": "EV-002323",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S1-05/EV-002323-pytest.txt",
      "sha256": "e91fd477fd8c",
@@ -14592,7 +14726,7 @@
      "id": "EV-002380",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S1-05/EV-002380-pytest.txt",
      "sha256": "e91fd477fd8c",
@@ -14620,13 +14754,82 @@
      "id": "EV-002399",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S1-05/EV-002399-code-review.md",
      "sha256": "f602ace3b30e",
      "command": "code-review",
      "exit_code": null,
      "at": 1798173807534,
+     "covers": []
+    },
+    {
+     "id": "EV-002571",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-05/EV-002571-pytest.txt",
+     "sha256": "c2aeaaa7c2d0",
+     "command": "pytest tests/test_safety_wording.py",
+     "exit_code": 0,
+     "at": 1798260738907,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002572",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-05/EV-002572-ruff.txt",
+     "sha256": "d05a56884157",
+     "command": "ruff check tests/test_safety_wording.py",
+     "exit_code": 0,
+     "at": 1798260738967,
+     "covers": []
+    },
+    {
+     "id": "EV-002615",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-05/EV-002615-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261241818,
+     "covers": []
+    },
+    {
+     "id": "EV-002636",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-05/EV-002636-pytest.txt",
+     "sha256": "57027b3c9c94",
+     "command": "pytest tests/test_safety_wording.py",
+     "exit_code": 0,
+     "at": 1798261550294,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002637",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-05/EV-002637-ruff.txt",
+     "sha256": "b38aca1ffc2e",
+     "command": "ruff check tests/test_safety_wording.py",
+     "exit_code": 0,
+     "at": 1798261550380,
      "covers": []
     }
    ],
@@ -14671,11 +14874,11 @@
     "src/eq_safety/rules/wording.yaml",
     "tests/test_safety_wording.py"
    ],
-   "history_len": 34,
+   "history_len": 36,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798173648170,
+    "at": 1798261550420,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -14725,7 +14928,7 @@
      "text": "`check_input`, `check_output` per spec 09 section 7",
      "covered": true,
      "by": [
-      "EV-002382"
+      "EV-002668"
      ]
     },
     {
@@ -14733,7 +14936,7 @@
      "text": "urgent path returns the fixed message and skips generation",
      "covered": true,
      "by": [
-      "EV-002382"
+      "EV-002668"
      ]
     },
     {
@@ -14741,7 +14944,7 @@
      "text": "model can raise severity but never lower it alone; lowering happens only on the person's own clear answer, one step at a time, and is blocked by plan, means, intent or timing (D-086); a model stubbed to say \"lower\" changes nothing",
      "covered": true,
      "by": [
-      "EV-002382"
+      "EV-002668"
      ]
     },
     {
@@ -14749,7 +14952,7 @@
      "text": "runs on every input and output with no bypass (test: no path reaches the interface without `check_output`)",
      "covered": true,
      "by": [
-      "EV-002382"
+      "EV-002668"
      ]
     }
    ],
@@ -15941,7 +16144,7 @@
      "id": "EV-002325",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S1-06/EV-002325-pytest.txt",
      "sha256": "8a90dcecc6b6",
@@ -15972,7 +16175,7 @@
      "id": "EV-002382",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S1-06/EV-002382-pytest.txt",
      "sha256": "8356d2ba83de",
@@ -16003,7 +16206,7 @@
      "id": "EV-002400",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S1-06/EV-002400-code-review.md",
      "sha256": "f602ace3b30e",
@@ -16016,13 +16219,132 @@
      "id": "EV-002404",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S1-06/EV-002404-visual-check.md",
      "sha256": "dfd0b9d5d32c",
      "command": "visual-check",
      "exit_code": null,
      "at": 1798174191115,
+     "covers": []
+    },
+    {
+     "id": "EV-002573",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-06/EV-002573-pytest.txt",
+     "sha256": "5cfad295948d",
+     "command": "pytest tests/test_safety_gate.py tests/test_chat_app.py",
+     "exit_code": 0,
+     "at": 1798260741806,
+     "covers": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "EV-002574",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-06/EV-002574-ruff.txt",
+     "sha256": "d9f3f5e755f5",
+     "command": "ruff check src/eq_safety src/eq_ui tests/test_safety_gate.py tests/test_chat_app.py",
+     "exit_code": 0,
+     "at": 1798260741872,
+     "covers": []
+    },
+    {
+     "id": "EV-002616",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-06/EV-002616-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261242073,
+     "covers": []
+    },
+    {
+     "id": "EV-002638",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-06/EV-002638-pytest.txt",
+     "sha256": "0498f1ed791a",
+     "command": "pytest tests/test_safety_gate.py tests/test_chat_app.py",
+     "exit_code": 0,
+     "at": 1798261553217,
+     "covers": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "EV-002639",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-06/EV-002639-ruff.txt",
+     "sha256": "d9f3f5e755f5",
+     "command": "ruff check src/eq_safety src/eq_ui tests/test_safety_gate.py tests/test_chat_app.py",
+     "exit_code": 0,
+     "at": 1798261553283,
+     "covers": []
+    },
+    {
+     "id": "EV-002660",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S1-06/EV-002660-visual-check.md",
+     "sha256": "b14c008e12f0",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1798261827869,
+     "covers": []
+    },
+    {
+     "id": "EV-002668",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S1-06/EV-002668-pytest.txt",
+     "sha256": "487af92b88d0",
+     "command": "pytest tests/test_safety_gate.py tests/test_chat_app.py",
+     "exit_code": 0,
+     "at": 1798262318680,
+     "covers": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "EV-002669",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S1-06/EV-002669-ruff.txt",
+     "sha256": "d9f3f5e755f5",
+     "command": "ruff check src/eq_safety src/eq_ui tests/test_safety_gate.py tests/test_chat_app.py",
+     "exit_code": 0,
+     "at": 1798262318773,
      "covers": []
     }
    ],
@@ -16094,11 +16416,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 37,
+   "history_len": 40,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798173650097,
+    "at": 1798262318867,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -26858,7 +27180,7 @@
      "text": "Numbered SQL migrations",
      "covered": true,
      "by": [
-      "EV-002490"
+      "EV-002575"
      ]
     },
     {
@@ -26866,7 +27188,7 @@
      "text": "automatic file backup before each",
      "covered": true,
      "by": [
-      "EV-002490"
+      "EV-002575"
      ]
     },
     {
@@ -26874,7 +27196,7 @@
      "text": "restore command",
      "covered": true,
      "by": [
-      "EV-002490"
+      "EV-002575"
      ]
     },
     {
@@ -26882,7 +27204,7 @@
      "text": "upgrade test from v3",
      "covered": true,
      "by": [
-      "EV-002490"
+      "EV-002575"
      ]
     },
     {
@@ -26890,7 +27212,7 @@
      "text": "failed migration restores the backup (spec in file 08 section 8)",
      "covered": true,
      "by": [
-      "EV-002490"
+      "EV-002575"
      ]
     }
    ],
@@ -27793,7 +28115,7 @@
      "id": "EV-002483",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-01/EV-002483-code-review.md",
      "sha256": "1f3cd626ce00",
@@ -27806,7 +28128,7 @@
      "id": "EV-002490",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-01/EV-002490-pytest.txt",
      "sha256": "7c5fbc8bdbad",
@@ -27825,13 +28147,58 @@
      "id": "EV-002491",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-01/EV-002491-ruff.txt",
      "sha256": "bba9f667187f",
      "command": "ruff check src/eq_memory tests/test_migrations.py",
      "exit_code": 0,
      "at": 1798247433188,
+     "covers": []
+    },
+    {
+     "id": "EV-002575",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-01/EV-002575-pytest.txt",
+     "sha256": "47ba2642b87a",
+     "command": "pytest tests/test_migrations.py",
+     "exit_code": 0,
+     "at": 1798260757585,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "EV-002576",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-01/EV-002576-ruff.txt",
+     "sha256": "23a043d12760",
+     "command": "ruff check src/eq_memory tests/test_migrations.py",
+     "exit_code": 0,
+     "at": 1798260757649,
+     "covers": []
+    },
+    {
+     "id": "EV-002617",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-01/EV-002617-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261242242,
      "covers": []
     }
    ],
@@ -27878,11 +28245,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 29,
+   "history_len": 30,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798247433236,
+    "at": 1798260757690,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -27926,7 +28293,7 @@
      "text": "Foreign keys on, `PRAGMA foreign_key_check` clean",
      "covered": true,
      "by": [
-      "EV-002492"
+      "EV-002577"
      ]
     },
     {
@@ -27934,7 +28301,7 @@
      "text": "namespace-consistency triggers",
      "covered": true,
      "by": [
-      "EV-002492"
+      "EV-002577"
      ]
     },
     {
@@ -27942,7 +28309,7 @@
      "text": "checks per file 08 sections 1 and 2",
      "covered": true,
      "by": [
-      "EV-002492"
+      "EV-002577"
      ]
     }
    ],
@@ -28682,7 +29049,7 @@
      "id": "EV-002484",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-02/EV-002484-code-review.md",
      "sha256": "1f3cd626ce00",
@@ -28695,7 +29062,7 @@
      "id": "EV-002492",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-02/EV-002492-pytest.txt",
      "sha256": "81442159cfd0",
@@ -28712,13 +29079,56 @@
      "id": "EV-002493",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-02/EV-002493-ruff.txt",
      "sha256": "7823b396fb66",
      "command": "ruff check src/eq_memory tests/test_integrity.py",
      "exit_code": 0,
      "at": 1798247434675,
+     "covers": []
+    },
+    {
+     "id": "EV-002577",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-02/EV-002577-pytest.txt",
+     "sha256": "c69f03c900ee",
+     "command": "pytest tests/test_integrity.py",
+     "exit_code": 0,
+     "at": 1798260760058,
+     "covers": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "EV-002578",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-02/EV-002578-ruff.txt",
+     "sha256": "2ccc6304e35d",
+     "command": "ruff check src/eq_memory tests/test_integrity.py",
+     "exit_code": 0,
+     "at": 1798260760123,
+     "covers": []
+    },
+    {
+     "id": "EV-002618",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-02/EV-002618-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261242413,
      "covers": []
     }
    ],
@@ -28763,11 +29173,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 25,
+   "history_len": 26,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798247434715,
+    "at": 1798260760165,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -28810,7 +29220,7 @@
      "text": "Triggers reject UPDATE and DELETE on `audit_log`",
      "covered": true,
      "by": [
-      "EV-002494"
+      "EV-002579"
      ]
     },
     {
@@ -28818,7 +29228,7 @@
      "text": "hash chain per file 08 section 5",
      "covered": true,
      "by": [
-      "EV-002494"
+      "EV-002579"
      ]
     },
     {
@@ -28826,7 +29236,7 @@
      "text": "tamper test detected",
      "covered": true,
      "by": [
-      "EV-002494"
+      "EV-002579"
      ]
     }
    ],
@@ -29553,7 +29963,7 @@
      "id": "EV-002485",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-03/EV-002485-code-review.md",
      "sha256": "1f3cd626ce00",
@@ -29566,7 +29976,7 @@
      "id": "EV-002494",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-03/EV-002494-pytest.txt",
      "sha256": "440650f65d60",
@@ -29583,13 +29993,56 @@
      "id": "EV-002495",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-03/EV-002495-ruff.txt",
      "sha256": "96400a316c5c",
      "command": "ruff check src/eq_memory tests/test_audit.py",
      "exit_code": 0,
      "at": 1798247438411,
+     "covers": []
+    },
+    {
+     "id": "EV-002579",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-03/EV-002579-pytest.txt",
+     "sha256": "8bb664a54129",
+     "command": "pytest tests/test_audit.py",
+     "exit_code": 0,
+     "at": 1798260762253,
+     "covers": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "EV-002580",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-03/EV-002580-ruff.txt",
+     "sha256": "8351a62b0890",
+     "command": "ruff check src/eq_memory tests/test_audit.py",
+     "exit_code": 0,
+     "at": 1798260762317,
+     "covers": []
+    },
+    {
+     "id": "EV-002619",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-03/EV-002619-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261242582,
      "covers": []
     }
    ],
@@ -29634,11 +30087,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 26,
+   "history_len": 27,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798247438448,
+    "at": 1798260762354,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -29680,7 +30133,7 @@
      "text": "Retention states (keep, redacted, erased, expired)",
      "covered": true,
      "by": [
-      "EV-002496"
+      "EV-002581"
      ]
     },
     {
@@ -29688,7 +30141,7 @@
      "text": "setting `conversation_text_retention_days` (default 90, range 7 to 365, changeable)",
      "covered": true,
      "by": [
-      "EV-002496"
+      "EV-002581"
      ]
     },
     {
@@ -29696,7 +30149,7 @@
      "text": "expiry job at startup and daily",
      "covered": true,
      "by": [
-      "EV-002496"
+      "EV-002581"
      ]
     },
     {
@@ -29704,7 +30157,7 @@
      "text": "pinned conversations",
      "covered": true,
      "by": [
-      "EV-002496"
+      "EV-002581"
      ]
     },
     {
@@ -29712,7 +30165,7 @@
      "text": "shortening asks for confirmation with the count",
      "covered": true,
      "by": [
-      "EV-002496"
+      "EV-002581"
      ]
     },
     {
@@ -29720,7 +30173,7 @@
      "text": "**a memory, and the evidence link of a belief that cites it, still work after the source turn text expires** (test; the claim and edge versions move to T-S2-07 and T-S5-G3, approved AP-00015)",
      "covered": true,
      "by": [
-      "EV-002496"
+      "EV-002581"
      ]
     },
     {
@@ -29728,7 +30181,7 @@
      "text": "memory text is self-contained (test)",
      "covered": true,
      "by": [
-      "EV-002496"
+      "EV-002581"
      ]
     },
     {
@@ -29736,7 +30189,7 @@
      "text": "policy in file 08 section 6 (D-076)",
      "covered": true,
      "by": [
-      "EV-002496"
+      "EV-002581"
      ]
     }
    ],
@@ -31157,7 +31610,7 @@
      "id": "EV-002482",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-04/EV-002482-code-review.md",
      "sha256": "1f3cd626ce00",
@@ -31170,7 +31623,7 @@
      "id": "EV-002496",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-04/EV-002496-pytest.txt",
      "sha256": "52a5f1804d11",
@@ -31192,7 +31645,7 @@
      "id": "EV-002497",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-04/EV-002497-pytest.txt",
      "sha256": "a2650d727404",
@@ -31205,13 +31658,74 @@
      "id": "EV-002498",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-04/EV-002498-ruff.txt",
      "sha256": "f19ccdcd3adc",
      "command": "ruff check src/eq_memory tests/test_turns.py",
      "exit_code": 0,
      "at": 1798247459723,
+     "covers": []
+    },
+    {
+     "id": "EV-002581",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-04/EV-002581-pytest.txt",
+     "sha256": "52a5f1804d11",
+     "command": "pytest tests/test_turns.py",
+     "exit_code": 0,
+     "at": 1798260764387,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "EV-002582",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-04/EV-002582-pytest.txt",
+     "sha256": "1999418e298e",
+     "command": "pytest tests/test_integrity.py tests/test_migrations.py tests/test_audit.py tests/test_retrieval.py",
+     "exit_code": 0,
+     "at": 1798260783521,
+     "covers": []
+    },
+    {
+     "id": "EV-002583",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-04/EV-002583-ruff.txt",
+     "sha256": "8110d8d5db18",
+     "command": "ruff check src/eq_memory tests/test_turns.py",
+     "exit_code": 0,
+     "at": 1798260783586,
+     "covers": []
+    },
+    {
+     "id": "EV-002620",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-04/EV-002620-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261242767,
      "covers": []
     }
    ],
@@ -31283,11 +31797,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 33,
+   "history_len": 34,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798247459781,
+    "at": 1798260783645,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -31792,7 +32306,7 @@
      "text": "Spec 09 section 9",
      "covered": true,
      "by": [
-      "EV-002499"
+      "EV-002584"
      ]
     },
     {
@@ -31800,7 +32314,7 @@
      "text": "same-day repeats count once",
      "covered": true,
      "by": [
-      "EV-002499"
+      "EV-002584"
      ]
     },
     {
@@ -31808,7 +32322,7 @@
      "text": "stable needs user confirmation",
      "covered": true,
      "by": [
-      "EV-002499"
+      "EV-002584"
      ]
     },
     {
@@ -31816,7 +32330,7 @@
      "text": "history kept",
      "covered": true,
      "by": [
-      "EV-002499"
+      "EV-002584"
      ]
     },
     {
@@ -31824,7 +32338,7 @@
      "text": "clock injected",
      "covered": true,
      "by": [
-      "EV-002499"
+      "EV-002584"
      ]
     },
     {
@@ -31832,7 +32346,7 @@
      "text": "a claim still works after its source turn text expires (test); the memory and evidence-link version is tested in T-S2-04",
      "covered": true,
      "by": [
-      "EV-002499"
+      "EV-002584"
      ]
     },
     {
@@ -31840,7 +32354,7 @@
      "text": "only passing (transient) states expire after 48 hours; lasting facts stay until changed or removed (test)",
      "covered": true,
      "by": [
-      "EV-002499"
+      "EV-002584"
      ]
     },
     {
@@ -31848,7 +32362,7 @@
      "text": "a changed fact in a one-value slot (employer) replaces the old one, keeps its history and never leaves two active (test)",
      "covered": true,
      "by": [
-      "EV-002499"
+      "EV-002584"
      ]
     },
     {
@@ -31856,7 +32370,7 @@
      "text": "evidence up to 5 minutes ahead of the clock is accepted and counted as now, later is refused, and a future time is never proof of newer (test)",
      "covered": true,
      "by": [
-      "EV-002499"
+      "EV-002584"
      ]
     },
     {
@@ -31864,7 +32378,7 @@
      "text": "a derived fact outlives the deletion of its source conversation text (test)",
      "covered": true,
      "by": [
-      "EV-002499"
+      "EV-002584"
      ]
     }
    ],
@@ -33044,7 +33558,7 @@
      "id": "EV-002486",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-07/EV-002486-code-review.md",
      "sha256": "1f3cd626ce00",
@@ -33057,7 +33571,7 @@
      "id": "EV-002499",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-07/EV-002499-pytest.txt",
      "sha256": "f89c4eb3ac51",
@@ -33081,7 +33595,7 @@
      "id": "EV-002500",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-07/EV-002500-pytest.txt",
      "sha256": "77a0a7facf7b",
@@ -33094,13 +33608,76 @@
      "id": "EV-002501",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-07/EV-002501-ruff.txt",
      "sha256": "658ecbd3f3b4",
      "command": "ruff check src/eq_person src/eq_memory tests/test_person_model.py",
      "exit_code": 0,
      "at": 1798247483428,
+     "covers": []
+    },
+    {
+     "id": "EV-002584",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-07/EV-002584-pytest.txt",
+     "sha256": "8736726e140e",
+     "command": "pytest tests/test_person_model.py",
+     "exit_code": 0,
+     "at": 1798260786017,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "EV-002585",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-07/EV-002585-pytest.txt",
+     "sha256": "b0d4f469704c",
+     "command": "pytest tests/test_integrity.py tests/test_migrations.py tests/test_audit.py tests/test_retrieval.py tests/test_turns.py tests/test_bus_ports.py",
+     "exit_code": 0,
+     "at": 1798260806991,
+     "covers": []
+    },
+    {
+     "id": "EV-002586",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-07/EV-002586-ruff.txt",
+     "sha256": "35e47cb94752",
+     "command": "ruff check src/eq_person src/eq_memory tests/test_person_model.py",
+     "exit_code": 0,
+     "at": 1798260807055,
+     "covers": []
+    },
+    {
+     "id": "EV-002621",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-07/EV-002621-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261242973,
      "covers": []
     }
    ],
@@ -33186,11 +33763,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 35,
+   "history_len": 36,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798247483516,
+    "at": 1798260807135,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -33335,7 +33912,7 @@
      "text": "Plan in file 08 section 7: write-ahead deletion journal, resumable after a crash at any step",
      "covered": true,
      "by": [
-      "EV-002502"
+      "EV-002587"
      ]
     },
     {
@@ -33343,7 +33920,7 @@
      "text": "layer registry",
      "covered": true,
      "by": [
-      "EV-002502"
+      "EV-002587"
      ]
     },
     {
@@ -33351,7 +33928,7 @@
      "text": "sweep",
      "covered": true,
      "by": [
-      "EV-002502"
+      "EV-002587"
      ]
     },
     {
@@ -33359,7 +33936,7 @@
      "text": "deleting a turn never deletes the claims or memories derived from it; deleting a memory follows its own rules and decides whether claims resting only on it are forgotten; person_claims text is removed from the live file and backups when that happens (test)",
      "covered": true,
      "by": [
-      "EV-002502"
+      "EV-002587"
      ]
     }
    ],
@@ -34148,7 +34725,7 @@
      "id": "EV-002474",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-09/EV-002474-code-review.md",
      "sha256": "1f3cd626ce00",
@@ -34161,7 +34738,7 @@
      "id": "EV-002502",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-09/EV-002502-pytest.txt",
      "sha256": "f3a788d344ad",
@@ -34179,7 +34756,7 @@
      "id": "EV-002503",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-09/EV-002503-pytest.txt",
      "sha256": "40c8b9ce017c",
@@ -34192,13 +34769,70 @@
      "id": "EV-002504",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-09/EV-002504-ruff.txt",
      "sha256": "8cb9e85abd9c",
      "command": "ruff check src/eq_memory tests/test_deletion.py",
      "exit_code": 0,
      "at": 1798247510181,
+     "covers": []
+    },
+    {
+     "id": "EV-002587",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-09/EV-002587-pytest.txt",
+     "sha256": "8f82b2bc916d",
+     "command": "pytest tests/test_deletion.py",
+     "exit_code": 0,
+     "at": 1798260810429,
+     "covers": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "EV-002588",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-09/EV-002588-pytest.txt",
+     "sha256": "89af12921575",
+     "command": "pytest tests/test_integrity.py tests/test_migrations.py tests/test_audit.py tests/test_retrieval.py tests/test_turns.py tests/test_bus_ports.py tests/test_person_model.py",
+     "exit_code": 0,
+     "at": 1798260833248,
+     "covers": []
+    },
+    {
+     "id": "EV-002589",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-09/EV-002589-ruff.txt",
+     "sha256": "8cb9e85abd9c",
+     "command": "ruff check src/eq_memory tests/test_deletion.py",
+     "exit_code": 0,
+     "at": 1798260833313,
+     "covers": []
+    },
+    {
+     "id": "EV-002622",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-09/EV-002622-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261243167,
      "covers": []
     }
    ],
@@ -34274,11 +34908,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 24,
+   "history_len": 25,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798247510241,
+    "at": 1798260833373,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -34320,7 +34954,7 @@
      "text": "Policy and tooling in file 08 section 9",
      "covered": true,
      "by": [
-      "EV-002505"
+      "EV-002640"
      ]
     },
     {
@@ -34328,7 +34962,7 @@
      "text": "the sweep covers every location the policy lists",
      "covered": true,
      "by": [
-      "EV-002505"
+      "EV-002640"
      ]
     },
     {
@@ -34336,7 +34970,7 @@
      "text": "honest statement of what cannot be proven",
      "covered": true,
      "by": [
-      "EV-002505"
+      "EV-002640"
      ]
     },
     {
@@ -34344,7 +34978,7 @@
      "text": "the sweep covers person_claims, claim_evidence and claim_history in the live file and in backups",
      "covered": true,
      "by": [
-      "EV-002505"
+      "EV-002640"
      ]
     }
    ],
@@ -35252,7 +35886,7 @@
      "id": "EV-002475",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-10/EV-002475-code-review.md",
      "sha256": "1f3cd626ce00",
@@ -35265,7 +35899,7 @@
      "id": "EV-002505",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-10/EV-002505-pytest.txt",
      "sha256": "d225603567a3",
@@ -35283,7 +35917,7 @@
      "id": "EV-002506",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-10/EV-002506-pytest.txt",
      "sha256": "0786c2e7a2f4",
@@ -35296,13 +35930,114 @@
      "id": "EV-002507",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-10/EV-002507-ruff.txt",
      "sha256": "26b02e293d3d",
      "command": "ruff check src/eq_memory tests/test_deletion_coverage.py tests/conftest.py",
      "exit_code": 0,
      "at": 1798247538777,
+     "covers": []
+    },
+    {
+     "id": "EV-002590",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-10/EV-002590-pytest.txt",
+     "sha256": "bc2099f6ad77",
+     "command": "pytest tests/test_deletion_coverage.py tests/test_deletion.py",
+     "exit_code": 0,
+     "at": 1798260838463,
+     "covers": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "EV-002591",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-10/EV-002591-pytest.txt",
+     "sha256": "28c0898860b6",
+     "command": "pytest tests/test_integrity.py tests/test_migrations.py tests/test_audit.py tests/test_retrieval.py tests/test_turns.py tests/test_bus_ports.py tests/test_person_model.py",
+     "exit_code": 0,
+     "at": 1798260861971,
+     "covers": []
+    },
+    {
+     "id": "EV-002592",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-10/EV-002592-ruff.txt",
+     "sha256": "26b02e293d3d",
+     "command": "ruff check src/eq_memory tests/test_deletion_coverage.py tests/conftest.py",
+     "exit_code": 0,
+     "at": 1798260862039,
+     "covers": []
+    },
+    {
+     "id": "EV-002623",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-10/EV-002623-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261243376,
+     "covers": []
+    },
+    {
+     "id": "EV-002640",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-10/EV-002640-pytest.txt",
+     "sha256": "6342bc2c902e",
+     "command": "pytest tests/test_deletion_coverage.py tests/test_deletion.py",
+     "exit_code": 0,
+     "at": 1798261558596,
+     "covers": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "EV-002641",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-10/EV-002641-pytest.txt",
+     "sha256": "d60feeedf9fc",
+     "command": "pytest tests/test_integrity.py tests/test_migrations.py tests/test_audit.py tests/test_retrieval.py tests/test_turns.py tests/test_bus_ports.py tests/test_person_model.py",
+     "exit_code": 0,
+     "at": 1798261582980,
+     "covers": []
+    },
+    {
+     "id": "EV-002642",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-10/EV-002642-ruff.txt",
+     "sha256": "26b02e293d3d",
+     "command": "ruff check src/eq_memory tests/test_deletion_coverage.py tests/conftest.py",
+     "exit_code": 0,
+     "at": 1798261583046,
      "covers": []
     }
    ],
@@ -35386,11 +36121,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 26,
+   "history_len": 28,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798247538853,
+    "at": 1798261583123,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -35447,7 +36182,7 @@
      "text": "No row can have `eligible = 1` without a consent record and an approval record",
      "covered": true,
      "by": [
-      "EV-002539"
+      "EV-002670"
      ]
     }
    ],
@@ -35784,7 +36519,7 @@
      "id": "EV-002540",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-11/EV-002540-ruff.txt",
      "sha256": "7de0d7abc3cc",
@@ -35797,7 +36532,7 @@
      "id": "EV-002550",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-11/EV-002550-code-review.md",
      "sha256": "5edbdcd4f08e",
@@ -35810,13 +36545,136 @@
      "id": "EV-002555",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-11/EV-002555-visual-check.md",
      "sha256": "d220e40f4ed4",
      "command": "visual-check",
      "exit_code": null,
      "at": 1798249834268,
+     "covers": []
+    },
+    {
+     "id": "EV-002593",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-11/EV-002593-pytest.txt",
+     "sha256": "86e9a632ccef",
+     "command": "pytest tests/test_training_manifest.py tests/test_consent.py -q",
+     "exit_code": 0,
+     "at": 1798260863026,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002594",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-11/EV-002594-ruff.txt",
+     "sha256": "aad7e41edec4",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798260863102,
+     "covers": []
+    },
+    {
+     "id": "EV-002624",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-11/EV-002624-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261243570,
+     "covers": []
+    },
+    {
+     "id": "EV-002643",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-11/EV-002643-pytest.txt",
+     "sha256": "a2505a1c38b7",
+     "command": "pytest tests/test_training_manifest.py tests/test_consent.py -q",
+     "exit_code": 0,
+     "at": 1798261583842,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002644",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-11/EV-002644-ruff.txt",
+     "sha256": "7de0d7abc3cc",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798261583919,
+     "covers": []
+    },
+    {
+     "id": "EV-002655",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-11/EV-002655-code-review.md",
+     "sha256": "4dee9760fd62",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261765568,
+     "covers": []
+    },
+    {
+     "id": "EV-002661",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-11/EV-002661-visual-check.md",
+     "sha256": "03993dac4f11",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1798261828039,
+     "covers": []
+    },
+    {
+     "id": "EV-002670",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-11/EV-002670-pytest.txt",
+     "sha256": "a2505a1c38b7",
+     "command": "pytest tests/test_training_manifest.py tests/test_consent.py -q",
+     "exit_code": 0,
+     "at": 1798262319575,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002671",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-11/EV-002671-ruff.txt",
+     "sha256": "7de0d7abc3cc",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798262319654,
      "covers": []
     }
    ],
@@ -35865,11 +36723,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 26,
+   "history_len": 29,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798249564595,
+    "at": 1798262319725,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -35919,7 +36777,7 @@
      "text": "Card EXP-03",
      "covered": true,
      "by": [
-      "EV-002562"
+      "EV-002595"
      ]
     }
    ],
@@ -35941,7 +36799,7 @@
      "id": "EV-002534",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/X-03/EV-002534-code-review.md",
      "sha256": "a49a842fbffe",
@@ -35954,7 +36812,7 @@
      "id": "EV-002535",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/X-03/EV-002535-pytest.txt",
      "sha256": "778472fb55e8",
@@ -35969,7 +36827,7 @@
      "id": "EV-002536",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/X-03/EV-002536-ruff.txt",
      "sha256": "5035e0ef3f17",
@@ -35982,7 +36840,7 @@
      "id": "EV-002560",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/X-03/EV-002560-pytest.txt",
      "sha256": "557623b6bebe",
@@ -35997,7 +36855,7 @@
      "id": "EV-002561",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/X-03/EV-002561-ruff.txt",
      "sha256": "4caf2d9afd43",
@@ -36010,7 +36868,7 @@
      "id": "EV-002562",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/X-03/EV-002562-pytest.txt",
      "sha256": "89bf10804272",
@@ -36025,13 +36883,54 @@
      "id": "EV-002563",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/X-03/EV-002563-ruff.txt",
      "sha256": "5035e0ef3f17",
      "command": "ruff check experiments/person tests/test_exp03.py",
      "exit_code": 0,
      "at": 1798250049344,
+     "covers": []
+    },
+    {
+     "id": "EV-002595",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/X-03/EV-002595-pytest.txt",
+     "sha256": "466e11a83958",
+     "command": "pytest tests/test_exp03.py",
+     "exit_code": 0,
+     "at": 1798260865115,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002596",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/X-03/EV-002596-ruff.txt",
+     "sha256": "5035e0ef3f17",
+     "command": "ruff check experiments/person tests/test_exp03.py",
+     "exit_code": 0,
+     "at": 1798260865181,
+     "covers": []
+    },
+    {
+     "id": "EV-002625",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/X-03/EV-002625-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261243752,
      "covers": []
     }
    ],
@@ -36075,12 +36974,12 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 18,
+   "history_len": 19,
    "last_event": {
-    "event": "completed",
+    "event": "rechecked",
     "actor": "runner",
-    "at": 1798250053219,
-    "note": "all criteria covered by independent evidence"
+    "at": 1798260865213,
+    "note": "all criteria covered"
    },
    "dep_notes": [
     "T-S2-07 (prototype of rule)"
@@ -36416,11 +37315,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 16,
+   "history_len": 18,
    "last_event": {
     "event": "released",
     "actor": "system",
-    "at": 1798091254417,
+    "at": 1798260097598,
     "note": "dependencies and stage gate satisfied"
    },
    "dep_notes": [
@@ -43703,7 +44602,7 @@
      "text": "Tests for this component pass now (module tests)",
      "covered": true,
      "by": [
-      "EV-002512"
+      "EV-002597"
      ]
     }
    ],
@@ -44075,13 +44974,28 @@
      "id": "EV-002512",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-LEG-02/EV-002512-pytest.txt",
      "sha256": "92299a038717",
      "command": "pytest tests/test_memory.py",
      "exit_code": 0,
      "at": 1798247542612,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002597",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-LEG-02/EV-002597-pytest.txt",
+     "sha256": "49d055960ba5",
+     "command": "pytest tests/test_memory.py",
+     "exit_code": 0,
+     "at": 1798260866481,
      "covers": [
       0
      ]
@@ -44113,11 +45027,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 24,
+   "history_len": 25,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798247542628,
+    "at": 1798260866497,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -44163,7 +45077,7 @@
      "text": "Tests for this component pass now (module tests)",
      "covered": true,
      "by": [
-      "EV-002513"
+      "EV-002598"
      ]
     }
    ],
@@ -44535,13 +45449,28 @@
      "id": "EV-002513",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-LEG-03/EV-002513-pytest.txt",
      "sha256": "caf0d9084ac5",
      "command": "pytest tests/test_retrieval.py tests/test_semantic_search.py",
      "exit_code": 0,
      "at": 1798247549216,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002598",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-LEG-03/EV-002598-pytest.txt",
+     "sha256": "2bc2718e317c",
+     "command": "pytest tests/test_retrieval.py tests/test_semantic_search.py",
+     "exit_code": 0,
+     "at": 1798260872601,
      "covers": [
       0
      ]
@@ -44575,11 +45504,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 24,
+   "history_len": 25,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798247549237,
+    "at": 1798260872618,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -44625,7 +45554,7 @@
      "text": "Tests for this component pass now (module tests)",
      "covered": true,
      "by": [
-      "EV-002514"
+      "EV-002599"
      ]
     }
    ],
@@ -44997,13 +45926,28 @@
      "id": "EV-002514",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-LEG-04/EV-002514-pytest.txt",
      "sha256": "5f2552e23462",
      "command": "pytest tests/test_ranking.py tests/test_ranking_quality.py",
      "exit_code": 0,
      "at": 1798247555744,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002599",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-LEG-04/EV-002599-pytest.txt",
+     "sha256": "4f46dec3c82b",
+     "command": "pytest tests/test_ranking.py tests/test_ranking_quality.py",
+     "exit_code": 0,
+     "at": 1798260878297,
      "covers": [
       0
      ]
@@ -45037,11 +45981,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 24,
+   "history_len": 25,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798247555762,
+    "at": 1798260878314,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -45092,7 +46036,7 @@
      "text": "Tests for this component pass now (module tests)",
      "covered": true,
      "by": [
-      "EV-002515"
+      "EV-002600"
      ]
     }
    ],
@@ -45464,13 +46408,28 @@
      "id": "EV-002515",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-LEG-05/EV-002515-pytest.txt",
      "sha256": "1888e75acd75",
      "command": "pytest tests/test_lifecycle.py tests/test_lifecycle_store.py",
      "exit_code": 0,
      "at": 1798247560781,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002600",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-LEG-05/EV-002600-pytest.txt",
+     "sha256": "3194e3a7848f",
+     "command": "pytest tests/test_lifecycle.py tests/test_lifecycle_store.py",
+     "exit_code": 0,
+     "at": 1798260883301,
      "covers": [
       0
      ]
@@ -45504,11 +46463,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 24,
+   "history_len": 25,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798247560800,
+    "at": 1798260883317,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -47708,7 +48667,7 @@
      "text": "Every task not finished before the rule needs a passing test run and an independent review by someone who neither did the work nor wrote its tests",
      "covered": true,
      "by": [
-      "EV-002541"
+      "EV-002672"
      ]
     },
     {
@@ -47716,7 +48675,7 @@
      "text": "Open serious findings block a pass, and after a rejection a pass needs changed files and a new independent review",
      "covered": true,
      "by": [
-      "EV-002541"
+      "EV-002672"
      ]
     },
     {
@@ -47724,7 +48683,7 @@
      "text": "A task cannot complete and dependents cannot start until dependencies are fully verified, including a visual check of UI changes after the final dashboard sync",
      "covered": true,
      "by": [
-      "EV-002541"
+      "EV-002672"
      ]
     },
     {
@@ -47732,7 +48691,7 @@
      "text": "A task approval counts only for the exact criteria, files and reopen count it was given for",
      "covered": true,
      "by": [
-      "EV-002541"
+      "EV-002672"
      ]
     },
     {
@@ -47740,7 +48699,7 @@
      "text": "The rule is documented as project-wide and the task tracking shows review and visual-check status",
      "covered": true,
      "by": [
-      "EV-002541"
+      "EV-002672"
      ]
     }
    ],
@@ -49646,7 +50605,7 @@
      "id": "EV-002551",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-A-006/EV-002551-code-review.md",
      "sha256": "5edbdcd4f08e",
@@ -49659,7 +50618,7 @@
      "id": "EV-002556",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-A-006/EV-002556-visual-check.md",
      "sha256": "f919633c9623",
@@ -49667,6 +50626,89 @@
      "exit_code": null,
      "at": 1798249834374,
      "covers": []
+    },
+    {
+     "id": "EV-002601",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-006/EV-002601-pytest.txt",
+     "sha256": "924c9f491627",
+     "command": "pytest tests/test_review_policy.py tests/test_project_runtime.py tests/test_review_and_dashboard_checks.py tests/test_dashboard_page.py",
+     "exit_code": 0,
+     "at": 1798260891924,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "EV-002626",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-006/EV-002626-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261244023,
+     "covers": []
+    },
+    {
+     "id": "EV-002645",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-006/EV-002645-pytest.txt",
+     "sha256": "7b1c5426df42",
+     "command": "pytest tests/test_review_policy.py tests/test_project_runtime.py tests/test_review_and_dashboard_checks.py tests/test_dashboard_page.py",
+     "exit_code": 0,
+     "at": 1798261592780,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "EV-002662",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-A-006/EV-002662-visual-check.md",
+     "sha256": "2e37690a89bd",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1798261828261,
+     "covers": []
+    },
+    {
+     "id": "EV-002672",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-A-006/EV-002672-pytest.txt",
+     "sha256": "3f9606cfe92d",
+     "command": "pytest tests/test_review_policy.py tests/test_project_runtime.py tests/test_review_and_dashboard_checks.py tests/test_dashboard_page.py",
+     "exit_code": 0,
+     "at": 1798262328450,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
     }
    ],
    "verified": true,
@@ -49719,11 +50761,11 @@
     "docs/context/claude/DECISION_LOG.md",
     "docs/process/DASHBOARD_SYNC.md"
    ],
-   "history_len": 60,
+   "history_len": 63,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798249575295,
+    "at": 1798262328553,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -49843,7 +50885,7 @@
      "text": "Spec 09 section 9a",
      "covered": true,
      "by": [
-      "EV-002517"
+      "EV-002602"
      ]
     },
     {
@@ -49851,7 +50893,7 @@
      "text": "a mention of work in progress is stored as an ongoing activity with a status",
      "covered": true,
      "by": [
-      "EV-002517"
+      "EV-002602"
      ]
     },
     {
@@ -49859,8 +50901,8 @@
      "text": "later mentions (day 3, day 7) are matched to the same activity by semantic similarity, project context, previous status and time gap, and the previous context is retrieved",
      "covered": true,
      "by": [
-      "EV-002517",
-      "EV-002518"
+      "EV-002602",
+      "EV-002603"
      ]
     },
     {
@@ -49868,8 +50910,8 @@
      "text": "a gap of several days does not break continuity; a different activity starts a new one",
      "covered": true,
      "by": [
-      "EV-002517",
-      "EV-002518"
+      "EV-002602",
+      "EV-002603"
      ]
     },
     {
@@ -49877,7 +50919,7 @@
      "text": "unclear matches ask the person",
      "covered": true,
      "by": [
-      "EV-002517"
+      "EV-002602"
      ]
     },
     {
@@ -49885,8 +50927,8 @@
      "text": "'almost done' records progress only; 'I finished' sets completion_claimed, never completed",
      "covered": true,
      "by": [
-      "EV-002517",
-      "EV-002518"
+      "EV-002602",
+      "EV-002603"
      ]
     },
     {
@@ -49894,8 +50936,8 @@
      "text": "tested with the real embedding model (synonyms and rephrasings)",
      "covered": true,
      "by": [
-      "EV-002517",
-      "EV-002518"
+      "EV-002602",
+      "EV-002603"
      ]
     },
     {
@@ -49903,7 +50945,7 @@
      "text": "clock injected",
      "covered": true,
      "by": [
-      "EV-002517"
+      "EV-002602"
      ]
     },
     {
@@ -49911,7 +50953,7 @@
      "text": "history kept",
      "covered": true,
      "by": [
-      "EV-002517"
+      "EV-002602"
      ]
     },
     {
@@ -49919,8 +50961,8 @@
      "text": "retrieves the previous activity's actual context: what was completed, what remains, and where the person left off, not only that a message looks similar (test)",
      "covered": true,
      "by": [
-      "EV-002517",
-      "EV-002518"
+      "EV-002602",
+      "EV-002603"
      ]
     },
     {
@@ -49928,8 +50970,8 @@
      "text": "stores per activity what is done, what remains and the last stopping point, updated from each later mention (test)",
      "covered": true,
      "by": [
-      "EV-002517",
-      "EV-002518"
+      "EV-002602",
+      "EV-002603"
      ]
     }
    ],
@@ -50460,7 +51502,7 @@
      "id": "EV-002355",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-12/EV-002355-pytest.txt",
      "sha256": "7129996085bc",
@@ -50480,7 +51522,7 @@
      "id": "EV-002356",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-12/EV-002356-ruff.txt",
      "sha256": "94cb53b58ee6",
@@ -50531,7 +51573,7 @@
      "id": "EV-002445",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-12/EV-002445-pytest.txt",
      "sha256": "2f0d1aecd7d4",
@@ -50551,7 +51593,7 @@
      "id": "EV-002446",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-12/EV-002446-ruff.txt",
      "sha256": "62e25dfaec23",
@@ -50577,7 +51619,7 @@
      "id": "EV-002476",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-12/EV-002476-code-review.md",
      "sha256": "1f3cd626ce00",
@@ -50590,7 +51632,7 @@
      "id": "EV-002517",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-12/EV-002517-pytest.txt",
      "sha256": "0b6f5955f188",
@@ -50615,7 +51657,7 @@
      "id": "EV-002518",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-12/EV-002518-pytest.txt",
      "sha256": "318772fccf8b",
@@ -50635,13 +51677,84 @@
      "id": "EV-002519",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-12/EV-002519-ruff.txt",
      "sha256": "94cb53b58ee6",
      "command": "ruff check src/eq_person src/eq_memory tests/test_activities.py tests/test_activities_llm.py",
      "exit_code": 0,
      "at": 1798247691357,
+     "covers": []
+    },
+    {
+     "id": "EV-002602",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-12/EV-002602-pytest.txt",
+     "sha256": "fa1251952442",
+     "command": "pytest tests/test_activities.py",
+     "exit_code": 0,
+     "at": 1798260895017,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "EV-002603",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-12/EV-002603-pytest.txt",
+     "sha256": "204b98c8a6f6",
+     "command": "pytest tests/test_activities_llm.py",
+     "exit_code": 0,
+     "at": 1798260993152,
+     "covers": [
+      2,
+      3,
+      5,
+      6,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "EV-002604",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-12/EV-002604-ruff.txt",
+     "sha256": "94cb53b58ee6",
+     "command": "ruff check src/eq_person src/eq_memory tests/test_activities.py tests/test_activities_llm.py",
+     "exit_code": 0,
+     "at": 1798260993279,
+     "covers": []
+    },
+    {
+     "id": "EV-002627",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-12/EV-002627-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261244202,
      "covers": []
     }
    ],
@@ -50716,11 +51829,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 25,
+   "history_len": 26,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798247691420,
+    "at": 1798260993329,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -50766,8 +51879,8 @@
      "text": "Spec 09 section 9a",
      "covered": true,
      "by": [
-      "EV-002542",
-      "EV-002543"
+      "EV-002673",
+      "EV-002674"
      ]
     },
     {
@@ -50775,7 +51888,7 @@
      "text": "with the person's read-only permission (consent ledger), inspects commits, completed tasks, tests and deployment status and reports what the evidence shows",
      "covered": true,
      "by": [
-      "EV-002542"
+      "EV-002673"
      ]
     },
     {
@@ -50783,7 +51896,7 @@
      "text": "completed is never set from wording alone",
      "covered": true,
      "by": [
-      "EV-002542"
+      "EV-002673"
      ]
     },
     {
@@ -50791,7 +51904,7 @@
      "text": "inaccessible or insufficient evidence asks the person to confirm and keeps completion_claimed",
      "covered": true,
      "by": [
-      "EV-002542"
+      "EV-002673"
      ]
     },
     {
@@ -50799,7 +51912,7 @@
      "text": "no access control is bypassed and nothing is run without its own consent",
      "covered": true,
      "by": [
-      "EV-002542"
+      "EV-002673"
      ]
     },
     {
@@ -50807,7 +51920,7 @@
      "text": "timestamp validation stays separate: a future timestamp is never proof of progress",
      "covered": true,
      "by": [
-      "EV-002542"
+      "EV-002673"
      ]
     },
     {
@@ -50815,7 +51928,7 @@
      "text": "keeps 'completion claimed by the person' and 'completion verified from project evidence' as two separate states; only verified evidence or the person's own later confirmation after being shown the evidence gap sets completed (test)",
      "covered": true,
      "by": [
-      "EV-002542"
+      "EV-002673"
      ]
     },
     {
@@ -50823,7 +51936,7 @@
      "text": "a message saying the work is finished never marks a project complete on its own, with or without accessible files (test)",
      "covered": true,
      "by": [
-      "EV-002542"
+      "EV-002673"
      ]
     }
    ],
@@ -51408,7 +52521,7 @@
      "id": "EV-002520",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-13/EV-002520-pytest.txt",
      "sha256": "71e67882f2aa",
@@ -51458,7 +52571,7 @@
      "id": "EV-002542",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-13/EV-002542-pytest.txt",
      "sha256": "cf18e2fa98c6",
@@ -51480,7 +52593,7 @@
      "id": "EV-002543",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-13/EV-002543-ruff.txt",
      "sha256": "7de0d7abc3cc",
@@ -51495,7 +52608,7 @@
      "id": "EV-002552",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-13/EV-002552-code-review.md",
      "sha256": "5edbdcd4f08e",
@@ -51508,7 +52621,7 @@
      "id": "EV-002557",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-13/EV-002557-visual-check.md",
      "sha256": "f2036c968387",
@@ -51516,6 +52629,156 @@
      "exit_code": null,
      "at": 1798249834457,
      "covers": []
+    },
+    {
+     "id": "EV-002605",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-13/EV-002605-pytest.txt",
+     "sha256": "a21ac414d0d6",
+     "command": "pytest tests/test_progress.py tests/test_activities_llm.py tests/test_egress_logs.py -q",
+     "exit_code": 0,
+     "at": 1798261089931,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "EV-002606",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-13/EV-002606-ruff.txt",
+     "sha256": "7de0d7abc3cc",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798261090088,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002628",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-13/EV-002628-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261244416,
+     "covers": []
+    },
+    {
+     "id": "EV-002646",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-13/EV-002646-pytest.txt",
+     "sha256": "84449037953c",
+     "command": "pytest tests/test_progress.py tests/test_activities_llm.py tests/test_egress_logs.py -q",
+     "exit_code": 0,
+     "at": 1798261698812,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "EV-002647",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-13/EV-002647-ruff.txt",
+     "sha256": "7de0d7abc3cc",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798261698970,
+     "covers": [
+      0
+     ]
+    },
+    {
+     "id": "EV-002656",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-13/EV-002656-code-review.md",
+     "sha256": "4dee9760fd62",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261765761,
+     "covers": []
+    },
+    {
+     "id": "EV-002663",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-13/EV-002663-visual-check.md",
+     "sha256": "5230341d0c51",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1798261828437,
+     "covers": []
+    },
+    {
+     "id": "EV-002673",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-13/EV-002673-pytest.txt",
+     "sha256": "7f4c801f47a3",
+     "command": "pytest tests/test_progress.py tests/test_activities_llm.py tests/test_egress_logs.py -q",
+     "exit_code": 0,
+     "at": 1798262432212,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "EV-002674",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-13/EV-002674-ruff.txt",
+     "sha256": "7de0d7abc3cc",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798262432357,
+     "covers": [
+      0
+     ]
     }
    ],
    "verified": true,
@@ -51575,11 +52838,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 22,
+   "history_len": 25,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798249747178,
+    "at": 1798262432444,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -51621,7 +52884,7 @@
      "text": "Spec 09 section 9b",
      "covered": true,
      "by": [
-      "EV-002544"
+      "EV-002675"
      ]
     },
     {
@@ -51629,7 +52892,7 @@
      "text": "an inferred or observed new value for a one-value slot is saved as a pending candidate with its evidence, never active",
      "covered": true,
      "by": [
-      "EV-002544"
+      "EV-002675"
      ]
     },
     {
@@ -51637,7 +52900,7 @@
      "text": "the person is asked once to confirm, correct or reject it",
      "covered": true,
      "by": [
-      "EV-002544"
+      "EV-002675"
      ]
     },
     {
@@ -51645,8 +52908,8 @@
      "text": "confirming makes it the active claim and supersedes the old one with history kept",
      "covered": true,
      "by": [
-      "EV-002544",
-      "EV-002545"
+      "EV-002675",
+      "EV-002676"
      ]
     },
     {
@@ -51654,7 +52917,7 @@
      "text": "a rejection is kept so the same evidence does not ask again",
      "covered": true,
      "by": [
-      "EV-002544"
+      "EV-002675"
      ]
     },
     {
@@ -51662,7 +52925,7 @@
      "text": "candidates never change what the system says about the person until confirmed",
      "covered": true,
      "by": [
-      "EV-002544"
+      "EV-002675"
      ]
     },
     {
@@ -51670,7 +52933,7 @@
      "text": "clock injected",
      "covered": true,
      "by": [
-      "EV-002544"
+      "EV-002675"
      ]
     }
    ],
@@ -51940,7 +53203,7 @@
      "id": "EV-002522",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-14/EV-002522-pytest.txt",
      "sha256": "d7098851943f",
@@ -52002,7 +53265,7 @@
      "id": "EV-002544",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-14/EV-002544-pytest.txt",
      "sha256": "8f42e4e6ffcf",
@@ -52023,7 +53286,7 @@
      "id": "EV-002545",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-14/EV-002545-pytest.txt",
      "sha256": "bfcbeb9db4fd",
@@ -52038,7 +53301,7 @@
      "id": "EV-002546",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-14/EV-002546-ruff.txt",
      "sha256": "7de0d7abc3cc",
@@ -52051,7 +53314,7 @@
      "id": "EV-002553",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-14/EV-002553-code-review.md",
      "sha256": "5edbdcd4f08e",
@@ -52064,13 +53327,199 @@
      "id": "EV-002558",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-14/EV-002558-visual-check.md",
      "sha256": "e16f96a4edf5",
      "command": "visual-check",
      "exit_code": null,
      "at": 1798249834535,
+     "covers": []
+    },
+    {
+     "id": "EV-002607",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-14/EV-002607-pytest.txt",
+     "sha256": "e585a5222802",
+     "command": "pytest tests/test_candidates.py -q",
+     "exit_code": 0,
+     "at": 1798261092380,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "EV-002608",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-14/EV-002608-pytest.txt",
+     "sha256": "5fe8b98c515c",
+     "command": "pytest tests/test_person_model.py tests/test_deletion.py tests/test_deletion_coverage.py tests/test_lineage.py tests/test_audit.py tests/test_integrity.py -q",
+     "exit_code": 0,
+     "at": 1798261106155,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-002609",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-14/EV-002609-ruff.txt",
+     "sha256": "7de0d7abc3cc",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798261106239,
+     "covers": []
+    },
+    {
+     "id": "EV-002629",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-14/EV-002629-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261244624,
+     "covers": []
+    },
+    {
+     "id": "EV-002648",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-14/EV-002648-pytest.txt",
+     "sha256": "e585a5222802",
+     "command": "pytest tests/test_candidates.py -q",
+     "exit_code": 0,
+     "at": 1798261701283,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "EV-002649",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-14/EV-002649-pytest.txt",
+     "sha256": "a1d71f88aa80",
+     "command": "pytest tests/test_person_model.py tests/test_deletion.py tests/test_deletion_coverage.py tests/test_lineage.py tests/test_audit.py tests/test_integrity.py -q",
+     "exit_code": 0,
+     "at": 1798261714861,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-002650",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-14/EV-002650-ruff.txt",
+     "sha256": "7de0d7abc3cc",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798261714973,
+     "covers": []
+    },
+    {
+     "id": "EV-002657",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-14/EV-002657-code-review.md",
+     "sha256": "4dee9760fd62",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261765941,
+     "covers": []
+    },
+    {
+     "id": "EV-002664",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-14/EV-002664-visual-check.md",
+     "sha256": "75ceea182e24",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1798261828609,
+     "covers": []
+    },
+    {
+     "id": "EV-002675",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-14/EV-002675-pytest.txt",
+     "sha256": "e585a5222802",
+     "command": "pytest tests/test_candidates.py -q",
+     "exit_code": 0,
+     "at": 1798262434658,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "EV-002676",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-14/EV-002676-pytest.txt",
+     "sha256": "afd262019fd7",
+     "command": "pytest tests/test_person_model.py tests/test_deletion.py tests/test_deletion_coverage.py tests/test_lineage.py tests/test_audit.py tests/test_integrity.py -q",
+     "exit_code": 0,
+     "at": 1798262449417,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-002677",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-14/EV-002677-ruff.txt",
+     "sha256": "7de0d7abc3cc",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798262449533,
      "covers": []
     }
    ],
@@ -52144,11 +53593,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 22,
+   "history_len": 25,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798249757577,
+    "at": 1798262449620,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -52202,7 +53651,7 @@
      "text": "Design 27 section 5: a lineage view over the existing link tables plus lineage_links holding IDs only",
      "covered": true,
      "by": [
-      "EV-002547"
+      "EV-002678"
      ]
     },
     {
@@ -52210,7 +53659,7 @@
      "text": "groups keep inputs needed together apart from independent support",
      "covered": true,
      "by": [
-      "EV-002547"
+      "EV-002678"
      ]
     },
     {
@@ -52218,7 +53667,7 @@
      "text": "a derived item and its lineage are written in one transaction through one shared function",
      "covered": true,
      "by": [
-      "EV-002547"
+      "EV-002678"
      ]
     },
     {
@@ -52226,8 +53675,8 @@
      "text": "every table of derived items is registered and a test fails on an item without lineage",
      "covered": true,
      "by": [
-      "EV-002547",
-      "EV-002548"
+      "EV-002678",
+      "EV-002679"
      ]
     },
     {
@@ -52235,7 +53684,7 @@
      "text": "existing items are linked before anything more is deleted and untraceable ones are marked origin unknown",
      "covered": true,
      "by": [
-      "EV-002547"
+      "EV-002678"
      ]
     },
     {
@@ -52243,7 +53692,7 @@
      "text": "links are never edited or deleted",
      "covered": true,
      "by": [
-      "EV-002547"
+      "EV-002678"
      ]
     },
     {
@@ -52251,7 +53700,7 @@
      "text": "contradicting evidence is linked but never forms a support group",
      "covered": true,
      "by": [
-      "EV-002547"
+      "EV-002678"
      ]
     },
     {
@@ -52259,7 +53708,7 @@
      "text": "deletion tests follow design 27 section 12 and are written from these criteria before the implementation by an author recorded in the evidence who did not build the stage (D-097)",
      "covered": true,
      "by": [
-      "EV-002547"
+      "EV-002678"
      ]
     },
     {
@@ -52267,7 +53716,7 @@
      "text": "for each representation the stage touches the tests first show the planted made-up fact is there and a variant with that wipe or check disabled makes them fail",
      "covered": true,
      "by": [
-      "EV-002547"
+      "EV-002678"
      ]
     },
     {
@@ -52275,7 +53724,7 @@
      "text": "the tests extend the EXP-06 deletion harness",
      "covered": true,
      "by": [
-      "EV-002547"
+      "EV-002678"
      ]
     },
     {
@@ -52283,7 +53732,7 @@
      "text": "lineage exists for every representation in design 27 section 12 and the walk from a planted fact returns exactly the expected set, also after a restart and a restore from backup",
      "covered": true,
      "by": [
-      "EV-002547"
+      "EV-002678"
      ]
     },
     {
@@ -52291,7 +53740,7 @@
      "text": "a scan of the database schema and the data folder fails on any table, column or file not registered as covered or as holding no content",
      "covered": true,
      "by": [
-      "EV-002547"
+      "EV-002678"
      ]
     }
    ],
@@ -53104,7 +54553,7 @@
      "id": "EV-002525",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-15/EV-002525-pytest.txt",
      "sha256": "b74be72138b0",
@@ -53171,7 +54620,7 @@
      "id": "EV-002547",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-15/EV-002547-pytest.txt",
      "sha256": "1df104da4f21",
@@ -53197,7 +54646,7 @@
      "id": "EV-002548",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:pytest",
      "path": "project/evidence/T-S2-15/EV-002548-pytest.txt",
      "sha256": "e736d62e81fe",
@@ -53212,7 +54661,7 @@
      "id": "EV-002549",
      "kind": "check",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "runner:ruff",
      "path": "project/evidence/T-S2-15/EV-002549-ruff.txt",
      "sha256": "aad7e41edec4",
@@ -53225,7 +54674,7 @@
      "id": "EV-002554",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-15/EV-002554-code-review.md",
      "sha256": "5edbdcd4f08e",
@@ -53238,13 +54687,214 @@
      "id": "EV-002559",
      "kind": "review",
      "ok": true,
-     "fresh": true,
+     "fresh": false,
      "produced_by": "reviewer",
      "path": "project/evidence/T-S2-15/EV-002559-visual-check.md",
      "sha256": "25ef372f7b35",
      "command": "visual-check",
      "exit_code": null,
      "at": 1798249834616,
+     "covers": []
+    },
+    {
+     "id": "EV-002610",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-15/EV-002610-pytest.txt",
+     "sha256": "277817917f84",
+     "command": "pytest tests/test_lineage.py -q",
+     "exit_code": 0,
+     "at": 1798261112596,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "EV-002611",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-15/EV-002611-pytest.txt",
+     "sha256": "2d7fc7e7348b",
+     "command": "pytest tests/test_integrity.py tests/test_audit.py tests/test_turns.py tests/test_memory.py tests/test_person_model.py tests/test_activities.py tests/test_deletion.py tests/test_deletion_coverage.py -q",
+     "exit_code": 0,
+     "at": 1798261128905,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-002612",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-15/EV-002612-ruff.txt",
+     "sha256": "7de0d7abc3cc",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798261129017,
+     "covers": []
+    },
+    {
+     "id": "EV-002630",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-15/EV-002630-code-review.md",
+     "sha256": "013222f75d93",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261244836,
+     "covers": []
+    },
+    {
+     "id": "EV-002651",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-15/EV-002651-pytest.txt",
+     "sha256": "2c61551f101a",
+     "command": "pytest tests/test_lineage.py -q",
+     "exit_code": 0,
+     "at": 1798261721008,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "EV-002652",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-15/EV-002652-pytest.txt",
+     "sha256": "ca3487576f05",
+     "command": "pytest tests/test_integrity.py tests/test_audit.py tests/test_turns.py tests/test_memory.py tests/test_person_model.py tests/test_activities.py tests/test_deletion.py tests/test_deletion_coverage.py -q",
+     "exit_code": 0,
+     "at": 1798261734836,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-002653",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-15/EV-002653-ruff.txt",
+     "sha256": "7de0d7abc3cc",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798261734947,
+     "covers": []
+    },
+    {
+     "id": "EV-002658",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-15/EV-002658-code-review.md",
+     "sha256": "4dee9760fd62",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261766137,
+     "covers": []
+    },
+    {
+     "id": "EV-002665",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-15/EV-002665-visual-check.md",
+     "sha256": "c56b66f0a0d7",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1798261828787,
+     "covers": []
+    },
+    {
+     "id": "EV-002678",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-15/EV-002678-pytest.txt",
+     "sha256": "af69d0a2007e",
+     "command": "pytest tests/test_lineage.py -q",
+     "exit_code": 0,
+     "at": 1798262455656,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "EV-002679",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-15/EV-002679-pytest.txt",
+     "sha256": "f45ad46a4064",
+     "command": "pytest tests/test_integrity.py tests/test_audit.py tests/test_turns.py tests/test_memory.py tests/test_person_model.py tests/test_activities.py tests/test_deletion.py tests/test_deletion_coverage.py -q",
+     "exit_code": 0,
+     "at": 1798262469791,
+     "covers": [
+      3
+     ]
+    },
+    {
+     "id": "EV-002680",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-15/EV-002680-ruff.txt",
+     "sha256": "7de0d7abc3cc",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798262469904,
      "covers": []
     }
    ],
@@ -53326,11 +54976,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 22,
+   "history_len": 25,
    "last_event": {
     "event": "rechecked",
     "actor": "runner",
-    "at": 1798249769845,
+    "at": 1798262469998,
     "note": "all criteria covered"
    },
    "dep_notes": [],
@@ -53459,11 +55109,11 @@
    "escalated": false,
    "blocked_reason": "",
    "artifacts": [],
-   "history_len": 5,
+   "history_len": 7,
    "last_event": {
     "event": "released",
     "actor": "system",
-    "at": 1798168976066,
+    "at": 1798260097940,
     "note": "dependencies and stage gate satisfied"
    },
    "dep_notes": [],
@@ -53762,6 +55412,311 @@
    "dep_notes": [],
    "evidence_expected": "pytest.txt",
    "column": "new",
+   "created_by": null,
+   "adhoc": false
+  },
+  {
+   "id": "T-S2-18",
+   "stage": "S2",
+   "title": "Ask before calling something a pattern",
+   "kind": "code",
+   "status": "completed",
+   "effective_status": "completed",
+   "assigned_agent": "claude-lead",
+   "owner_role": "developer",
+   "requirements": [
+    "R-P05-25",
+    "R-P15-04",
+    "R-P15-11"
+   ],
+   "deps": [
+    {
+     "id": "T-S2-14",
+     "status": "completed"
+    },
+    {
+     "id": "X-03",
+     "status": "completed"
+    },
+    {
+     "id": "gate:S1",
+     "status": "completed"
+    }
+   ],
+   "prerequisites": [],
+   "attempts": 0,
+   "approval_required": false,
+   "next_action": "None (verified)",
+   "coverage": [
+    {
+     "index": 0,
+     "text": "D-104: a lasting claim never leaves the current layer without the person's yes, however many days support it",
+     "covered": true,
+     "by": [
+      "EV-002631",
+      "EV-002632"
+     ]
+    },
+    {
+     "index": 1,
+     "text": "once the day count and confidence are met EQ can ask about the claim, and each claim is returned for asking only once",
+     "covered": true,
+     "by": [
+      "EV-002631"
+     ]
+    },
+    {
+     "index": 2,
+     "text": "only a human can answer; a yes makes it evolving and a no is kept",
+     "covered": true,
+     "by": [
+      "EV-002631",
+      "EV-002632"
+     ]
+    },
+    {
+     "index": 3,
+     "text": "after a no, only supporting days more than 14 days after it can raise the question again",
+     "covered": true,
+     "by": [
+      "EV-002631"
+     ]
+    },
+    {
+     "index": 4,
+     "text": "closed claims, passing states and forgotten claims are never asked about",
+     "covered": true,
+     "by": [
+      "EV-002631"
+     ]
+    },
+    {
+     "index": 5,
+     "text": "spec 09 section 9 amended and the clock injected",
+     "covered": true,
+     "by": [
+      "EV-002631"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "id": "EV-002564",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-18/EV-002564-pytest.txt",
+     "sha256": "1b73bacc26bb",
+     "command": "pytest tests/test_pattern_question.py -q",
+     "exit_code": 0,
+     "at": 1798260458477,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "EV-002565",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-18/EV-002565-pytest.txt",
+     "sha256": "19709a95c080",
+     "command": "pytest tests/test_person_model.py tests/test_candidates.py tests/test_exp03.py tests/test_deletion.py tests/test_deletion_coverage.py tests/test_lineage.py tests/test_integrity.py -q",
+     "exit_code": 0,
+     "at": 1798260474303,
+     "covers": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "EV-002566",
+     "kind": "check",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-18/EV-002566-ruff.txt",
+     "sha256": "7de0d7abc3cc",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798260474420,
+     "covers": []
+    },
+    {
+     "id": "EV-002613",
+     "kind": "review",
+     "ok": true,
+     "fresh": false,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-18/EV-002613-code-review.md",
+     "sha256": "78c09c37db6c",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261241335,
+     "covers": []
+    },
+    {
+     "id": "EV-002631",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-18/EV-002631-pytest.txt",
+     "sha256": "b6b5184cf29c",
+     "command": "pytest tests/test_pattern_question.py -q",
+     "exit_code": 0,
+     "at": 1798261280447,
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "EV-002632",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:pytest",
+     "path": "project/evidence/T-S2-18/EV-002632-pytest.txt",
+     "sha256": "25f7ef140252",
+     "command": "pytest tests/test_person_model.py tests/test_candidates.py tests/test_exp03.py tests/test_deletion.py tests/test_deletion_coverage.py tests/test_lineage.py tests/test_integrity.py -q",
+     "exit_code": 0,
+     "at": 1798261296008,
+     "covers": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "EV-002633",
+     "kind": "check",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "runner:ruff",
+     "path": "project/evidence/T-S2-18/EV-002633-ruff.txt",
+     "sha256": "7de0d7abc3cc",
+     "command": "ruff check src tests",
+     "exit_code": 0,
+     "at": 1798261296126,
+     "covers": []
+    },
+    {
+     "id": "EV-002654",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-18/EV-002654-code-review.md",
+     "sha256": "4dee9760fd62",
+     "command": "code-review",
+     "exit_code": null,
+     "at": 1798261765394,
+     "covers": []
+    },
+    {
+     "id": "EV-002659",
+     "kind": "review",
+     "ok": true,
+     "fresh": true,
+     "produced_by": "reviewer",
+     "path": "project/evidence/T-S2-18/EV-002659-visual-check.md",
+     "sha256": "6f1de4dc6adf",
+     "command": "visual-check",
+     "exit_code": null,
+     "at": 1798261827659,
+     "covers": []
+    }
+   ],
+   "verified": true,
+   "review": "passed",
+   "visual": "passed",
+   "files": "migration, `src/eq_person/`",
+   "hours_estimate": 3.0,
+   "legacy": false,
+   "checks": [
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_pattern_question.py",
+      "-q"
+     ],
+     "covers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "no_skips": true,
+     "inputs": [
+      "src/eq_person",
+      "src/eq_memory",
+      "tests/test_pattern_question.py",
+      "docs/design/09_ALGORITHM_SPECS.md"
+     ]
+    },
+    {
+     "tool": "pytest",
+     "args": [
+      "tests/test_person_model.py",
+      "tests/test_candidates.py",
+      "tests/test_exp03.py",
+      "tests/test_deletion.py",
+      "tests/test_deletion_coverage.py",
+      "tests/test_lineage.py",
+      "tests/test_integrity.py",
+      "-q"
+     ],
+     "covers": [
+      0,
+      2
+     ],
+     "inputs": [
+      "src/eq_person",
+      "src/eq_memory",
+      "tests"
+     ]
+    },
+    {
+     "tool": "ruff",
+     "args": [
+      "check",
+      "src",
+      "tests"
+     ],
+     "covers": [],
+     "inputs": [
+      "src",
+      "tests"
+     ]
+    }
+   ],
+   "checks_defined_by": "claude-lead",
+   "escalated": false,
+   "blocked_reason": "",
+   "artifacts": [],
+   "history_len": 11,
+   "last_event": {
+    "event": "completed",
+    "actor": "runner",
+    "at": 1798262835150,
+    "note": "all criteria covered by independent evidence"
+   },
+   "dep_notes": [],
+   "evidence_expected": "pytest.txt",
+   "column": "done",
    "created_by": null,
    "adhoc": false
   }
@@ -55418,6 +57373,11 @@
     },
     {
      "id": "X-03",
+     "status": "completed",
+     "verified": true
+    },
+    {
+     "id": "T-S2-18",
      "status": "completed",
      "verified": true
     }
@@ -59925,6 +61885,11 @@
      "id": "X-03",
      "status": "completed",
      "verified": true
+    },
+    {
+     "id": "T-S2-18",
+     "status": "completed",
+     "verified": true
     }
    ],
    "verification": "EXP-03",
@@ -60128,6 +62093,11 @@
     },
     {
      "id": "T-S2-14",
+     "status": "completed",
+     "verified": true
+    },
+    {
+     "id": "T-S2-18",
      "status": "completed",
      "verified": true
     }
@@ -66438,425 +68408,39 @@
    "source": "chat, 2026-12-25: 'Yes, re-approve'",
    "at": 1798247903044,
    "snapshot": "7ca4a55c929dc2be0af43bec7096aa9d023b48b5e5adf39c3a07f6eb6005a21b"
+  },
+  {
+   "approval_id": "AP-00033",
+   "scope": "task:T-S2-18",
+   "approver": "shashi",
+   "decision": "approved",
+   "note": "Answered \"Yes, ask first\" to: Should EQ ask you before calling something a pattern about you? (D-104). Approves the rule change.",
+   "source": "chat",
+   "at": 1798260015439,
+   "snapshot": "5425e068b1ad53e4181fc530c6e98c5f78c2c29de5f229d19bc10fc8a6199f96"
+  },
+  {
+   "approval_id": "AP-00034",
+   "scope": "task:T-S1-05",
+   "approver": "shashi",
+   "decision": "approved",
+   "note": "Answered \"Yes, re-approve\" to: Re-approve T-S1-05 (safety rules) and T-S2-10 (deletion coverage)? Stale because only the shared design 09 changed (D-104 pattern paragraph).",
+   "source": "chat",
+   "at": 1798262042441,
+   "snapshot": "1f7053ff01c5d0d84ed3b51df8da441297fd4003ca7ed75319635657109ac9c8"
+  },
+  {
+   "approval_id": "AP-00035",
+   "scope": "task:T-S2-10",
+   "approver": "shashi",
+   "decision": "approved",
+   "note": "Answered \"Yes, re-approve\" to: Re-approve T-S1-05 (safety rules) and T-S2-10 (deletion coverage)? Stale because three test files changed for D-104.",
+   "source": "chat",
+   "at": 1798262042588,
+   "snapshot": "9754c0961766e857cb3bef1573b55952c0f8c392a5a70278f023db3674883445"
   }
  ],
  "events": [
-  {
-   "id": "T-S1-05",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798173648170,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S1-06",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798173650097,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-04",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798173667699,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-10",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798173689148,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-11",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798173689673,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-A-006",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798173694040,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-13",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798173763551,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-15",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798173775932,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-14",
-   "event": "verify_incomplete",
-   "actor": "runner",
-   "at": 1798174212649,
-   "note": "waiting for dependencies: T-S2-07, gate:S1",
-   "status": "awaiting_verification"
-  },
-  {
-   "id": "T-S2-14",
-   "event": "completed",
-   "actor": "runner",
-   "at": 1798174415143,
-   "note": "all criteria covered by independent evidence",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177061785,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177078030,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-02",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177080438,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-03",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177083892,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-04",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177105445,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-07",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177129453,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-09",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177155845,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-10",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177184301,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-11",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177185327,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "X-06",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177186613,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-02",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177187954,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-03",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177193857,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-04",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177199494,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-05",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177204561,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-A-006",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177213269,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-12",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177314428,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-13",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177416317,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-14",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177434239,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-15",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798177456313,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S0-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247417139,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-01",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247433236,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-02",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247434715,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-03",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247438448,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-04",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247459781,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-07",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247483516,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-09",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247510241,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-10",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247538853,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-11",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247539962,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "X-06",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247541278,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-02",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247542628,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-03",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247549237,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-04",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247555762,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-LEG-05",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247560800,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-A-006",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247570266,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-12",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247691420,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-13",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247808503,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-14",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247825828,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "T-S2-15",
-   "event": "rechecked",
-   "actor": "runner",
-   "at": 1798247848607,
-   "note": "all criteria covered",
-   "status": "completed"
-  },
-  {
-   "id": "X-03",
-   "event": "started",
-   "actor": "claude-lead",
-   "at": 1798249006348,
-   "note": "",
-   "status": "in_progress"
-  },
-  {
-   "id": "X-03",
-   "event": "checks_defined",
-   "actor": "claude-lead",
-   "at": 1798249126863,
-   "note": "2 check(s) defined by claude-lead",
-   "status": "in_progress"
-  },
-  {
-   "id": "X-03",
-   "event": "submitted",
-   "actor": "claude-lead",
-   "at": 1798249126964,
-   "note": "",
-   "status": "awaiting_verification"
-  },
-  {
-   "id": "X-03",
-   "event": "verify_incomplete",
-   "actor": "runner",
-   "at": 1798249275048,
-   "note": "waiting for dependencies: T-S2-07, gate:S1",
-   "status": "awaiting_verification"
-  },
   {
    "id": "T-S0-01",
    "event": "rechecked",
@@ -66918,6 +68502,422 @@
    "event": "completed",
    "actor": "runner",
    "at": 1798250053219,
+   "note": "all criteria covered by independent evidence",
+   "status": "completed"
+  },
+  {
+   "id": "X-05",
+   "event": "held",
+   "actor": "system",
+   "at": 1798260010272,
+   "note": "not ready: gate:S1",
+   "status": "not_started"
+  },
+  {
+   "id": "T-S2-16",
+   "event": "held",
+   "actor": "system",
+   "at": 1798260014832,
+   "note": "not ready: T-S2-15, gate:S1",
+   "status": "not_started"
+  },
+  {
+   "id": "X-05",
+   "event": "released",
+   "actor": "system",
+   "at": 1798260097598,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "T-S2-16",
+   "event": "released",
+   "actor": "system",
+   "at": 1798260097940,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "T-S2-18",
+   "event": "released",
+   "actor": "system",
+   "at": 1798260098668,
+   "note": "dependencies and stage gate satisfied",
+   "status": "ready"
+  },
+  {
+   "id": "T-S2-18",
+   "event": "checks_defined",
+   "actor": "claude-lead",
+   "at": 1798260098811,
+   "note": "3 check(s) defined by claude-lead",
+   "status": "ready"
+  },
+  {
+   "id": "T-S2-18",
+   "event": "started",
+   "actor": "claude-lead",
+   "at": 1798260116189,
+   "note": "",
+   "status": "in_progress"
+  },
+  {
+   "id": "T-S2-18",
+   "event": "submitted",
+   "actor": "claude-lead",
+   "at": 1798260456902,
+   "note": "",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S2-18",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1798260475409,
+   "note": "waiting for a passing independent code review of the current files; an independent visual check of the UI change; dependencies: T-S2-14, X-03, gate:S1",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260737001,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-02",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260738312,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-05",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260739004,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-06",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260741963,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-01",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260757690,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-02",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260760165,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-03",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260762354,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-04",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260783645,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-07",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260807135,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-09",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260833373,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-10",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260862122,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-11",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260863173,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "X-03",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260865213,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-LEG-02",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260866497,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-LEG-03",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260872618,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-LEG-04",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260878314,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-LEG-05",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260883317,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-A-006",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260892023,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-12",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798260993329,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-13",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798261090176,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-14",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798261106324,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-15",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798261129108,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-18",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1798261298862,
+   "note": "waiting for a passing independent code review of the current files; an independent visual check of the UI change; dependencies: T-S2-14, X-03, gate:S1",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S0-01",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798261549630,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-05",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798261550420,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-06",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798261553377,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-10",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798261583123,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-11",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798261583991,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-A-006",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798261592880,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-13",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798261699054,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-14",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798261715058,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-15",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798261735038,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-18",
+   "event": "verify_incomplete",
+   "actor": "runner",
+   "at": 1798261850801,
+   "note": "waiting for dependencies: T-S2-14, X-03, gate:S1",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S2-18",
+   "event": "requirements_synced",
+   "actor": "system",
+   "at": 1798262275937,
+   "note": "0 requirement(s)",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S2-18",
+   "event": "requirements_synced",
+   "actor": "system",
+   "at": 1798262303593,
+   "note": "3 requirement(s)",
+   "status": "awaiting_verification"
+  },
+  {
+   "id": "T-S0-03",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798262315578,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S1-06",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798262318867,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-11",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798262319725,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-A-006",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798262328553,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-13",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798262432444,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-14",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798262449620,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-15",
+   "event": "rechecked",
+   "actor": "runner",
+   "at": 1798262469998,
+   "note": "all criteria covered",
+   "status": "completed"
+  },
+  {
+   "id": "T-S2-18",
+   "event": "completed",
+   "actor": "runner",
+   "at": 1798262835150,
    "note": "all criteria covered by independent evidence",
    "status": "completed"
   }

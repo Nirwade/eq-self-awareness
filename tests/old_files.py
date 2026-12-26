@@ -2,7 +2,7 @@
 
 from eq_memory import lineage
 
-NEWER_TABLES = ("claim_candidate_evidence", "claim_candidates", "lineage_links", "lineage_unknown", "activity_checks", "activity_projects", "activity_mentions", "activity_items", "activities", "deletion_journal", "claim_history", "claim_evidence", "person_claims", "turns", "settings", "pinned_conversations")
+NEWER_TABLES = ("claim_pattern_questions", "claim_candidate_evidence", "claim_candidates", "lineage_links", "lineage_unknown", "activity_checks", "activity_projects", "activity_mentions", "activity_items", "activities", "deletion_journal", "claim_history", "claim_evidence", "person_claims", "turns", "settings", "pinned_conversations")
 
 
 def write_no_lineage(patch) -> None:

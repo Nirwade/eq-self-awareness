@@ -1274,3 +1274,8 @@ Replaces D-101's "contradicting evidence still counts as a source". `claims_rest
 
 ### D-103: EXP-03 rejects automatic promotion (2026-12-25)
 On the assumptions in PLAN.md, no tested rule meets both marks (false promotion at most 2%, recall at least 80%). Longer windows would pass if a state never came up outside its bad week (exploratory check added after review). Today's rule took 96.7% of simulated bad weeks as lasting patterns. Result and report: `experiments/person/exp03_pattern/`. No product rule was changed; what to do instead is open for Shashi.
+
+### D-104: EQ asks before calling something a pattern (approved by Shashi, 2026-12-25)
+Follows D-103. Asked "Should EQ ask you before calling something a pattern about you?", Shashi answered "Yes, ask first". So a repeated claim stays current until the person says it is ongoing; the day count and confidence only decide when EQ may ask. Built as T-S2-18.
+Choices made by the implementer, not separately approved: the rule covers every lasting claim, including one-value facts such as an employer; a claim is asked about once, and no answer means it is not asked again; after a "no", only supporting days more than 14 days later can raise the question again; a yes here is the same confirmation that the stable layer requires.
+Built as migration `0014_pattern_questions.sql`, `PersonModel.pattern_question` and `decline_pattern`. Limits: nothing in the app asks the question yet; support from deleted memories still counts until the recount task (T-S2-16).

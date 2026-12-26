@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from eq_memory.embedding import HashEmbedder
-from eq_memory.model import Namespace, NotFound, TurnRole
+from eq_memory.model import Actor, Namespace, NotFound, TurnRole
 from eq_memory.retrieval import MemorySearch
 from eq_memory.turns import TurnLog
 from eq_person import ClaimStatus, Layer, PersonModel
@@ -39,6 +39,10 @@ def real(tmp_path, events: list[sim.Evidence]) -> tuple[int | None, bool]:
                 claim = model.contradict("state", "tense", e.source, turn_id=f"t{i}")
             except NotFound:
                 continue
+        asked = model.pattern_question()  # D-104 came after EXP-03: someone who always says yes gets the measured rule
+        if asked is not None:
+            confirmed = model.confirm(asked.claim_id, Actor.HUMAN)
+            claim = confirmed if confirmed.claim_id == claim.claim_id else claim
         if claim.layer is not Layer.CURRENT:
             ever.add(claim.claim_id)
             promoted = e.day if promoted is None else promoted

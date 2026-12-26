@@ -981,7 +981,8 @@
   "evidence_type": "R",
   "tasks": [
    "T-S2-07",
-   "X-03"
+   "X-03",
+   "T-S2-18"
   ],
   "verification_text": "EXP-03"
  },
@@ -3599,7 +3600,8 @@
   "evidence_type": "R",
   "tasks": [
    "T-S2-07",
-   "X-03"
+   "X-03",
+   "T-S2-18"
   ],
   "verification_text": "EXP-03"
  },
@@ -3711,7 +3713,8 @@
    "T-LEG-02",
    "T-LEG-05",
    "T-S2-13",
-   "T-S2-14"
+   "T-S2-14",
+   "T-S2-18"
   ],
   "verification_text": "tests: source field and display rule"
  },

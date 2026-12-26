@@ -139,6 +139,23 @@ def list_history(db: sqlite3.Connection, claim_id: str) -> list[HistoryRow]:
                        r["beta"], r["replaced_by"]) for r in rows]
 
 
+# --- pattern questions (D-104) ------------------------------------------------------------------------------------------
+
+
+def last_pattern_question(db: sqlite3.Connection, claim_id: str) -> sqlite3.Row | None:
+    return db.execute("SELECT * FROM claim_pattern_questions WHERE claim_id = ? ORDER BY question_id DESC LIMIT 1",
+                      (claim_id,)).fetchone()
+
+
+def add_pattern_question(db: sqlite3.Connection, claim_id: str, asked_at: int, declined_at: int | None = None) -> None:
+    db.execute("INSERT INTO claim_pattern_questions (claim_id, asked_at, declined_at) VALUES (?, ?, ?)",
+               (claim_id, asked_at, declined_at))
+
+
+def decline_pattern_question(db: sqlite3.Connection, question_id: int, declined_at: int) -> None:
+    db.execute("UPDATE claim_pattern_questions SET declined_at = ? WHERE question_id = ?", (declined_at, question_id))
+
+
 # --- pending candidates (spec 09 section 9b) ----------------------------------------------------------------------------
 
 

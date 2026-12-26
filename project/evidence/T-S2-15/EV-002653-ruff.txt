@@ -1,0 +1,4 @@
+$ ruff check src tests
+(exit 0, 0.1s)
+
+All checks passed!

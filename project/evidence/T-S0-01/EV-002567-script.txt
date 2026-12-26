@@ -1,0 +1,5 @@
+$ script project_runtime/checks/git_clean.py
+(exit 1, 0.1s)
+
+uncommitted (excluding runtime-managed files): [' M docs/context/claude/DECISION_LOG.md', ' M docs/design/09_ALGORITHM_SPECS.md', ' M src/eq_memory/lineage.py', ' M src/eq_person/model.py', ' M src/eq_person/repo.py', ' M src/eq_person/service.py', ' M tests/old_files.py', ' M tests/test_audit.py', ' M tests/test_exp03.py', ' M tests/test_person_model.py', '?? src/eq_memory/migrations/0014_pattern_questions.sql', '?? tests/test_pattern_question.py']
+tracked files under the private-data folder: none

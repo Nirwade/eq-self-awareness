@@ -1,0 +1,5 @@
+$ pytest tests/test_activities.py
+(exit 0, 3.0s)
+
+.....................................                                    [100%]
+37 passed in 2.41s

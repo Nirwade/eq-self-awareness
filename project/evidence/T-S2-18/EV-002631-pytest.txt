@@ -1,0 +1,4 @@
+$ pytest tests/test_pattern_question.py -q
+(exit 0, 1.7s)
+
+.....................                                                    [100%]

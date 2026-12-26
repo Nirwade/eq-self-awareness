@@ -169,6 +169,7 @@ _COLUMNS_REGISTERED = {
     "claim_candidate_evidence": ("", "evidence_id candidate_id source_type at turn_id memory_id"),
     "claim_candidates": ("key value context", "candidate_id status created_at updated_at asked_at claim_id"),
     "claim_evidence": ("", "evidence_id claim_id source_type polarity weight day at counted turn_id memory_id"),
+    "claim_pattern_questions": ("", "question_id claim_id asked_at declined_at"),
     "claim_history": ("", "history_id claim_id event at layer alpha beta replaced_by"),
     "deletion_journal": ("fingerprints", ("journal_id memory_id reason state step forgot_claims sweep started_at "
                                           "updated_at")),

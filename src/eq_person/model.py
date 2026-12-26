@@ -53,6 +53,7 @@ TRANSIENT_LIFETIME_MS = 48 * 3_600_000  # only passing states expire; lasting fa
 EVOLVING_DAYS = 3  # distinct days ...
 EVOLVING_WINDOW_DAYS = 14  # ... within this many days
 EVOLVING_CONFIDENCE = 0.65
+DECLINE_QUIET_DAYS = 14  # after "no, not a pattern", days this close to the answer do not raise it again
 STABLE_SPAN_DAYS = 90  # "3 months" between the first and the last evidence
 STABLE_DISTINCT_DAYS = 10
 STABLE_CONFIDENCE = 0.75
@@ -167,9 +168,14 @@ def three_days_within_window(days: list[str]) -> bool:
                for i in range(len(ordinals) - EVOLVING_DAYS + 1))
 
 
+def may_ask_about_pattern(conf: float, support_days: list[str]) -> bool:
+    """Enough repeats that EQ may ask whether this is ongoing. The count never decides it by itself (D-104)."""
+    return conf >= EVOLVING_CONFIDENCE and three_days_within_window(support_days)
+
+
 def next_layer(layer: Layer, conf: float, confirmed: bool, support_days: list[str]) -> Layer:
-    """The layer the claim now earns. It only ever moves up, one step at a time, and stable needs the person."""
-    if layer is Layer.CURRENT and conf >= EVOLVING_CONFIDENCE and three_days_within_window(support_days):
+    """The layer the claim now earns. It only ever moves up, one step at a time, and never without the person."""
+    if layer is Layer.CURRENT and confirmed and may_ask_about_pattern(conf, support_days):
         return Layer.EVOLVING
     if layer is Layer.EVOLVING and confirmed and conf >= STABLE_CONFIDENCE:
         ordinals = _ordinals(support_days)

@@ -1,8 +1,8 @@
 """Person model v1 (M11): evidence-backed claims in three layers (spec 09 section 9).
 
 A claim says "this is true of the person" and carries a confidence built only from evidence. Evidence counts once
-per source type per day. A claim moves up (current, evolving, stable) only on repeated evidence, and the top layer
-needs the person's own confirmation. Nothing is ever deleted: closed claims, evidence and history stay.
+per source type per day. A claim moves up (current, evolving, stable) only on repeated evidence and only with the
+person's own yes: repeats decide when to ask, never the answer (D-104). Nothing is ever deleted: closed claims, evidence and history stay.
 """
 
 from __future__ import annotations
@@ -17,6 +17,8 @@ from eq_memory.sqlite_store import SqliteMemoryStore
 from eq_person import repo
 from eq_person.candidates import Candidates
 from eq_person.model import (
+    DAY_MS,
+    DECLINE_QUIET_DAYS,
     DEMOTE_BELOW,
     EXCLUSIVE_KEYS,
     TRANSIENT_LIFETIME_MS,
@@ -31,6 +33,7 @@ from eq_person.model import (
     confidence,
     day_of,
     evidence_weight,
+    may_ask_about_pattern,
     next_layer,
 )
 
@@ -123,7 +126,7 @@ class PersonModel:
     # --- what only the person decides -----------------------------------------------
 
     def confirm(self, claim_id: str, actor: Actor) -> Claim:
-        """The person confirms a claim. Only a human can: this is what lets a claim become stable."""
+        """The person confirms a claim. Only a human can: without this no claim leaves the current layer."""
         self._human_only(actor, "confirm")
         with self.store.transaction():
             claim = self._open_claim(claim_id)
@@ -135,6 +138,46 @@ class PersonModel:
             repo.add_history(self._db, claim, Event.CONFIRMED, now)
             self.store.add_audit(AuditRow(None, "claim_confirmed", actor, claim.claim_id, now))
             return self._promote(claim, now)
+
+    def pattern_question(self) -> Claim | None:
+        """The oldest claim repeated often enough to ask "is this an ongoing thing?", marked as asked.
+
+        Each claim is returned once. No answer means it is not asked again; after a "no" only days more than
+        14 days later count towards asking again. Answer with `confirm` or `decline_pattern`.
+        """
+        with self.store.transaction():
+            now = self._clock()
+            self._close_timed_out(now)
+            for claim in sorted(self.active_claims(), key=lambda c: (c.created_at, c.claim_id)):
+                if claim.transient or claim.user_confirmed or claim.layer is not Layer.CURRENT:
+                    continue
+                days = repo.support_days(self._db, claim.claim_id)
+                last = repo.last_pattern_question(self._db, claim.claim_id)
+                if last is not None:
+                    if last["declined_at"] is None:
+                        continue
+                    quiet_until = day_of(last["declined_at"] + DECLINE_QUIET_DAYS * DAY_MS)
+                    days = [d for d in days if d > quiet_until]
+                if may_ask_about_pattern(claim.confidence, days):
+                    repo.add_pattern_question(self._db, claim.claim_id, now)
+                    return claim
+        return None
+
+    def decline_pattern(self, claim_id: str, actor: Actor) -> Claim:
+        """The person says it is not an ongoing thing. The claim stays as it is, in the current layer."""
+        self._human_only(actor, "answer about")
+        with self.store.transaction():
+            claim = self._open_claim(claim_id)
+            if claim.transient or claim.user_confirmed:
+                raise RuleViolation("There is no pattern question to answer for this claim")
+            now = self._clock()
+            last = repo.last_pattern_question(self._db, claim_id)
+            if last is not None and last["declined_at"] is None:
+                repo.decline_pattern_question(self._db, last["question_id"], now)
+            else:  # they said so before being asked, or again
+                repo.add_pattern_question(self._db, claim_id, now, now)
+            self.store.add_audit(AuditRow(None, "pattern_declined", actor, claim.claim_id, now))
+            return claim
 
     def retract(self, claim_id: str, actor: Actor) -> Claim:
         """The person says the claim is wrong. It closes at once, whatever its layer."""

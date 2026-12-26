@@ -1,0 +1,4 @@
+$ ruff check experiments/person tests/test_exp03.py
+(exit 0, 0.1s)
+
+All checks passed!
