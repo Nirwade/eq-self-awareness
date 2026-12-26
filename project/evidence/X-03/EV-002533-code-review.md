@@ -1,0 +1,1 @@
+X-03 reviewed: beta rule matches shipped PersonModel (tests), card rules recomputed identical to result.json, report numbers true. Should-fix: verdict depends on the 2% stray-support assumption (with 0 stray the widened rules pass), protocol fields missing (uv.lock hash, decision rule text, hardware), bootstrap is not clustered. No serious findings.

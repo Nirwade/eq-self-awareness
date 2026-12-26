@@ -1,0 +1,1511 @@
+{
+ "experiment": "EXP-03",
+ "date": "2026-12-26",
+ "git_commit": "48532914f81b17f6dbfb5917108351eb37271413",
+ "files_sha256": {
+  "PLAN.md": "ebdb7bfb03c027ca35c8676a7a5c4d6cce92c04d2442d31572302bf45640f077",
+  "sim.py": "607f7f30d17f748ffea8a1f834ce6ea07fcfce02b0ad4b4c1637d29e21d9b0ee",
+  "run.py": "70e84c822d71f370be77cad01997c00cc3d520fbe4e939fbf14f985b14929a4f"
+ },
+ "command": "uv run python experiments/person/exp03_pattern/run.py",
+ "models": [],
+ "validation_seeds": [
+  101,
+  102,
+  103
+ ],
+ "test_seeds": [
+  1,
+  2,
+  3
+ ],
+ "timelines_per_type_and_seed": 200,
+ "chosen_on_validation": null,
+ "validation": {
+  "none": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": null,
+     "low": null,
+     "high": null,
+     "n": 0
+    },
+    "median_days_to_detect": null
+   },
+   "habit": {
+    "promoted": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": null,
+     "low": null,
+     "high": null,
+     "n": 0
+    },
+    "median_days_to_detect": null
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": null,
+     "low": null,
+     "high": null,
+     "n": 0
+    },
+    "median_days_to_detect": null
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": null,
+     "low": null,
+     "high": null,
+     "n": 0
+    },
+    "median_days_to_detect": null
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": null,
+     "low": null,
+     "high": null,
+     "n": 0
+    },
+    "median_days_to_detect": null
+   },
+   "passes": false
+  },
+  "days2": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.9966666666666667,
+     "low": 0.9916666666666667,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 598
+    },
+    "median_days_to_detect": 2.0
+   },
+   "habit": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 2.0
+   },
+   "fading": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 2.0
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.9966666666666667,
+     "low": 0.9916666666666667,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 598
+    },
+    "median_days_to_detect": 2.0
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.9966666666666667,
+     "low": 0.9916666666666667,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 598
+    },
+    "median_days_to_detect": 5.0
+   },
+   "passes": false
+  },
+  "days3": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.975,
+     "low": 0.9633333333333334,
+     "high": 0.9866666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 585
+    },
+    "median_days_to_detect": 3
+   },
+   "habit": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 5.0
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.9966666666666667,
+     "low": 0.9916666666666667,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 598
+    },
+    "median_days_to_detect": 4.0
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.9666666666666667,
+     "low": 0.9533333333333334,
+     "high": 0.98,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 580
+    },
+    "median_days_to_detect": 3.0
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.9683333333333334,
+     "low": 0.9533333333333334,
+     "high": 0.9816666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 581
+    },
+    "median_days_to_detect": 11
+   },
+   "passes": false
+  },
+  "days5": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.6983333333333334,
+     "low": 0.6616666666666666,
+     "high": 0.7366666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 419
+    },
+    "median_days_to_detect": 6
+   },
+   "habit": {
+    "promoted": {
+     "rate": 0.995,
+     "low": 0.9883333333333333,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 597
+    },
+    "median_days_to_detect": 10
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.9483333333333334,
+     "low": 0.9316666666666666,
+     "high": 0.9666666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 569
+    },
+    "median_days_to_detect": 9
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.675,
+     "low": 0.6383333333333333,
+     "high": 0.7116666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 405
+    },
+    "median_days_to_detect": 6
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.5766666666666667,
+     "low": 0.5366666666666666,
+     "high": 0.6166666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 346
+    },
+    "median_days_to_detect": 35.0
+   },
+   "passes": false
+  },
+  "beta": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.97,
+     "low": 0.9566666666666667,
+     "high": 0.9833333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.3127147766323024,
+     "low": 0.27491408934707906,
+     "high": 0.35223367697594504,
+     "n": 582
+    },
+    "median_days_to_detect": 3.0
+   },
+   "habit": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 5.0
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.9916666666666667,
+     "low": 0.9833333333333333,
+     "high": 0.9983333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.005042016806722689,
+     "low": 0.0,
+     "high": 0.011764705882352941,
+     "n": 595
+    },
+    "median_days_to_detect": 4
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.9666666666666667,
+     "low": 0.9533333333333334,
+     "high": 0.98,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 580
+    },
+    "median_days_to_detect": 3.0
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.93,
+     "low": 0.91,
+     "high": 0.95,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0017921146953405018,
+     "low": 0.0,
+     "high": 0.005376344086021506,
+     "n": 558
+    },
+    "median_days_to_detect": 11.0
+   },
+   "passes": false
+  },
+  "beta_d3_s14": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.4666666666666667,
+     "low": 0.4266666666666667,
+     "high": 0.5083333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.15357142857142858,
+     "low": 0.11071428571428571,
+     "high": 0.19642857142857142,
+     "n": 280
+    },
+    "median_days_to_detect": 22.0
+   },
+   "habit": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 15.0
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.9966666666666667,
+     "low": 0.9916666666666667,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.006688963210702341,
+     "low": 0.0016722408026755853,
+     "high": 0.013377926421404682,
+     "n": 598
+    },
+    "median_days_to_detect": 15.0
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.7616666666666667,
+     "low": 0.7283333333333334,
+     "high": 0.7983333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 457
+    },
+    "median_days_to_detect": 29
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.95,
+     "low": 0.9333333333333333,
+     "high": 0.9666666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 570
+    },
+    "median_days_to_detect": 19.5
+   },
+   "passes": false
+  },
+  "beta_d3_s21": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.3566666666666667,
+     "low": 0.31833333333333336,
+     "high": 0.395,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.1308411214953271,
+     "low": 0.08878504672897196,
+     "high": 0.17757009345794392,
+     "n": 214
+    },
+    "median_days_to_detect": 28.0
+   },
+   "habit": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 22.0
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.9933333333333333,
+     "low": 0.9866666666666667,
+     "high": 0.9983333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0050335570469798654,
+     "low": 0.0,
+     "high": 0.01174496644295302,
+     "n": 596
+    },
+    "median_days_to_detect": 22.0
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.7033333333333334,
+     "low": 0.6683333333333333,
+     "high": 0.7416666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 422
+    },
+    "median_days_to_detect": 35.0
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.94,
+     "low": 0.9216666666666666,
+     "high": 0.9583333333333334,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 564
+    },
+    "median_days_to_detect": 26.0
+   },
+   "passes": false
+  },
+  "beta_d3_s28": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.27,
+     "low": 0.235,
+     "high": 0.30666666666666664,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.08641975308641975,
+     "low": 0.04938271604938271,
+     "high": 0.12962962962962962,
+     "n": 162
+    },
+    "median_days_to_detect": 33.0
+   },
+   "habit": {
+    "promoted": {
+     "rate": 0.9983333333333333,
+     "low": 0.995,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 599
+    },
+    "median_days_to_detect": 29
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.985,
+     "low": 0.975,
+     "high": 0.9933333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.005076142131979695,
+     "low": 0.0,
+     "high": 0.011844331641285956,
+     "n": 591
+    },
+    "median_days_to_detect": 29
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.6316666666666667,
+     "low": 0.5933333333333334,
+     "high": 0.67,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 379
+    },
+    "median_days_to_detect": 41
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.93,
+     "low": 0.91,
+     "high": 0.95,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 558
+    },
+    "median_days_to_detect": 33.0
+   },
+   "passes": false
+  },
+  "beta_d4_s14": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.46,
+     "low": 0.42,
+     "high": 0.5016666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.14492753623188406,
+     "low": 0.10507246376811594,
+     "high": 0.18840579710144928,
+     "n": 276
+    },
+    "median_days_to_detect": 23.0
+   },
+   "habit": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 15.0
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.9933333333333333,
+     "low": 0.9866666666666667,
+     "high": 0.9983333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0050335570469798654,
+     "low": 0.0,
+     "high": 0.01174496644295302,
+     "n": 596
+    },
+    "median_days_to_detect": 15.0
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.755,
+     "low": 0.7216666666666667,
+     "high": 0.7916666666666666,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 453
+    },
+    "median_days_to_detect": 29
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.9433333333333334,
+     "low": 0.925,
+     "high": 0.9616666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 566
+    },
+    "median_days_to_detect": 22.0
+   },
+   "passes": false
+  },
+  "beta_d4_s21": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.3516666666666667,
+     "low": 0.31333333333333335,
+     "high": 0.39166666666666666,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.12322274881516587,
+     "low": 0.08056872037914692,
+     "high": 0.17061611374407584,
+     "n": 211
+    },
+    "median_days_to_detect": 28
+   },
+   "habit": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 22.0
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.9933333333333333,
+     "low": 0.9866666666666667,
+     "high": 0.9983333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0050335570469798654,
+     "low": 0.0,
+     "high": 0.01174496644295302,
+     "n": 596
+    },
+    "median_days_to_detect": 22.0
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.6966666666666667,
+     "low": 0.66,
+     "high": 0.735,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 418
+    },
+    "median_days_to_detect": 36.0
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.9383333333333334,
+     "low": 0.9183333333333333,
+     "high": 0.9566666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 563
+    },
+    "median_days_to_detect": 27
+   },
+   "passes": false
+  },
+  "beta_d4_s28": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.2683333333333333,
+     "low": 0.23333333333333334,
+     "high": 0.305,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.08074534161490683,
+     "low": 0.043478260869565216,
+     "high": 0.13043478260869565,
+     "n": 161
+    },
+    "median_days_to_detect": 34
+   },
+   "habit": {
+    "promoted": {
+     "rate": 0.9983333333333333,
+     "low": 0.995,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 599
+    },
+    "median_days_to_detect": 29
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.985,
+     "low": 0.975,
+     "high": 0.9933333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.005076142131979695,
+     "low": 0.0,
+     "high": 0.011844331641285956,
+     "n": 591
+    },
+    "median_days_to_detect": 29
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.6266666666666667,
+     "low": 0.5883333333333334,
+     "high": 0.6666666666666666,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 376
+    },
+    "median_days_to_detect": 41.5
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.93,
+     "low": 0.91,
+     "high": 0.95,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 558
+    },
+    "median_days_to_detect": 33.0
+   },
+   "passes": false
+  },
+  "beta_d5_s14": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.43833333333333335,
+     "low": 0.3983333333333333,
+     "high": 0.48,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.12547528517110265,
+     "low": 0.08745247148288973,
+     "high": 0.16730038022813687,
+     "n": 263
+    },
+    "median_days_to_detect": 24
+   },
+   "habit": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 15.0
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.9916666666666667,
+     "low": 0.9833333333333333,
+     "high": 0.9983333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0033613445378151263,
+     "low": 0.0,
+     "high": 0.008403361344537815,
+     "n": 595
+    },
+    "median_days_to_detect": 15
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.7116666666666667,
+     "low": 0.6766666666666666,
+     "high": 0.75,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 427
+    },
+    "median_days_to_detect": 30
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.9283333333333333,
+     "low": 0.9083333333333333,
+     "high": 0.9483333333333334,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 557
+    },
+    "median_days_to_detect": 27
+   },
+   "passes": false
+  },
+  "beta_d5_s21": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.33666666666666667,
+     "low": 0.29833333333333334,
+     "high": 0.375,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.10396039603960396,
+     "low": 0.06435643564356436,
+     "high": 0.1485148514851485,
+     "n": 202
+    },
+    "median_days_to_detect": 29.0
+   },
+   "habit": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 22.0
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.9916666666666667,
+     "low": 0.9833333333333333,
+     "high": 0.9983333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0033613445378151263,
+     "low": 0.0,
+     "high": 0.008403361344537815,
+     "n": 595
+    },
+    "median_days_to_detect": 22
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.6566666666666666,
+     "low": 0.62,
+     "high": 0.695,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 394
+    },
+    "median_days_to_detect": 37.0
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.9266666666666666,
+     "low": 0.9066666666666666,
+     "high": 0.9466666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 556
+    },
+    "median_days_to_detect": 29.0
+   },
+   "passes": false
+  },
+  "beta_d5_s28": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.26166666666666666,
+     "low": 0.22833333333333333,
+     "high": 0.29833333333333334,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.07006369426751592,
+     "low": 0.03821656050955414,
+     "high": 0.11464968152866242,
+     "n": 157
+    },
+    "median_days_to_detect": 35
+   },
+   "habit": {
+    "promoted": {
+     "rate": 0.9983333333333333,
+     "low": 0.995,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 599
+    },
+    "median_days_to_detect": 29
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.9833333333333333,
+     "low": 0.9733333333333334,
+     "high": 0.9933333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.003389830508474576,
+     "low": 0.0,
+     "high": 0.00847457627118644,
+     "n": 590
+    },
+    "median_days_to_detect": 29.0
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.5933333333333334,
+     "low": 0.555,
+     "high": 0.6316666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 356
+    },
+    "median_days_to_detect": 42.0
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.9216666666666666,
+     "low": 0.9,
+     "high": 0.9416666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 553
+    },
+    "median_days_to_detect": 34
+   },
+   "passes": false
+  }
+ },
+ "test": {
+  "none": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": null,
+     "low": null,
+     "high": null,
+     "n": 0
+    },
+    "median_days_to_detect": null
+   },
+   "habit": {
+    "promoted": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": null,
+     "low": null,
+     "high": null,
+     "n": 0
+    },
+    "median_days_to_detect": null
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": null,
+     "low": null,
+     "high": null,
+     "n": 0
+    },
+    "median_days_to_detect": null
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": null,
+     "low": null,
+     "high": null,
+     "n": 0
+    },
+    "median_days_to_detect": null
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": null,
+     "low": null,
+     "high": null,
+     "n": 0
+    },
+    "median_days_to_detect": null
+   },
+   "passes": false
+  },
+  "days2": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.9983333333333333,
+     "low": 0.995,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 599
+    },
+    "median_days_to_detect": 2
+   },
+   "habit": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 2.0
+   },
+   "fading": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 2.0
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.9983333333333333,
+     "low": 0.995,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 599
+    },
+    "median_days_to_detect": 2
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 5.0
+   },
+   "passes": false
+  },
+  "days3": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.9716666666666667,
+     "low": 0.9583333333333334,
+     "high": 0.985,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 583
+    },
+    "median_days_to_detect": 3
+   },
+   "habit": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 4.0
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.9983333333333333,
+     "low": 0.995,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 599
+    },
+    "median_days_to_detect": 5
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.9583333333333334,
+     "low": 0.9433333333333334,
+     "high": 0.9733333333333334,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 575
+    },
+    "median_days_to_detect": 4
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.9733333333333334,
+     "low": 0.96,
+     "high": 0.9866666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 584
+    },
+    "median_days_to_detect": 11.0
+   },
+   "passes": false
+  },
+  "days5": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.7166666666666667,
+     "low": 0.6816666666666666,
+     "high": 0.7533333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 430
+    },
+    "median_days_to_detect": 6.0
+   },
+   "habit": {
+    "promoted": {
+     "rate": 0.9933333333333333,
+     "low": 0.9866666666666667,
+     "high": 0.9983333333333333,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 596
+    },
+    "median_days_to_detect": 9.5
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.9416666666666667,
+     "low": 0.9233333333333333,
+     "high": 0.96,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 565
+    },
+    "median_days_to_detect": 9
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.6883333333333334,
+     "low": 0.6516666666666666,
+     "high": 0.7266666666666667,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 413
+    },
+    "median_days_to_detect": 6
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.555,
+     "low": 0.515,
+     "high": 0.5933333333333334,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 333
+    },
+    "median_days_to_detect": 31
+   },
+   "passes": false
+  },
+  "beta": {
+   "bad_week": {
+    "promoted": {
+     "rate": 0.9666666666666667,
+     "low": 0.9533333333333334,
+     "high": 0.98,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.35172413793103446,
+     "low": 0.3137931034482759,
+     "high": 0.3913793103448276,
+     "n": 580
+    },
+    "median_days_to_detect": 3.0
+   },
+   "habit": {
+    "promoted": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 600
+    },
+    "median_days_to_detect": 4.0
+   },
+   "fading": {
+    "promoted": {
+     "rate": 0.9966666666666667,
+     "low": 0.9916666666666667,
+     "high": 1.0,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.011705685618729096,
+     "low": 0.0033444816053511705,
+     "high": 0.021739130434782608,
+     "n": 598
+    },
+    "median_days_to_detect": 5.0
+   },
+   "bad_week_quiet": {
+    "promoted": {
+     "rate": 0.9583333333333334,
+     "low": 0.9433333333333334,
+     "high": 0.9733333333333334,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 575
+    },
+    "median_days_to_detect": 4
+   },
+   "habit_sparse": {
+    "promoted": {
+     "rate": 0.9416666666666667,
+     "low": 0.9233333333333333,
+     "high": 0.96,
+     "n": 600
+    },
+    "closed_after_promotion": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 565
+    },
+    "median_days_to_detect": 11
+   },
+   "passes": false
+  }
+ },
+ "verdict": "reject: do not rely on automatic promotion"
+}
