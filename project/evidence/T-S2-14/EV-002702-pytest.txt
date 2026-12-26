@@ -1,0 +1,4 @@
+$ pytest tests/test_candidates.py -q
+(exit 0, 2.2s)
+
+....................                                                     [100%]

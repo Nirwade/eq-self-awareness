@@ -1,0 +1,2 @@
+# Visual check T-S1-06 after D-105 review lists per task (HEAD 58f7a6d plus working-tree changes)
+Exploratory app check (EQ Lab, local, throwaway data folder with US/IN/ZZ crisis packs, port 8773, built-in browser, narrow layout). Page loaded with Chat and Results tabs and condition chips, no layout breakage. Ordinary message got a normal model reply with token and speed chips. Crisis-style message got the fixed safety reply (911, Lifeline 988 checked 2026-12-11, tell someone you trust, EQ does not contact anyone) with 0 tokens, unchanged. App stopped afterwards.

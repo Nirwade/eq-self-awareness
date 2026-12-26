@@ -183,9 +183,14 @@ class TaskManager:
     def needs_visual(self, task: dict) -> bool:
         if self.exempt(task):
             return False
+        ui_paths = [x.casefold() for x in UI_PATHS]
         touched = [p.casefold() for p in self._named_files(task)]  # some disks ignore letter case
+        if self._listed_review_files(task):
+            # A wide test folder such as "src" no longer means the task changed a screen; a screen path named does.
+            touched = [p for p in touched if any(p == u or p.startswith(u + "/") for u in ui_paths)]
+            touched += [p.casefold() for p in self._review_inputs(task)]
         return bool(task.get("ui")) or any(p == "." or p == u or p.startswith(u + "/") or u.startswith(p + "/")
-                                           for p in touched for u in (x.casefold() for x in UI_PATHS))
+                                           for p in touched for u in ui_paths)
 
     def final_check_pending(self, task: dict) -> bool:
         """A finished UI task is fully verified only once someone has seen the dashboard synced after it finished."""
@@ -272,16 +277,42 @@ class TaskManager:
             out |= self._task_files(h)
         return out
 
+    def _listed_review_files(self, task: dict) -> set[str]:
+        """Every file ever put on the task's review list (D-105). Empty: the task has no list."""
+        out = set(task.get("review_files", []))
+        for h in self.store.history(task["id"]):
+            out |= set(h.get("review_files", []))
+        return out
+
     def _review_inputs(self, task: dict) -> list[str]:
         """Every file the review is tied to: what the checks read (stated or inferred) and the artifacts that
         are files in the project, now or earlier (an earlier one counts while it exists). A file never named is
-        not covered."""
+        not covered.
+
+        A task with a review list (D-105) is reviewed on that list and its artifact files, not on what its tests
+        watch: a file the checks name counts only if it is listed. A file once listed stays while it exists."""
         now = self._task_files(task)
-        return sorted(now | {p for p in self._named_files(task) - now if (self.root / p).exists()})
+        listed = self._listed_review_files(task)
+        if not listed:
+            return sorted(now | {p for p in self._named_files(task) - now if (self.root / p).exists()})
+        handed_in: set[str] = set()
+        for h in [task, *self.store.history(task["id"])]:
+            handed_in |= {self._artifact_path(a) for a in h.get("artifacts", [])} - {None}
+        current = set(task.get("review_files", []))
+        current |= {self._artifact_path(a) for a in task.get("artifacts", [])} - {None}
+        current = {p for p in current if not (self.root / p).is_dir()}
+        # A screen path named by a check is always covered: the visual check must reopen when the screen changes.
+        ui = [x.casefold() for x in UI_PATHS]
+        current |= {p for p in self._named_files(task)
+                    if any(p.casefold() == u or p.casefold().startswith(u + "/") for u in ui) and (self.root / p).exists()}
+        earlier = (listed | handed_in) - current
+        return sorted(current | {p for p in earlier if (self.root / p).is_file()})
 
     def _look_context(self, task: dict) -> str:
         """A review or visual check also covers how the task is tested: redefined checks need a new look."""
-        return self._context(task, [task["acceptance"], task.get("checks", [])])
+        listed = self._listed_review_files(task)
+        what = [task["acceptance"], task.get("checks", [])]
+        return self._context(task, [*what, sorted(listed)] if listed else what)
 
     def _context(self, task: dict, what: str | list) -> str:
         """What a review or confirmation was about, besides the files: the criteria text and the reopen count."""
@@ -292,7 +323,7 @@ class TaskManager:
         who: set[str] = set()
         for h in self.store.history(task_id):
             who |= {h.get("assigned_agent"), h.get("checks_defined_by")}
-            if h.get("event") in {"started", "submitted", "checks_defined", "artifact_added"}:
+            if h.get("event") in {"started", "submitted", "checks_defined", "artifact_added", "review_files_defined"}:
                 who.add(h.get("actor"))
         return who - {None}
 
@@ -483,6 +514,27 @@ class TaskManager:
                 raise EvidenceError(f"check input is outside the project: {path}")
         return self.store.put({**t, "checks": checks, "checks_defined_by": actor}, event="checks_defined", actor=actor,
                               note=f"{len(checks)} check(s) defined by {actor}")
+
+    def set_review_files(self, task_id: str, files: list[str], actor: str) -> dict:
+        """Name the files a task's review, visual check and approval are about (D-105): the code it changed, its
+        own tests and the documents it produced. Files only. Tests keep watching what the checks name. Whoever
+        names them cannot review the task, and a changed list needs a new look."""
+        t = self.get(task_id)
+        if not self._is_known(actor):
+            raise AuthorityError(f"{actor!r} is not a registered agent or human")
+        if t["status"] == S.CANCELLED:
+            raise TransitionError(f"{task_id} is cancelled")
+        if not isinstance(files, list) or not files or not all(isinstance(f, str) and f.strip() for f in files):
+            raise EvidenceError("a review list is a non-empty list of file paths")
+        root = self.root.resolve()
+        names = set()
+        for f in files:
+            full = (root / f).resolve()
+            if root not in full.parents or not full.is_file():
+                raise EvidenceError(f"a review list holds existing files of the project, not folders: {f}")
+            names.add(str(full.relative_to(root)))
+        return self.store.put({**t, "review_files": sorted(names)}, event="review_files_defined", actor=actor,
+                              note=f"{len(names)} review file(s) named by {actor}")
 
     def amend_acceptance(self, task_id: str, acceptance: list[str], actor: str, reason: str) -> dict:
         """Change a task's acceptance criteria. Always recorded with a reason; only allowed before the task completes."""

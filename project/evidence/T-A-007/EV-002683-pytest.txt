@@ -1,0 +1,4 @@
+$ pytest tests/test_review_scope.py -q
+(exit 0, 1.4s)
+
+.....................                                                    [100%]

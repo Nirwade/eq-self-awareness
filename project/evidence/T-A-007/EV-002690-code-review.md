@@ -1,0 +1,1 @@
+T-A-007 re-review after 'Drop the guard': check-only files no longer forced onto the list, artifacts stay, listed files cannot be dropped, rejection/self-review/no-list behaviour unchanged; 118 runtime and scope tests pass. Should-fix: a UI file named only by a check still triggers a visual check but a later edit of it does not void that check. No serious findings.

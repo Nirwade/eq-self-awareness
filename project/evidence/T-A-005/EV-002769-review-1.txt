@@ -1,0 +1,5 @@
+reviewer: reviewer
+criterion 1: Someone other than the publisher confirms the live page's data and what is visible on it match the records
+result: ok
+
+Independent reviewer (not the publisher) loaded the live published page fresh in Chrome and compared it with project/dashboard.json (updated.at 1798265733000, commit 58f7a6d, sync 2026-12-26 06:15 UTC): header 64 of 169 completed, 57 verified, 444 of 444 requirements covered, 97 verified implementation (75 new plus 22 legacy); totals tiles 169/64/0/1/102/57; traceability passes; roadmap rows S0 15/14/13, S1 20/20/14, S2 22/17/17 with 1 blocked and 4 remaining, S3 to S7 not started; Current focus and Needs your decision empty. All match the records.

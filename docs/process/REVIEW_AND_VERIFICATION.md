@@ -27,6 +27,21 @@ Set by Shashi on 2026-12-04. Applies to all current and future tasks. The task m
    reopen count. A change or a reopen needs a new approval: a finished task whose approved files changed stops
    counting until it is reopened and approved again.
 
+## Which files a review covers (D-105, approved by Shashi, 2026-12-26)
+Tests and reviews watch different things:
+- **Tests** watch whatever the checks name, usually whole folders, and are re-run when anything there changes.
+- A task's **review list** (`set-review-files <task> --file list.json --actor <name>`) names the code it changed, its
+  own tests and the documents it produced. Files only, never folders. Code review, visual check and task approval are
+  tied to the list and to the task's artifact files. A file only named by a check is not on it unless listed, so a
+  shared test or design document another task edits does not reopen this one. The exception is a screen path
+  (`project/page`, `project_runtime/dashboard.py`, `src/eq_ui`) named by a check: it is always covered. A listed file cannot be dropped while
+  it exists. Whoever names the list cannot review the task. A changed list needs a new review.
+- **The reviewer compares the list with what the task actually changed and fails the review if a file is missing.**
+- A task with no list is reviewed as before, on everything its checks name, folders included.
+
+**What this gives up:** if a later change breaks an older task without touching its listed files, only that task's
+tests can catch it; nobody re-reviews the older task. The later change is still reviewed under its own task.
+
 ## Commands (`uv run python -m project_runtime ...`)
 | Step | Command |
 |---|---|

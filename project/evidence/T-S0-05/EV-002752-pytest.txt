@@ -1,0 +1,5 @@
+$ pytest tests/test_project_runtime.py -k three_failures
+(exit 0, 1.0s)
+
+.                                                                        [100%]
+1 passed, 41 deselected in 0.19s

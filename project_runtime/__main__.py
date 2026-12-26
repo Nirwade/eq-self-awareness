@@ -27,6 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     sb = sub.add_parser("submit"); sb.add_argument("task"); sb.add_argument("--agent", required=True); sb.add_argument("--note", default=""); sb.add_argument("--artifact", action="append", default=[])
     vf = sub.add_parser("verify"); vf.add_argument("task"); vf.add_argument("--actor", default="runner"); vf.add_argument("--reuse", action="store_true")
     ck = sub.add_parser("set-checks"); ck.add_argument("task"); ck.add_argument("--file", required=True); ck.add_argument("--actor", required=True)
+    rf = sub.add_parser("set-review-files"); rf.add_argument("task"); rf.add_argument("--file", required=True); rf.add_argument("--actor", required=True)
     rv = sub.add_parser("review"); rv.add_argument("task"); rv.add_argument("--reviewer", required=True); rv.add_argument("--criterion", type=int, required=True); rv.add_argument("--ok", choices=["yes", "no"], required=True); rv.add_argument("--note", required=True)
     ap_ = sub.add_parser("approve"); ap_.add_argument("task"); ap_.add_argument("--approver", required=True); ap_.add_argument("--note", default=""); ap_.add_argument("--source", default="chat")
     ch = sub.add_parser("changes"); ch.add_argument("task"); ch.add_argument("--approver", required=True); ch.add_argument("--note", required=True)
@@ -89,6 +90,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if rep["completed"] or rep["status"] == "awaiting_approval" else 2
         elif a.cmd == "set-checks":
             print(len(m.set_checks(a.task, json.loads(Path(a.file).read_text()), a.actor)["checks"]), "checks set")
+        elif a.cmd == "set-review-files":
+            print(len(m.set_review_files(a.task, json.loads(Path(a.file).read_text()), a.actor)["review_files"]), "review files set")
         elif a.cmd == "code-review":
             print(m.add_code_review(a.task, a.reviewer, a.ok == "yes", Path(a.report).read_text(), a.serious)["evidence_id"])
         elif a.cmd == "visual-check":
