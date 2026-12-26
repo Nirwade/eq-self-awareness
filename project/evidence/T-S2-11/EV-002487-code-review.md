@@ -1,0 +1,1 @@
+Contradiction fix reviewed: claims_resting_only_on counts support only; reverting it fails 14 tests; my probe now forgets the contradicted claim (words gone); 401 related tests pass; policy lines true. No serious findings.

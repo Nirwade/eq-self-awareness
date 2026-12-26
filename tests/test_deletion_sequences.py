@@ -410,3 +410,167 @@ def test_a_backup_wiped_after_the_sequence_keeps_its_guards(search, world):  # n
     with closing(sqlite3.connect(backup)) as db:
         assert db.execute(triggers).fetchall() == before
         assert db.execute("SELECT value FROM person_claims").fetchall() == [("forgotten",)]
+
+
+# --- contradicting evidence is not a source (design 08 section 9a, D-101; approved "Fix it") ---------------------------
+#
+# Only evidence that SUPPORTS a claim is a source of it. Contradicting evidence, from a memory or a turn, neither keeps
+# a claim alive nor makes it rest on a memory. A memory that both supports and contradicts counts as supporting.
+
+
+def contradict(world, *, memory_id=None, turn_id=None) -> None:
+    world.clock.now += 1000
+    ref = {"memory_id": memory_id} if memory_id else {"turn_id": turn_id}
+    world.person().contradict("hobby", CLAIM, Source.USER_STATED, **ref)
+
+
+def assert_forgotten_everywhere(search, world, claim, result) -> None:  # noqa: F811
+    assert result.claims_resting_only_on_it == (claim,) and result.forgotten_claims == (claim,)
+    assert result.state is JournalState.DONE
+    assert world.person().get(claim).value == "forgotten"
+    assert holding(search, CLAIM_WORDS) == []
+
+
+def assert_untouched(search, world, claim, result) -> None:  # noqa: F811
+    assert result.claims_resting_only_on_it == () and result.forgotten_claims == ()
+    assert "fact(s) learned only from it" not in statement(result)
+    assert world.person().get(claim).value == CLAIM
+    assert all(w in search.store.path.read_bytes() for w in CLAIM_WORDS)
+
+
+@pytest.mark.parametrize("against", ["memory", "turn", "erased turn"])
+def test_contradicting_evidence_does_not_keep_a_claim_alive(search, world, against):  # noqa: F811
+    support = memory(search)
+    claim = world.claim([support])
+    if against == "memory":
+        contradict(world, memory_id=memory(search))
+    else:
+        turn = world.turn()
+        contradict(world, turn_id=turn)
+        if against == "erased turn":
+            world.turns.erase_turn(turn)
+    migrations.make_backup(search.store.path)
+    assert_in_live_and_backups(search, CLAIM_WORDS)
+    assert_forgotten_everywhere(search, world, claim, delete(search, support))
+
+
+def test_contradicted_and_asked_to_keep_is_reported_and_kept(search, world):  # noqa: F811
+    support = memory(search)
+    claim = world.claim([support])
+    contradict(world, memory_id=memory(search))
+    result = delete(search, support, False)
+    assert result.claims_resting_only_on_it == (claim,) and result.forgotten_claims == ()
+    assert "fact(s) learned only from it" in statement(result)
+    assert world.person().get(claim).value == CLAIM
+
+
+@pytest.mark.parametrize("support", ["a live memory", "a turn", "an erased turn", "a memory deleted and kept"])
+def test_deleting_a_memory_that_only_contradicts_never_lists_or_forgets(search, world, support):  # noqa: F811
+    if support in ("a live memory", "a memory deleted and kept"):
+        source = memory(search)
+        claim = world.claim([source])
+    else:
+        turn = world.turn()
+        claim = world.claim(turn_id=turn)
+    against = memory(search)
+    contradict(world, memory_id=against)
+    if support == "an erased turn":
+        world.turns.erase_turn(turn)
+    if support == "a memory deleted and kept":
+        delete(search, source, False)
+    assert_untouched(search, world, claim, delete(search, against))
+
+
+@pytest.mark.parametrize("order", ["support first", "contradiction first"])
+def test_either_order_of_deleting_support_and_contradiction(search, world, order):  # noqa: F811
+    support, against = memory(search), memory(search)
+    claim = world.claim([support])
+    contradict(world, memory_id=against)
+    if order == "support first":
+        assert_forgotten_everywhere(search, world, claim, delete(search, support))
+        later = delete(search, against)
+        assert later.claims_resting_only_on_it == () and later.forgotten_claims == ()
+    else:
+        assert_untouched(search, world, claim, delete(search, against))
+        assert_forgotten_everywhere(search, world, claim, delete(search, support))
+
+
+def test_two_supports_and_a_contradiction_only_the_last_support_counts(search, world):  # noqa: F811
+    first, second = memory(search), memory(search)
+    claim = world.claim([first, second])
+    contradict(world, memory_id=memory(search))
+    assert_untouched(search, world, claim, delete(search, first))
+    assert_forgotten_everywhere(search, world, claim, delete(search, second))
+
+
+@pytest.mark.parametrize("last", ["the mixed memory", "the other memory"])
+def test_a_memory_that_supports_and_contradicts_counts_as_supporting(search, world, last):  # noqa: F811
+    mixed, other = memory(search), memory(search)
+    claim = world.claim([mixed, other])
+    contradict(world, memory_id=mixed)
+    first, second = (other, mixed) if last == "the mixed memory" else (mixed, other)
+    assert_untouched(search, world, claim, delete(search, first))
+    assert_forgotten_everywhere(search, world, claim, delete(search, second))
+
+
+def test_a_claim_closed_by_contradiction_still_loses_its_words_with_its_support(search, world):  # noqa: F811
+    support = memory(search)
+    claim = world.claim([support])
+    for _day in range(10):
+        if world.person().get(claim).status is not ClaimStatus.ACTIVE:
+            break
+        world.clock.now += 86_400_000
+        contradict(world, memory_id=memory(search))
+    assert world.person().get(claim).status is ClaimStatus.SUPERSEDED  # the set-up itself
+    assert_forgotten_everywhere(search, world, claim, delete(search, support))
+
+
+def test_a_kept_memory_that_contradicts_in_the_same_words_keeps_only_its_own_copy(search, world):  # noqa: F811
+    support = memory(search)
+    claim = world.claim([support])
+    against = add(search, f"no longer cares for {CLAIM}").memory_id
+    contradict(world, memory_id=against)
+    result = delete(search, support)
+    assert result.forgotten_claims == (claim,) and result.state is JournalState.DONE
+    assert world.person().get(claim).value == "forgotten"
+    assert search.store.get(against).content == f"no longer cares for {CLAIM}"  # the person's own words stay
+
+
+@pytest.mark.parametrize("taken", ["before the contradiction", "before the deletion"])
+def test_an_older_backup_restored_keeps_a_contradicted_claim_forgotten(tmp_path, search, taken):  # noqa: F811
+    world = World(search)
+    support, against = memory(search), memory(search)
+    claim = world.claim([support])
+    backup = migrations.make_backup(search.store.path)
+    contradict(world, memory_id=against)
+    if taken == "before the deletion":
+        backup = migrations.make_backup(search.store.path)
+    delete(search, support)
+    again = restore_and_open(tmp_path, search, backup)
+    try:
+        assert World(again).person().get(claim).value == "forgotten"
+        assert holding(again, CLAIM_WORDS) == []
+    finally:
+        again.close()
+
+
+@pytest.mark.parametrize("step", ["database", "vector_index", "backups"])
+def test_a_stop_while_forgetting_a_contradicted_claim_is_finished(tmp_path, search, monkeypatch, step):  # noqa: F811
+    world = World(search)
+    support = memory(search)
+    claim = world.claim([support])
+    contradict(world, memory_id=memory(search))
+    migrations.make_backup(search.store.path)
+    with monkeypatch.context() as patch:
+        if step == "database":
+            patch.setattr(migrations, "reconcile_backups", lambda path: None)
+        with pytest.raises(Crash):
+            delete(search, support, after_step=crash_at(step))
+    search.close()
+    again = open_search(tmp_path)
+    try:
+        assert again.store.journal_open() == []
+        assert World(again).person().get(claim).value == "forgotten"
+        assert holding(again, CLAIM_WORDS) == []
+    finally:
+        again.close()

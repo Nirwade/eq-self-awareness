@@ -784,13 +784,14 @@ class SqliteMemoryStore:
         return [self._journal_row(r) for r in rows]
 
     def claims_resting_only_on(self, memory_id: str) -> list[str]:
-        """Claims that used this memory and have no other live source: a turn, or a memory not deleted. They still
-        hold their words. Sources deleted one after another count."""
+        """Claims this memory supports that have no other live supporting source: a turn, or a memory not deleted.
+        They still hold their words. Sources deleted one after another count; contradicting evidence does not."""
         rows = self._db.execute(
             "SELECT c.claim_id FROM person_claims c WHERE c.forgotten_at IS NULL "
-            "AND EXISTS (SELECT 1 FROM claim_evidence e WHERE e.claim_id = c.claim_id AND e.memory_id = ?) "
+            "AND EXISTS (SELECT 1 FROM claim_evidence e WHERE e.claim_id = c.claim_id AND e.memory_id = ? "
+            "AND e.polarity = 'support') "
             "AND NOT EXISTS (SELECT 1 FROM claim_evidence e WHERE e.claim_id = c.claim_id "
-            "AND (e.turn_id IS NOT NULL OR (e.memory_id IS NOT ? AND NOT EXISTS (SELECT 1 FROM memories s "
+            "AND e.polarity = 'support' AND (e.turn_id IS NOT NULL OR (e.memory_id IS NOT ? AND NOT EXISTS (SELECT 1 FROM memories s "
             "WHERE s.memory_id = e.memory_id AND s.status = 'deleted')))) ORDER BY c.claim_id",
             (memory_id, memory_id)).fetchall()
         return [r[0] for r in rows]

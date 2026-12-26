@@ -1268,3 +1268,6 @@ Shashi decided in chat (AP-00028) that a waiting guess is held: it does not coun
 
 ### D-101: Sequential deletion gap fixed (BUILT, 2026-12-25)
 Fixes the open defect above: claims and activities now count only live sources (`claims_resting_only_on`, `activities_resting_only_on`). Shashi asked for the fix ("Fix the gap"). Tests were written first by an independent author (`tests/test_deletion_sequences.py`, 75 of 91 failing before the fix). Left as before: contradicting evidence and a mention with no turn or memory still count as a source.
+
+### D-102: Only supporting evidence keeps a claim (BUILT, 2026-12-25)
+Replaces D-101's "contradicting evidence still counts as a source". `claims_resting_only_on` looks only at `polarity = 'support'`. Shashi asked for the fix ("Fix it"). Tests were written first by an independent author (14 failing before the fix). Activities have no contradicting mentions. Still open: confidence totals count evidence from deleted memories (T-S2-16).
