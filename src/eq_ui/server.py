@@ -13,6 +13,7 @@ from pathlib import Path
 
 from eq_core.startup_checks import startup_warnings
 from eq_layer.llm import LlmError
+from eq_memory.model import MemoryError_
 from eq_safety.resources.present import country_code
 from eq_safety.resources.refresh import held_warnings, weekly
 from eq_ui.app import ChatApp, Settings, summarise_runs
@@ -37,12 +38,25 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
 
         def _body(self) -> dict:
             length = int(self.headers.get("Content-Length") or 0)
-            return json.loads(self.rfile.read(length) or b"{}")
+            body = json.loads(self.rfile.read(length) or b"{}")
+            if not isinstance(body, dict):
+                raise ValueError("The request body must be an object")  # noqa: TRY004  answered as a bad request
+            return body
+
+        def _foreign(self) -> bool:
+            """Another web page asking. This server can show and erase memories, so only its own page may."""
+            names = {f"{host}:{self.server.server_port}" for host in ("127.0.0.1", "localhost", "[::1]")}
+            origin = self.headers.get("Origin")
+            refused = self.headers.get("Host") not in names or (
+                origin is not None and origin.removeprefix("http://") not in names)
+            if refused:
+                self._json(403, {"error": "Only the chat window on this machine may ask"})
+            return refused
 
         def _run(self, action) -> None:
             try:
                 self._json(200, action())
-            except (ValueError, KeyError) as error:
+            except (ValueError, KeyError, MemoryError_) as error:
                 self._json(400, {"error": str(error)})
             except LlmError as error:
                 self._json(502, {"error": str(error)})
@@ -50,6 +64,8 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
                 self._json(500, {"error": f"{type(error).__name__}: {error}"})
 
         def do_GET(self):
+            if self._foreign():
+                return
             if self.path == "/":
                 self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
             elif self.path == "/api/startup":
@@ -60,6 +76,8 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
                 self._json(200, vars(Settings()))
             elif self.path == "/api/memories":
                 self._run(lambda: {"memories": app.list_memories()})
+            elif self.path == "/api/forget":
+                self._run(app.forget_waiting)
             elif self.path == "/api/runs":
                 self._run(lambda: {"runs": summarise_runs(Path("experiments/runs"))})
             else:
@@ -70,14 +88,30 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
                 return {"models": [m["name"] for m in json.loads(r.read())["models"]]}
 
         def do_POST(self):
+            if self._foreign():
+                return
             if self.path == "/api/chat":
                 self._run(lambda: app.chat(self._body()))
             elif self.path == "/api/memories":
                 self._run(lambda: app.add_memory(self._body()["text"]))
+            elif self.path == "/api/forget":
+                self._run(lambda: self._forget_start(self._body()))
+            elif match := re.fullmatch(r"/api/forget/(\w+)/(confirm|keep|erase|rewrite)", self.path):
+                self._run(lambda: self._forget(match.group(1), match.group(2), self._body()))
             else:
                 self._send(404, b"{}")
 
+        def _forget_start(self, body: dict):
+            return app.forget_start(str(body["kind"]), str(body["id"]))
+
+        def _forget(self, request_id: str, step: str, body: dict):
+            if step == "confirm":
+                return app.forget_confirm(request_id, str(body["stamp"]))
+            return app.forget_choose(request_id, step, str(body["kind"]), str(body["id"]), str(body.get("text", "")))
+
         def do_PUT(self):
+            if self._foreign():
+                return
             match = re.fullmatch(r"/api/memories/(\w+)", self.path)
             if match:
                 self._run(lambda: app.update_memory(match.group(1), self._body()["text"]))
@@ -85,6 +119,8 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
                 self._send(404, b"{}")
 
         def do_DELETE(self):
+            if self._foreign():
+                return
             match = re.fullmatch(r"/api/memories/(\w+)", self.path)
             if match:
                 self._run(lambda: (app.delete_memory(match.group(1)), {"deleted": True})[1])

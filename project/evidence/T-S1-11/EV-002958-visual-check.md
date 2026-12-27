@@ -1,0 +1,1 @@
+Visual check after T-S2-17 shared changes. Window loads with the startup-warning bar working: /api/startup returned no warnings on a clean folder and the amber warning bar rendered at the top when a warning existed (held crisis change), readable and unclipped; no layout break. FileVault-off itself not forced (stubbed in tests; system setting never changed). Pass.

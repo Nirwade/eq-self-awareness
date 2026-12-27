@@ -11,7 +11,7 @@ import secrets
 from collections.abc import Callable
 from dataclasses import replace
 
-from eq_memory import lineage, trust
+from eq_memory import forget, lineage, trust
 from eq_memory.model import Actor, AuditRow, NotFound, RuleViolation
 from eq_memory.service import _now_ms
 from eq_memory.sqlite_store import SqliteMemoryStore
@@ -235,8 +235,9 @@ class PersonModel:
         """Claims in force now. A passing state past its 48 hours, or a claim past its end date, is hidden even if no
         sweep has run."""
         moment = self._clock() if now is None else now
+        held = {ident for kind, ident in forget.held(self.store) if kind == "claim"}  # waiting to be forgotten
         return self._with_trust([c for c in repo.list_claims(self._db, key)
-                                 if c.status is ClaimStatus.ACTIVE
+                                 if c.status is ClaimStatus.ACTIVE and c.claim_id not in held
                                  and (c.expires_at is None or c.expires_at > moment)
                                  and (c.ends_at is None or c.ends_at > moment)])
 

@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from eq_memory import trust
+from eq_memory import forget, trust
 from eq_memory.embedding import Embedder
 from eq_memory.lifecycle import time_state
 from eq_memory.model import (
@@ -122,6 +122,7 @@ class MemorySearch:
 
         try:
             Deletion(self).recover()
+            forget.Forgetting(self).recover()
         except Exception:  # noqa: BLE001
             log.warning("an interrupted deletion could not be finished yet; it will be tried again")
 
@@ -286,7 +287,9 @@ class MemorySearch:
         cfg = self.ranking
         now = self._clock() if now_ms is None else now_ms
         vector = self.embedder.embed_query(query)
-        candidates = self._gather(vector, max(cfg.gate, k), user_initiated, now)
+        waiting = {ident for kind, ident in forget.held(self.store) if kind == "memory"}  # held, never returned
+        candidates = [c for c in self._gather(vector, max(cfg.gate, k) + len(waiting), user_initiated, now)
+                      if c[0].memory_id not in waiting]
         if not candidates:
             return []
         name = profile or select_profile(query)

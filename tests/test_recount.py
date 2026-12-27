@@ -31,8 +31,10 @@ Recount
 Trust status (D-106), module `eq_memory.trust`
   - `status(store, node) -> object` with `.status` (str or StrEnum: "independently_confirmed", "verified", "derived",
     "unverified") and `.active_support` (bool). node = ("memory", id) or ("claim", id). Worked out at each call.
-  - `gone(store) -> set of nodes` erased sources and items (deleted memories, turns erased by the person). `status`
-    calls it as `trust.gone(...)` so that a test can disable it. No path goes through a gone node.
+  - `gone(store) -> set of nodes` erased sources and items, including every deleted memory. `status` calls it as
+    `trust.gone(...)` so that a test can disable it. A deleted memory is no source and no path goes through it.
+  - D-108: a message whose text the person erased is still a traceable source for what survives it, so it does not
+    make anything unverified. Its support is still listed and not counted (see Recount).
   - A switched-off link is still followed for `status`; `active_support` is False for a derived item whose links to
     its sources are all off, True when at least one is on.
   - Claim reads (`get`, `active_claims`, `all_claims`) return claims with `.trust` (the status string).
@@ -300,7 +302,8 @@ def test_losing_a_source_erases_nothing_by_itself(world, how):
     assert world.store.get(belief[1]).status is not Status.DELETED and word in world.store.get(belief[1]).content
     assert claim_of(world, claim).value == word and claim_of(world, claim).status is ClaimStatus.ACTIVE
     assert claim_of(world, claim).alpha == 1.0
-    assert claim_of(world, claim).trust == "unverified" and trust_of(world, belief) == "unverified"
+    expected = "unverified" if how == "delete memory" else "verified"  # D-108
+    assert claim_of(world, claim).trust == expected and trust_of(world, belief) == expected
 
 
 def test_the_persons_confirmation_is_what_erases(world):
@@ -328,10 +331,10 @@ def test_one_message_of_its_own_is_verified_and_two_are_independently_confirmed(
     world.claim("hobby", "kite flying", second)
     assert world.memory("flies kites", second) == memory
     assert trust_of(world, claim) == trust_of(world, memory) == "independently_confirmed"
-    erase(world, first, "erase turn")
-    assert trust_of(world, claim) == trust_of(world, memory) == "verified"
-    erase(world, second, "erase turn")
-    assert trust_of(world, claim) == trust_of(world, memory) == "unverified"
+    for turn in (first, second):  # D-108: the words are gone, the two sources are still traceable
+        erase(world, turn, "erase turn")
+        assert trust_of(world, claim) == trust_of(world, memory) == "independently_confirmed"
+    assert claim_of(world, claim).alpha == 1.0  # and none of it is counted
 
 
 def test_a_message_and_a_memory_of_that_message_are_one_source(world):
@@ -353,7 +356,10 @@ def test_what_is_reached_only_through_another_item_is_derived(world):
     assert {trust_of(world, n) for n in (belief, further, claim)} == {"derived"}
     assert all(support_of(world, n) for n in (belief, further))
     erase(world, turn, "erase turn")
-    assert {trust_of(world, n) for n in (memory, belief, further, claim)} == {"unverified"}
+    assert trust_of(world, memory) == "verified"
+    assert {trust_of(world, n) for n in (belief, further, claim)} == {"derived"}
+    erase(world, memory, "delete memory")
+    assert {trust_of(world, n) for n in (belief, further, claim)} == {"unverified"}
 
 
 def test_deleting_the_item_in_the_middle_leaves_what_stands_on_it_unverified(world):
@@ -376,19 +382,23 @@ def test_no_known_origin_or_a_missing_one_is_unverified(world, by):
 
 def test_contradicting_evidence_is_not_a_source(world):
     first, second = said(world, conv="conv-a"), said(world, conv="conv-b")
-    claim = world.claim("hobby", "kite flying", first)
+    source = world.memory("flies kites", first)
+    claim = world.claim("hobby", "kite flying", source)
     world.person.contradict("hobby", "kite flying", Evidence.USER_STATED, turn_id=second[1])
-    assert trust_of(world, claim) == "verified"
-    erase(world, first, "erase turn")
+    assert trust_of(world, claim) == "derived"
+    erase(world, source, "delete memory")
     assert trust_of(world, claim) == "unverified"
 
 
 def test_inputs_needed_together_are_one_support(world):
-    first, second = said(world), said(world)
+    turns = said(world), said(world)
+    first, second = world.memory("cuts wood", turns[0]), world.memory("owns clamps", turns[1])
     belief = world.memory("builds frames", by=SourceType.AI_INFERENCE)
     lineage.record(world.store, belief, [[first, second]], method="inferred", maker="test", maker_version="1", at=NOW)
-    assert trust_of(world, belief) not in ("independently_confirmed", "unverified")
-    erase(world, first, "erase turn")
+    assert trust_of(world, belief) == "derived"
+    erase(world, turns[0], "erase turn")
+    assert trust_of(world, belief) == "derived"  # D-108
+    erase(world, first, "delete memory")
     assert trust_of(world, belief) == "unverified"
 
 
@@ -404,11 +414,12 @@ def test_two_items_that_only_support_each_other_are_kept_and_unverified(world, h
     world.supports(one, two)
     assert trust_of(world, one) == trust_of(world, two) == "derived"
     erase(world, root if how == "delete memory" else turn, how)
+    expected = "unverified" if how == "delete memory" else "derived"  # D-108: the root still traces to its message
     for node in (one, two):
-        assert trust_of(world, node) == "unverified"
+        assert trust_of(world, node) == expected
         assert world.store.get(node[1]).status is not Status.DELETED and word in world.store.get(node[1]).content
     world.restart()
-    assert trust_of(world, one) == trust_of(world, two) == "unverified"
+    assert trust_of(world, one) == trust_of(world, two) == expected
 
 
 @pytest.mark.parametrize("by", [SourceType.USER, SourceType.AI_INFERENCE])
@@ -427,36 +438,42 @@ def test_the_persons_edit_keeps_the_memory_verified_after_the_old_message_is_era
     assert trust_of(world, memory) == "verified"
 
 
-@pytest.mark.parametrize("actor", [Actor.SYSTEM, Actor.LLM])
+@pytest.mark.parametrize("actor", [Actor.HUMAN, Actor.SYSTEM, Actor.LLM])
 def test_an_edit_that_is_not_the_persons_is_no_statement_of_theirs(world, actor):
-    turn = said(world)
-    memory = world.memory("flies kites", turn, by=SourceType.AI_INFERENCE)
+    source = world.memory("owns a reel", said(world))
+    memory = world.memory("flies kites", by=SourceType.AI_INFERENCE)
+    world.supports(memory, source)
     world.search.update_content(memory[1], "flies big kites", actor, "edited")
-    erase(world, turn, "erase turn")
-    assert trust_of(world, memory) == "unverified"
+    erase(world, source, "delete memory")
+    if actor is Actor.HUMAN:  # control: the person's own edit is a source that outlives the other one
+        assert trust_of(world, memory) == "verified"
+    else:
+        assert trust_of(world, memory) == "unverified"
 
 
 def test_the_unverified_check_fails_when_it_is_disabled(world, monkeypatch):
     from eq_memory import trust
 
-    turn = said(world)
-    memory = world.memory("flies kites", turn)
-    erase(world, turn, "erase turn")
-    assert trust_of(world, memory) == "unverified" and ("turn", turn[1]) in trust.gone(world.store)
+    source = world.memory("flies kites", said(world))
+    belief = world.memory("likes wind", by=SourceType.AI_INFERENCE)
+    world.supports(belief, source)
+    erase(world, source, "delete memory")
+    assert trust_of(world, belief) == "unverified" and source in trust.gone(world.store)
     monkeypatch.setattr(trust, "gone", lambda store: set())
-    assert trust_of(world, memory) != "unverified"
+    assert trust_of(world, belief) != "unverified"
 
 
 def test_status_is_worked_out_when_read_not_stored(world):
     for table in ("memories", "person_claims"):
         columns = {r[1] for r in world.db.execute(f"PRAGMA table_info({table})")}
         assert not columns & {"trust", "trust_status"}
-    turn = said(world)
-    memory = world.memory("flies kites", turn)
-    with closing(sqlite3.connect(world.path, isolation_level=None)) as other:  # erased by another connection
-        other.execute("UPDATE turns SET text = '', retention = 'erased', erased_at = 1, erased_reason = 'user' "
-                      "WHERE turn_id = ?", (turn[1],))
-    assert trust_of(world, memory) == "unverified"
+    source = world.memory("flies kites", said(world))
+    belief = world.memory("likes wind", by=SourceType.AI_INFERENCE)
+    world.supports(belief, source)
+    assert trust_of(world, belief) == "derived"
+    with closing(sqlite3.connect(world.path, isolation_level=None)) as other:  # deleted by another connection
+        other.execute("UPDATE memories SET status = 'deleted', deleted_at = 1 WHERE memory_id = ?", (source[1],))
+    assert trust_of(world, belief) == "unverified"
 
 
 # --- switched-off links -----------------------------------------------------------------------------------------------
@@ -498,6 +515,8 @@ def test_off_and_then_the_origin_erased_is_unverified(world):
     world.supports(belief, source)
     switch(world, belief, source, False)
     erase(world, turn, "erase turn")
+    assert trust_of(world, belief) == "derived"  # D-108
+    erase(world, source, "delete memory")
     assert trust_of(world, belief) == "unverified"
     assert world.store.get(belief[1]).status is not Status.DELETED
 
@@ -614,6 +633,14 @@ def test_claim_reads_and_memory_search_return_the_status(world):
     world.supports(belief, memory)
     unsure = world.memory("seems patient", by=SourceType.AI_INFERENCE)
     claim = world.claim("hobby", "kite flying", turn)
+    other = world.claim("pet", "a newt", memory)
+
+    def reads(of: tuple) -> set[str]:
+        lists = [world.person.active_claims(), world.person.all_claims()]
+        found = [claim_of(world, of)] + [c for claims in lists for c in claims if c.claim_id == of[1]]
+        assert len(found) == 3
+        return {str(c.trust) for c in found}
+
     hits = {h.record.memory_id: h for h in world.search.search("kites", k=10, user_initiated=True)}
     assert {m[1]: str(hits[m[1]].trust) for m in (memory, belief, unsure)} == {
         memory[1]: "verified", belief[1]: "derived", unsure[1]: "unverified"}
@@ -621,11 +648,11 @@ def test_claim_reads_and_memory_search_return_the_status(world):
     switch(world, belief, memory, False)
     hits = {h.record.memory_id: h for h in world.search.search("kites", k=10, user_initiated=True)}
     assert str(hits[belief[1]].trust) == "derived" and not hits[belief[1]].active_support
-    for read in (claim_of(world, claim), world.person.active_claims()[0], world.person.all_claims()[0]):
-        assert str(read.trust) == "verified"
+    assert reads(claim) == {"verified"} and reads(other) == {"derived"}
     erase(world, turn, "erase turn")
-    for read in (claim_of(world, claim), world.person.active_claims()[0], world.person.all_claims()[0]):
-        assert str(read.trust) == "unverified"
+    assert reads(claim) == {"verified"} and reads(other) == {"derived"}  # D-108
+    erase(world, memory, "delete memory")
+    assert reads(claim) == {"verified"} and reads(other) == {"unverified"}
 
 
 class FakeClient:
@@ -640,14 +667,24 @@ def ask(data) -> tuple[dict, dict]:
 
 
 def chat_data(tmp_path):
+    """Three facts: one with its message, one whose message the person erased, one whose only support was deleted."""
     data = tmp_path / "chat"
     search = MemorySearch.open(data, Namespace("me", "chat"), HashEmbedder(), "exact")
     log = TurnLog(search.store)
-    for conv, text in [("conv-a", "I fly kites"), ("conv-b", "I row on lakes")]:
+
+    def add(conv, text):
         turn = log.add_turn(conv, TurnRole.USER, text)
-        search.add_memory(text, Kind.SEMANTIC, SourceType.USER, Actor.HUMAN, source_ref=turn.turn_id)
-        if conv == "conv-b":
-            log.erase_turn(turn.turn_id)
+        record = search.add_memory(text, Kind.SEMANTIC, SourceType.USER, Actor.HUMAN, source_ref=turn.turn_id)
+        return turn, record
+
+    add("conv-a", "I fly kites")
+    erased_turn, _ = add("conv-b", "I row on lakes")
+    log.erase_turn(erased_turn.turn_id)
+    _, support = add("conv-c", "I own a paddle")
+    belief = search.add_memory("I paddle on rivers", Kind.SEMANTIC, SourceType.AI_INFERENCE, Actor.LLM)
+    lineage.record(search.store, ("memory", belief.memory_id), [[("memory", support.memory_id)]],
+                   method="inferred", maker="test", maker_version="1", at=NOW)
+    Deletion(search).delete(support.memory_id, Actor.HUMAN, WHY)
     search.close()
     return data
 
@@ -659,9 +696,10 @@ def marked(out: dict, text: str) -> bool:
 
 def test_the_chat_prompt_marks_an_unverified_item_as_not_sure(tmp_path):
     out, facts = ask(chat_data(tmp_path))
-    assert {t: str(f["trust"]) for t, f in facts.items()} == {"I fly kites": "verified",
-                                                            "I row on lakes": "unverified"}
-    assert marked(out, "I row on lakes") and not marked(out, "I fly kites")
+    assert {t: str(f["trust"]) for t, f in facts.items()} == {
+        "I fly kites": "verified", "I row on lakes": "verified", "I paddle on rivers": "unverified"}
+    assert marked(out, "I paddle on rivers")
+    assert not marked(out, "I fly kites") and not marked(out, "I row on lakes")
 
 
 def test_the_mark_disappears_when_the_check_is_disabled(tmp_path, monkeypatch):
@@ -670,7 +708,7 @@ def test_the_mark_disappears_when_the_check_is_disabled(tmp_path, monkeypatch):
     data = chat_data(tmp_path)
     monkeypatch.setattr(trust, "gone", lambda store: set())
     out, _facts = ask(data)
-    assert not marked(out, "I row on lakes")
+    assert not marked(out, "I paddle on rivers")
 
 
 # --- ended facts ------------------------------------------------------------------------------------------------------
@@ -823,7 +861,7 @@ def test_ended_claims_stay_correct_after_erasure_restart_and_restore(world, how)
         if step == "after restore":
             world.restore(before_erasure)
         check_ended(world, claim, at)
-        assert claim_of(world, claim).trust == "unverified", step
+        assert claim_of(world, claim).trust == ("unverified" if how == "delete memory" else "verified"), step
         assert evidence_ids(world.db, claim, source) <= listed(world.db), step
 
 

@@ -1,0 +1,4 @@
+$ ruff check src/eq_core/startup_checks.py tests/test_startup_checks.py src/eq_ui/server.py
+(exit 0, 0.0s)
+
+All checks passed!

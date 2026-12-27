@@ -1,0 +1,1 @@
+T-S2-05 re-review after T-S2-17: diffs of touched shared files read (forget hooks, D-108 trust change, v16 migration, server Host/Origin check, UI panel); task tests pass (1470 passed across all listed test files); v14 DB upgraded to v16 keeps all rows, schema identical to fresh, FK on. No serious findings.

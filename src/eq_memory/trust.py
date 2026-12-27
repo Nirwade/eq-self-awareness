@@ -31,10 +31,11 @@ class TrustStatus(StrEnum):
 class Trust:
     status: TrustStatus
     active_support: bool
+    words_gone: bool = False  # it survives a message whose text the person erased (D-108)
 
 
 def gone(store: SqliteMemoryStore) -> set[Node]:
-    """What the person removed: deleted memories and messages whose text they erased. No path goes through these."""
+    """What the person removed: deleted memories. A message whose text they erased stays a source (D-108)."""
     return sqlite_store.gone_nodes(store.connection)
 
 
@@ -45,6 +46,7 @@ def status(store: SqliteMemoryStore, node: Node) -> Trust:
 def statuses(store: SqliteMemoryStore, nodes: Iterable[Node]) -> dict[Node, Trust]:
     """The same for many items, reading the lineage once."""
     removed = gone(store)
+    erased = sqlite_store.erased_turn_ids(store.connection)
     groups: dict[Node, dict[str, set[Node]]] = {}
     for out_kind, out_id, in_kind, in_id, group in sqlite_store.lineage_support(store.connection):
         groups.setdefault((out_kind, out_id), {}).setdefault(group, set()).add((in_kind, in_id))
@@ -97,8 +99,10 @@ def statuses(store: SqliteMemoryStore, nodes: Iterable[Node]) -> dict[Node, Trus
             result[node] = Trust(TrustStatus.UNVERIFIED, False)
             continue
         active = node in stated or any(group not in switched_off for group in live)
+        messages = {ident for kind, ident in sources.get(node, ()) if kind == "turn"}
+        words_gone = bool(messages) and messages <= erased
         if len(separate) >= 2:
-            result[node] = Trust(TrustStatus.INDEPENDENTLY_CONFIRMED, active)
+            result[node] = Trust(TrustStatus.INDEPENDENTLY_CONFIRMED, active, words_gone)
         else:
-            result[node] = Trust(TrustStatus.VERIFIED if direct else TrustStatus.DERIVED, active)
+            result[node] = Trust(TrustStatus.VERIFIED if direct else TrustStatus.DERIVED, active, words_gone)
     return result

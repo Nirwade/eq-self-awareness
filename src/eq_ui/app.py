@@ -216,10 +216,69 @@ class ChatApp:
             lambda search: search.update_content(memory_id, text.strip(), Actor.HUMAN, "edited in the chat window"))
         return {"id": record.memory_id, "text": record.content, "version": record.version}
 
+    # --- forgetting (design 27 section 6) ----------------------------------------
+
+    def forget_waiting(self) -> dict:
+        from eq_memory.forget import Forgetting
+
+        return self._with_memory(
+            lambda search: {"waiting": [_shown(search, p) for p in Forgetting(search).waiting()]})
+
+    def forget_start(self, kind: str, ident: str) -> dict:
+        from eq_memory.forget import Forgetting
+        from eq_memory.model import Actor
+
+        return self._with_memory(lambda search: {
+            "preview": _shown(search, Forgetting(search).start((kind, ident), Actor.HUMAN))})
+
+    def forget_confirm(self, request_id: str, stamp: str) -> dict:
+        from eq_memory.forget import Forgetting
+        from eq_memory.model import Actor
+
+        def work(search):
+            outcome = Forgetting(search).confirm(request_id, stamp, Actor.HUMAN)
+            if outcome.changed:
+                return {"changed": True, "preview": _shown(search, outcome.preview)}
+            return {"changed": False, "state": outcome.state, "statement": outcome.statement}
+
+        return self._with_memory(work)
+
+    def forget_choose(self, request_id: str, choice: str, kind: str, ident: str, text: str = "") -> dict:
+        """`choice` is keep, erase or rewrite."""
+        from eq_memory.forget import Forgetting
+        from eq_memory.model import Actor
+
+        def work(search):
+            forgetting = Forgetting(search)
+            if choice == "rewrite":
+                preview = forgetting.rewrite(request_id, (kind, ident), text, Actor.HUMAN)
+            else:
+                preview = getattr(forgetting, choice)(request_id, (kind, ident), Actor.HUMAN)
+            return {"preview": _shown(search, preview)}
+
+        return self._with_memory(work)
+
     def delete_memory(self, memory_id: str) -> None:
         from eq_memory.model import Actor, DeleteReason
 
         self._with_memory(lambda search: search.delete(memory_id, Actor.HUMAN, DeleteReason.USER_REQUESTED))
+
+
+def _shown(search, preview) -> dict:
+    """A preview as the window shows it. The words are read now and never stored with the request."""
+    from eq_memory import sqlite_store
+
+    db = search.store.connection
+
+    def items(nodes) -> list[dict]:
+        return [{"kind": kind, "id": ident, "text": next(iter(sqlite_store.item_texts(db, kind, ident)), "").strip()}
+                for kind, ident in sorted(nodes)]
+
+    return {"request_id": preview.request_id, "stamp": preview.stamp,
+            "target": {"kind": preview.target[0], "id": preview.target[1]},
+            "erase": items(preview.erase), "stays": items(preview.stays), "mentions": items(preview.mentions),
+            "related": items(preview.related),
+            "messages": [{"id": i, "text": sqlite_store.turn_text(db, i)} for i in sorted(preview.messages)]}
 
 
 def summarise_runs(root: Path) -> list[dict]:

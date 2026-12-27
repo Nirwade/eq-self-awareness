@@ -12,6 +12,7 @@ from collections.abc import Callable
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
+from eq_memory import forget
 from eq_memory.model import Actor, AuditRow, NotFound, RuleViolation, Status
 from eq_person import repo
 from eq_person.model import (
@@ -59,8 +60,9 @@ class Candidates:
         """The oldest guess nobody has been asked about, marked as asked: it is returned this once."""
         with self._model.store.transaction():
             self._model._close_timed_out(self._clock())
+            held = {ident for kind, ident in forget.held(self._model.store) if kind == "candidate"}
             for candidate in self.pending():
-                if candidate.asked_at is None:
+                if candidate.asked_at is None and candidate.candidate_id not in held:
                     asked = replace(candidate, asked_at=self._clock())
                     repo.update_candidate(self._db, asked)
                     return asked

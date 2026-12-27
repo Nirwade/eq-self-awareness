@@ -16,7 +16,7 @@ from typing import Protocol
 
 import numpy as np
 
-from eq_memory import lineage
+from eq_memory import forget, lineage
 from eq_memory.embedding import Embedder
 from eq_memory.model import Actor, NotFound, RuleViolation
 from eq_memory.sqlite_store import SqliteMemoryStore
@@ -252,7 +252,8 @@ class Activities:
         return Activity(row[0], row[1], row[2], ActivityStatus(row[3]), row[4], row[5], row[6])
 
     def all(self) -> list[Activity]:
-        return [self.get(row[0]) for row in repo.all_activities(self._db)]
+        held = {ident for kind, ident in forget.held(self.store) if kind == "activity"}  # waiting to be forgotten
+        return [self.get(row[0]) for row in repo.all_activities(self._db) if row[0] not in held]
 
     def context(self, activity_id: str) -> Context:
         activity = self.get(activity_id)

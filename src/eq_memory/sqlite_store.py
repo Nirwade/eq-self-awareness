@@ -835,13 +835,140 @@ def _turn_from_row(row: sqlite3.Row) -> TurnRow:
                    ErasedReason(row["erased_reason"]) if row["erased_reason"] else None)
 
 
+# --- the Forget control (the rules are in forget.py) --------------------------
+
+
+def forget_request(db: sqlite3.Connection, request_id: str) -> sqlite3.Row | None:
+    return db.execute("SELECT * FROM forget_requests WHERE request_id = ?", (request_id,)).fetchone()
+
+
+def forget_open_requests(db: sqlite3.Connection) -> list[sqlite3.Row]:
+    return db.execute("SELECT * FROM forget_requests WHERE state = 'open' ORDER BY started_at, rowid").fetchall()
+
+
+def forget_add_request(db: sqlite3.Connection, request_id: str, kind: str, ident: str, prints: str, now: int) -> None:
+    db.execute("INSERT INTO forget_requests (request_id, target_kind, target_id, fingerprints, state, started_at, "
+               "updated_at) VALUES (?, ?, ?, ?, 'open', ?, ?)", (request_id, kind, ident, prints, now, now))
+
+
+def forget_update_request(db: sqlite3.Connection, request_id: str, now: int, *, confirmed: bool = False,
+                          done: bool = False) -> None:
+    db.execute("UPDATE forget_requests SET updated_at = ?, confirmed = MAX(confirmed, ?), "
+               "state = CASE WHEN ? THEN 'done' ELSE state END, "
+               "fingerprints = CASE WHEN ? THEN '[]' ELSE fingerprints END WHERE request_id = ?",
+               (now, int(confirmed), int(done), int(done), request_id))
+
+
+def forget_items(db: sqlite3.Connection, request_id: str) -> dict[tuple[str, str], str]:
+    rows = db.execute("SELECT kind, id, choice FROM forget_items WHERE request_id = ?", (request_id,))
+    return {(r[0], r[1]): r[2] for r in rows}
+
+
+def forget_set_item(db: sqlite3.Connection, request_id: str, kind: str, ident: str, choice: str) -> None:
+    db.execute("INSERT OR REPLACE INTO forget_items VALUES (?, ?, ?, ?)", (request_id, kind, ident, choice))
+
+
+def forget_add_journal(db: sqlite3.Connection, request_id: str, memory_ids: str, claim_ids: str, prints: str,
+                       now: int) -> int:
+    cursor = db.execute(
+        "INSERT INTO forget_journals (request_id, memory_ids, claim_ids, fingerprints, state, started_at, updated_at) "
+        "VALUES (?, ?, ?, ?, 'started', ?, ?)", (request_id, memory_ids, claim_ids, prints, now, now))
+    return int(cursor.lastrowid)
+
+
+def forget_journal(db: sqlite3.Connection, journal_id: int) -> sqlite3.Row:
+    return db.execute("SELECT * FROM forget_journals WHERE journal_id = ?", (journal_id,)).fetchone()
+
+
+def forget_journal_prints(db: sqlite3.Connection, journal_id: int, prints: str) -> None:
+    db.execute("UPDATE forget_journals SET fingerprints = ? WHERE journal_id = ?", (prints, journal_id))
+
+
+def forget_open_journals(db: sqlite3.Connection) -> list[int]:
+    return [r[0] for r in db.execute("SELECT journal_id FROM forget_journals WHERE state = 'started' "
+                                     "ORDER BY journal_id")]
+
+
+def forget_finish_journal(db: sqlite3.Connection, journal_id: int, state: str, sweep: str, now: int) -> None:
+    db.execute("UPDATE forget_journals SET state = ?, sweep = ?, fingerprints = '[]', updated_at = ? "
+               "WHERE journal_id = ?", (state, sweep, now, journal_id))
+
+
+def forget_requests_in(db: sqlite3.Connection) -> list[tuple[str, list[tuple]]]:
+    """Every row of the request tables, to carry into a restored copy: what was held stays held."""
+    found = []
+    for table in ("forget_requests", "forget_items"):
+        found.append((table, [tuple(r) for r in db.execute(f"SELECT * FROM {table}")]))
+    return found
+
+
+def item_texts(db: sqlite3.Connection, kind: str, ident: str) -> list[str]:
+    """The words of one derived item, old versions included. Empty when it is gone."""
+    if kind == "memory":
+        rows = db.execute("SELECT content FROM memories WHERE memory_id = ? AND status <> 'deleted' UNION ALL "
+                          "SELECT content FROM memory_versions WHERE memory_id = ?", (ident, ident))
+    elif kind == "claim":
+        rows = db.execute("SELECT value || ' ' || context FROM person_claims WHERE claim_id = ? "
+                          "AND forgotten_at IS NULL", (ident,))
+    elif kind == "candidate":
+        rows = db.execute("SELECT value || ' ' || context FROM claim_candidates WHERE candidate_id = ? "
+                          "AND status <> 'forgotten'", (ident,))
+    elif kind == "activity":
+        rows = db.execute("SELECT name || ' ' || project || ' ' || stopped_at FROM activities WHERE activity_id = ? "
+                          "AND forgotten_at IS NULL", (ident,))
+    elif kind == "activity_item":
+        rows = db.execute("SELECT text FROM activity_items WHERE item_id = ?", (ident,))
+    else:
+        return []
+    return [r[0] for r in rows]
+
+
+def item_activity(db: sqlite3.Connection, item_id: str) -> str | None:
+    row = db.execute("SELECT activity_id FROM activity_items WHERE item_id = ?", (item_id,)).fetchone()
+    return None if row is None else str(row[0])
+
+
+def blank_candidate(db: sqlite3.Connection, candidate_id: str) -> None:
+    db.execute("UPDATE claim_candidates SET key = 'forgotten', value = 'forgotten', context = '', status = 'forgotten' "
+               "WHERE candidate_id = ? AND status <> 'forgotten'", (candidate_id,))
+
+
+def delete_activity_item(db: sqlite3.Connection, item_id: str) -> None:
+    db.execute("DELETE FROM activity_items WHERE item_id = ?", (item_id,))
+
+
+def blank_turn_questions(db: sqlite3.Connection, turn_id: str) -> None:
+    db.execute("UPDATE activity_mentions SET reading = '' WHERE turn_id = ? AND activity_id IS NULL", (turn_id,))
+
+
+def turn_text(db: sqlite3.Connection, turn_id: str) -> str:
+    """The text a message still has, or nothing."""
+    row = db.execute("SELECT text FROM turns WHERE turn_id = ? AND retention IN ('keep', 'redacted')",
+                     (turn_id,)).fetchone()
+    return "" if row is None else row[0]
+
+
+def kept_words(db: sqlite3.Connection) -> list[str]:
+    """Words that are meant to stay, so the sweep does not report them."""
+    queries = ("SELECT content FROM memories WHERE status <> 'deleted'",
+               "SELECT v.content FROM memory_versions v JOIN memories m USING (memory_id) WHERE m.status <> 'deleted'",
+               "SELECT key || ' ' || value || ' ' || context FROM person_claims WHERE forgotten_at IS NULL",
+               "SELECT name || ' ' || project || ' ' || stopped_at FROM activities WHERE forgotten_at IS NULL",
+               "SELECT text FROM activity_items", "SELECT text FROM turns WHERE text <> ''")
+    return [r[0] for query in queries for r in db.execute(query)]
+
+
 # --- trust status (the rules are in trust.py) ---------------------------------
 
 
 def gone_nodes(db: sqlite3.Connection) -> set[tuple[str, str]]:
     deleted = db.execute("SELECT 'memory', memory_id FROM memories WHERE status = 'deleted'")
-    erased = db.execute("SELECT 'turn', turn_id FROM turns WHERE retention = 'erased'")
-    return {(r[0], r[1]) for r in [*deleted, *erased]}
+    return {(r[0], r[1]) for r in deleted}
+
+
+def erased_turn_ids(db: sqlite3.Connection) -> set[str]:
+    """Messages whose text the person erased. They still count as where something came from (D-108)."""
+    return {r[0] for r in db.execute("SELECT turn_id FROM turns WHERE retention = 'erased'")}
 
 
 def turn_ids(db: sqlite3.Connection) -> list[str]:

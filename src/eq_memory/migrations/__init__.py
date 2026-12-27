@@ -446,9 +446,58 @@ def _wipe_one(db: sqlite3.Connection, memory_id: str) -> None:
         _recount(db, belief_id)
 
 
+def forgotten_details(path: Path) -> dict:
+    """What the Forget control removed or reworded that the lists above do not cover: guesses, single activity
+    items, and the new wording of memories. Empty if it cannot be read."""
+    empty: dict = {"candidates": [], "items": [], "rewrites": []}
+    try:
+        with closing(connect(path)) as db:
+            if not _columns(db, "forget_items"):
+                return empty
+            def ids(kind: str) -> list[str]:
+                return [r[0] for r in db.execute(
+                    "SELECT id FROM forget_items WHERE kind = ? AND choice = 'erased'", (kind,))]
+            rewrites = db.execute(
+                "SELECT m.memory_id, m.content, m.version, m.content_key, m.slot_id, e.model_name, e.model_version, "
+                "e.dim, e.vector FROM forget_items f JOIN memories m ON m.memory_id = f.id "
+                "LEFT JOIN embeddings e ON e.slot_id = m.slot_id "
+                "WHERE f.kind = 'memory' AND f.choice = 'rewritten' AND m.status <> 'deleted'").fetchall()
+            return {"candidates": ids("candidate"), "items": ids("activity_item"),
+                    "rewrites": [tuple(r) for r in rewrites]}
+    except (sqlite3.Error, ValueError):
+        return empty
+
+
+def _apply_details(db: sqlite3.Connection, details: dict) -> int:
+    changed = 0
+    for candidate_id in details["candidates"] if _columns(db, "claim_candidates") else []:
+        changed += db.execute(
+            "UPDATE claim_candidates SET key = 'forgotten', value = 'forgotten', context = '', status = 'forgotten' "
+            "WHERE candidate_id = ? AND status <> 'forgotten'", (candidate_id,)).rowcount
+    for item_id in details["items"] if _columns(db, "activity_items") else []:
+        changed += db.execute("DELETE FROM activity_items WHERE item_id = ?", (item_id,)).rowcount
+    for memory_id, content, version, key, slot_id, name, model, dim, vector in details["rewrites"]:
+        old = db.execute("SELECT content FROM memories WHERE memory_id = ? AND status <> 'deleted'",
+                         (memory_id,)).fetchone()
+        if old is None:
+            continue
+        stale = db.execute("DELETE FROM memory_versions WHERE memory_id = ?", (memory_id,)).rowcount
+        if old[0] != content:
+            sets = {"content": content, "version": version, "content_key": key}
+            sets = {c: v for c, v in sets.items() if c in _columns(db, "memories")}
+            db.execute(f"UPDATE memories SET {', '.join(f'{c} = ?' for c in sets)} WHERE memory_id = ?",
+                       (*sets.values(), memory_id))
+            if vector is not None and _columns(db, "embeddings"):
+                db.execute("INSERT OR REPLACE INTO embeddings VALUES (?, ?, ?, ?, ?)",
+                           (slot_id, name, model, dim, vector))
+            stale += 1
+        changed += stale
+    return changed
+
+
 def apply_deletions(path: Path, memory_ids: list[str], claim_ids: list[str] | None = None,
                     turns: list[tuple] | None = None, activity_ids: list[str] | None = None,
-                    mention_ids: list[int] | None = None) -> None:
+                    mention_ids: list[int] | None = None, details: dict | None = None) -> None:
     """Remove these memories, forget these claims and remove this turn text in a copy of the database. Raises if the
     copy cannot be changed."""
     with closing(connect(path)) as db:
@@ -471,6 +520,8 @@ def apply_deletions(path: Path, memory_ids: list[str], claim_ids: list[str] | No
             if mention_ids and _columns(db, "activity_mentions"):  # a question older than its activity, or unanswered
                 changed += sum(db.execute("UPDATE activity_mentions SET reading = '' WHERE mention_id = ? "
                                           "AND reading <> ''", (m,)).rowcount for m in mention_ids)
+            if details:
+                changed += _apply_details(db, details)
             changed += recount.recount(db, int(time.time() * 1000))  # the copy counts what the live file counts
             db.execute("COMMIT")
         except BaseException:
@@ -492,14 +543,15 @@ def reconcile_backups(db_path: Path) -> None:
     turns = removed_turns(db_path) if backups else []
     activity_ids = forgotten_activity_ids(db_path) if backups else []
     mention_ids = blanked_mention_ids(db_path) if backups else []
-    if not memory_ids and not claim_ids and not turns and not activity_ids and not mention_ids:
+    details = forgotten_details(db_path) if backups else None
+    if not (memory_ids or claim_ids or turns or activity_ids or mention_ids or (details and any(details.values()))):
         return
     for path in backups:
         try:
             if Path(f"{path}-journal").exists() and is_damaged(path):
                 _remove_copy(path)  # a damaged file kept with its journal cannot be wiped
                 continue
-            apply_deletions(path, memory_ids, claim_ids, turns, activity_ids, mention_ids)
+            apply_deletions(path, memory_ids, claim_ids, turns, activity_ids, mention_ids, details)
         except (sqlite3.OperationalError, OSError):
             log.warning("a backup could not be wiped yet; it will be tried again")
         except Exception:  # noqa: BLE001  damaged: it cannot be wiped, so it must not be kept
@@ -510,6 +562,25 @@ def reconcile_backups(db_path: Path) -> None:
 
 
 # --- restore -----------------------------------------------------------------
+
+
+def _forget_requests(path: Path) -> list[tuple]:
+    from eq_memory import sqlite_store  # it imports this package
+
+    try:
+        with closing(connect(path)) as db:
+            return sqlite_store.forget_requests_in(db) if _columns(db, "forget_requests") else []
+    except (sqlite3.Error, ValueError):
+        return []
+
+
+def _keep_requests(path: Path, tables: list[tuple]) -> None:
+    with closing(connect(path)) as db, db:
+        if not _columns(db, "forget_requests"):
+            return  # an older copy: it gets the tables when it is upgraded, and the request must be made again
+        for table, rows in tables:
+            for row in rows:
+                db.execute(f"INSERT OR REPLACE INTO {table} VALUES ({', '.join('?' * len(row))})", row)
 
 
 def _meta(path: Path, key: str) -> str | None:
@@ -585,6 +656,8 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
     turns = removed_turns(db_path) if db_path.exists() else []
     activity_ids = forgotten_activity_ids(db_path) if db_path.exists() else []
     mention_ids = blanked_mention_ids(db_path) if db_path.exists() else []
+    details = forgotten_details(db_path) if db_path.exists() else None
+    requests = _forget_requests(db_path) if db_path.exists() else []
     discard_leftover(db_path)
     os.close(os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
     try:
@@ -605,7 +678,9 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
                         out.write(old_journal)
         with closing(connect(temporary)) as db, db:
             db.execute("INSERT OR REPLACE INTO meta VALUES ('index_version', ?)", (str(index_version + 1),))
-        apply_deletions(temporary, forgotten, forgotten_claims, turns, activity_ids, mention_ids)  # what was deleted since the backup stays deleted
+        apply_deletions(temporary, forgotten, forgotten_claims, turns, activity_ids, mention_ids,
+                        details)  # what was deleted since the backup stays deleted
+        _keep_requests(temporary, requests)  # and what was held stays held
         if not _healthy_file(temporary):
             raise MigrationError("The restored copy did not pass its checks; nothing was changed")
         _sync(temporary)

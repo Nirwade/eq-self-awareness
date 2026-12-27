@@ -1,0 +1,3 @@
+# T-S2-17 visual check, round 2 (made-up data, throwaway folder, app on 127.0.0.1)
+Verified: at 1000px the right panel (Waiting for your decision, Stored memories) shows under the chat; at 1280px light and dark both fine. Chat reply, Add, Change (v2) and Forget all work through the window (Host/Origin refusal did not break it). Reload kept the waiting request. Keep moved items to Stays and they no longer appear under Possibly related. Confirm erasing showed the new, plainer statement and removed the erased items.
+Remaining confusing points: after Confirm, a kept item appears twice in Stored memories (original and a copy marked "(kept by your choice)"); statement is still long; Rewrite uses a plain browser prompt (not shown in the pane, stubbed).

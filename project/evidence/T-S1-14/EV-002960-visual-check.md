@@ -1,0 +1,1 @@
+Visual check after T-S2-17 shared changes. With registry installed: crisis reply names 911 and Lifeline 988 with checked date. With an empty registry folder: reviewed generic text shown, no number ('call your local emergency number now... crisis line...'), 0 tokens. Pass.

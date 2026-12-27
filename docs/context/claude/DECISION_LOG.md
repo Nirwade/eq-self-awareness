@@ -1313,3 +1313,24 @@ Tests written first by `test-author-lineage` (D-097). Choices made by Claude whi
 - The words "I left" are kept as a non-counting lineage link, not as evidence.
 - The times in the link history come from the database clock; no rule reads them.
 Known limits: the list of claims a deletion offers to forget still counts an erased message as a live source (for T-S2-17); activities are not recounted; a message the person erased makes what rested only on it Unverified, while design 27 section 6 says unrelated facts stay marked "original words gone" (confirm in T-S2-17); nothing in the app yet calls the person model.
+
+### D-108: Forgetting: erased messages and facts that only support each other (Shashi, 2026-12-27, in chat, at the start of T-S2-17)
+Verbatim answers to two questions:
+1. "say you erase one chat message. EQ learned a second, unrelated fact from that same message, and you want only the first fact forgotten. The second fact stays, but its original words are gone. How should EQ treat it?": "Still trusted (Recommended)" (described as: marked "original words gone", but EQ uses it normally).
+2. "Two memories only support each other and neither has any real source. When you ask EQ to forget one of them, should the other appear in the preview to be erased too?": "Leave it alone" (described as: not listed; it stays, marked Unverified).
+Readings by Claude, not separately approved:
+- A message whose text the person erased still counts as a traceable source for what survives it, so those items keep their trust status and are marked "original words gone". This replaces the T-S2-16 behaviour (Unverified). A deleted memory is not such a source. Confidence counting is unchanged: the erased support is still listed and not counted (design 27 section 6).
+- Answer 2 is an exception to "an item falls when every group has a fallen input", only for items with no real source at all. Such an item is still held if its words mention the forgotten fact, as design 27 section 6 says for any surviving item.
+- In this stage the Forget control starts from a stored memory or fact picked on screen; recognising requests typed in chat is not part of it. Rewriting a held item means the person types the new wording.
+
+### D-109: Forget control built (IMPLEMENTED 2026-12-27, T-S2-17)
+Tests written first by `test-author-lineage` (D-097). Choices made by Claude while building, not approved separately by Shashi:
+- An item "mentions" the fact when it shares a word with the picked item, common words left out. This can hold items that are only about the same object. The person can rewrite or erase them; there is no "leave it" choice.
+- "Possibly related" is shown at a similarity of 0.5. Tried with the real model on 4 made-up facts: all 8 related items shown and 1 of 17 unrelated. At 0.6 only 2 of 8 showed. A small sample, not a measured rate.
+- Keeping an item saves a new memory with " (kept by your choice)" added to its words.
+- A request cannot be cancelled. It stays held until confirmed.
+- A restore carries the waiting requests into the restored copy, so what was held stays held. A copy from before this version does not get them.
+- Picking a fact is possible through the code only; the window lists memories.
+- Items built only on a member of a source-less loop stay, because that member stays (a reading of D-108).
+- A held memory can still be read by its id and in the person's own memory list; search, claims, activities, guesses and the chat leave it out.
+- The chat window's server answers only requests addressed to it by this machine's own name (all routes).

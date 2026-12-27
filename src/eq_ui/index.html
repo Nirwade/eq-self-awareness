@@ -45,7 +45,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mute);font-weight:600;
 #startwarn{background:#fdf0d8;color:#5c3700;border-bottom:1px solid var(--warn);padding:10px 20px;font-weight:600}
 #startwarn[hidden]{display:none}
 @media (prefers-color-scheme:dark){#startwarn{background:#3a2b0c;color:#ffe0a3}}
-@media(max-width:1000px){#chatview{grid-template-columns:1fr}aside{display:none}}
+@media(max-width:1000px){#chatview{grid-template-columns:1fr;grid-template-rows:minmax(0,3fr) minmax(0,2fr)}aside.l{display:none}aside.r{border-left:0;border-top:1px solid var(--line)}}
 </style></head><body>
 <header>
   <div class="logo"><i>◐</i><div>EQ Lab<small>self-aware EQ assistant · everything runs on this Mac</small></div></div>
@@ -77,6 +77,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mute);font-weight:600;
     <div id="bar"><textarea id="text" placeholder="Message Llama… (Enter sends, Shift+Enter for a new line)"></textarea><button class="btn" id="send">Send</button></div>
   </div>
   <aside class="r">
+    <div class="card" id="forgetcard" hidden><h3>Waiting for your decision</h3><div id="forget"></div></div>
     <div class="card"><h3>Stored memories</h3>
       <div style="display:flex;gap:6px"><input id="newmem" placeholder="e.g. My dog is called Luna."><button class="btn sm" id="addmem">Add</button></div>
       <div id="mems" style="margin-top:10px"></div></div>
@@ -120,7 +121,22 @@ async function send(){const text=$('text').value.trim();if(!text)return;$('text'
 async function mems(){const r=await api('/api/memories');$('mems').innerHTML=r.memories.length?'':'<span class="hint">No memories yet.</span>';
  r.memories.forEach(m=>{const d=document.createElement('div');d.className='mem';d.innerHTML=`${esc(m.text)}<br><small>version ${m.version}</small><div class="row"><button class="btn ghost sm" data-e="${m.id}">Change</button><button class="btn ghost sm" data-f="${m.id}">Forget</button></div>`;$('mems').appendChild(d)})}
 $('mems').onclick=async e=>{const id=e.target.dataset.e||e.target.dataset.f;if(!id)return;
- if(e.target.dataset.f){await api('/api/memories/'+id,'DELETE')}else{const t=prompt('New text for this memory:');if(!t)return;await api('/api/memories/'+id,'PUT',{text:t})}mems()};
+ try{if(e.target.dataset.f){await api('/api/forget','POST',{kind:'memory',id})}else{const t=prompt('New text for this memory:');if(!t)return;await api('/api/memories/'+id,'PUT',{text:t})}}catch(x){alert(x.message)}
+ await mems();await waiting(e.target.dataset.f?'Held. Nothing is erased until you confirm.':'')};
+function part(title,list,actions){if(!list.length)return'';return `<p class="hint"><b>${title}</b></p>`+list.map(i=>`<div class="mem">${esc(i.text)}${i.kind&&i.kind!=='memory'?` <small>(${i.kind.replace('_',' ')})</small>`:''}${actions?`<div class="row">${actions(i)}</div>`:''}</div>`).join('')}
+async function waiting(note){const r=await api('/api/forget');$('forgetcard').hidden=!r.waiting.length&&!note;
+ $('forget').innerHTML=(note?`<p class="hint" role="status">${esc(note)}</p>`:'')+r.waiting.map(p=>{
+  const b=(act,i,label)=>`<button class="btn ghost sm" data-act="${act}" data-r="${p.request_id}" data-k="${i.kind}" data-i="${esc(i.id)}">${label}</button>`;
+  return `<div class="req">`+part('Will be erased',p.erase,i=>i.id===p.target.id?'':b('keep',i,'Keep'))
+   +part('Messages that lose their text',p.messages)
+   +part('Held: mentions it, you choose',p.mentions,i=>(i.kind==='memory'?b('rewrite',i,'Rewrite'):'')+b('erase',i,'Erase too'))
+   +part('Stays',p.stays)+part('Possibly related (not held)',p.related)
+   +`<button class="btn sm" data-act="confirm" data-r="${p.request_id}" data-s="${p.stamp}">Confirm erasing</button></div>`}).join('<hr>')}
+$('forget').onclick=async e=>{const d=e.target.dataset;if(!d.act)return;let body={kind:d.k,id:d.i},note='';
+ if(d.act==='confirm')body={stamp:d.s};
+ if(d.act==='rewrite'){const t=prompt('New wording, without what you asked to forget:');if(!t)return;body.text=t}
+ try{const r=await api(`/api/forget/${d.r}/${d.act}`,'POST',body);if(d.act==='confirm')note=r.changed?'The list changed. Please check it again.':r.statement}catch(x){note=x.message}
+ await mems();await waiting(note)};
 $('addmem').onclick=async()=>{const t=$('newmem').value.trim();if(!t)return;await api('/api/memories','POST',{text:t});$('newmem').value='';mems()};
 $('send').onclick=send;$('text').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
 $('clear').onclick=()=>{history=[];$('log').innerHTML='<div class="empty" id="empty"><h2>New chat</h2><p>Memories are kept. History starts empty.</p></div>'};
@@ -131,5 +147,5 @@ async function runs(){try{const r=await api('/api/runs');$('runs').innerHTML=r.r
 api('/api/startup').then(r=>{if(r.warnings.length){$('startwarn').textContent='⚠ '+r.warnings.join(' ');$('startwarn').hidden=false}}).catch(()=>{});
 (async()=>{const d=await api('/api/defaults');keys.forEach(k=>$(k).value=d[k]);flags.forEach(k=>$(k).checked=d[k]);
  try{const m=await api('/api/models');$('model').innerHTML=m.models.map(n=>`<option ${n===d.model?'selected':''}>${n}</option>`).join('')}catch(e){$('model').innerHTML=`<option>${d.model}</option>`}
- badges();try{await mems()}catch(e){$('mems').innerHTML='<span class="err">Memory store not ready: '+esc(e.message)+'</span>'}})();
+ badges();try{await waiting('')}catch(e){}try{await mems()}catch(e){$('mems').innerHTML='<span class="err">Memory store not ready: '+esc(e.message)+'</span>'}})();
 </script></body></html>
