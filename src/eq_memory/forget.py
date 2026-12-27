@@ -340,6 +340,15 @@ class Forgetting:
             migrations.reconcile_backups(self.store.path)
         return self.preview(request_id)
 
+    def cancel(self, request_id: str, actor: Actor) -> None:
+        """Stop holding what the request held (D-110). Nothing is erased or restored: what an earlier confirmation
+        erased stays erased, and an erasure a stop left half done is still finished."""
+        self._human(actor)
+        with self.store.transaction():
+            self._open(request_id)
+            sqlite_store.forget_update_request(self.store.connection, request_id, self._clock(), done=True)
+            self.store.add_audit(AuditRow(None, "forget_cancelled", actor, request_id, self._clock()))
+
     # --- erasing ------------------------------------------------------------------------------------------------------
 
     def confirm(self, request_id: str, stamp: str, actor: Actor) -> Outcome:

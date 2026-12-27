@@ -1,0 +1,1 @@
+Visual check after Cancel changes. Window loads; /api/startup clean on a clean folder; the startup-warning bar renders full width, readable and unclipped, when a warning exists; no layout break. FileVault-off not forced (stubbed in tests; no system setting changed). Pass.

@@ -1,0 +1,1 @@
+T-S2-17 cancel (D-110) review: PASS. Cancel before confirm releases holds, erases nothing; after a stop mid-erasure (database, vector_index, backups) cancel then recover still finishes erasure, words absent from files and backups; restore keeps the request done; bad id 400, non-object 400, foreign 403, GET/DELETE 404; 88 forget tests pass. No serious findings.

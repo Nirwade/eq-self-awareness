@@ -1,0 +1,1 @@
+Visual check after Cancel changes. US packs plus one held, never-shown change row (555-0100, pending), no network. Amber banner reads 'The online details for Suicide & Crisis Lifeline (US) differ from the ones EQ holds. EQ keeps showing the old ones until the change is approved.' Crisis reply still shows old 988 and 911. Pass.

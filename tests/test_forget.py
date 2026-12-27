@@ -16,6 +16,8 @@ Module `eq_memory.forget`. A node is (kind, id) as in `eq_memory.lineage`: "memo
     .keep(request_id, node, actor) -> Preview          keep a node listed in `erase` (design 27 section 6)
     .erase(request_id, node, actor) -> Preview         the person's choice for a node in `mentions`: move it to `erase`
     .rewrite(request_id, node, new_words, actor) -> Preview   the person types new wording for a memory in `mentions`
+    .cancel(request_id, actor) -> None    release what the request holds, erase and restore nothing (D-110).
+        RuleViolation for anyone but the person; `UnknownTarget` if there is no such open request.
 
   Preview: .request_id, .stamp (changes when the walk changes), .target (node),
     .erase (set of nodes that will be erased, the target included), .messages (set of turn ids that lose their text),
@@ -47,6 +49,8 @@ App (`eq_ui`), JSON over the existing local server. An item is {"kind", "id", "t
   POST /api/forget/<request_id>/confirm {"stamp"} -> {"changed": bool, "preview"?, "state"?, "statement"?}
   POST /api/forget/<request_id>/keep|erase {"kind","id"} -> {"preview": preview}
   POST /api/forget/<request_id>/rewrite {"kind","id","text"} -> {"preview": preview}
+  POST /api/forget/<request_id>/cancel {} -> 200
+  The page's waiting card has a button labelled Cancel with data-act="cancel".
 """
 
 from __future__ import annotations
@@ -54,6 +58,7 @@ from __future__ import annotations
 import contextlib
 import http.client
 import json
+import re
 import sqlite3
 import threading
 import urllib.error
@@ -808,6 +813,7 @@ def routes(waiting: str, free: str, preview: dict) -> list[tuple[str, str, dict 
             ("POST", "/api/forget", {"kind": "memory", "id": free}),
             ("POST", f"{base}/confirm", {"stamp": preview["stamp"]}), ("POST", f"{base}/keep", item),
             ("POST", f"{base}/erase", item), ("POST", f"{base}/rewrite", {**item, "text": "other words"}),
+            ("POST", f"{base}/cancel", {}),
             ("POST", "/api/memories", {"text": "planted by another page"}), ("POST", "/api/chat", {"text": "hello"}),
             ("PUT", f"/api/memories/{free}", {"text": "changed by another page"}),
             ("DELETE", f"/api/memories/{free}", None)]
@@ -857,6 +863,207 @@ def test_a_body_that_is_not_an_object_is_refused_as_a_bad_request(screens, body)
         assert status == 400, (method, path, status)
     assert screen.app.list_memories() == before
     assert [w["request_id"] for w in screen.call("/api/forget")["waiting"]] == [preview["request_id"]]
+
+
+# --- cancelling (D-110) -----------------------------------------------------------------------------------------------
+
+
+def unknown():
+    from eq_memory.forget import UnknownTarget
+
+    return UnknownTarget
+
+
+def request_prints(w: World) -> list[str]:
+    return [r[0] for r in w.db.execute("SELECT fingerprints FROM forget_requests")]
+
+
+def assert_released(scene) -> None:
+    w = scene.w
+    assert not module().held(w.store) and forgetting(w).waiting() == []
+    assert scene.goes - {scene.activity} <= found(w, "ledger accounts order receipts") | active_claims(w)
+    assert {scene.target, scene.inferred} <= found(w, "keeps the ledger tidy accounts")
+    assert scene.claim in active_claims(w)
+    scene.assert_nothing_erased()
+
+
+def test_cancel_releases_what_was_held_and_erases_nothing(scene):
+    w = scene.w
+    turns = [tuple(r) for r in w.db.execute("SELECT turn_id, text, retention FROM turns ORDER BY turn_id")]
+    contents = {i: w.store.get(i).content for i in w.store.iter_ids()}
+    f = forgetting(w)
+    preview = f.start(scene.target, Actor.HUMAN)
+    assert scene.target in module().held(w.store) and set(request_prints(w)) != {"[]"}  # control
+
+    assert f.cancel(preview.request_id, Actor.HUMAN) is None
+    for _ in range(2):
+        assert_released(scene)
+        assert set(request_prints(w)) == {"[]"}
+        assert [tuple(r) for r in w.db.execute("SELECT turn_id, text, retention FROM turns ORDER BY turn_id")] == turns
+        assert {i: w.store.get(i).content for i in w.store.iter_ids()} == contents
+        w.restart()
+    asked = w.person.candidates.next_question()
+    assert asked is not None and scene.g in asked.value
+
+
+def test_no_words_are_left_in_the_request_rows_after_cancel(scene):
+    w = scene.w
+    preview = forgetting(w).start(scene.target, Actor.HUMAN)
+    forgetting(w).cancel(preview.request_id, Actor.HUMAN)
+    for (table,) in w.db.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name LIKE 'forget%'").fetchall():
+        for row in w.db.execute(f"SELECT * FROM {table}"):
+            assert not any(needle in str(value) for value in row for needle in scene.needles), table
+    assert set(request_prints(w)) <= {"[]"}
+
+
+def test_cancel_holds_after_restoring_a_backup_taken_while_it_waited(scene):
+    w = scene.w
+    preview = forgetting(w).start(scene.target, Actor.HUMAN)
+    waiting = migrations.make_backup(w.path)
+    w.restore(waiting)
+    assert scene.target in module().held(w.store)  # control: the backup does carry a waiting request
+    forgetting(w).cancel(preview.request_id, Actor.HUMAN)
+    w.restore(waiting)
+    for _ in range(2):
+        assert_released(scene)
+        assert set(request_prints(w)) <= {"[]"}
+        w.restart()
+
+
+@pytest.mark.parametrize("actor", [Actor.SYSTEM, Actor.LLM])
+def test_only_the_person_cancels(scene, actor):
+    f = forgetting(scene.w)
+    preview = f.start(scene.target, Actor.HUMAN)
+    with pytest.raises(RuleViolation):
+        f.cancel(preview.request_id, actor)
+    assert [p.request_id for p in f.waiting()] == [preview.request_id]
+    assert scene.goes <= module().held(scene.w.store)
+
+
+def test_cancelling_what_is_not_waiting_is_refused(scene):
+    f = forgetting(scene.w)
+    with pytest.raises(unknown()):
+        f.cancel("fg_not_there", Actor.HUMAN)
+    first = f.start(scene.target, Actor.HUMAN)
+    f.cancel(first.request_id, Actor.HUMAN)
+    for step in (lambda: f.cancel(first.request_id, Actor.HUMAN),
+                 lambda: f.preview(first.request_id),
+                 lambda: f.keep(first.request_id, scene.inferred, Actor.HUMAN),
+                 lambda: f.confirm(first.request_id, first.stamp, Actor.HUMAN)):
+        with pytest.raises(unknown()):
+            step()
+    scene.assert_nothing_erased()
+    second = f.start(scene.target, Actor.HUMAN)
+    f.confirm(second.request_id, second.stamp, Actor.HUMAN)
+    with pytest.raises(unknown()):  # finished: nothing is left to cancel
+        f.cancel(second.request_id, Actor.HUMAN)
+
+
+def test_the_same_target_can_be_forgotten_after_a_cancel(scene):
+    f = forgetting(scene.w)
+    first = f.start(scene.target, Actor.HUMAN)
+    f.cancel(first.request_id, Actor.HUMAN)
+    second = f.start(scene.target, Actor.HUMAN)
+    assert second.request_id != first.request_id
+    assert (second.erase, second.messages, second.mentions) == (first.erase, first.messages, first.mentions)
+    assert scene.goes <= module().held(scene.w.store)
+    f.confirm(second.request_id, second.stamp, Actor.HUMAN)
+    scene.assert_gone()
+
+
+def test_cancelling_one_request_keeps_what_another_holds(world):
+    w = world
+    name_a, name_b = words(2)  # no word in common, so neither request mentions the other's item
+    a = w.memory(f"rides {name_a} trams", w.turn("a made-up remark"))
+    b = w.memory(f"waters {name_b} seedlings", w.turn("another made-up remark"))
+    f = forgetting(w)
+    first, second = f.start(a, Actor.HUMAN), f.start(b, Actor.HUMAN)
+    f.cancel(first.request_id, Actor.HUMAN)
+    assert module().held(w.store) == {b}
+    assert [p.request_id for p in f.waiting()] == [second.request_id]
+
+
+def test_cancel_after_confirm_releases_what_still_waits_and_brings_nothing_back(world):
+    w = world
+    name, target, named, _plain = mentioning(w)
+    before = migrations.make_backup(w.path)
+    f = forgetting(w)
+    preview = f.start(target, Actor.HUMAN)
+    f.confirm(preview.request_id, preview.stamp, Actor.HUMAN)
+    assert set(named) <= module().held(w.store)  # control
+    waiting = migrations.make_backup(w.path)
+    f.erase(preview.request_id, named[2], Actor.HUMAN)  # chosen, not confirmed
+    f.cancel(preview.request_id, Actor.HUMAN)
+
+    def check() -> None:
+        assert not module().held(w.store) and forgetting(w).waiting() == []
+        assert set(named) <= found(w, f"{name} ticket canteen poster")
+        for node in named:
+            assert name in w.store.get(node[1]).content, node
+        assert w.store.get(target[1]).status is Status.DELETED and target not in found(w, f"works at {name}")
+        assert set(request_prints(w)) <= {"[]"}
+
+    check()
+    w.restart()
+    check()
+    for backup in (waiting, before):
+        w.restore(backup)
+        check()
+
+
+def test_cancel_leaves_a_rewrite_already_done(world):
+    w = world
+    name, target, (built, same, loose), _plain = mentioning(w)
+    f = forgetting(w)
+    preview = f.start(target, Actor.HUMAN)
+    waiting = migrations.make_backup(w.path)
+    f.rewrite(preview.request_id, built, "built a ticket tool", Actor.HUMAN)
+    f.cancel(preview.request_id, Actor.HUMAN)
+    for step in ("cancelled", "restarted", "restored"):
+        if step == "restarted":
+            w.restart()
+        if step == "restored":
+            w.restore(waiting)
+        assert w.store.get(built[1]).content == "built a ticket tool", step
+        assert w.store.get(target[1]).status is not Status.DELETED, step
+        assert {target, built, same, loose} <= found(w, f"{name} ticket tool canteen poster"), step
+        assert not module().held(w.store), step
+
+
+def test_cancel_leaves_a_keep_already_done(scene):
+    w = scene.w
+    f = forgetting(w)
+    preview = f.start(scene.target, Actor.HUMAN)
+    known = set(w.store.iter_ids())
+    f.keep(preview.request_id, scene.inferred, Actor.HUMAN)
+    kept = ("memory", (set(w.store.iter_ids()) - known).pop())
+    f.cancel(preview.request_id, Actor.HUMAN)
+    for _ in range(2):
+        assert w.store.get(kept[1]).status is not Status.DELETED and scene.c in w.store.get(kept[1]).content
+        assert kept in lineage.ancestors(w.store, scene.inferred)
+        assert w.store.get(scene.target[1]).status is not Status.DELETED
+        assert {kept, scene.inferred, scene.target} <= found(w, "keeps the ledger tidy accounts kept choice")
+        assert not module().held(w.store)
+        w.restart()
+
+
+def test_the_page_has_a_cancel_button_for_what_waits():
+    page = (ROOT / "src/eq_ui/index.html").read_text()
+    assert re.search(r'data-act="cancel"[^>]*>\s*Cancel\s*<', page), "no Cancel button on the waiting card"
+
+
+def test_the_screen_cancels_a_waiting_request(screens):
+    screen = screens()
+    waiting, free, preview = a_memory_waiting(screen)
+    assert screen.recalled() == {"files papers on Fridays"}  # control: held
+    path = f"/api/forget/{preview['request_id']}/cancel"
+    status, _reply = ask_server(screen, "POST", path, b"{}")
+    assert status == 200
+    assert screen.call("/api/forget")["waiting"] == []
+    assert screen.recalled() == {"waters the fern", "files papers on Fridays"}
+    assert {m["id"] for m in screen.app.list_memories()} == {waiting, free}
+    assert 400 <= ask_server(screen, "POST", path, b"{}")[0] < 500
+    assert 400 <= ask_server(screen, "POST", "/api/forget/fg_not_there/cancel", b"{}")[0] < 500
 
 
 # --- the EXP-06 harness -----------------------------------------------------------------------------------------------

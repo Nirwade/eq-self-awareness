@@ -96,7 +96,7 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
                 self._run(lambda: app.add_memory(self._body()["text"]))
             elif self.path == "/api/forget":
                 self._run(lambda: self._forget_start(self._body()))
-            elif match := re.fullmatch(r"/api/forget/(\w+)/(confirm|keep|erase|rewrite)", self.path):
+            elif match := re.fullmatch(r"/api/forget/(\w+)/(confirm|keep|erase|rewrite|cancel)", self.path):
                 self._run(lambda: self._forget(match.group(1), match.group(2), self._body()))
             else:
                 self._send(404, b"{}")
@@ -107,6 +107,8 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
         def _forget(self, request_id: str, step: str, body: dict):
             if step == "confirm":
                 return app.forget_confirm(request_id, str(body["stamp"]))
+            if step == "cancel":
+                return app.forget_cancel(request_id)
             return app.forget_choose(request_id, step, str(body["kind"]), str(body["id"]), str(body.get("text", "")))
 
         def do_PUT(self):

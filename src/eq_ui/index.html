@@ -131,9 +131,11 @@ async function waiting(note){const r=await api('/api/forget');$('forgetcard').hi
    +part('Messages that lose their text',p.messages)
    +part('Held: mentions it, you choose',p.mentions,i=>(i.kind==='memory'?b('rewrite',i,'Rewrite'):'')+b('erase',i,'Erase too'))
    +part('Stays',p.stays)+part('Possibly related (not held)',p.related)
-   +`<button class="btn sm" data-act="confirm" data-r="${p.request_id}" data-s="${p.stamp}">Confirm erasing</button></div>`}).join('<hr>')}
+   +`<div class="row"><button class="btn sm" data-act="confirm" data-r="${p.request_id}" data-s="${p.stamp}">Confirm erasing</button>`
+   +`<button class="btn ghost sm" data-act="cancel" data-r="${p.request_id}">Cancel</button></div></div>`}).join('<hr>')}
 $('forget').onclick=async e=>{const d=e.target.dataset;if(!d.act)return;let body={kind:d.k,id:d.i},note='';
  if(d.act==='confirm')body={stamp:d.s};
+ if(d.act==='cancel'){body={};note='Cancelled. Held items are back, and cancelling erased nothing.'}
  if(d.act==='rewrite'){const t=prompt('New wording, without what you asked to forget:');if(!t)return;body.text=t}
  try{const r=await api(`/api/forget/${d.r}/${d.act}`,'POST',body);if(d.act==='confirm')note=r.changed?'The list changed. Please check it again.':r.statement}catch(x){note=x.message}
  await mems();await waiting(note)};

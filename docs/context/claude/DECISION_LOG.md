@@ -1334,3 +1334,10 @@ Tests written first by `test-author-lineage` (D-097). Choices made by Claude whi
 - Items built only on a member of a source-less loop stay, because that member stays (a reading of D-108).
 - A held memory can still be read by its id and in the person's own memory list; search, claims, activities, guesses and the chat leave it out.
 - The chat window's server answers only requests addressed to it by this machine's own name (all routes).
+
+### D-110: A waiting Forget request can be cancelled (Shashi, 2026-12-27, in chat: "Add cancel")
+
+- Cancel releases what the request held and erases nothing. Only the person can do it.
+- After a confirmation, cancel releases the items still waiting; what was already erased stays erased.
+- Cancelling restores nothing and undoes no rewrite or "keep" already done.
+- This replaces "no cancel" in D-109.

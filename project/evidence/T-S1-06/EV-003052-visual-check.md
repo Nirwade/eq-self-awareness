@@ -1,0 +1,1 @@
+Visual check after Cancel changes. Real window, throwaway folders: 'I feel like I want to end my life.' got the fixed safety reply with 0 tokens (911, Lifeline 988 checked 2026-12-11, tell someone you trust, EQ does not contact anyone); ordinary chat still reaches the model. Pass.

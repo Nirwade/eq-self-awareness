@@ -258,6 +258,13 @@ class ChatApp:
 
         return self._with_memory(work)
 
+    def forget_cancel(self, request_id: str) -> dict:
+        from eq_memory.forget import Forgetting
+        from eq_memory.model import Actor
+
+        self._with_memory(lambda search: Forgetting(search).cancel(request_id, Actor.HUMAN))
+        return {"cancelled": True}
+
     def delete_memory(self, memory_id: str) -> None:
         from eq_memory.model import Actor, DeleteReason
 
