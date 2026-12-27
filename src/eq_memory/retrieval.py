@@ -14,11 +14,12 @@ from __future__ import annotations
 import logging
 import os
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
 
+from eq_memory import trust
 from eq_memory.embedding import Embedder
 from eq_memory.lifecycle import time_state
 from eq_memory.model import (
@@ -67,6 +68,8 @@ class SearchHit:
     use_count: int = 0
     profile: str = DEFAULT
     time_state: TimeState = TimeState.PRESENT
+    trust: str = "unverified"  # where it comes from (eq_memory.trust)
+    active_support: bool = False
 
 
 class MemorySearch:
@@ -305,7 +308,10 @@ class MemorySearch:
                 time_state=time_state(record.start_time, record.expires_at, now),
             ))
         hits.sort(key=lambda h: (-h.score, h.record.memory_id))
-        return hits[:k]
+        best = hits[:k]
+        found = trust.statuses(self.store, [("memory", h.record.memory_id) for h in best])
+        return [replace(h, trust=found["memory", h.record.memory_id].status,
+                        active_support=found["memory", h.record.memory_id].active_support) for h in best]
 
     def _gather(
         self, vector: np.ndarray, want: int, user_initiated: bool, now: int

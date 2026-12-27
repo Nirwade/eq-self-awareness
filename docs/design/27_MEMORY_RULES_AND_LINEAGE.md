@@ -187,6 +187,23 @@ stands, only the original words are gone.
 
 This changes spec 09 section 9, which needs amending, and needs the claims table rebuilt (and the view recreated).
 
+## 8a. Trust status (D-106)
+
+Worked out from lineage when read; kept apart from whether a support link is active.
+
+| Status | Meaning |
+|---|---|
+| Independently confirmed | two or more different real sources each support it on their own |
+| Verified | one traceable real source of its own |
+| Derived | reaches a real source only through another item |
+| Unverified | no path to a real source: erased, missing, origin unknown, or items only supporting each other |
+
+A real source is a chat message (also one whose text expired by retention) or the person's own statement, including
+their edit. A switched-off link adds nothing to confidence and does not by itself change a status or delete
+anything. EQ may mention an Unverified item, says it is not sure and can ask. Losing a source never erases an item
+by itself; an explicit Forget still follows section 6. Every change of a link's role or active flag is kept in an
+append-only history (IDs and codes only).
+
 ## 9. Explaining
 
 For any item EQ walks up the lineage and says why: "because you told me X on this date". Each item is labelled
@@ -236,7 +253,7 @@ Representations (each stage tests those that exist when it is built, later ones 
 - memories, old versions, embeddings table, search index file, `memory_uses`, label history, idempotency records
 - claims, claim evidence and history, pending candidates and their rejections
 - activities and their items, mentions and open questions, project links and checks
-- chat turns, holds, lineage links, the "no longer counts" table, standing limit rules, deletion journal
+- chat turns, holds, lineage links, support link history, the "no longer counts" table, standing limit rules, deletion journal
 - backups, the raw bytes of the database and its journal file (including free pages), other files in the data folder
   (logs, safety state, temporary files), diagnostics file, model server logs, the export record
 

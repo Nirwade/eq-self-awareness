@@ -199,6 +199,8 @@ class MemoryService:
             self._remember(idempotency_key, "add", stored.memory_id, print_)
             self._audit(stored.memory_id, "created", actor, f"kind={kind.value}")
             self._link_source(stored.memory_id, source_ref, source_type, now)
+            if actor is Actor.HUMAN and source_type is SourceType.USER and source_ref is None:
+                self.store.add_memory_statement(stored.memory_id, "added", now)  # they typed it themselves
         return stored
 
     def get(self, memory_id: str) -> MemoryRecord:
@@ -250,6 +252,8 @@ class MemoryService:
             self.store.replace(updated)
             self._remember(idempotency_key, "update", memory_id, print_)
             self._audit(memory_id, "updated", actor, "content_changed")  # never the caller's words
+            if actor is Actor.HUMAN:  # the new words are theirs, whatever happens to the old message
+                self.store.add_memory_statement(memory_id, "edited", now)
         return updated
 
     def set_time_window(
@@ -300,6 +304,7 @@ class MemoryService:
             )
             self.store.replace(updated)
             self._audit(memory_id, "user_confirmed", actor, "AI inference confirmed")
+            self.store.add_memory_statement(memory_id, "confirmed", now)
         return updated
 
     def set_importance(
@@ -388,6 +393,22 @@ class MemoryService:
                         f"{role.value} {kind.value}/{strength.value}")
             return self._recompute(belief_id, actor)
 
+    def switch_evidence(self, belief_id: str, evidence_id: str, active: bool, actor: Actor) -> MemoryRecord:
+        """Switch a support link off or on. Off, it adds nothing to the belief's counts; nothing is removed, and
+        where the belief comes from (`trust.status`) is unchanged."""
+        if actor is Actor.LLM:
+            raise RuleViolation("The AI cannot switch support links")
+        self._live(belief_id)
+        link = next((x for x in self.store.evidence_for(belief_id) if x.evidence_id == evidence_id), None)
+        if link is None:
+            raise NotFound(evidence_id)
+        if active:
+            self._live(evidence_id)  # a deleted memory supports nothing again
+        with self.store.transaction():
+            self.store.put_evidence(replace(link, active=active))
+            self._audit(belief_id, "evidence_switched", actor, "on" if active else "off")
+            return self._recompute(belief_id, actor)
+
     # --- deleting -------------------------------------------------------------
 
     def delete(
@@ -431,6 +452,7 @@ class MemoryService:
             for link in self.store.evidence_for(memory_id):
                 if link.active:
                     self.store.put_evidence(replace(link, active=False))
+            self.store.recount_support(now)  # claims stop counting what this memory supported
         return tombstone
 
     # --- internals ------------------------------------------------------------

@@ -1283,3 +1283,33 @@ Built as migration `0014_pattern_questions.sql`, `PersonModel.pattern_question` 
 ### D-105: Reviews are tied to each task's own files (approved by Shashi, 2026-12-26)
 Shashi answered "Approve" to the proposal shown in chat: each task lists its own review files (code it changed, its own tests, documents it produced; no whole folders); code review, visual check and approval are tied to that list; tests still watch and re-run on whole folders; the reviewer fails a list that misses a changed file, and a list cannot silently shrink. Accepted cost: if a later change breaks an older task without touching its listed files, only that task's tests catch it. Finished tasks are switched over once, with one re-review and re-approval where needed. Built as T-A-007.
 Correction and change, same day: the first build also forced every single file named by a check onto the list, which the proposal had not asked for. Replaying the D-104 change, 13 finished tasks would still have gone stale, not the "about 5" estimated. Asked "Drop my extra guard so shared files no longer make older reviews stale?", Shashi answered "Drop the guard". A file named only by a check is now not on the list unless listed; artifact files stay covered.
+
+### D-106: Trust status, kept items and link history (Shashi, 2026-12-26, in chat, before T-S2-16)
+Answers to the four points D-098 left open, then two follow-ups. Verbatim.
+1. Two items that only support each other after their source is erased: "Keep them".
+2. Editing a memory, then erasing the old message: "I wouldn't automatically delete every memory when its original source disappears, nstead, distinguish:
+- Verified: Has a traceable original source.
+- Derived: Inferred from another memory.
+- Unverified: Original evidence is missing.
+- Independently confirmed: Supported by a separate real source."
+3. Switched-off links: "Example: Memory B is derived from Memory A. If their support link is deactivated, EQ should no longer use that relationship to increase B's confidence.
+However, B should not automatically become unverified or be deleted. Its status depends on its original evidence:
+- If B has its own traceable source, it remains Verified.
+- If B only depends on A, it remains Derived, but without active support.
+- If its original evidence is missing, it becomes Unverified.
+Key principle: Memory status and active support links should be tracked separately."
+4. History of link role changes: "Add it now".
+5. After a spoken "forget that", items learned only from the fact: "Erase after I confirm (Recommended)" (design 27 section 6 and D-044 stand for explicit Forget).
+6. Using an Unverified item: "Yes, say it's unsure (Recommended)".
+Readings by Claude, not separately approved: a chat message whose text expired by retention still counts as a traceable source (D-076); the person's own edit counts as their own statement; status is worked out from lineage when read, not stored.
+Open for T-S2-17: whether a pair that only support each other appears in the Forget list (answers 1 and 5 can differ there).
+
+### D-107: Recount, ended facts and trust status built (IMPLEMENTED 2026-12-27, T-S2-16)
+Tests written first by `test-author-lineage` (D-097). Choices made by Claude while building, not approved separately by Shashi:
+- A memory the person types in with no chat message counts as their own statement, so it is Verified. Memories from before this change with no traceable source show as Unverified.
+- Confirming an AI inference counts as the person's statement, like an edit. An edit or a yes is not a second, separate source.
+- A switched-off link still says where an item came from, but is not counted as a further source.
+- A recount that leaves an active claim below 0.4 supersedes it. A closed claim keeps its numbers. A layer already reached is not lowered.
+- The words "I left" are kept as a non-counting lineage link, not as evidence.
+- The times in the link history come from the database clock; no rule reads them.
+Known limits: the list of claims a deletion offers to forget still counts an erased message as a live source (for T-S2-17); activities are not recounted; a message the person erased makes what rested only on it Unverified, while design 27 section 6 says unrelated facts stay marked "original words gone" (confirm in T-S2-17); nothing in the app yet calls the person model.

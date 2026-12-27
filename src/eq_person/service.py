@@ -11,6 +11,7 @@ import secrets
 from collections.abc import Callable
 from dataclasses import replace
 
+from eq_memory import lineage, trust
 from eq_memory.model import Actor, AuditRow, NotFound, RuleViolation
 from eq_memory.service import _now_ms
 from eq_memory.sqlite_store import SqliteMemoryStore
@@ -123,12 +124,44 @@ class PersonModel:
                                     context=context, at=when)  # None if it is only a guess for a one-value slot
             return self._record(claim, source, Polarity.CONTRADICT, turn_id, memory_id, when)
 
+    def end(self, key: str, value: str, source: SourceType, *, turn_id: str | None = None,
+            memory_id: str | None = None, context: str = "", ends_at: int | None = None,
+            at: int | None = None) -> Claim:
+        """"This was true and stops." Only the person's own words end a claim: now, or on `ends_at` if that is later.
+        An ended claim keeps what was true and is no longer current. A weaker hint is only evidence against."""
+        if source is not SourceType.USER_STATED:
+            return self.contradict(key, value, source, turn_id=turn_id, memory_id=memory_id, context=context, at=at)
+        key, value = _check_text(key, "key"), _check_text(value, "value")
+        context = _check_text(context, "context", allow_empty=True)
+        when = self._when(at)
+        self._check_source(turn_id, memory_id)
+        if ends_at is not None and (isinstance(ends_at, bool) or not isinstance(ends_at, int) or ends_at < 0):
+            raise RuleViolation("An end date is milliseconds since 1970")
+        with self.store.transaction():
+            now = self._clock()
+            self._close_timed_out(now)
+            claim = repo.find_active(self._db, key, value, context)
+            if claim is None:
+                raise NotFound(f"no active claim {key!r} = {value!r}")
+            said = ("turn", turn_id) if turn_id is not None else ("memory", memory_id)
+            # Where the ending came from. It is not support, so it is never counted.
+            lineage.record(self.store, ("claim", claim.claim_id), [], contradicting=[said], method="said",
+                           maker="person-model", maker_version="1", at=when)
+            if ends_at is not None and ends_at > now:
+                claim = replace(claim, ends_at=ends_at, updated_at=now)
+                repo.update_claim(self._db, claim)
+            else:
+                claim = self._close_ended(claim, now if ends_at is None else ends_at, now)
+            self.store.add_audit(AuditRow(None, "claim_end_stated", Actor.HUMAN, claim.claim_id, now))
+            return claim
+
     # --- what only the person decides -----------------------------------------------
 
     def confirm(self, claim_id: str, actor: Actor) -> Claim:
         """The person confirms a claim. Only a human can: without this no claim leaves the current layer."""
         self._human_only(actor, "confirm")
         with self.store.transaction():
+            self._close_timed_out(self._clock())
             claim = self._open_claim(claim_id)
             if claim.user_confirmed:
                 return claim
@@ -167,6 +200,7 @@ class PersonModel:
         """The person says it is not an ongoing thing. The claim stays as it is, in the current layer."""
         self._human_only(actor, "answer about")
         with self.store.transaction():
+            self._close_timed_out(self._clock())
             claim = self._open_claim(claim_id)
             if claim.transient or claim.user_confirmed:
                 raise RuleViolation("There is no pattern question to answer for this claim")
@@ -183,6 +217,7 @@ class PersonModel:
         """The person says the claim is wrong. It closes at once, whatever its layer."""
         self._human_only(actor, "retract")
         with self.store.transaction():
+            self._close_timed_out(self._clock())
             claim = self._open_claim(claim_id)
             now = self._clock()
             claim = replace(claim, status=ClaimStatus.RETRACTED, updated_at=now)
@@ -194,20 +229,30 @@ class PersonModel:
     # --- reading --------------------------------------------------------------------
 
     def get(self, claim_id: str) -> Claim:
+        return self._with_trust([self._claim(claim_id)])[0]
+
+    def active_claims(self, key: str | None = None, now: int | None = None) -> list[Claim]:
+        """Claims in force now. A passing state past its 48 hours, or a claim past its end date, is hidden even if no
+        sweep has run."""
+        moment = self._clock() if now is None else now
+        return self._with_trust([c for c in repo.list_claims(self._db, key)
+                                 if c.status is ClaimStatus.ACTIVE
+                                 and (c.expires_at is None or c.expires_at > moment)
+                                 and (c.ends_at is None or c.ends_at > moment)])
+
+    def all_claims(self, key: str | None = None) -> list[Claim]:
+        """Every claim including closed ones: the history of what was believed."""
+        return self._with_trust(repo.list_claims(self._db, key))
+
+    def _claim(self, claim_id: str) -> Claim:
         claim = repo.get_claim(self._db, claim_id)
         if claim is None:
             raise NotFound(claim_id)
         return claim
 
-    def active_claims(self, key: str | None = None, now: int | None = None) -> list[Claim]:
-        """Claims in force now. A passing state past its 48 hours is hidden even if no sweep has run."""
-        moment = self._clock() if now is None else now
-        return [c for c in repo.list_claims(self._db, key)
-                if c.status is ClaimStatus.ACTIVE and (c.expires_at is None or c.expires_at > moment)]
-
-    def all_claims(self, key: str | None = None) -> list[Claim]:
-        """Every claim including closed ones: the history of what was believed."""
-        return repo.list_claims(self._db, key)
+    def _with_trust(self, claims: list[Claim]) -> list[Claim]:
+        found = trust.statuses(self.store, [("claim", c.claim_id) for c in claims])
+        return [replace(c, trust=found["claim", c.claim_id].status) for c in claims]
 
     def evidence(self, claim_id: str) -> list[EvidenceRow]:
         self.get(claim_id)
@@ -248,7 +293,7 @@ class PersonModel:
             raise RuleViolation(f"Only the person can {what} a claim")
 
     def _open_claim(self, claim_id: str) -> Claim:
-        claim = self.get(claim_id)
+        claim = self._claim(claim_id)
         if claim.status is not ClaimStatus.ACTIVE:
             raise RuleViolation(f"This claim is {claim.status.value}")
         return claim
@@ -273,6 +318,7 @@ class PersonModel:
         counted = not repo.counted_already(self._db, claim.claim_id, source, polarity, day)
         weight = evidence_weight(source, polarity, claim.layer)
         repo.add_evidence(self._db, claim.claim_id, source, polarity, weight, day, when, counted, turn_id, memory_id)
+        self.store.recount_support(self._clock())  # evidence naming something already erased never counts
         alpha, beta = repo.totals(self._db, claim.claim_id)
         expires = claim.expires_at
         if claim.transient and polarity is Polarity.SUPPORT:
@@ -302,10 +348,20 @@ class PersonModel:
         repo.add_history(self._db, claim, Event.DEMOTED, now)
         return claim
 
+    def _close_ended(self, claim: Claim, ends_at: int, now: int) -> Claim:
+        claim = replace(claim, status=ClaimStatus.ENDED, ends_at=ends_at, updated_at=now)
+        repo.update_claim(self._db, claim)
+        repo.add_history(self._db, claim, Event.ENDED, now)
+        return claim
+
     def _close_timed_out(self, now: int) -> int:
         closed = 0
+        for claim_id in repo.ended_ids(self._db, now):
+            claim = self._claim(claim_id)
+            self._close_ended(claim, claim.ends_at, now)
+            closed += 1
         for claim_id in repo.timed_out_ids(self._db, now):
-            claim = replace(self.get(claim_id), status=ClaimStatus.EXPIRED, updated_at=now)
+            claim = replace(self._claim(claim_id), status=ClaimStatus.EXPIRED, updated_at=now)
             repo.update_claim(self._db, claim)
             repo.add_history(self._db, claim, Event.EXPIRED, now)
             closed += 1

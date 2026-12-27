@@ -19,6 +19,7 @@ A migration is a file `NNNN_name.sql` in this folder. Rules:
 
 from __future__ import annotations
 
+import contextlib
 import fcntl
 import hashlib
 import logging
@@ -33,6 +34,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from eq_memory import audit
+from eq_memory.migrations import recount
 
 log = logging.getLogger("eq_memory")
 BASE_VERSION = 3  # the last version made by the older code in sqlite_store.py
@@ -40,6 +42,8 @@ BACKUP_DAYS = 7
 FOLDER = Path(__file__).parent
 _FILE_NAME = re.compile(r"^(\d{4})_([a-z0-9_]+)\.sql$")
 _MAY_CHANGE = re.compile(r"^--\s*may-change-rows:\s*(.+)$", re.MULTILINE)
+# A file that rebuilds a table others point at. References are still checked before the upgrade is saved.
+_KEYS_OFF = re.compile(r"^--\s*foreign-keys:\s*off\s*$", re.MULTILINE)
 
 
 class MigrationError(ValueError):
@@ -467,6 +471,7 @@ def apply_deletions(path: Path, memory_ids: list[str], claim_ids: list[str] | No
             if mention_ids and _columns(db, "activity_mentions"):  # a question older than its activity, or unanswered
                 changed += sum(db.execute("UPDATE activity_mentions SET reading = '' WHERE mention_id = ? "
                                           "AND reading <> ''", (m,)).rowcount for m in mention_ids)
+            changed += recount.recount(db, int(time.time() * 1000))  # the copy counts what the live file counts
             db.execute("COMMIT")
         except BaseException:
             db.execute("ROLLBACK")
@@ -667,6 +672,9 @@ def upgrade(db: sqlite3.Connection, db_path: Path, *, folder: Path | None = None
     check_health(db)
     db.create_function("audit_hash", 7, audit.row_hash, deterministic=True)  # used by 0006
     saved = None
+    keys_off = any(_KEYS_OFF.search(m.sql) for m in migrations if m.number > current)
+    if keys_off:
+        db.execute("PRAGMA foreign_keys = OFF")  # has no effect once a transaction has begun
     db.execute("BEGIN IMMEDIATE")  # no one else can write between the backup and the change
     try:
         current = version_of(db)  # another process may have upgraded while we waited for the lock
@@ -687,6 +695,10 @@ def upgrade(db: sqlite3.Connection, db_path: Path, *, folder: Path | None = None
         if isinstance(error, Exception):
             raise MigrationError(f"Upgrade failed and was undone: {error}") from error
         raise
+    finally:
+        if keys_off:
+            with contextlib.suppress(sqlite3.ProgrammingError):  # closed while the backup was put back
+                db.execute("PRAGMA foreign_keys = ON")
     if saved and is_damaged(db_path):
         _put_back(db, db_path, saved, lock)
         raise MigrationError("The upgraded database failed its checks; the backup was restored")

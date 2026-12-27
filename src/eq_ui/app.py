@@ -66,6 +66,14 @@ class Settings:
         )
 
 
+UNSURE = " (not sure: where this came from is missing, so ask me before relying on it)"
+
+
+def _prompt_line(fact: dict) -> str:
+    """A memory as the model sees it. One with no source left is marked (D-106)."""
+    return fact["text"] + (UNSURE if fact["trust"] == "unverified" else "")
+
+
 def build_messages(settings: Settings, history: list[dict], user_text: str,
                    facts: list[str]) -> tuple[str, list[dict]]:
     """The system prompt and message list that will be sent to the model."""
@@ -158,10 +166,10 @@ class ChatApp:
         def generate(allowed) -> str:  # only called when the gate allows the message
             if settings.use_memory:
                 hits = self._with_memory(lambda search: search.search(user_text, k=settings.memory_k))
-                done["facts"] = [{"id": h.record.memory_id, "text": h.record.content, "score": round(h.score, 3)}
-                                 for h in hits]
+                done["facts"] = [{"id": h.record.memory_id, "text": h.record.content, "score": round(h.score, 3),
+                                  "trust": str(h.trust)} for h in hits]
             done["system"], done["messages"] = build_messages(settings, payload.get("history", []), user_text,
-                                                              [f["text"] for f in done["facts"]])
+                                                              [_prompt_line(f) for f in done["facts"]])
             done["result"] = self._client_factory(settings).chat(done["messages"], system=done["system"])
             return done["result"].text
 

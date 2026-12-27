@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from enum import StrEnum
 
@@ -17,6 +17,7 @@ class Layer(StrEnum):
 
 class ClaimStatus(StrEnum):
     ACTIVE = "active"
+    ENDED = "ended"  # it was true and has stopped
     SUPERSEDED = "superseded"  # confidence fell below 0.4
     EXPIRED = "expired"  # a current-state claim nobody supported again within 48 hours
     RETRACTED = "retracted"  # the person said it is wrong
@@ -43,6 +44,7 @@ class Event(StrEnum):
     EXPIRED = "expired"
     RETRACTED = "retracted"
     SUPERSEDED = "superseded"
+    ENDED = "ended"
 
 
 WEIGHTS = {SourceType.USER_STATED: 1.0, SourceType.OBSERVED: 0.5, SourceType.AI_INFERRED: 0.25}
@@ -77,6 +79,8 @@ class Claim:
     updated_at: int
     expires_at: int | None
     replaced_by: str | None = None
+    ends_at: int | None = None  # when it stops, or stopped, being true
+    trust: str | None = field(default=None, compare=False)  # worked out on reading (eq_memory.trust), never stored
 
     @property
     def confidence(self) -> float:

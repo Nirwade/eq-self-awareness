@@ -1,0 +1,3 @@
+# Visual check T-S1-06 (reopened; app.py change only)
+Exploratory app check on a temporary data folder with made-up data (never the real data folders), EQ Lab, built-in browser, narrow layout, ports 8775 (US crisis packs installed) and 8776 (no packs); servers stopped afterwards. App loads, chat works (ordinary message got a normal reply with token and speed chips). Browser network requests were only to 127.0.0.1 (server side outbound traffic not observable from the browser).
+Criteria on screen: urgent path returns the fixed message and skips generation: a crisis-style message got the fixed safety reply with 0 prompt tokens, 0 reply tokens, 0 s, so the model was not called. Reply unchanged from earlier checks.

@@ -58,6 +58,7 @@ class Candidates:
     def next_question(self) -> Candidate | None:
         """The oldest guess nobody has been asked about, marked as asked: it is returned this once."""
         with self._model.store.transaction():
+            self._model._close_timed_out(self._clock())
             for candidate in self.pending():
                 if candidate.asked_at is None:
                     asked = replace(candidate, asked_at=self._clock())
@@ -81,6 +82,7 @@ class Candidates:
         self._model._human_only(actor, "reject")
         with self._model.store.transaction():
             now = self._clock()
+            self._model._close_timed_out(now)
             rejected = replace(self._open(candidate_id), status=CandidateStatus.REJECTED, updated_at=now)
             repo.update_candidate(self._db, rejected)
             self._model.store.add_audit(AuditRow(None, "candidate_rejected", actor, candidate_id, now))

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 
+from eq_memory.migrations import recount
 from eq_person.model import (
     Candidate,
     CandidateEvidence,
@@ -23,26 +24,27 @@ def _claim(row: sqlite3.Row) -> Claim:
     return Claim(row["claim_id"], row["key"], row["value"], row["context"], bool(row["transient"]),
                  bool(row["exclusive"]), Layer(row["layer"]),
                  ClaimStatus(row["status"]), row["alpha"], row["beta"], bool(row["user_confirmed"]),
-                 row["created_at"], row["updated_at"], row["expires_at"], row["replaced_by"])
+                 row["created_at"], row["updated_at"], row["expires_at"], row["replaced_by"],
+                 row["ends_at"])
 
 
 def insert_claim(db: sqlite3.Connection, claim: Claim) -> None:
     db.execute(
         "INSERT INTO person_claims (claim_id, key, value, context, transient, exclusive, layer, status, alpha, beta, "
-        "user_confirmed, created_at, updated_at, expires_at, replaced_by) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "user_confirmed, created_at, updated_at, expires_at, replaced_by, ends_at) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (claim.claim_id, claim.key, claim.value, claim.context, int(claim.transient), int(claim.exclusive),
          claim.layer.value, claim.status.value, claim.alpha,
          claim.beta, int(claim.user_confirmed), claim.created_at, claim.updated_at, claim.expires_at,
-         claim.replaced_by))
+         claim.replaced_by, claim.ends_at))
 
 
 def update_claim(db: sqlite3.Connection, claim: Claim) -> None:
     db.execute(
         "UPDATE person_claims SET layer = ?, status = ?, alpha = ?, beta = ?, user_confirmed = ?, updated_at = ?, "
-        "expires_at = ?, replaced_by = ? WHERE claim_id = ?",
+        "expires_at = ?, replaced_by = ?, ends_at = ? WHERE claim_id = ?",
         (claim.layer.value, claim.status.value, claim.alpha, claim.beta, int(claim.user_confirmed), claim.updated_at,
-         claim.expires_at, claim.replaced_by, claim.claim_id))
+         claim.expires_at, claim.replaced_by, claim.ends_at, claim.claim_id))
 
 
 def get_claim(db: sqlite3.Connection, claim_id: str) -> Claim | None:
@@ -72,6 +74,12 @@ def list_claims(db: sqlite3.Connection, key: str | None = None) -> list[Claim]:
     return [_claim(r) for r in rows]
 
 
+def ended_ids(db: sqlite3.Connection, now: int) -> list[str]:
+    """Active claims whose end date has passed."""
+    return [r[0] for r in db.execute(
+        "SELECT claim_id FROM person_claims WHERE status = 'active' AND ends_at IS NOT NULL AND ends_at <= ?", (now,))]
+
+
 def timed_out_ids(db: sqlite3.Connection, now: int) -> list[str]:
     return [r[0] for r in db.execute(
         "SELECT claim_id FROM person_claims WHERE status = 'active' AND expires_at IS NOT NULL AND expires_at <= ?",
@@ -93,18 +101,14 @@ def add_evidence(db: sqlite3.Connection, claim_id: str, source: SourceType, pola
 
 
 def totals(db: sqlite3.Connection, claim_id: str) -> tuple[float, float]:
-    """alpha and beta from the counted evidence, on top of the prior of 1 and 1."""
-    row = db.execute(
-        "SELECT IFNULL(SUM(CASE WHEN polarity = 'support' THEN weight END), 0), "
-        "IFNULL(SUM(CASE WHEN polarity = 'contradict' THEN weight END), 0) "
-        "FROM claim_evidence WHERE claim_id = ? AND counted = 1", (claim_id,)).fetchone()
-    return 1.0 + row[0], 1.0 + row[1]
+    """alpha and beta from the evidence that still counts, on top of the prior of 1 and 1."""
+    return recount.totals(db, claim_id)
 
 
 def support_days(db: sqlite3.Connection, claim_id: str) -> list[str]:
     return [r[0] for r in db.execute(
-        "SELECT DISTINCT day FROM claim_evidence WHERE claim_id = ? AND polarity = 'support' ORDER BY day",
-        (claim_id,))]
+        "SELECT DISTINCT day FROM claim_evidence WHERE claim_id = ? AND polarity = 'support' "
+        "AND evidence_id NOT IN (SELECT evidence_id FROM no_longer_counts) ORDER BY day", (claim_id,))]
 
 
 def last_support_at(db: sqlite3.Connection, claim_id: str) -> int | None:

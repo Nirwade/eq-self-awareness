@@ -1,0 +1,2 @@
+# Visual check T-A-006 (reopened; only the decision log changed)
+Loaded the published dashboard page fresh in Chrome and looked only (nothing typed, no Publish or Discard): it displays correctly (title, header line 65 of 169 completed, 64 verified, 444 of 444 requirements covered, 98 verified implementation, sync from c362999 at 2026-12-27 01:57 UTC, traceability passes; tab row; Current focus and Needs your decision panels, empty; totals tiles 169/65/0/1/101/64; requirements cards; roadmap table). No layout breakage.

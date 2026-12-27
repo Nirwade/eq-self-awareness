@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 
 from eq_memory import audit, migrations
+from eq_memory.migrations import recount
 from eq_memory.model import (
     SCHEMA_VERSION,
     Actor,
@@ -625,6 +626,8 @@ class SqliteMemoryStore:
         cursor = self._db.execute(
             "UPDATE turns SET text = '', retention = 'erased', erased_at = ?, erased_reason = ? "
             "WHERE turn_id = ? AND retention IN ('keep', 'redacted')", (now, reason.value, turn_id))
+        if cursor.rowcount:
+            recount.recount(self._db, now)  # in the same transaction as the erasing
         self._turn_text_removed(cursor.rowcount)
         return cursor.rowcount == 1
 
@@ -632,6 +635,8 @@ class SqliteMemoryStore:
         cursor = self._db.execute(
             "UPDATE turns SET text = '', retention = 'erased', erased_at = ?, erased_reason = 'conversation_deleted' "
             "WHERE conv_id = ? AND retention IN ('keep', 'redacted')", (now, conv_id))
+        if cursor.rowcount:
+            recount.recount(self._db, now)  # in the same transaction as the erasing
         self._turn_text_removed(cursor.rowcount)
         return cursor.rowcount
 
@@ -796,6 +801,14 @@ class SqliteMemoryStore:
             (memory_id, memory_id)).fetchall()
         return [r[0] for r in rows]
 
+    def recount_support(self, now: int) -> None:
+        """Take erased support out of the claim counts. Joins the caller's transaction."""
+        recount.recount(self._db, now)
+
+    def add_memory_statement(self, memory_id: str, kind: str, at: int) -> None:
+        """The person themselves typed, edited or confirmed this memory. An id and a code, no words."""
+        self._db.execute("INSERT INTO memory_statements (memory_id, kind, at) VALUES (?, ?, ?)", (memory_id, kind, at))
+
     def forget_claim(self, claim_id: str, now: int) -> None:
         """Replace a claim's words by a marker. An active claim is closed as retracted. Its id, evidence ids and
         history stay."""
@@ -820,6 +833,29 @@ def _turn_from_row(row: sqlite3.Row) -> TurnRow:
     return TurnRow(row["turn_id"], row["conv_id"], TurnRole(row["role"]), row["text"], row["at"], row["day"],
                    Retention(row["retention"]), row["erased_at"],
                    ErasedReason(row["erased_reason"]) if row["erased_reason"] else None)
+
+
+# --- trust status (the rules are in trust.py) ---------------------------------
+
+
+def gone_nodes(db: sqlite3.Connection) -> set[tuple[str, str]]:
+    deleted = db.execute("SELECT 'memory', memory_id FROM memories WHERE status = 'deleted'")
+    erased = db.execute("SELECT 'turn', turn_id FROM turns WHERE retention = 'erased'")
+    return {(r[0], r[1]) for r in [*deleted, *erased]}
+
+
+def turn_ids(db: sqlite3.Connection) -> list[str]:
+    return [r[0] for r in db.execute("SELECT turn_id FROM turns")]
+
+
+def inactive_evidence_groups(db: sqlite3.Connection) -> set[str]:
+    """The lineage group ids of support links that are switched off."""
+    return {r[0] for r in db.execute(
+        "SELECT 'ev:' || belief_id || ':' || evidence_id FROM evidence_links WHERE active = 0")}
+
+
+def memory_statements(db: sqlite3.Connection) -> list[tuple[str, str]]:
+    return [(r[0], r[1]) for r in db.execute("SELECT memory_id, kind FROM memory_statements")]
 
 
 # --- lineage (the rules are in lineage.py) ------------------------------------
