@@ -1,0 +1,5 @@
+$ script project_runtime/checks/git_clean.py
+(exit 1, 0.1s)
+
+uncommitted (excluding runtime-managed files): [' M docs/context/claude/DECISION_LOG.md', ' M src/eq_memory/forget.py', 'R  src/eq_eval/pair_signals.py -> src/eq_memory/pair_signals.py', ' M src/eq_memory/sqlite_store.py', ' M src/eq_ui/app.py', ' M src/eq_ui/index.html', ' M src/eq_ui/server.py', '?? docs/design/28_WRITE_PATH.md', '?? experiments/write_path/request_v1/', '?? experiments/write_path/score_v1/', '?? experiments/write_path/score_v2/', '?? src/eq_eval/pair_signals.py', '?? src/eq_layer/memory_reader.py', '?? src/eq_memory/writepath.py', '?? tests/test_write_path.py']
+tracked files under the private-data folder: none

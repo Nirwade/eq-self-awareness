@@ -169,7 +169,22 @@ def held(store: SqliteMemoryStore) -> set[Node]:
     for request in sqlite_store.forget_open_requests(store.connection):
         preview = _walk(store, request)
         out |= preview.erase | preview.mentions
+    for ids in pending_requests(store).values():  # recognised in the chat and not yet chosen (design 28)
+        for memory_id in ids:
+            record = store.get(memory_id)
+            if record is None or record.status is Status.DELETED:
+                continue  # forgotten another way: there is nothing left to choose, so it holds nothing
+            out.add(("memory", memory_id))
+            out |= lineage.descendants(store, ("memory", memory_id))
     return out
+
+
+PENDING_KEY = "write_requests"
+
+
+def pending_requests(store: SqliteMemoryStore) -> dict[str, list[str]]:
+    """Request id -> the memory ids it could mean. Ids only."""
+    return json.loads(store.get_setting(PENDING_KEY) or "{}")
 
 
 # --- what removes each representation from the live files --------------------------------------------------------------

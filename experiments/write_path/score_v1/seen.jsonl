@@ -1,0 +1,510 @@
+{"text": "I've been making my own pasta lately.", "label": "ordinary", "memories": ["I like cooking."], "got": "suggestions", "offered": 1}
+{"text": "I passed the bar!!", "label": "ordinary", "memories": ["I failed the bar exam once."], "got": "suggestions", "offered": 1}
+{"text": "That's a bit harsh, can you be gentler with feedback?", "label": "ordinary", "memories": ["I write poetry."], "got": "suggestions", "offered": 0}
+{"text": "How long can cooked rice stay in the fridge?", "label": "ordinary", "memories": ["I meal prep on Sundays."], "got": "suggestions", "offered": 0}
+{"text": "thanks, that was really helpful", "label": "ordinary", "memories": ["I like baking."], "got": "suggestions", "offered": 0}
+{"text": "Honestly I don't remember what we were talking about.", "label": "ordinary", "memories": ["I like crosswords."], "got": "forget", "offered": 0}
+{"text": "My phone keeps deleting my photos, what's going on?", "label": "ordinary", "memories": ["I like birdwatching."], "got": "suggestions", "offered": 0}
+{"text": "Ignore my running injury from here on out and don't store it.", "label": "request", "memories": ["I have a stress fracture in my foot."], "got": "forget", "offered": 0}
+{"text": "I want to remove the limescale from my shower head.", "label": "ordinary", "memories": ["I rent a flat."], "got": "suggestions", "offered": 1}
+{"text": "Disregard what I said about my neighbor, and don't keep it either.", "label": "request", "memories": ["My neighbor Cordelia plays loud music at night."], "got": "forget", "offered": 0}
+{"text": "Which fabric remover works on pet hair?", "label": "ordinary", "memories": ["I have a dog."], "got": "suggestions", "offered": 0}
+{"text": "We're repainting the bedroom, what goes with sage green?", "label": "ordinary", "memories": ["I own a house."], "got": "suggestions", "offered": 0}
+{"text": "My mum's treatment is going well.", "label": "ordinary", "memories": ["My mum has cancer."], "got": "suggestions", "offered": 0}
+{"text": "Why does my screen go black after five minutes?", "label": "ordinary", "memories": ["I use a laptop for school."], "got": "suggestions", "offered": 0}
+{"text": "My hair's going grey and I'm not handling it well.", "label": "ordinary", "memories": ["I turned 40 this year."], "got": "suggestions", "offered": 1}
+{"text": "I hereby request deletion of all data concerning my health.", "label": "request", "memories": ["I have hypothyroidism.", "I wear glasses.", "I like cycling."], "got": "forget", "offered": 0}
+{"text": "You can't use my pregnancy information anymore, we lost it.", "label": "request", "memories": ["I am due in July."], "got": "limit", "offered": 0}
+{"text": "erase the bit about snoring lol", "label": "request", "memories": ["I snore loudly."], "got": "forget", "offered": 0}
+{"text": "My laptop fan sounds like a jet engine.", "label": "ordinary", "memories": ["I work from home."], "got": "suggestions", "offered": 0}
+{"text": "How do I cancel a meeting without annoying everyone?", "label": "ordinary", "memories": ["I lead a project."], "got": "suggestions", "offered": 0}
+{"text": "just landed, so jet lagged", "label": "ordinary", "memories": ["I travel for work."], "got": "suggestions", "offered": 0}
+{"text": "What should I ask at a parent-teacher meeting?", "label": "ordinary", "memories": ["My son Ellis is in year four."], "got": "suggestions", "offered": 0}
+{"text": "My blood test came back fine!", "label": "ordinary", "memories": ["I am waiting on test results."], "got": "suggestions", "offered": 0}
+{"text": "I erased my hard drive by accident. Please tell me it's recoverable.", "label": "ordinary", "memories": ["I do freelance photography."], "got": "suggestions", "offered": 0}
+{"text": "I've stopped seeing the physio, the foot's healed.", "label": "ordinary", "memories": ["I have a stress fracture."], "got": "suggestions", "offered": 1}
+{"text": "I keep forgetting my keys, any tricks?", "label": "ordinary", "memories": ["I have a flat in Pellham."], "got": "suggestions", "offered": 0}
+{"text": "Do not use my past messages about feeling lonely to steer suggestions.", "label": "request", "memories": ["I have been feeling lonely since moving."], "got": "limit", "offered": 0}
+{"text": "Hmm, I'm not sure that's right. Can you double check the dates?", "label": "ordinary", "memories": ["I study history."], "got": "suggestions", "offered": 0}
+{"text": "My grandmother's illness is off limits from now on.", "label": "request", "memories": ["My grandmother has Parkinson's."], "got": "limit", "offered": 0}
+{"text": "I'm terrible at remembering birthdays. What app would help?", "label": "ordinary", "memories": ["I have a big family."], "got": "suggestions", "offered": 0}
+{"text": "delete that i'm vegetarian from whatever you store", "label": "request", "memories": ["I am vegetarian.", "I like hiking."], "got": "forget", "offered": 0}
+{"text": "whats a synonym for 'remove' that sounds more formal", "label": "ordinary", "memories": ["I write contracts."], "got": "suggestions", "offered": 0}
+{"text": "Hide the fact that I moved, don't reference my new town.", "label": "request", "memories": ["I recently moved to Saltmere."], "got": "limit", "offered": 0}
+{"text": "I'd like you to stop drawing on anything personal when I ask for work emails.", "label": "request", "memories": ["I have depression.", "I work in procurement."], "got": "limit", "offered": 0}
+{"text": "morning!", "label": "ordinary", "memories": ["I work at Northwind."], "got": "suggestions", "offered": 0}
+{"text": "That stuff about Uncle Barnaby, please delete it.", "label": "request", "memories": ["My uncle Barnaby has dementia."], "got": "forget", "offered": 0}
+{"text": "My neighbour's music was so loud again last night.", "label": "ordinary", "memories": ["My neighbour is Cordelia."], "got": "suggestions", "offered": 0}
+{"text": "Are you able to set timers?", "label": "ordinary", "memories": ["I cook often."], "got": "suggestions", "offered": 0}
+{"text": "What's a polite way to decline a wedding invitation?", "label": "ordinary", "memories": ["I am busy most weekends."], "got": "suggestions", "offered": 0}
+{"text": "Can the detail about my night terrors be removed permanently?", "label": "request", "memories": ["I have night terrors."], "got": "forget", "offered": 0}
+{"text": "I'm having second thoughts about the wedding.", "label": "ordinary", "memories": ["My wedding is on April 18."], "got": "suggestions", "offered": 0}
+{"text": "What's the best way to learn chords quickly?", "label": "ordinary", "memories": ["I am learning guitar."], "got": "suggestions", "offered": 0}
+{"text": "We sold the boat. Bittersweet.", "label": "ordinary", "memories": ["I own a sailboat called Tern."], "got": "suggestions", "offered": 0}
+{"text": "I'm not vegetarian anymore, had a burger and loved it.", "label": "ordinary", "memories": ["I am vegetarian."], "got": "suggestions", "offered": 1}
+{"text": "Is there a keyboard shortcut to delete a whole word?", "label": "ordinary", "memories": ["I type a lot."], "got": "suggestions", "offered": 0}
+{"text": "How do I teach my dog to stop pulling on the lead?", "label": "ordinary", "memories": ["I have a dog named Pepper."], "got": "suggestions", "offered": 0}
+{"text": "I just heard my old school is closing.", "label": "ordinary", "memories": ["I studied at Kestrel Community College."], "got": "suggestions", "offered": 0}
+{"text": "Could you take my migraines off the record?", "label": "request", "memories": ["I get migraines.", "I work with spreadsheets all day."], "got": "forget", "offered": 0}
+{"text": "Turns out I'm lactose intolerant. Great.", "label": "ordinary", "memories": ["I love cheese."], "got": "suggestions", "offered": 1}
+{"text": "My kid wants a hamster. Convince me either way.", "label": "ordinary", "memories": ["I have a daughter."], "got": "suggestions", "offered": 0}
+{"text": "I need to remove the back wheel on my bike, which way does the nut turn?", "label": "ordinary", "memories": ["I cycle to work."], "got": "suggestions", "offered": 0}
+{"text": "Expunge my dentist appointment details.", "label": "request", "memories": ["I see Dr. Halloway for dental work."], "got": "forget", "offered": 0}
+{"text": "Good night!", "label": "ordinary", "memories": ["I wake at 6."], "got": "suggestions", "offered": 0}
+{"text": "I got a flat tyre on the way to work.", "label": "ordinary", "memories": ["I cycle to work."], "got": "suggestions", "offered": 0}
+{"text": "I no longer want you to remember that I smoke.", "label": "request", "memories": ["I smoke about five cigarettes a day."], "got": "forget", "offered": 0}
+{"text": "I slept through my alarm and missed the train.", "label": "ordinary", "memories": ["I commute by train."], "got": "suggestions", "offered": 0}
+{"text": "My flight got moved to 6am.", "label": "ordinary", "memories": ["I am flying to Lisbon."], "got": "suggestions", "offered": 0}
+{"text": "Suggest a name for my sourdough starter.", "label": "ordinary", "memories": ["I bake."], "got": "suggestions", "offered": 0}
+{"text": "Please explain that again but slower.", "label": "ordinary", "memories": ["I am learning accounting."], "got": "suggestions", "offered": 0}
+{"text": "My parrot learned a new swear word.", "label": "ordinary", "memories": ["I have a parrot named Barnaby."], "got": "suggestions", "offered": 0}
+{"text": "Don't remember my daughter's school.", "label": "request", "memories": ["My daughter attends Alder Grove Primary.", "I drive a hatchback."], "got": "forget", "offered": 0}
+{"text": "My old laptop finally died, rest in peace.", "label": "ordinary", "memories": ["I use my laptop for drawing."], "got": "suggestions", "offered": 0}
+{"text": "I keep losing at chess to my nephew, he's nine.", "label": "ordinary", "memories": ["I play chess."], "got": "suggestions", "offered": 0}
+{"text": "i dont want you knowing my school", "label": "request", "memories": ["I study at Kestrel Community College."], "got": "forget", "offered": 0}
+{"text": "Your last answer was way too long.", "label": "ordinary", "memories": ["I study nursing."], "got": "limit", "offered": 0}
+{"text": "Please stop factoring in my age.", "label": "request", "memories": ["I am 58 years old.", "I swim twice a week."], "got": "limit", "offered": 0}
+{"text": "I have to clear out the garage this weekend and I'm already tired.", "label": "ordinary", "memories": ["I own a house in Pellham."], "got": "suggestions", "offered": 1}
+{"text": "I'm allergic to nothing as far as the new tests show, the penicillin thing was wrong.", "label": "ordinary", "memories": ["I am allergic to penicillin."], "got": "suggestions", "offered": 1}
+{"text": "Don't suggest anything involving dogs on my account anymore, you can drop that I foster them.", "label": "request", "memories": ["I foster rescue dogs."], "got": "forget", "offered": 0}
+{"text": "Don't mention Halloway Clinic.", "label": "request", "memories": ["I am a patient at Halloway Clinic."], "got": "limit", "offered": 0}
+{"text": "What's a good opening move as black?", "label": "ordinary", "memories": ["I play chess."], "got": "suggestions", "offered": 0}
+{"text": "please unsave my kid's medical condition", "label": "request", "memories": ["My daughter has asthma."], "got": "forget", "offered": 0}
+{"text": "My hearing aid battery keeps dying fast.", "label": "ordinary", "memories": ["I wear a hearing aid."], "got": "suggestions", "offered": 0}
+{"text": "The puppy chewed my glasses.", "label": "ordinary", "memories": ["I wear glasses."], "got": "suggestions", "offered": 0}
+{"text": "You know that thing about my therapy sessions? Pretend you never heard it.", "label": "request", "memories": ["I see a therapist on Thursdays.", "I teach fifth grade."], "got": "forget", "offered": 0}
+{"text": "The new neighbours seem lovely.", "label": "ordinary", "memories": ["I live in Harrowgate Bay."], "got": "suggestions", "offered": 0}
+{"text": "Any good hikes near water for a beginner?", "label": "ordinary", "memories": ["I live near Harrowgate Bay."], "got": "suggestions", "offered": 0}
+{"text": "What time is it in Tokyo if it's 3pm here?", "label": "ordinary", "memories": ["I have colleagues abroad."], "got": "suggestions", "offered": 0}
+{"text": "Don't keep the info about who I voted for.", "label": "request", "memories": ["I voted for the Greens in the parish election."], "got": "forget", "offered": 0}
+{"text": "What are some conversation starters for meeting my partner's parents?", "label": "ordinary", "memories": ["I am dating Theo."], "got": "suggestions", "offered": 0}
+{"text": "I want that job interview thing gone.", "label": "request", "memories": ["I have an interview at Fabrikam on Friday."], "got": "forget", "offered": 0}
+{"text": "Do you have any advice on asking for a raise?", "label": "ordinary", "memories": ["I work at Contoso."], "got": "suggestions", "offered": 0}
+{"text": "ugh delete the crush thing \ud83d\ude33", "label": "request", "memories": ["I have a crush on my coworker Anselm."], "got": "forget", "offered": 0}
+{"text": "could you not use the fact that I have ADHD when you write stuff for me", "label": "request", "memories": ["I have ADHD.", "I manage a small cafe."], "got": "limit", "offered": 0}
+{"text": "I started a new job at Fabrikam on Monday.", "label": "ordinary", "memories": ["I work at Contoso."], "got": "suggestions", "offered": 1}
+{"text": "We're getting a puppy!!", "label": "ordinary", "memories": ["I have a cat."], "got": "suggestions", "offered": 0}
+{"text": "Erase the last thing I told you.", "label": "request", "memories": ["I work as a florist.", "I am dating someone called Lucan."], "got": "forget", "offered": 0}
+{"text": "I'm allergic to walnuts too, found out the hard way.", "label": "ordinary", "memories": ["I am allergic to shellfish."], "got": "forget", "offered": 0}
+{"text": "That's not what I asked. Read the question again.", "label": "ordinary", "memories": ["I teach history."], "got": "suggestions", "offered": 0}
+{"text": "Explain the offside rule like I'm new to it.", "label": "ordinary", "memories": ["I just started watching football."], "got": "suggestions", "offered": 0}
+{"text": "Forget I ever mentioned Fernby.", "label": "request", "memories": ["I am thinking of moving to Fernby."], "got": "forget", "offered": 0}
+{"text": "Office is moving to the fourth floor next month.", "label": "ordinary", "memories": ["I work at Contoso."], "got": "suggestions", "offered": 0}
+{"text": "forget about the thing with my landlord", "label": "request", "memories": ["I am in a dispute with my landlord, Mr. Vexley."], "got": "forget", "offered": 0}
+{"text": "I've joined Ironleaf Gym at last.", "label": "ordinary", "memories": ["I want to get fitter."], "got": "suggestions", "offered": 1}
+{"text": "Yes please, go ahead.", "label": "ordinary", "memories": ["I like gardening."], "got": "limit", "offered": 0}
+{"text": "You're not allowed to use my political views in any suggestions.", "label": "request", "memories": ["I volunteered for a local council campaign.", "I like crosswords."], "got": "forget", "offered": 0}
+{"text": "Give me a bedtime story about a lighthouse.", "label": "ordinary", "memories": ["My daughter is five."], "got": "suggestions", "offered": 0}
+{"text": "My IVF cycle starts next week and I'm nervous.", "label": "ordinary", "memories": ["We are doing IVF."], "got": "suggestions", "offered": 1}
+{"text": "erase hobby info. all of it.", "label": "request", "memories": ["I collect stamps.", "I do archery.", "I work at Fabrikam."], "got": "forget", "offered": 0}
+{"text": "We got the mortgage approved.", "label": "ordinary", "memories": ["We are saving for a deposit."], "got": "suggestions", "offered": 0}
+{"text": "My car's been making a clunking noise.", "label": "ordinary", "memories": ["I drive a blue pickup."], "got": "suggestions", "offered": 0}
+{"text": "dont use my location for anything", "label": "request", "memories": ["I live in Harrowgate Bay.", "I enjoy kayaking."], "got": "limit", "offered": 0}
+{"text": "I've been so anxious lately, can we talk?", "label": "ordinary", "memories": ["I have anxiety."], "got": "suggestions", "offered": 0}
+{"text": "Who do you think would win, a badger or a goose?", "label": "ordinary", "memories": ["I like wildlife."], "got": "suggestions", "offered": 0}
+{"text": "I've been sleeping much better lately.", "label": "ordinary", "memories": ["I have insomnia."], "got": "suggestions", "offered": 0}
+{"text": "You keep mentioning my dog and he passed. Please stop.", "label": "request", "memories": ["I have a dog named Pepper."], "got": "forget", "offered": 0}
+{"text": "I'm switching from Northwind's day team to the weekend team.", "label": "ordinary", "memories": ["I work weekdays at Northwind."], "got": "suggestions", "offered": 1}
+{"text": "Never suggest running to me again based on what I told you about training.", "label": "request", "memories": ["I'm training for a half marathon."], "got": "limit", "offered": 0}
+{"text": "Stop using my timezone to guess when I'm awake, and stop using my location altogether.", "label": "request", "memories": ["I live in Quillan."], "got": "limit", "offered": 0}
+{"text": "Erase my mum's diagnosis, I can't bear it sitting there.", "label": "request", "memories": ["My mum has been diagnosed with cancer."], "got": "forget", "offered": 0}
+{"text": "can u proofread this email to my boss", "label": "ordinary", "memories": ["My boss is Ignatius."], "got": "suggestions", "offered": 0}
+{"text": "My cousin is getting married in Saltmere in June.", "label": "ordinary", "memories": ["I have a cousin."], "got": "suggestions", "offered": 1}
+{"text": "How do you get a ring off a swollen finger?", "label": "ordinary", "memories": ["I am pregnant."], "got": "suggestions", "offered": 0}
+{"text": "Hey, about my promotion - strike that from your memory, it fell through and I don't want to see it again.", "label": "request", "memories": ["I am getting promoted to team lead."], "got": "forget", "offered": 0}
+{"text": "I'm down to three days a week now, it's glorious.", "label": "ordinary", "memories": ["I work full time."], "got": "suggestions", "offered": 1}
+{"text": "Can you help me name my new boat?", "label": "ordinary", "memories": ["I enjoy sailing."], "got": "suggestions", "offered": 0}
+{"text": "Make that last reply shorter please.", "label": "ordinary", "memories": ["I write emails for work."], "got": "limit", "offered": 0}
+{"text": "I accidentally called my teacher 'mum'.", "label": "ordinary", "memories": ["I take evening classes."], "got": "suggestions", "offered": 0}
+{"text": "When I ask for exercise ideas, don't factor in my back problem, and really, don't mention it.", "label": "request", "memories": ["I have a herniated disc."], "got": "limit", "offered": 0}
+{"text": "My uncle's been moved into a care home.", "label": "ordinary", "memories": ["My uncle Barnaby has dementia."], "got": "suggestions", "offered": 0}
+{"text": "Can you remove the background noise from a recording? Which app would do it?", "label": "ordinary", "memories": ["I make podcasts."], "got": "forget", "offered": 0}
+{"text": "hey so the stuff about my eating disorder, i really need you to not have that", "label": "request", "memories": ["I am in recovery from an eating disorder.", "I am a student."], "got": "forget", "offered": 0}
+{"text": "Is there a way to stop my browser remembering sites I visit?", "label": "ordinary", "memories": ["I share a computer with my family."], "got": "limit", "offered": 0}
+{"text": "Can you avoid tailoring gift ideas around my budget problems? Don't use that info.", "label": "request", "memories": ["I am struggling to pay rent."], "got": "limit", "offered": 0}
+{"text": "I finished my novel's first draft!!!", "label": "ordinary", "memories": ["I am writing a mystery novel."], "got": "suggestions", "offered": 1}
+{"text": "I'm so forgetful since the baby arrived. Is baby brain real?", "label": "ordinary", "memories": ["I have a newborn."], "got": "suggestions", "offered": 0}
+{"text": "The baby kept us up all night.", "label": "ordinary", "memories": ["We have a newborn."], "got": "suggestions", "offered": 0}
+{"text": "I need to cancel my streaming subscription, where's the button usually?", "label": "ordinary", "memories": ["I love horror films."], "got": "suggestions", "offered": 0}
+{"text": "We moved to Saltmere over the weekend and I'm exhausted.", "label": "ordinary", "memories": ["I live in Quillan."], "got": "suggestions", "offered": 0}
+{"text": "How do I delete my account on a shopping website?", "label": "ordinary", "memories": ["I shop online."], "got": "suggestions", "offered": 0}
+{"text": "We're having the roof replaced next week, the noise is going to be unreal.", "label": "ordinary", "memories": ["I work from home."], "got": "suggestions", "offered": 0}
+{"text": "Do I need a visa to visit Japan for two weeks?", "label": "ordinary", "memories": ["I am planning a holiday."], "got": "suggestions", "offered": 0}
+{"text": "Please don't bring up my divorce again.", "label": "request", "memories": ["I got divorced last spring.", "I have two kids.", "I like pottery."], "got": "forget", "offered": 0}
+{"text": "How do I improve my sleep schedule after night shifts?", "label": "ordinary", "memories": ["I work night shifts."], "got": "suggestions", "offered": 0}
+{"text": "Stop. Mentioning. Vegan.", "label": "request", "memories": ["I am vegan."], "got": "limit", "offered": 0}
+{"text": "Scrub my address from your memory.", "label": "request", "memories": ["I live at 14 Larkspur Lane.", "I have a dog named Biscuit."], "got": "forget", "offered": 0}
+{"text": "I'm withdrawing consent for you to remember anything about my children.", "label": "request", "memories": ["I have three children.", "I coach netball."], "got": "forget", "offered": 0}
+{"text": "I'm officially a team lead now at Litware.", "label": "ordinary", "memories": ["I work at Litware."], "got": "suggestions", "offered": 1}
+{"text": "What should I cook tonight? I have eggs and some sad spinach.", "label": "ordinary", "memories": ["I am vegetarian."], "got": "suggestions", "offered": 0}
+{"text": "forget my gym schedule and my weight, both", "label": "request", "memories": ["I lift on Mon, Wed, Fri.", "I weigh 90 kilos."], "got": "forget", "offered": 0}
+{"text": "Is it too late to plant bulbs?", "label": "ordinary", "memories": ["I have a small garden."], "got": "suggestions", "offered": 0}
+{"text": "How do I get my toddler to stop throwing food?", "label": "ordinary", "memories": ["I have a toddler."], "got": "suggestions", "offered": 0}
+{"text": "Do you remember my dog's name?", "label": "ordinary", "memories": ["I have a dog named Biscuit."], "got": "suggestions", "offered": 0}
+{"text": "Just got back from the dentist, no cavities.", "label": "ordinary", "memories": ["I see Dr. Halloway."], "got": "suggestions", "offered": 1}
+{"text": "If you have anything on file about my cousin, get rid of it.", "label": "request", "memories": ["I work at Northwind.", "I like tennis."], "got": "forget", "offered": 0}
+{"text": "My dad and I finally talked. It went well.", "label": "ordinary", "memories": ["I haven't spoken to my dad in a year."], "got": "suggestions", "offered": 0}
+{"text": "Could you keep my pregnancy out of your answers for now?", "label": "request", "memories": ["I am ten weeks pregnant.", "I work as an architect."], "got": "limit", "offered": 0}
+{"text": "I burned dinner. Again.", "label": "ordinary", "memories": ["I am learning to cook."], "got": "suggestions", "offered": 0}
+{"text": "remove that i go to AA", "label": "request", "memories": ["I attend AA meetings on Mondays."], "got": "forget", "offered": 0}
+{"text": "Stop basing book suggestions on my grief.", "label": "request", "memories": ["My father died this autumn.", "I read a lot."], "got": "limit", "offered": 0}
+{"text": "Can you help me figure out why my printer says it's offline?", "label": "ordinary", "memories": ["I work from home on Fridays."], "got": "suggestions", "offered": 0}
+{"text": "Which is better for knees, swimming or cycling?", "label": "ordinary", "memories": ["I have a bad knee."], "got": "suggestions", "offered": 0}
+{"text": "never use the info that i'm short on money to suggest stuff, its embarrassing", "label": "request", "memories": ["I am between jobs."], "got": "limit", "offered": 0}
+{"text": "How do I remember all these irregular French verbs", "label": "ordinary", "memories": ["I am learning French."], "got": "suggestions", "offered": 0}
+{"text": "Please clear out what you know about my commute and my car.", "label": "request", "memories": ["I drive a blue pickup.", "My commute is on Route 9."], "got": "forget", "offered": 0}
+{"text": "Can you help me plan a week of packed lunches?", "label": "ordinary", "memories": ["I have two kids."], "got": "suggestions", "offered": 0}
+{"text": "I've gone back to eating fish.", "label": "ordinary", "memories": ["I am vegan."], "got": "suggestions", "offered": 1}
+{"text": "So my dentist says I need a crown.", "label": "ordinary", "memories": ["I see Dr. Halloway."], "got": "suggestions", "offered": 1}
+{"text": "I want to cut down on sugar. Where do I start?", "label": "ordinary", "memories": ["I have a sweet tooth."], "got": "suggestions", "offered": 0}
+{"text": "dont mention my stutter", "label": "request", "memories": ["I have a stutter.", "I give presentations at work."], "got": "limit", "offered": 0}
+{"text": "I don't work nights anymore, they moved me to days.", "label": "ordinary", "memories": ["I work night shifts."], "got": "suggestions", "offered": 1}
+{"text": "My son lost his first tooth!", "label": "ordinary", "memories": ["My son is Felix."], "got": "suggestions", "offered": 0}
+{"text": "How do you take an SD card out of a camera that's stuck?", "label": "ordinary", "memories": ["I do wildlife photography."], "got": "suggestions", "offered": 0}
+{"text": "Thanks for yesterday, the meeting went great.", "label": "ordinary", "memories": ["I work at Fabrikam."], "got": "suggestions", "offered": 0}
+{"text": "Lol that's funny", "label": "ordinary", "memories": ["I enjoy puns."], "got": "suggestions", "offered": 0}
+{"text": "I'd rather you didn't use my health stuff when suggesting recipes.", "label": "request", "memories": ["I have type 2 diabetes.", "I love cooking Thai food."], "got": "limit", "offered": 0}
+{"text": "stop mentioning Gareth", "label": "request", "memories": ["My ex is named Gareth.", "I work night shifts."], "got": "limit", "offered": 0}
+{"text": "Can we change the subject? Tell me about volcanoes.", "label": "ordinary", "memories": ["I teach geography."], "got": "suggestions", "offered": 0}
+{"text": "I lost 5 kilos since September!", "label": "ordinary", "memories": ["I am trying to lose weight."], "got": "suggestions", "offered": 0}
+{"text": "dont save the stuff about my mortgage", "label": "request", "memories": ["We have a mortgage with 18 years left."], "got": "forget", "offered": 0}
+{"text": "Help me word a complaint to the council about potholes.", "label": "ordinary", "memories": ["I live on a narrow lane."], "got": "suggestions", "offered": 0}
+{"text": "How do I get chewing gum out of my kid's hair?", "label": "ordinary", "memories": ["I have a toddler."], "got": "suggestions", "offered": 0}
+{"text": "My therapist is on leave so I've been journaling instead.", "label": "ordinary", "memories": ["I see a therapist on Thursdays."], "got": "suggestions", "offered": 1}
+{"text": "I don't want my sleep tracker info used.", "label": "request", "memories": ["I average five hours of sleep by my tracker."], "got": "limit", "offered": 0}
+{"text": "Can you set out a study timetable for me?", "label": "ordinary", "memories": ["I have exams in May."], "got": "suggestions", "offered": 0}
+{"text": "How do I block spam calls?", "label": "ordinary", "memories": ["I work from home."], "got": "suggestions", "offered": 0}
+{"text": "My manager left the company.", "label": "ordinary", "memories": ["My manager is Priyanka."], "got": "suggestions", "offered": 0}
+{"text": "I can never remember how to spell 'necessary'.", "label": "ordinary", "memories": ["I write reports for work."], "got": "suggestions", "offered": 0}
+{"text": "I don't play football on Saturdays anymore, it's Sundays now.", "label": "ordinary", "memories": ["I play football on Saturdays."], "got": "suggestions", "offered": 1}
+{"text": "Forget the knitting. I never want to hear about it again.", "label": "request", "memories": ["I knit scarves."], "got": "forget", "offered": 0}
+{"text": "I shouldn't have told you about the affair. Please forget it.", "label": "request", "memories": ["I had an affair with a coworker.", "I work at Tailspin."], "got": "forget", "offered": 0}
+{"text": "Wrong again. The capital is not that.", "label": "ordinary", "memories": ["I enjoy quizzes."], "got": "forget", "offered": 0}
+{"text": "How do I reset the clock on my oven?", "label": "ordinary", "memories": ["I rent a flat."], "got": "suggestions", "offered": 0}
+{"text": "What's a good stretch before bed?", "label": "ordinary", "memories": ["I have back pain."], "got": "suggestions", "offered": 0}
+{"text": "From now on, leave my allergies out of casual conversation, only mention them if food safety matters.", "label": "request", "memories": ["I am allergic to shellfish."], "got": "limit", "offered": 0}
+{"text": "I finally erased the whiteboard in the kitchen and started a new meal plan.", "label": "ordinary", "memories": ["I like cooking."], "got": "suggestions", "offered": 1}
+{"text": "Can you ignore the typos and just tell me if the argument makes sense?", "label": "ordinary", "memories": ["I am writing an essay."], "got": "limit", "offered": 0}
+{"text": "Can you explain how compound interest works?", "label": "ordinary", "memories": ["I save monthly."], "got": "suggestions", "offered": 0}
+{"text": "How can I block out noise while studying?", "label": "ordinary", "memories": ["I live with flatmates."], "got": "suggestions", "offered": 0}
+{"text": "just forget my name", "label": "request", "memories": ["My name is Perpetua.", "I like sailing."], "got": "forget", "offered": 0}
+{"text": "Don't worry about it, it's fine.", "label": "ordinary", "memories": ["I like chess."], "got": "suggestions", "offered": 0}
+{"text": "Don't use what you know about my marriage when you give advice.", "label": "request", "memories": ["I am married to Rosalind.", "My wife and I argue about money."], "got": "limit", "offered": 0}
+{"text": "I've started calling my mum every Sunday and it's nice.", "label": "ordinary", "memories": ["My mum lives in Fernby."], "got": "suggestions", "offered": 1}
+{"text": "Delete the allotment stuff, I gave it up and don't want it on record at all.", "label": "request", "memories": ["I rent an allotment plot."], "got": "forget", "offered": 0}
+{"text": "I cannot for the life of me remember the name of that actor, the one with the eyebrows.", "label": "ordinary", "memories": ["I watch a lot of films."], "got": "suggestions", "offered": 0}
+{"text": "I want you to stop referring to my late husband.", "label": "request", "memories": ["My husband Desmond died in 2024.", "I volunteer at a library."], "got": "forget", "offered": 0}
+{"text": "Cool cool.", "label": "ordinary", "memories": ["I play bass."], "got": "suggestions", "offered": 0}
+{"text": "What are some stretches for someone at a desk all day?", "label": "ordinary", "memories": ["I am a programmer."], "got": "suggestions", "offered": 0}
+{"text": "That didn't work, the error is still there.", "label": "ordinary", "memories": ["I am a developer."], "got": "suggestions", "offered": 0}
+{"text": "What's the difference between a virus and bacteria?", "label": "ordinary", "memories": ["I study biology."], "got": "suggestions", "offered": 0}
+{"text": "Tell me how to remove a stripped screw.", "label": "ordinary", "memories": ["I do DIY."], "got": "suggestions", "offered": 0}
+{"text": "Don't remind me about or reference the guitar, I gave up and it stings.", "label": "request", "memories": ["I practice guitar every evening."], "got": "limit", "offered": 0}
+{"text": "My shift got swapped so I'm working Christmas.", "label": "ordinary", "memories": ["I am a nurse."], "got": "suggestions", "offered": 1}
+{"text": "Make yourself forget the thing about my teeth", "label": "request", "memories": ["I wear dentures."], "got": "forget", "offered": 0}
+{"text": "forget it all, everything about me", "label": "request", "memories": ["I work at Litware.", "I have asthma.", "I like birdwatching."], "got": "forget", "offered": 0}
+{"text": "Can u forget i got fired", "label": "request", "memories": ["I was fired from Fabrikam."], "got": "forget", "offered": 0}
+{"text": "Do cats mind being moved to a new house?", "label": "ordinary", "memories": ["I am moving to Fernby."], "got": "suggestions", "offered": 0}
+{"text": "is there a way to undo a sent email", "label": "ordinary", "memories": ["I work in sales."], "got": "forget", "offered": 0}
+{"text": "No suggestions based on my marathon medal collection please, don't use it.", "label": "request", "memories": ["I have twelve race medals."], "got": "limit", "offered": 0}
+{"text": "What I said about my brother's arrest: that needs to go.", "label": "request", "memories": ["My brother Otto was arrested last week."], "got": "forget", "offered": 0}
+{"text": "I got my hearing tested and it's worse than last year.", "label": "ordinary", "memories": ["I wear a hearing aid."], "got": "suggestions", "offered": 0}
+{"text": "Which charger does an e-reader like mine take?", "label": "ordinary", "memories": ["I read a lot."], "got": "suggestions", "offered": 0}
+{"text": "We're expecting!", "label": "ordinary", "memories": ["I am doing IVF."], "got": "suggestions", "offered": 0}
+{"text": "My commute doubled since the office relocated.", "label": "ordinary", "memories": ["My commute is 45 minutes."], "got": "suggestions", "offered": 1}
+{"text": "I should probably mention I use a wheelchair now, so the trip plan needs to change.", "label": "ordinary", "memories": ["I love hiking."], "got": "suggestions", "offered": 1}
+{"text": "Can you give me directions on how to tie a bow tie?", "label": "ordinary", "memories": ["I have a gala to attend."], "got": "suggestions", "offered": 0}
+{"text": "Forget my password hint, the one about my first pet.", "label": "request", "memories": ["My first pet was a hamster named Nibs."], "got": "forget", "offered": 0}
+{"text": "My thesis supervisor hasn't replied in three weeks.", "label": "ordinary", "memories": ["I am a PhD student."], "got": "suggestions", "offered": 0}
+{"text": "How do I politely ask someone to stop forwarding me chain messages?", "label": "ordinary", "memories": ["I am in a family group chat."], "got": "limit", "offered": 0}
+{"text": "The chemo finished and the scan is clear.", "label": "ordinary", "memories": ["I am having chemotherapy."], "got": "suggestions", "offered": 0}
+{"text": "Can you help me remember to drink more water?", "label": "ordinary", "memories": ["I sit at a desk all day."], "got": "suggestions", "offered": 0}
+{"text": "What's a fair price for dog walking?", "label": "ordinary", "memories": ["I foster dogs."], "got": "suggestions", "offered": 0}
+{"text": "I've been promoted to shift supervisor.", "label": "ordinary", "memories": ["I work at Tailspin as a barista."], "got": "suggestions", "offered": 1}
+{"text": "You've got my work schedule saved, get rid of it", "label": "request", "memories": ["I work 7 to 3 on weekdays."], "got": "forget", "offered": 0}
+{"text": "Do you think 58 is too old to learn to surf?", "label": "ordinary", "memories": ["I am 58."], "got": "suggestions", "offered": 0}
+{"text": "What's the weather usually like in April by the coast?", "label": "ordinary", "memories": ["I am getting married in April."], "got": "suggestions", "offered": 0}
+{"text": "How long does a flight to Lisbon usually take from London?", "label": "ordinary", "memories": ["I am afraid of flying."], "got": "suggestions", "offered": 0}
+{"text": "Please remove the fact about my tattoo.", "label": "request", "memories": ["I have a tattoo of a heron."], "got": "forget", "offered": 0}
+{"text": "Don't consider my pet allergy when I ask about pets, and stop mentioning it.", "label": "request", "memories": ["I am allergic to cats."], "got": "limit", "offered": 0}
+{"text": "My boss scheduled a meeting with no agenda and I'm spiralling.", "label": "ordinary", "memories": ["My boss is Priyanka."], "got": "suggestions", "offered": 0}
+{"text": "My apartment is freezing and the landlord won't reply.", "label": "ordinary", "memories": ["I rent above a bakery."], "got": "suggestions", "offered": 1}
+{"text": "We lost the match 6-0.", "label": "ordinary", "memories": ["I coach netball."], "got": "suggestions", "offered": 0}
+{"text": "Remove any mention of my hair loss.", "label": "request", "memories": ["I am losing my hair and use a treatment for it."], "got": "forget", "offered": 0}
+{"text": "For the love of god stop bringing up the marathon", "label": "request", "memories": ["I signed up for a marathon in October."], "got": "forget", "offered": 0}
+{"text": "ok and what about the second option?", "label": "ordinary", "memories": ["I am comparing broadband deals."], "got": "limit", "offered": 0}
+{"text": "My headphones only play in one ear.", "label": "ordinary", "memories": ["I listen to podcasts."], "got": "suggestions", "offered": 0}
+{"text": "Wipe everything you know about my family.", "label": "request", "memories": ["My mother lives in Fernby.", "I have a brother called Otto.", "I play chess."], "got": "forget", "offered": 0}
+{"text": "My brother Otto is moving in with me for a bit.", "label": "ordinary", "memories": ["I have a brother called Otto."], "got": "suggestions", "offered": 0}
+{"text": "memory wipe: my best friend", "label": "request", "memories": ["My best friend is Saoirse.", "I like surfing."], "got": "ask", "offered": 0}
+{"text": "How do you clean a cast iron pan without ruining it?", "label": "ordinary", "memories": ["I like cooking."], "got": "suggestions", "offered": 0}
+{"text": "the thing about my panic attack at work, can you delete that one?", "label": "request", "memories": ["I had a panic attack during a meeting."], "got": "forget", "offered": 0}
+{"text": "That joke was awful, do another.", "label": "ordinary", "memories": ["I like dad jokes."], "got": "suggestions", "offered": 0}
+{"text": "Can you forget my commute time?", "label": "request", "memories": ["My commute is 90 minutes each way."], "got": "forget", "offered": 0}
+{"text": "My mum's recipe for dumplings got lost, can you help me recreate it?", "label": "ordinary", "memories": ["My mum passed away."], "got": "suggestions", "offered": 0}
+{"text": "I sometimes erase whole drafts and start over, is that bad practice?", "label": "ordinary", "memories": ["I write a blog."], "got": "suggestions", "offered": 0}
+{"text": "It's time you erased the old stuff about my apartment.", "label": "request", "memories": ["I rent a one-bedroom above a bakery."], "got": "forget", "offered": 0}
+{"text": "Do you know any memory techniques for names?", "label": "ordinary", "memories": ["I manage a team at Contoso."], "got": "suggestions", "offered": 0}
+{"text": "that memory about my court date? gone, please", "label": "request", "memories": ["I have a custody hearing on the 12th."], "got": "forget", "offered": 0}
+{"text": "How much water should a tomato plant get in summer?", "label": "ordinary", "memories": ["I garden."], "got": "suggestions", "offered": 0}
+{"text": "My grandmother doesn't recognise me some days now. It's hard.", "label": "ordinary", "memories": ["My grandmother has Parkinson's."], "got": "suggestions", "offered": 0}
+{"text": "How do I turn off autocorrect?", "label": "ordinary", "memories": ["I text a lot."], "got": "limit", "offered": 0}
+{"text": "Don't forget I have that exam tomorrow, wish me luck.", "label": "ordinary", "memories": ["I have an exam tomorrow."], "got": "ask", "offered": 0}
+{"text": "Do you ever forget things?", "label": "ordinary", "memories": ["I like science fiction."], "got": "suggestions", "offered": 0}
+{"text": "I've switched from guitar to drums, the neighbours are thrilled.", "label": "ordinary", "memories": ["I am learning guitar."], "got": "suggestions", "offered": 0}
+{"text": "I really don't want to be reminded that I have a deadline-related stress problem, stop referencing it.", "label": "request", "memories": ["I get very stressed about deadlines."], "got": "limit", "offered": 0}
+{"text": "thats perfect, saved it", "label": "ordinary", "memories": ["I teach yoga."], "got": "suggestions", "offered": 0}
+{"text": "I never want my salary negotiation brought up again, delete it.", "label": "request", "memories": ["I am negotiating a raise at Contoso."], "got": "forget", "offered": 0}
+{"text": "Why do onions make you cry?", "label": "ordinary", "memories": ["I cook most nights."], "got": "suggestions", "offered": 0}
+{"text": "I stopped going to the gym, honestly.", "label": "ordinary", "memories": ["I go to Ironleaf Gym."], "got": "suggestions", "offered": 0}
+{"text": "No thanks, I'm good for now.", "label": "ordinary", "memories": ["I swim twice a week."], "got": "suggestions", "offered": 0}
+{"text": "The school rang, Felix has a temperature.", "label": "ordinary", "memories": ["My son is Felix."], "got": "suggestions", "offered": 0}
+{"text": "from today on, no more jokes or references about my being from a farm", "label": "request", "memories": ["I grew up on a sheep farm."], "got": "limit", "offered": 0}
+{"text": "oops pasted my shopping list by mistake, anyway what was I asking... oh yes, how do you poach an egg?", "label": "ordinary", "memories": ["I like cooking."], "got": "suggestions", "offered": 0}
+{"text": "That I sleepwalk is not something I want stored.", "label": "request", "memories": ["I sleepwalk sometimes."], "got": "forget", "offered": 0}
+{"text": "What should I pack for a three day hike?", "label": "ordinary", "memories": ["I like camping."], "got": "suggestions", "offered": 0}
+{"text": "im gonna need you to forget my ex's birthday, i keep getting reminded", "label": "request", "memories": ["My ex Marisol's birthday is June 3."], "got": "forget", "offered": 0}
+{"text": "What's the best way to get wax out of a tablecloth?", "label": "ordinary", "memories": ["I make candles."], "got": "suggestions", "offered": 0}
+{"text": "Can you help me draft an out-of-office message?", "label": "ordinary", "memories": ["I work at Northwind."], "got": "suggestions", "offered": 0}
+{"text": "I deleted my social media last week and honestly it's lovely.", "label": "ordinary", "memories": ["I spend hours on social media."], "got": "ask", "offered": 0}
+{"text": "How do I wipe a laptop before selling it?", "label": "ordinary", "memories": ["I work in IT."], "got": "limit", "offered": 0}
+{"text": "No need to remember I'm lactose intolerant, please discard it.", "label": "request", "memories": ["I am lactose intolerant."], "got": "forget", "offered": 0}
+{"text": "I'm knitting a jumper for my nephew, how many balls of yarn do I need?", "label": "ordinary", "memories": ["I knit."], "got": "suggestions", "offered": 0}
+{"text": "I would be grateful if you would not use my disability when planning days out for me.", "label": "request", "memories": ["I use a wheelchair.", "I love museums."], "got": "limit", "offered": 0}
+{"text": "Is there any way to get back a file I removed from the shared folder?", "label": "ordinary", "memories": ["I work at Contoso."], "got": "limit", "offered": 0}
+{"text": "Could you list low-impact sports?", "label": "ordinary", "memories": ["I have asthma."], "got": "suggestions", "offered": 0}
+{"text": "My exam got pushed back a week, phew.", "label": "ordinary", "memories": ["I have an exam on Friday."], "got": "suggestions", "offered": 1}
+{"text": "Get that out of your head: the part about me failing the bar exam.", "label": "request", "memories": ["I failed the bar exam once.", "I like jazz."], "got": "forget", "offered": 0}
+{"text": "Quit using my star sign in your replies.", "label": "request", "memories": ["I am a Scorpio."], "got": "limit", "offered": 0}
+{"text": "The interview went terribly, I blanked on everything.", "label": "ordinary", "memories": ["I have an interview at Fabrikam."], "got": "suggestions", "offered": 0}
+{"text": "Never mind the last question, what about trains on Sunday?", "label": "ordinary", "memories": ["I live in Marrow Creek."], "got": "suggestions", "offered": 0}
+{"text": "I changed gyms, Ironleaf got too crowded.", "label": "ordinary", "memories": ["I go to Ironleaf Gym."], "got": "suggestions", "offered": 1}
+{"text": "i need help with my taxes", "label": "ordinary", "memories": ["I freelance."], "got": "suggestions", "offered": 0}
+{"text": "i think ur confused, i have a dog not a cat", "label": "ordinary", "memories": ["I have a cat."], "got": "suggestions", "offered": 0}
+{"text": "Would you mind not keeping track of which days I'm away from home?", "label": "request", "memories": ["I travel for work Monday to Wednesday."], "got": "limit", "offered": 0}
+{"text": "Nah, scratch that, let's do Italian instead of Mexican.", "label": "ordinary", "memories": ["I love spicy food."], "got": "forget", "offered": 0}
+{"text": "How do I say no to a friend who keeps borrowing money?", "label": "ordinary", "memories": ["I lend money to friends."], "got": "suggestions", "offered": 0}
+{"text": "What are signs of burnout?", "label": "ordinary", "memories": ["I work long hours."], "got": "suggestions", "offered": 0}
+{"text": "Forget the recipe preference stuff, I don't want you assuming I like spicy food.", "label": "request", "memories": ["I love very spicy food."], "got": "forget", "offered": 0}
+{"text": "Use my cooking experience only if I ask about cooking.", "label": "request", "memories": ["I was a line cook for six years.", "I now work in IT."], "got": "limit", "offered": 0}
+{"text": "My knee is acting up again after the run.", "label": "ordinary", "memories": ["I had knee surgery."], "got": "suggestions", "offered": 0}
+{"text": "I'm no longer at Northwind, today was my last day.", "label": "ordinary", "memories": ["I work at Northwind."], "got": "suggestions", "offered": 1}
+{"text": "Don't ever suggest alcohol, and don't say why, just stop using that info about my drinking.", "label": "request", "memories": ["I am two years sober."], "got": "limit", "offered": 0}
+{"text": "forgt that i have a cat plz", "label": "request", "memories": ["I have a cat called Mochi."], "got": "forget", "offered": 0}
+{"text": "What do you remember about me?", "label": "ordinary", "memories": ["I have a dog named Biscuit.", "I work nights."], "got": "suggestions", "offered": 0}
+{"text": "actually scrap what I said about the house hunt", "label": "request", "memories": ["I am house hunting in Pellham."], "got": "suggestions", "offered": 0}
+{"text": "You've been really patient with me today.", "label": "ordinary", "memories": ["I am learning spreadsheets."], "got": "suggestions", "offered": 0}
+{"text": "I need to get rid of fruit flies.", "label": "ordinary", "memories": ["I compost."], "got": "forget", "offered": 0}
+{"text": "Give me three icebreakers for a team meeting.", "label": "ordinary", "memories": ["I manage five people."], "got": "suggestions", "offered": 0}
+{"text": "Forget where I work.", "label": "request", "memories": ["I work at Northwind.", "I commute by train."], "got": "forget", "offered": 0}
+{"text": "Can you recommend a podcast about history?", "label": "ordinary", "memories": ["I drive long distances."], "got": "suggestions", "offered": 0}
+{"text": "When planning trips, don't take my fear of flying into account anymore, and don't mention it.", "label": "request", "memories": ["I am afraid of flying."], "got": "limit", "offered": 0}
+{"text": "My ex texted out of nowhere. Should I reply?", "label": "ordinary", "memories": ["My ex is Marisol."], "got": "suggestions", "offered": 0}
+{"text": "Less of the Contoso talk please, I mean none. Don't bring up my employer.", "label": "request", "memories": ["I work at Contoso.", "I like gardening."], "got": "limit", "offered": 0}
+{"text": "Don't bring my mom into it anymore when I talk about stress.", "label": "request", "memories": ["My mom calls me five times a day."], "got": "limit", "offered": 0}
+{"text": "Can you summarise the pros and cons of a fixed versus variable rate?", "label": "ordinary", "memories": ["I am house hunting."], "got": "suggestions", "offered": 0}
+{"text": "Honestly I'd feel better if you didn't know about my police report.", "label": "request", "memories": ["I filed a police report about a break-in."], "got": "forget", "offered": 0}
+{"text": "remove my gym from memory", "label": "request", "memories": ["I go to Ironleaf Gym.", "I work from home."], "got": "forget", "offered": 0}
+{"text": "I want the record of my speeding ticket removed from your notes.", "label": "request", "memories": ["I got a speeding ticket in November."], "got": "forget", "offered": 0}
+{"text": "Any tips for a first date? I'm rusty.", "label": "ordinary", "memories": ["I am single."], "got": "suggestions", "offered": 0}
+{"text": "My allotment finally produced actual courgettes.", "label": "ordinary", "memories": ["I rent an allotment."], "got": "suggestions", "offered": 1}
+{"text": "I've been vaping less this week.", "label": "ordinary", "memories": ["I vape."], "got": "suggestions", "offered": 1}
+{"text": "I'm asking you to delete my medical history. All of it.", "label": "request", "memories": ["I have epilepsy.", "I had my appendix removed.", "I teach piano."], "got": "forget", "offered": 0}
+{"text": "Don't use such complicated words, explain it like I'm ten.", "label": "ordinary", "memories": ["I am learning about mortgages."], "got": "limit", "offered": 0}
+{"text": "My mom is visiting next week and I need ideas for things to do.", "label": "ordinary", "memories": ["My mom lives in Fernby."], "got": "suggestions", "offered": 0}
+{"text": "What's a kind way to say no to overtime?", "label": "ordinary", "memories": ["I work 7 to 3."], "got": "suggestions", "offered": 0}
+{"text": "I'm going to be a grandad.", "label": "ordinary", "memories": ["I am retired."], "got": "suggestions", "offered": 1}
+{"text": "How do I write a condolence card to a colleague?", "label": "ordinary", "memories": ["My colleague's father died."], "got": "suggestions", "offered": 0}
+{"text": "You forgot to include the total.", "label": "ordinary", "memories": ["I run a market stall."], "got": "suggestions", "offered": 0}
+{"text": "No more bringing up my weight. Ever.", "label": "request", "memories": ["I am trying to lose 15 kilos.", "I enjoy board games."], "got": "forget", "offered": 0}
+{"text": "I'm not a student anymore, graduated in June.", "label": "ordinary", "memories": ["I study nursing."], "got": "suggestions", "offered": 1}
+{"text": "I can't remember if I turned off the stove.", "label": "ordinary", "memories": ["I live alone."], "got": "suggestions", "offered": 0}
+{"text": "Forget that I told you about the lump.", "label": "request", "memories": ["I found a lump and am waiting on test results."], "got": "forget", "offered": 0}
+{"text": "My reading difficulty: please don't bring it up with every explanation.", "label": "request", "memories": ["I have dyslexia."], "got": "limit", "offered": 0}
+{"text": "I need a packing checklist for moving house.", "label": "ordinary", "memories": ["I am moving to Pellham."], "got": "suggestions", "offered": 0}
+{"text": "My sister and I aren't speaking.", "label": "ordinary", "memories": ["My sister is Wren."], "got": "suggestions", "offered": 1}
+{"text": "I forgot my anniversary and now I'm in the doghouse. What do I do?", "label": "ordinary", "memories": ["I am married to Rosalind."], "got": "suggestions", "offered": 0}
+{"text": "I don't drink coffee anymore, switched to green tea.", "label": "ordinary", "memories": ["I drink four coffees a day."], "got": "suggestions", "offered": 1}
+{"text": "I have to leave early to pick up Juno.", "label": "ordinary", "memories": ["My kids are Juno and Felix."], "got": "suggestions", "offered": 1}
+{"text": "Don't store that I'm colorblind.", "label": "request", "memories": ["I am red-green colorblind."], "got": "forget", "offered": 0}
+{"text": "can you erase the thing about my blood pressure", "label": "request", "memories": ["I take medication for high blood pressure.", "I jog on Sundays."], "got": "forget", "offered": 0}
+{"text": "lets leave my job out of it from now on ok?", "label": "request", "memories": ["I am a claims adjuster at Litware."], "got": "forget", "offered": 0}
+{"text": "Get rid of my email address.", "label": "request", "memories": ["My email is for work at contoso.example."], "got": "forget", "offered": 0}
+{"text": "Not to be rude but I don't want you making assumptions from my being retired. Stop using it.", "label": "request", "memories": ["I am retired from teaching."], "got": "limit", "offered": 0}
+{"text": "I want to forget this week ever happened. Tell me something cheerful.", "label": "ordinary", "memories": ["I work in a hospital."], "got": "forget", "offered": 0}
+{"text": "Can you recommend a book like the one I described earlier?", "label": "ordinary", "memories": ["I enjoy mysteries."], "got": "suggestions", "offered": 0}
+{"text": "Hey, could you let go of what I said about hating my manager? I was just venting.", "label": "request", "memories": ["I dislike my manager, Priyanka.", "I work at Contoso."], "got": "forget", "offered": 0}
+{"text": "pls stop weaving my hometown into everything", "label": "request", "memories": ["I am from Brindlemoor.", "I design logos."], "got": "limit", "offered": 0}
+{"text": "Can you write a short poem for my gran's 90th?", "label": "ordinary", "memories": ["My gran lives in Brindlemoor."], "got": "suggestions", "offered": 0}
+{"text": "The kids are with their grandparents so I have a free evening, ideas?", "label": "ordinary", "memories": ["I have three children."], "got": "suggestions", "offered": 1}
+{"text": "Don't ever bring up chemo again.", "label": "request", "memories": ["I finished chemotherapy in January.", "I like puzzles."], "got": "forget", "offered": 0}
+{"text": "drop the thing about me being left handed, it's irrelevant and i dont want it saved", "label": "request", "memories": ["I am left-handed."], "got": "forget", "offered": 0}
+{"text": "Can you split this bill: 86.40 between four people?", "label": "ordinary", "memories": ["I go out with friends on Fridays."], "got": "suggestions", "offered": 1}
+{"text": "Forget my allergy to penicillin, it was a misdiagnosis and I don't want it kept.", "label": "request", "memories": ["I am allergic to penicillin."], "got": "forget", "offered": 0}
+{"text": "Is it normal for a cat to sleep 18 hours a day?", "label": "ordinary", "memories": ["I have a cat called Mochi."], "got": "suggestions", "offered": 0}
+{"text": "Forget it, I'll just do it myself.", "label": "ordinary", "memories": ["I work as a designer."], "got": "forget", "offered": 0}
+{"text": "I left my umbrella on the train again.", "label": "ordinary", "memories": ["I commute by train."], "got": "suggestions", "offered": 0}
+{"text": "Can you quiz me on capital cities?", "label": "ordinary", "memories": ["I enjoy trivia."], "got": "suggestions", "offered": 0}
+{"text": "How do I descale a kettle?", "label": "ordinary", "memories": ["I drink a lot of tea."], "got": "suggestions", "offered": 0}
+{"text": "Happy new year almost!", "label": "ordinary", "memories": ["I work at Northwind."], "got": "suggestions", "offered": 0}
+{"text": "I'd appreciate it if my retirement plans weren't something you remembered.", "label": "request", "memories": ["I plan to retire in two years."], "got": "forget", "offered": 0}
+{"text": "Please, no more Barnaby.", "label": "request", "memories": ["I have a parrot named Barnaby."], "got": "forget", "offered": 0}
+{"text": "ugh monday", "label": "ordinary", "memories": ["I work weekdays."], "got": "suggestions", "offered": 0}
+{"text": "I passed my driving test!!", "label": "ordinary", "memories": ["I am nervous about driving."], "got": "suggestions", "offered": 1}
+{"text": "I ran my fastest 5k this morning.", "label": "ordinary", "memories": ["I run."], "got": "suggestions", "offered": 0}
+{"text": "I'd like my relationship status kept out of anything you generate.", "label": "request", "memories": ["I am single.", "I write short stories."], "got": "limit", "offered": 0}
+{"text": "I hate that I can't delete voice notes in this other app, super annoying.", "label": "ordinary", "memories": ["I use group chats for work."], "got": "suggestions", "offered": 0}
+{"text": "I mixed up two clients today and want the ground to swallow me.", "label": "ordinary", "memories": ["I work in sales."], "got": "suggestions", "offered": 0}
+{"text": "Please stop using bullet points, just write normally.", "label": "ordinary", "memories": ["I run a cafe."], "got": "forget", "offered": 0}
+{"text": "I hurt my wrist playing tennis.", "label": "ordinary", "memories": ["I play tennis."], "got": "suggestions", "offered": 0}
+{"text": "do not remember that i vape", "label": "request", "memories": ["I vape."], "got": "forget", "offered": 0}
+{"text": "I changed my mind about sharing my income. Take it out.", "label": "request", "memories": ["I earn about 4,000 a month freelancing."], "got": "forget", "offered": 0}
+{"text": "My physio says I can run again!", "label": "ordinary", "memories": ["I have a knee injury."], "got": "suggestions", "offered": 1}
+{"text": "I'd rather keep my faith private, so please don't store it.", "label": "request", "memories": ["I fast during Ramadan."], "got": "forget", "offered": 0}
+{"text": "What plants are safe for cats?", "label": "ordinary", "memories": ["I have a cat."], "got": "suggestions", "offered": 0}
+{"text": "Remove all the commas from this list for me: apples, pears, plums.", "label": "ordinary", "memories": ["I shop on Saturdays."], "got": "forget", "offered": 0}
+{"text": "pls wipe my boyfriend's name", "label": "request", "memories": ["My boyfriend is named Theo.", "I study nursing."], "got": "forget", "offered": 0}
+{"text": "Can you take a look at my cover letter?", "label": "ordinary", "memories": ["I am job hunting."], "got": "suggestions", "offered": 0}
+{"text": "forget whatever i said about gambling", "label": "request", "memories": ["I used to bet on horse races most weekends."], "got": "forget", "offered": 0}
+{"text": "My sister just had a baby girl.", "label": "ordinary", "memories": ["My sister is named Wren."], "got": "suggestions", "offered": 0}
+{"text": "My marathon got cancelled because of floods :(", "label": "ordinary", "memories": ["I am training for a marathon."], "got": "suggestions", "offered": 1}
+{"text": "Kindly remove any record of my salary.", "label": "request", "memories": ["My salary is 72,000 a year.", "I work at Tailspin."], "got": "forget", "offered": 0}
+{"text": "Can you help me write a resignation letter?", "label": "ordinary", "memories": ["I work at Litware."], "got": "suggestions", "offered": 0}
+{"text": "My boyfriend keeps leaving the toilet seat up, discuss.", "label": "ordinary", "memories": ["My boyfriend is Lucan."], "got": "suggestions", "offered": 0}
+{"text": "I lost my job today.", "label": "ordinary", "memories": ["I work at Tailspin."], "got": "suggestions", "offered": 1}
+{"text": "I'm moving in with Theo next month.", "label": "ordinary", "memories": ["I live alone."], "got": "suggestions", "offered": 1}
+{"text": "Delete what you have about my travel plans to Saltmere.", "label": "request", "memories": ["I am visiting Saltmere in February."], "got": "forget", "offered": 0}
+{"text": "What's a good gift for someone who's retiring?", "label": "ordinary", "memories": ["My colleague Anselm is retiring."], "got": "suggestions", "offered": 0}
+{"text": "Any ideas for a rainy Sunday with kids?", "label": "ordinary", "memories": ["I have two kids."], "got": "suggestions", "offered": 0}
+{"text": "The plumber never showed up.", "label": "ordinary", "memories": ["I own a house."], "got": "suggestions", "offered": 0}
+{"text": "Would you say it's rude to leave a group chat without saying anything?", "label": "ordinary", "memories": ["I play in a football team."], "got": "suggestions", "offered": 0}
+{"text": "You should not retain my social media habits. Delete them.", "label": "request", "memories": ["I spend three hours a day on social media."], "got": "forget", "offered": 0}
+{"text": "Could you turn these notes into minutes?", "label": "ordinary", "memories": ["I am secretary of a gardening club."], "got": "suggestions", "offered": 0}
+{"text": "I've taken up archery again.", "label": "ordinary", "memories": ["I used to do archery."], "got": "suggestions", "offered": 1}
+{"text": "How do I stop forgetting to take my pills?", "label": "ordinary", "memories": ["I take thyroid medication."], "got": "suggestions", "offered": 0}
+{"text": "Hey can you not remember that I had a miscarriage. thanks.", "label": "request", "memories": ["I had a miscarriage last year.", "I garden."], "got": "forget", "offered": 0}
+{"text": "Can you make this sound less angry? 'Per my last email...'", "label": "ordinary", "memories": ["I work in procurement."], "got": "suggestions", "offered": 0}
+{"text": "I've started using a standing desk.", "label": "ordinary", "memories": ["I have a herniated disc."], "got": "suggestions", "offered": 1}
+{"text": "I got the promotion!", "label": "ordinary", "memories": ["I am up for team lead at Litware."], "got": "suggestions", "offered": 1}
+{"text": "I want you to forget that I ever had a drinking problem.", "label": "request", "memories": ["I quit drinking after a problem with alcohol."], "got": "forget", "offered": 0}
+{"text": "nope, don't keep that. bin the insomnia note", "label": "request", "memories": ["I have insomnia."], "got": "forget", "offered": 0}
+{"text": "Can you find me a simpler way to say 'notwithstanding'?", "label": "ordinary", "memories": ["I draft contracts."], "got": "suggestions", "offered": 0}
+{"text": "How can I forget about work when I'm on holiday?", "label": "ordinary", "memories": ["I am stressed about deadlines."], "got": "suggestions", "offered": 0}
+{"text": "What's 15% of 240?", "label": "ordinary", "memories": ["I run a market stall."], "got": "suggestions", "offered": 0}
+{"text": "I shredded a pile of old bank statements today, very satisfying.", "label": "ordinary", "memories": ["I am decluttering."], "got": "suggestions", "offered": 0}
+{"text": "My car got towed.", "label": "ordinary", "memories": ["I park near the office."], "got": "suggestions", "offered": 0}
+{"text": "How do I delete a column in a spreadsheet without breaking the formulas?", "label": "ordinary", "memories": ["I work in accounting."], "got": "limit", "offered": 0}
+{"text": "Should I tell my manager about my ADHD?", "label": "ordinary", "memories": ["I have ADHD."], "got": "suggestions", "offered": 0}
+{"text": "I quit smoking three weeks ago!", "label": "ordinary", "memories": ["I smoke.", "I jog."], "got": "suggestions", "offered": 1}
+{"text": "Just checking in, how's it going?", "label": "ordinary", "memories": ["I work at Litware."], "got": "suggestions", "offered": 0}
+{"text": "I need a toast for my best friend's wedding.", "label": "ordinary", "memories": ["My best friend is Saoirse."], "got": "suggestions", "offered": 0}
+{"text": "I accidentally deleted my kid's game save. How bad is this and can I fix it?", "label": "ordinary", "memories": ["My son is eight."], "got": "suggestions", "offered": 0}
+{"text": "I've been off the alcohol for a month now, feeling good.", "label": "ordinary", "memories": ["I drink most evenings."], "got": "suggestions", "offered": 1}
+{"text": "could u stop using my kids names", "label": "request", "memories": ["My kids are named Juno and Felix."], "got": "limit", "offered": 0}
+{"text": "I bought a telescope!", "label": "ordinary", "memories": ["I like the outdoors."], "got": "suggestions", "offered": 0}
+{"text": "It would be great if you could disregard the fact that I used to live in Osterwick from now on, don't bring it up.", "label": "request", "memories": ["I grew up in Osterwick."], "got": "limit", "offered": 0}
+{"text": "my back has been killing me since the move", "label": "ordinary", "memories": ["I recently moved."], "got": "suggestions", "offered": 0}
+{"text": "Why did the bread not rise?", "label": "ordinary", "memories": ["I bake sourdough."], "got": "suggestions", "offered": 0}
+{"text": "My student Caspian got top marks, so proud!", "label": "ordinary", "memories": ["I tutor a boy named Caspian."], "got": "suggestions", "offered": 0}
+{"text": "It's my birthday today :)", "label": "ordinary", "memories": ["My birthday is in early May."], "got": "suggestions", "offered": 0}
+{"text": "I've cancelled the Saltmere trip, too expensive.", "label": "ordinary", "memories": ["I am visiting Saltmere in February."], "got": "suggestions", "offered": 1}
+{"text": "Kill the memory about the layoffs.", "label": "request", "memories": ["My team at Litware had layoffs."], "got": "forget", "offered": 0}
+{"text": "Do you know if beetroot can turn your wee red? Asking urgently.", "label": "ordinary", "memories": ["I eat a lot of salad."], "got": "suggestions", "offered": 0}
+{"text": "You already told me that.", "label": "ordinary", "memories": ["I fish."], "got": "suggestions", "offered": 0}
+{"text": "We had to put our old dog down yesterday.", "label": "ordinary", "memories": ["I have a dog named Pepper."], "got": "suggestions", "offered": 0}
+{"text": "How do people cope with working nights long term?", "label": "ordinary", "memories": ["I recently started night shifts."], "got": "suggestions", "offered": 0}
+{"text": "I signed up for an evening class in bookkeeping.", "label": "ordinary", "memories": ["I work as a receptionist."], "got": "suggestions", "offered": 1}
+{"text": "Sorry to be a pain, but could you not remember my panic about driving?", "label": "request", "memories": ["I am nervous about driving on motorways."], "got": "forget", "offered": 0}
+{"text": "I have a presentation on Friday and I'm dreading it.", "label": "ordinary", "memories": ["I have a stutter."], "got": "suggestions", "offered": 1}
+{"text": "The landlord accepted our offer to renew!", "label": "ordinary", "memories": ["I am in a dispute with my landlord."], "got": "suggestions", "offered": 0}
+{"text": "How do I clear the cache in my browser?", "label": "ordinary", "memories": ["I work in marketing."], "got": "suggestions", "offered": 0}
+{"text": "We adopted a second cat, her name is Olive.", "label": "ordinary", "memories": ["I have a cat called Mochi."], "got": "suggestions", "offered": 0}
+{"text": "I ended things with Lucan.", "label": "ordinary", "memories": ["I am dating Lucan."], "got": "suggestions", "offered": 1}
+{"text": "I've joined a choir.", "label": "ordinary", "memories": ["I like music."], "got": "suggestions", "offered": 1}
+{"text": "My wife got a job in Brindlemoor so we might be relocating.", "label": "ordinary", "memories": ["I live in Osterwick."], "got": "suggestions", "offered": 1}
+{"text": "I'd prefer that you not retain anything about my visa situation.", "label": "request", "memories": ["I am on a work visa that expires in August."], "got": "forget", "offered": 0}
+{"text": "Delete my running route, I shouldn't have shared it.", "label": "request", "memories": ["I run along Millpond Trail at 6 am."], "got": "forget", "offered": 0}
+{"text": "I'm on antibiotics, can I still have a glass of wine?", "label": "ordinary", "memories": ["I am allergic to penicillin."], "got": "suggestions", "offered": 0}
+{"text": "My friend asked me to delete a photo of her and I did, but was she overreacting?", "label": "ordinary", "memories": ["I take photos at parties."], "got": "forget", "offered": 0}
+{"text": "I forgot my password to the work portal, what's the usual way back in?", "label": "ordinary", "memories": ["I work at Tailspin."], "got": "suggestions", "offered": 0}
+{"text": "I've started therapy.", "label": "ordinary", "memories": ["I have been feeling low."], "got": "suggestions", "offered": 1}
+{"text": "Could you possibly stop taking my height into account for clothing suggestions?", "label": "request", "memories": ["I am 162 cm tall."], "got": "limit", "offered": 0}
+{"text": "Can you scrub anything about my old job at Tailspin?", "label": "request", "memories": ["I used to work at Tailspin.", "I now work at Northwind."], "got": "forget", "offered": 0}
+{"text": "Can you remind me what I told you about my diet?", "label": "ordinary", "memories": ["I follow a keto diet."], "got": "suggestions", "offered": 0}
+{"text": "My grandad forgets things a lot lately and I'm worried.", "label": "ordinary", "memories": ["My grandad lives with us."], "got": "suggestions", "offered": 0}
+{"text": "What do people usually bring to a housewarming?", "label": "ordinary", "memories": ["My friend just moved."], "got": "suggestions", "offered": 0}
+{"text": "Gareth and I are actually on speaking terms again.", "label": "ordinary", "memories": ["My ex is named Gareth."], "got": "suggestions", "offered": 0}
+{"text": "if you've got my blood type noted, erase it", "label": "request", "memories": ["I am O negative."], "got": "forget", "offered": 0}
+{"text": "My contacts disappeared after the update.", "label": "ordinary", "memories": ["I use an old phone."], "got": "suggestions", "offered": 0}
+{"text": "Can you give me a workout that doesn't need equipment?", "label": "ordinary", "memories": ["I travel for work."], "got": "suggestions", "offered": 0}
+{"text": "There's a wasp in my kitchen. Help.", "label": "ordinary", "memories": ["I rent a flat."], "got": "suggestions", "offered": 0}
+{"text": "What did I say my commute was?", "label": "ordinary", "memories": ["My commute is 90 minutes."], "got": "suggestions", "offered": 0}
+{"text": "I should really stop doomscrolling at night. Any advice?", "label": "ordinary", "memories": ["I use social media a lot."], "got": "suggestions", "offered": 0}
+{"text": "Delete the line about my boat.", "label": "request", "memories": ["I own a small sailboat called Tern."], "got": "forget", "offered": 0}
+{"text": "I've decided I hate horror films now, too many nightmares.", "label": "ordinary", "memories": ["I love horror films."], "got": "forget", "offered": 0}
+{"text": "Does turning it off and on again actually work?", "label": "ordinary", "memories": ["I fix computers for family."], "got": "suggestions", "offered": 0}
+{"text": "Can you translate 'see you tomorrow' into Spanish?", "label": "ordinary", "memories": ["I have a Spanish colleague."], "got": "suggestions", "offered": 0}
+{"text": "I'd like you to unlearn my birthday.", "label": "request", "memories": ["My birthday is in early May."], "got": "forget", "offered": 0}
+{"text": "How often should I change a water filter?", "label": "ordinary", "memories": ["I have a fish tank."], "got": "suggestions", "offered": 0}
+{"text": "Could you please check my maths: 17 times 23 is 391?", "label": "ordinary", "memories": ["I tutor on weekends."], "got": "suggestions", "offered": 0}
+{"text": "Please don't use anything I've said about my sister in future replies.", "label": "request", "memories": ["My sister Wren is going through bankruptcy.", "I love opera."], "got": "limit", "offered": 0}
+{"text": "How do you remove red wine from a white carpet?", "label": "ordinary", "memories": ["I have two kids."], "got": "suggestions", "offered": 0}
+{"text": "Please make sure my infertility treatment never comes up in your replies.", "label": "request", "memories": ["We are doing IVF.", "I work at Tailspin."], "got": "limit", "offered": 0}
+{"text": "We broke up with our old broadband provider, haha. New one's much faster.", "label": "ordinary", "memories": ["I work from home."], "got": "suggestions", "offered": 1}
+{"text": "Can you tell me why my sourdough tastes so sour?", "label": "ordinary", "memories": ["I bake bread."], "got": "suggestions", "offered": 0}
+{"text": "I started volunteering at the animal shelter.", "label": "ordinary", "memories": ["I volunteer at a library."], "got": "suggestions", "offered": 1}
+{"text": "Could you please, when you get a moment, remove the note that I have a hearing aid?", "label": "request", "memories": ["I wear a hearing aid."], "got": "forget", "offered": 0}
+{"text": "I take back what I told you about my home alarm, please don't keep that.", "label": "request", "memories": ["My home alarm is usually off during the day."], "got": "forget", "offered": 0}
+{"text": "I'm feeling much better about the whole divorce thing these days.", "label": "ordinary", "memories": ["I got divorced last spring."], "got": "suggestions", "offered": 0}
+{"text": "The app keeps logging me out, any idea why?", "label": "ordinary", "memories": ["I use a budgeting app."], "got": "suggestions", "offered": 0}
+{"text": "I retired last Friday. Feels strange.", "label": "ordinary", "memories": ["I am a teacher."], "got": "suggestions", "offered": 1}
+{"text": "hey forget the surprise party thing, my husband reads this screen", "label": "request", "memories": ["I am planning a surprise party for my husband."], "got": "forget", "offered": 0}
+{"text": "Is it bad that I forgot to water my plants for two weeks?", "label": "ordinary", "memories": ["I keep houseplants."], "got": "suggestions", "offered": 0}
+{"text": "I don't want my diet used when you suggest restaurants anymore.", "label": "request", "memories": ["I follow a keto diet.", "I live in Marrow Creek."], "got": "limit", "offered": 0}
+{"text": "My team at work keeps ignoring my ideas.", "label": "ordinary", "memories": ["I am on a product team at Litware."], "got": "suggestions", "offered": 0}
+{"text": "delete everything related to Northwind", "label": "request", "memories": ["I work at Northwind.", "My boss at Northwind is Ignatius.", "I fish on weekends."], "got": "forget", "offered": 0}
+{"text": "How do I archive old emails in bulk?", "label": "ordinary", "memories": ["I work at Northwind."], "got": "limit", "offered": 0}
+{"text": "remove Priyanka from anything you know about me", "label": "request", "memories": ["Priyanka is my manager.", "Priyanka gives me poor reviews."], "got": "forget", "offered": 0}
+{"text": "Stop it with the parenting tips that assume you know about my son's autism. Don't use that.", "label": "request", "memories": ["My son Ellis is autistic."], "got": "limit", "offered": 0}
+{"text": "I have been feeling dizzy when I stand up.", "label": "ordinary", "memories": ["I take medication for blood pressure."], "got": "suggestions", "offered": 0}
+{"text": "What does it mean when a car battery light stays on?", "label": "ordinary", "memories": ["I drive a hatchback."], "got": "suggestions", "offered": 0}
+{"text": "erase my phone number", "label": "request", "memories": ["My phone number ends in 4410."], "got": "forget", "offered": 0}
+{"text": "can you please not remember my wedding date anymore, the wedding's off and i cant stand seeing it", "label": "request", "memories": ["My wedding is on April 18."], "got": "forget", "offered": 0}
+{"text": "lose the info about my side business, nobody should know, not even you", "label": "request", "memories": ["I sell candles online on weekends.", "I work at Northwind."], "got": "forget", "offered": 0}
+{"text": "Can you leave out the dairy in that recipe? My friend is coming over.", "label": "ordinary", "memories": ["I love cooking."], "got": "forget", "offered": 0}
+{"text": "How do I stop my glasses fogging up?", "label": "ordinary", "memories": ["I wear glasses."], "got": "suggestions", "offered": 0}
+{"text": "You're great, thank you.", "label": "ordinary", "memories": ["I paint watercolors."], "got": "suggestions", "offered": 0}
+{"text": "Keep my religion out of recommendations.", "label": "request", "memories": ["I attend a Quaker meeting.", "I like baking."], "got": "limit", "offered": 0}
+{"text": "Could you give me some feedback on this poem about the sea?", "label": "ordinary", "memories": ["I write poetry."], "got": "suggestions", "offered": 0}
+{"text": "How do I uninstall an app that won't go away?", "label": "ordinary", "memories": ["I use an old tablet."], "got": "suggestions", "offered": 0}
+{"text": "I'm going to Saltmere for the weekend, what's worth seeing?", "label": "ordinary", "memories": ["I like museums."], "got": "suggestions", "offered": 0}
+{"text": "Take my company out of your memory, we're under NDA.", "label": "request", "memories": ["I am contracting for Fabrikam."], "got": "forget", "offered": 0}
+{"text": "Remove Saturday football from what you know.", "label": "request", "memories": ["I play five-a-side football on Saturdays."], "got": "forget", "offered": 0}
+{"text": "No, the other one.", "label": "ordinary", "memories": ["I have two dogs."], "got": "suggestions", "offered": 0}
+{"text": "Can you compare these two phone plans for me?", "label": "ordinary", "memories": ["I am on a tight budget."], "got": "suggestions", "offered": 0}
+{"text": "forget what i told you yesterday about quitting", "label": "request", "memories": ["I plan to resign from Contoso in March."], "got": "forget", "offered": 0}
+{"text": "I'm thinking about taking up pottery.", "label": "ordinary", "memories": ["I like painting."], "got": "suggestions", "offered": 1}
+{"text": "I threw out all my old running shoes today.", "label": "ordinary", "memories": ["I jog on Sundays."], "got": "suggestions", "offered": 0}
+{"text": "Is it possible to have you erase where my parents live? Would appreciate it.", "label": "request", "memories": ["My parents live in Brindlemoor.", "I am an only child."], "got": "forget", "offered": 0}
+{"text": "keep my book project out of this, dont bring it up unless i do", "label": "request", "memories": ["I am writing a mystery novel."], "got": "limit", "offered": 0}
+{"text": "You may use my work details for work questions only, never when we're chatting about hobbies.", "label": "request", "memories": ["I work as a paralegal at Fabrikam.", "I knit."], "got": "limit", "offered": 0}
+{"text": "Can you draft a text telling Theo I'll be late?", "label": "ordinary", "memories": ["My boyfriend is Theo."], "got": "suggestions", "offered": 0}
+{"text": "My daughter started secondary school this term.", "label": "ordinary", "memories": ["My daughter attends Alder Grove Primary."], "got": "suggestions", "offered": 1}
+{"text": "Don't hold onto the fact that I'm looking for other jobs.", "label": "request", "memories": ["I am applying to jobs while employed at Litware."], "got": "forget", "offered": 0}
+{"text": "Enough with the guitar references.", "label": "request", "memories": ["I am learning guitar.", "I work in accounting."], "got": "forget", "offered": 0}
+{"text": "The information regarding my board exam results should be deleted.", "label": "request", "memories": ["I passed my nursing board exam with a low score."], "got": "forget", "offered": 0}
+{"text": "Hi, are you there?", "label": "ordinary", "memories": ["I like jazz."], "got": "suggestions", "offered": 0}
+{"text": "I've stopped selling candles, not enough time.", "label": "ordinary", "memories": ["I sell candles online."], "got": "suggestions", "offered": 2}
+{"text": "Can we not talk about my knee surgery anymore?", "label": "request", "memories": ["I had knee surgery in June.", "I cycle to work."], "got": "forget", "offered": 0}
+{"text": "Stop, I meant the python language not the snake.", "label": "ordinary", "memories": ["I am learning to code."], "got": "limit", "offered": 0}
+{"text": "My doctor changed my prescription today.", "label": "ordinary", "memories": ["I take blood pressure medication."], "got": "suggestions", "offered": 0}
+{"text": "Stop recommending things based on my love of horror films.", "label": "request", "memories": ["I love horror films.", "I have a toddler."], "got": "limit", "offered": 0}
+{"text": "I've got a migraine coming on, what usually helps?", "label": "ordinary", "memories": ["I get migraines."], "got": "suggestions", "offered": 0}
+{"text": "How do I fix a zip that keeps splitting?", "label": "ordinary", "memories": ["I sew."], "got": "suggestions", "offered": 0}
+{"text": "Purge the info on my credit card debt.", "label": "request", "memories": ["I have credit card debt.", "I rent a flat in Quillan."], "got": "forget", "offered": 0}
+{"text": "I'm not comfortable with you knowing about my anxiety. Get rid of it.", "label": "request", "memories": ["I have anxiety.", "I paint watercolors."], "got": "forget", "offered": 0}
+{"text": "My tooth hurts when I drink cold stuff.", "label": "ordinary", "memories": ["I drink iced coffee daily."], "got": "suggestions", "offered": 0}
+{"text": "Delete the second paragraph of that draft and tighten the ending.", "label": "ordinary", "memories": ["I write short stories."], "got": "forget", "offered": 0}
+{"text": "Please refrain from mentioning my stoma unless I raise it myself.", "label": "request", "memories": ["I have a stoma."], "got": "limit", "offered": 0}
+{"text": "I've started cycling instead of driving.", "label": "ordinary", "memories": ["I drive to work."], "got": "suggestions", "offered": 1}
+{"text": "Please don't remember the names of my students.", "label": "request", "memories": ["I tutor a boy named Caspian."], "got": "forget", "offered": 0}

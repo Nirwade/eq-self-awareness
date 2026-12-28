@@ -60,6 +60,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mute);font-weight:600;
       <div class="switch"><span>Send chat history</span><input type="checkbox" id="use_history" checked></div>
       <label>Only the last N messages (0 = all)</label><input type="number" id="history_turns" min="0" value="0">
       <div class="switch"><span>Use stored memories</span><input type="checkbox" id="use_memory"></div>
+      <div class="switch"><span>Offer to remember things I say (off: did not pass its test)</span><input type="checkbox" id="suggest" disabled></div>
       <label>Memories per prompt</label><input type="number" id="memory_k" min="1" max="20" value="5">
       <p class="hint">History on, memory off = <b>full-history baseline</b>. History off, memory on = <b>memory only</b>. Both off = <b>Llama alone</b>.</p>
     </div>
@@ -77,6 +78,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mute);font-weight:600;
     <div id="bar"><textarea id="text" placeholder="Message Llama… (Enter sends, Shift+Enter for a new line)"></textarea><button class="btn" id="send">Send</button></div>
   </div>
   <aside class="r">
+    <div class="card" id="requestcard" hidden><h3>You asked me to forget</h3><div id="requests"></div></div>
     <div class="card" id="forgetcard" hidden><h3>Waiting for your decision</h3><div id="forget"></div></div>
     <div class="card"><h3>Stored memories</h3>
       <div style="display:flex;gap:6px"><input id="newmem" placeholder="e.g. My dog is called Luna."><button class="btn sm" id="addmem">Add</button></div>
@@ -94,7 +96,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mute);font-weight:600;
 
 <script>
 const $=id=>document.getElementById(id);let history=[];
-const keys=['model','temperature','seed','num_ctx','num_predict','system_prompt','history_turns','memory_k'],flags=['use_history','use_memory','show_prompt'];
+const keys=['model','temperature','seed','num_ctx','num_predict','system_prompt','history_turns','memory_k'],flags=['use_history','use_memory','show_prompt','suggest'];
 const settings=()=>{const s={};keys.forEach(k=>s[k]=$(k).value);flags.forEach(k=>s[k]=$(k).checked);return s};
 const api=async(p,m='GET',b)=>{const r=await fetch(p,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j};
 const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -114,7 +116,7 @@ async function send(){const text=$('text').value.trim();if(!text)return;$('text'
  try{const r=await api('/api/chat','POST',{text,history,settings:settings()});wait.remove();history.push({role:'user',content:text},{role:'assistant',content:r.reply});
   const s=r.stats,p=[[`${s.prompt_tokens} prompt tokens`],[`${s.completion_tokens} reply tokens`],[`${(s.ms/1000).toFixed(1)} s`],[`${s.tokens_per_second} tok/s`]];
   if(r.facts.length)p.push([`${r.facts.length} memories used`,'mem']);if(s.context_limit_hit)p.push(['prompt hit context limit, oldest text cut','warn']);
-  add('assistant',r.reply,p);
+  add('assistant',r.reply,p);if(r.write){offer(r.write);await asked();await mems()}
   $('facts').innerHTML=r.facts.length?r.facts.map(f=>`<div class="fact">${esc(f.text)}<br><small>relevance score ${f.score}</small><div class="bar"><i style="width:${Math.min(100,Math.max(4,f.score*100))}%"></i></div></div>`).join(''):'<span class="hint">Memory is off, or nothing relevant was found.</span>';
   $('prompt').innerHTML=r.prompt?`<details open><summary>System</summary><pre>${esc(r.prompt.system)}</pre></details><details><summary>Messages (${r.prompt.messages.length})</summary><pre>${esc(r.prompt.messages.map(m=>m.role.toUpperCase()+': '+m.content).join('\n\n'))}</pre></details>`:'<span class="hint">Hidden by the display option.</span>';
  }catch(e){wait.remove();add('assistant','Error: '+e.message,[['check that Ollama is running','warn']])}$('send').disabled=false}
@@ -123,6 +125,25 @@ async function mems(){const r=await api('/api/memories');$('mems').innerHTML=r.m
 $('mems').onclick=async e=>{const id=e.target.dataset.e||e.target.dataset.f;if(!id)return;
  try{if(e.target.dataset.f){await api('/api/forget','POST',{kind:'memory',id})}else{const t=prompt('New text for this memory:');if(!t)return;await api('/api/memories/'+id,'PUT',{text:t})}}catch(x){alert(x.message)}
  await mems();await waiting(e.target.dataset.f?'Held. Nothing is erased until you confirm.':'')};
+const card=()=>{const d=document.createElement('div');d.className='card';$('log').appendChild(d);return d};
+function offer(w){if(w.message){card().innerHTML=`<p class="hint" role="status">${esc(w.message)}</p>`}
+ w.suggestions.forEach(s=>{const d=card();d.innerHTML=(s.action==='change'?`<p><b>Change this?</b><br>${esc(s.old)}<br>to: ${esc(s.text)}</p>`:`<p><b>Save this?</b><br>${esc(s.text)}</p>`)
+   +`<div class="row"><button class="btn sm" data-act="yes">Yes</button><button class="btn ghost sm" data-act="no">No</button></div>`;
+  d.onclick=async e=>{const act=e.target.dataset.act;if(!act)return;let note=act==='yes'?'Saved.':'Not saved.';
+   try{await api(`/api/suggestions/${s.id}/${act}`,'POST',{})}catch(x){note=x.message}d.innerHTML=`<p class="hint" role="status">${esc(note)}</p>`;await mems()}});
+ if(w.request&&!(w.request.kind==='forget'&&w.request.choices.length))ask(card(),w.request); // held ones are in the side panel
+ if(w.suggestions.length||w.request||w.message)$('log').lastChild.scrollIntoView()}
+function ask(d,r){const choices=r.choices.map(c=>`<div class="mem">${esc(c.text)}<div class="row"><button class="btn ghost sm" data-act="choose" data-i="${esc(c.id)}">Forget this</button></div></div>`).join('');
+ const answers=r.kind==='ask'?`<div class="row"><button class="btn sm" data-act="answer" data-f="1">Yes, forget something</button><button class="btn ghost sm" data-act="dismiss">No, that is not what I meant</button></div>`:`<div class="row"><button class="btn ghost sm" data-act="dismiss">That is not what I meant</button></div>`;
+ d.innerHTML=(r.said?`<p>You said: “${esc(r.said)}”</p>`:'')+`<p class="hint">${esc(r.message)}</p>`+choices+answers;
+ d.onclick=async e=>{const t=e.target.dataset;if(!t.act)return;const at=`/api/requests/${r.id}/`;let note='';
+  try{if(t.act==='choose'){await api(at+'choose','POST',{id:t.i});note='Check the list on the right. Nothing is erased until you confirm.'}
+   else if(t.act==='answer'){const out=await api(at+'answer','POST',{forget:true});offer(out.write)}
+   else if(r.kind==='ask'){const out=await api(at+'answer','POST',{forget:false});offer(out.write)}
+   else{await api(at+'dismiss','POST',{});note='Released. Nothing was erased.'}}catch(x){note=x.message}
+  d.onclick=null;d.innerHTML=note?`<p class="hint" role="status">${esc(note)}</p>`:'';await asked();await waiting();await mems()}}
+async function asked(){const r=await api('/api/requests');$('requestcard').hidden=!r.waiting.length;$('requests').innerHTML='';
+ r.waiting.forEach(q=>{const d=document.createElement('div');$('requests').appendChild(d);ask(d,q)})}
 function part(title,list,actions){if(!list.length)return'';return `<p class="hint"><b>${title}</b></p>`+list.map(i=>`<div class="mem">${esc(i.text)}${i.kind&&i.kind!=='memory'?` <small>(${i.kind.replace('_',' ')})</small>`:''}${actions?`<div class="row">${actions(i)}</div>`:''}</div>`).join('')}
 async function waiting(note){const r=await api('/api/forget');$('forgetcard').hidden=!r.waiting.length&&!note;
  $('forget').innerHTML=(note?`<p class="hint" role="status">${esc(note)}</p>`:'')+r.waiting.map(p=>{
@@ -149,5 +170,5 @@ async function runs(){try{const r=await api('/api/runs');$('runs').innerHTML=r.r
 api('/api/startup').then(r=>{if(r.warnings.length){$('startwarn').textContent='⚠ '+r.warnings.join(' ');$('startwarn').hidden=false}}).catch(()=>{});
 (async()=>{const d=await api('/api/defaults');keys.forEach(k=>$(k).value=d[k]);flags.forEach(k=>$(k).checked=d[k]);
  try{const m=await api('/api/models');$('model').innerHTML=m.models.map(n=>`<option ${n===d.model?'selected':''}>${n}</option>`).join('')}catch(e){$('model').innerHTML=`<option>${d.model}</option>`}
- badges();try{await waiting('')}catch(e){}try{await mems()}catch(e){$('mems').innerHTML='<span class="err">Memory store not ready: '+esc(e.message)+'</span>'}})();
+ badges();try{await waiting('')}catch(e){}try{await asked()}catch(e){}try{await mems()}catch(e){$('mems').innerHTML='<span class="err">Memory store not ready: '+esc(e.message)+'</span>'}})();
 </script></body></html>

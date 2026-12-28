@@ -1341,3 +1341,38 @@ Tests written first by `test-author-lineage` (D-097). Choices made by Claude whi
 - After a confirmation, cancel releases the items still waiting; what was already erased stays erased.
 - Cancelling restores nothing and undoes no rewrite or "keep" already done.
 - This replaces "no cancel" in D-109.
+
+### D-111: Write path: EQ only suggests, and the pass mark is fixed (Shashi, 2026-12-27, asked in chat before any code or test data)
+
+- "When EQ notices something in your message, how much should it do by itself?" Answer: "Ask every time (Recommended)". Nothing is saved, changed or forgotten from a message without the person's click.
+- "Which pass mark?" for spotting "forget this" or "don't use this" requests typed in chat. Answer: "90% spotted (Recommended)": at least 90 of 100 requests spotted, a wrong ask on at most 5 of 100 ordinary messages, and at most 2 of 100 requests offered as a fact to save or change. Design: `docs/design/28_WRITE_PATH.md`.
+
+### D-112: Improve the request classifier with negative examples and context (Shashi, 2026-12-27, in chat)
+
+Asked: whether the old classifier's "delete" guess should still be enough on its own to ask, after it caused 2 of 3 wrong asks on practice messages. Answer, verbatim: "1. Classification error: It misunderstood the user's intention. 2. Decision logic error: EQ trusted that incorrect prediction enough to ask an unnecessary confirmation question. My recommendation: improve the classifier using negative examples and context, rather than relying only on words like "delete" or "remove". Those words alone can also appear in ordinary conversations."
+
+Follows: a new request classifier for "is this asking me to forget or limit something?", trained on made-up requests and on ordinary messages that look like them, using the closest stored memory as context. It replaces the C2 delete guess. The D-111 pass mark is unchanged and is measured on messages the builder has not seen.
+
+### D-113: Write path failed its pass mark; chat suggestions stay off (2026-12-27)
+
+One run on 510 unseen messages (experiments/write_path/score_v1, written by a separate agent after the code freeze). Requests spotted 99.4% (needed 90%, met). Requests offered as a fact 0% (at most 2%, met). Ordinary messages wrongly asked about 9.1%, 31 of 340 (at most 5%, **not met**). As D-111 fixed beforehand, chat suggestions stay off: the app ignores the setting and the switch is disabled.
+
+Looked at after the run (so this set is now development data, and any new attempt needs a new unseen set): of the 31, the local model alone caused 15, the request classifier alone 6, the wording patterns alone 4, the safety net 2, and 4 had more than one.
+
+### D-114: Improve the write path and test again (Shashi, 2026-12-27, in chat)
+
+Asked whether to try to reduce the wrong asks and test again after D-113. Answer: "Improve and retest". The D-111 pass mark is unchanged. score_v1 is now practice data; attempt 2 is scored once on a new unseen set from a new writer. The exact files of attempt 1 are kept in experiments/write_path/score_v1/scored_code/.
+
+### D-115: Two checks must agree before EQ asks about forgetting (Shashi, 2026-12-28, question card)
+
+Asked whether EQ should ask only when at least two of its four checks agree (wording, the local model asked two ways, the request classifier), with the safety net unchanged. Answer: "Two must agree (Recommended)". Practice numbers on score_v1 given with the question: two must agree, 99.4% of requests spotted and 4.1% wrong asks; any one, 100% and 10%. The D-111 pass mark is unchanged.
+
+### D-116: Second attempt also failed on wrong asks; chat suggestions stay off (2026-12-28)
+
+One run on a new unseen set of 510 messages (experiments/write_path/score_v2, new writer, after the freeze). Requests spotted 99.4% (met). Requests offered as a fact 0% (met). Ordinary messages wrongly asked about 7.1%, 24 of 340 (at most 5%, **not met**; attempt 1 was 9.1%). Suggestions stay off.
+
+Looked at after the run: most of the 24 are instructions about the answer or a document ("stop using emojis", "delete the last sentence"), or figures of speech ("I want to forget this whole week"). In 21 of them the two wordings of the local-model question agreed with each other or with the word patterns; the two wordings are the same model and are not independent. score_v2 is now practice data.
+
+### D-117: T-S2-06 is finished with chat suggestions switched off (Shashi, 2026-12-28, in chat)
+
+Asked: one more attempt, or leave suggestions off and finish the task. Answer: "Finish it, off". The write path stays in the code, disabled (`SUGGESTIONS_PASSED = False`). The D-111 accuracy target was **not met** and no accuracy claim is made for it. The task's criterion on targets (fixed before a run on fresh data, wordings never reworded) is about how it was tested, and holds. A later attempt needs a new unseen set.

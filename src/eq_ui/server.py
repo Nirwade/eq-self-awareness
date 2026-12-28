@@ -78,6 +78,8 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
                 self._run(lambda: {"memories": app.list_memories()})
             elif self.path == "/api/forget":
                 self._run(app.forget_waiting)
+            elif self.path == "/api/requests":
+                self._run(app.requests_waiting)
             elif self.path == "/api/runs":
                 self._run(lambda: {"runs": summarise_runs(Path("experiments/runs"))})
             else:
@@ -96,10 +98,21 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
                 self._run(lambda: app.add_memory(self._body()["text"]))
             elif self.path == "/api/forget":
                 self._run(lambda: self._forget_start(self._body()))
+            elif match := re.fullmatch(r"/api/suggestions/(\w+)/(yes|no)", self.path):
+                self._run(lambda: (self._body(), app.answer_suggestion(match.group(1), match.group(2)))[1])
+            elif match := re.fullmatch(r"/api/requests/(\w+)/(choose|dismiss|answer)", self.path):
+                self._run(lambda: self._request(match.group(1), match.group(2), self._body()))
             elif match := re.fullmatch(r"/api/forget/(\w+)/(confirm|keep|erase|rewrite|cancel)", self.path):
                 self._run(lambda: self._forget(match.group(1), match.group(2), self._body()))
             else:
                 self._send(404, b"{}")
+
+        def _request(self, ask_id: str, step: str, body: dict):
+            if step == "choose":
+                return app.request_choose(ask_id, str(body["id"]))
+            if step == "answer":
+                return app.request_answer(ask_id, body["forget"] is True)
+            return app.request_dismiss(ask_id)
 
         def _forget_start(self, body: dict):
             return app.forget_start(str(body["kind"]), str(body["id"]))

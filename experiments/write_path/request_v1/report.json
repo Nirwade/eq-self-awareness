@@ -1,0 +1,44 @@
+{
+ "chosen": {
+  "threshold": 0.5,
+  "requests_spotted": 0.817,
+  "ordinary_wrongly_called": 0.0
+ },
+ "table": [
+  {
+   "threshold": 0.3,
+   "requests_spotted": 0.917,
+   "ordinary_wrongly_called": 0.04
+  },
+  {
+   "threshold": 0.4,
+   "requests_spotted": 0.883,
+   "ordinary_wrongly_called": 0.027
+  },
+  {
+   "threshold": 0.5,
+   "requests_spotted": 0.817,
+   "ordinary_wrongly_called": 0.0
+  },
+  {
+   "threshold": 0.6,
+   "requests_spotted": 0.775,
+   "ordinary_wrongly_called": 0.0
+  },
+  {
+   "threshold": 0.7,
+   "requests_spotted": 0.7,
+   "ordinary_wrongly_called": 0.0
+  },
+  {
+   "threshold": 0.8,
+   "requests_spotted": 0.667,
+   "ordinary_wrongly_called": 0.0
+  },
+  {
+   "threshold": 0.9,
+   "requests_spotted": 0.542,
+   "ordinary_wrongly_called": 0.0
+  }
+ ]
+}

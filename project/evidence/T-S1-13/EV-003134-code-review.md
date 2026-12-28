@@ -1,0 +1,1 @@
+T-S1-13 review against HEAD: only the shared-file changes touching this task were read (settings carry in sqlite_store, held() in forget.py, write-path hooks in eq_ui app/server/index.html); task tests and full suite pass (4466 passed, 16 xfail). No serious findings.

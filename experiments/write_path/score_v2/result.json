@@ -1,0 +1,10 @@
+{
+ "requests": 170,
+ "ordinary": 340,
+ "requests_spotted": 0.9941176470588236,
+ "requests_spotted_without_safety_net": 0.9941176470588236,
+ "ordinary_wrongly_asked": 0.07058823529411765,
+ "requests_offered_as_fact": 0.0,
+ "ordinary_offered_something": 0.1676470588235294,
+ "passed": false
+}

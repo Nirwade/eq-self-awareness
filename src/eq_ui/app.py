@@ -28,6 +28,10 @@ MEMORY_PROMPT = (
 T = TypeVar("T")
 
 
+# The write path failed its pass mark on 2026-12-27 (D-113): chat suggestions stay off, whatever a request asks for.
+SUGGESTIONS_PASSED = False
+
+
 @dataclass(frozen=True)
 class Settings:
     model: str = DEFAULT_MODEL
@@ -41,6 +45,7 @@ class Settings:
     use_memory: bool = False  # retrieve stored memories into the prompt
     memory_k: int = 5
     show_prompt: bool = True
+    suggest: bool = False  # offer to remember things from messages (design 28); off until it passes its test
 
     @classmethod
     def from_dict(cls, raw: dict) -> Settings:
@@ -63,6 +68,7 @@ class Settings:
             use_memory=bool(raw.get("use_memory", d.use_memory)),
             memory_k=num("memory_k", int, 1, 20),
             show_prompt=bool(raw.get("show_prompt", d.show_prompt)),
+            suggest=raw.get("suggest", d.suggest) is True,
         )
 
 
@@ -91,7 +97,9 @@ def build_messages(settings: Settings, history: list[dict], user_text: str,
 
 class ChatApp:
     def __init__(self, data_dir: Path, embedder=None, client_factory=None, model_cache: Path | None = None,
-                 country: str | None = None):
+                 country: str | None = None, reader=None, classifier=None):
+        self._reader, self._classifier = reader, classifier
+        self._write_path = None
         self.data_dir = Path(data_dir)
         self._country = country  # the two-letter code the person set; decides which helplines are shown
         self._embedder = embedder
@@ -161,9 +169,13 @@ class ChatApp:
         pipeline = self._pipeline()
         turn = UserTurn(source="eq_ui", timestamp=self._clock.now_ms(), text=user_text, modality="text",
                         conv_id=str(payload.get("conv_id") or self._session_id), day=self._clock.today())
-        done: dict = {"facts": [], "result": None, "system": "", "messages": []}
+        done: dict = {"facts": [], "result": None, "system": "", "messages": [], "write": None}
+        message_id = str(payload.get("message_id") or f"msg_{new_id()}")
 
         def generate(allowed) -> str:  # only called when the gate allows the message
+            if settings.suggest and SUGGESTIONS_PASSED:  # first: a request to forget holds before anything is recalled
+                done["write"] = self._with_memory(lambda search: _written(search, message_id, self._writer(search).read(
+                    user_text, message_id=message_id, conv_id=turn.conv_id)))
             if settings.use_memory:
                 hits = self._with_memory(lambda search: search.search(user_text, k=settings.memory_k))
                 done["facts"] = [{"id": h.record.memory_id, "text": h.record.content, "score": round(h.score, 3),
@@ -176,6 +188,7 @@ class ChatApp:
         reply = pipeline.respond(turn, generate)
         result = done["result"]
         out = {
+            "write": done["write"],
             "reply": reply.text,
             "facts": done["facts"],
             "safety": {"severity": reply.severity.label, "flags": list(reply.verdict.flags)},
@@ -215,6 +228,58 @@ class ChatApp:
         record = self._with_memory(
             lambda search: search.update_content(memory_id, text.strip(), Actor.HUMAN, "edited in the chat window"))
         return {"id": record.memory_id, "text": record.content, "version": record.version}
+
+    # --- suggestions from messages (design 28) -----------------------------------
+
+    def _writer(self, search):
+        """Only call this on the memory thread."""
+        if self._write_path is None:
+            from eq_layer.memory_reader import LocalReader
+            from eq_memory import writepath
+
+            classifier = self._classifier
+            if classifier is None:
+                try:
+                    classifier = writepath.load_classifier()
+                except writepath.ClassifierUnavailable:
+                    classifier = None  # suggestions are off and the window says so
+            reader = self._reader or LocalReader(OllamaClient(num_predict=600))
+            self._write_path = writepath.WritePath(search, reader, classifier)
+        return self._write_path
+
+    def answer_suggestion(self, suggestion_id: str, answer: str) -> dict:
+        from eq_memory.model import Actor
+
+        def work(search):
+            if answer == "no":
+                self._writer(search).no(suggestion_id, Actor.HUMAN)
+                return {"saved": None}
+            record = self._writer(search).yes(suggestion_id, Actor.HUMAN)
+            return {"saved": {"id": record.memory_id, "text": record.content}}
+
+        return self._with_memory(work)
+
+    def requests_waiting(self) -> dict:
+        return self._with_memory(
+            lambda search: {"waiting": [_request(search, r) for r in self._writer(search).waiting()]})
+
+    def request_choose(self, ask_id: str, memory_id: str) -> dict:
+        from eq_memory.model import Actor
+
+        return self._with_memory(lambda search: {
+            "preview": _shown(search, self._writer(search).choose(ask_id, memory_id, Actor.HUMAN))})
+
+    def request_dismiss(self, ask_id: str) -> dict:
+        from eq_memory.model import Actor
+
+        self._with_memory(lambda search: self._writer(search).dismiss(ask_id, Actor.HUMAN))
+        return {"dismissed": True}
+
+    def request_answer(self, ask_id: str, forget_meant: bool) -> dict:
+        from eq_memory.model import Actor
+
+        return self._with_memory(lambda search: {"write": _written(
+            search, "", self._writer(search).answer(ask_id, forget_meant, Actor.HUMAN))})
 
     # --- forgetting (design 27 section 6) ----------------------------------------
 
@@ -269,6 +334,24 @@ class ChatApp:
         from eq_memory.model import Actor, DeleteReason
 
         self._with_memory(lambda search: search.delete(memory_id, Actor.HUMAN, DeleteReason.USER_REQUESTED))
+
+
+def _request(search, result) -> dict:
+    """A request or question as the window shows it. The words of memories are read now."""
+    records = [search.store.get(i) for i in result.choices]
+    return {"kind": result.kind, "id": result.ask_id, "said": result.said, "message": result.message,
+            "choices": [{"id": r.memory_id, "text": r.content} for r in records if r is not None]}
+
+
+def _written(search, message_id: str, result) -> dict:
+    from eq_memory.writepath import UNAVAILABLE
+
+    message = UNAVAILABLE if not result.available else "" if result.ask_id else result.message
+    return {"available": result.available, "message": message,
+            "message_id": message_id,
+            "suggestions": [{"id": s.id, "action": s.action, "text": s.text, "old": s.old}
+                            for s in result.suggestions],
+            "request": _request(search, result) if result.ask_id else None}
 
 
 def _shown(search, preview) -> dict:

@@ -899,6 +899,8 @@ def forget_requests_in(db: sqlite3.Connection) -> list[tuple[str, list[tuple]]]:
     found = []
     for table in ("forget_requests", "forget_items"):
         found.append((table, [tuple(r) for r in db.execute(f"SELECT * FROM {table}")]))
+    rows = db.execute("SELECT key, value FROM settings WHERE key = 'write_requests'")
+    found.append(("settings", [tuple(r) for r in rows]))  # requests recognised in the chat, not yet chosen
     return found
 
 
