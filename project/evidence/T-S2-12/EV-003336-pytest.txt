@@ -1,0 +1,5 @@
+$ pytest tests/test_activities_llm.py
+(exit 0, 71.1s)
+
+..................                                                       [100%]
+18 passed in 70.75s (0:01:10)

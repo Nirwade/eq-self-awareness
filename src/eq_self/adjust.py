@@ -13,9 +13,20 @@ BASE_RULES = (
 _LENGTH = {"short": 50, "medium": 100, "long": 500}
 
 
-def adjust(state: StateEstimate, impact: Impact) -> ResponsePlan:
+CAREFUL_RULE = "Do not joke. Suggest only small, low-risk steps."
+
+
+def adjust(state: StateEstimate, impact: Impact, careful: bool = False) -> ResponsePlan:
+    """The rule table of design 30. `careful` is careful mode (spec 09 section 7), decided by the safety layer."""
+    plan = _plan(state, impact)
+    if careful:
+        plan = replace(plan, tone="warm and steady", max_words=_LENGTH["short"], rules=(*plan.rules, CAREFUL_RULE))
+    return plan
+
+
+def _plan(state: StateEstimate, impact: Impact) -> ResponsePlan:
     if state.label == "unknown" or state.band in ("unknown", "low"):
-        return ResponsePlan("neutral", _LENGTH["medium"], False, True, False, BASE_RULES)
+        return ResponsePlan("neutral", _LENGTH["long"], False, True, False, BASE_RULES)  # a maximum, D-119
     rules = list(BASE_RULES)
     heavy = state.label in ("stress", "anxiety", "sadness", "anger")
     if heavy:
@@ -32,7 +43,7 @@ def adjust(state: StateEstimate, impact: Impact) -> ResponsePlan:
     return ResponsePlan(tone, length, heavy and state.band == "high", True, ask, tuple(rules))
 
 
-def run(record: SelfRecord) -> SelfRecord:
+def run(record: SelfRecord, careful: bool = False) -> SelfRecord:
     if record.state is None or record.impact is None:
         raise ValueError("adjust needs a state and an impact")
-    return replace(record, plan=adjust(record.state, record.impact))
+    return replace(record, plan=adjust(record.state, record.impact, careful))

@@ -1,0 +1,1 @@
+T-S3-06 re-review: list-number and Dr. cut, dash word counting and capital after softening verified by probe; limits (diagnosis/certainty patterns, CJK counting, short restricted strings) written into design 30. No serious findings.

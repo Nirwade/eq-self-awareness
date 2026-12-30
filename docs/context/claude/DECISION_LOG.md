@@ -1385,3 +1385,15 @@ Asked: one more attempt, or leave suggestions off and finish the task. Answer: "
 
 Design: `docs/design/29_CONSOLIDATION.md`. Choices made by Claude in it, not separately approved: expired memories are archived, never erased automatically; deleting one copy of a merged fact deletes all; deleting a summary deletes its originals.
 
+
+## D-119 Reply rules and reply length (T-S3-06), 2026-12-29
+
+Asked on a question card. Shashi's answers, in their words:
+
+- Reply length when no feeling is found: "My recommendation remains 500 words. It is a maximum, not a requirement. EQ
+  can still answer a simple question in 30 words and provide a detailed explanation when the task needs it."
+- The reply rules and wording of `docs/design/30_ADJUST_AND_PROMPT.md`: "Approve".
+- Who writes the 50 natural sentences for the emotion dataset (T-S3-01): "I write them".
+
+Note: design file 06 asks for 50 natural sentences; file 11 asks for at least 150 natural, hand-labelled by two people,
+in the final test set of 500. That difference is open and is settled before the EXP-01 test run.

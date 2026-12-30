@@ -1,0 +1,1 @@
+T-A-006 re-review after D-119: only DECISION_LOG changed (new D-119); T-A-006 files unchanged; 117 task tests pass. D-119 quotes the three recorded answers (500-word maximum, approve design 30 wording, user writes the 50 sentences) and flags the 50 versus 150 difference as open. No UI change, no visual check needed.

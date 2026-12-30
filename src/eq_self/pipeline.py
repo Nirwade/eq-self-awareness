@@ -37,7 +37,7 @@ class SelfAwarenessPipeline:
             ("recognize", "observed", "recognized", lambda r, p: recognize.run(r)),
             ("analyze", "recognized", "analyzed", lambda r, p: analyze.run(r)),
             ("evaluate", "analyzed", "evaluated", lambda r, p: evaluate.run(r, p.get("today"))),
-            ("adjust", "evaluated", "adjusted", lambda r, p: adjust.run(r)),
+            ("adjust", "evaluated", "adjusted", lambda r, p: adjust.run(r, p["careful"])),
         ]
         for name, accepts, emits, fn in stages:
             self.bus.register(_Stage(name, accepts, emits, fn, self._remember_failure))
@@ -48,7 +48,7 @@ class SelfAwarenessPipeline:
 
     def run(self, text: str, context: dict[str, str] | None = None, memories: list[str] | None = None,
             history: list[PastEstimate] | None = None, now: int | None = None,
-            today: int | None = None) -> SelfRecord:
+            today: int | None = None, careful: bool = False) -> SelfRecord:
         """`now` and `today` come from the injected clock unless given. Without a clock: now 0, no today."""
         if now is None:
             now = self.clock.now_ms() if self.clock else 0
@@ -56,7 +56,7 @@ class SelfAwarenessPipeline:
             today = self.clock.today()
         start = replace(SelfRecord(), history=tuple(history or ()))
         payload = {"record": start, "text": text, "context": context, "memories": memories,
-                   "now": now, "today": today}
+                   "now": now, "today": today, "careful": careful}
         self._failure = None
         signals = self.bus.publish(Signal("input", payload, source="user", timestamp=now))
         if self._failure is not None:  # a stage failed: a pipeline cannot skip a step, so stop with its error

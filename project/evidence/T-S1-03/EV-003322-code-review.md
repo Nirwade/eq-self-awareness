@@ -1,0 +1,1 @@
+T-S1-03 re-review: only src/eq_self/pipeline.py changed in its files (a careful flag passed to the adjust step, default off; payload always carries it); failure and bus behaviour unchanged; core, bus and self-awareness tests pass (160 passed, 8 xfail). No serious findings.
