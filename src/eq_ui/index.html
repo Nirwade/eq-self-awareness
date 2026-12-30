@@ -83,6 +83,10 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mute);font-weight:600;
     <div class="card"><h3>Stored memories</h3>
       <div style="display:flex;gap:6px"><input id="newmem" placeholder="e.g. My dog is called Luna."><button class="btn sm" id="addmem">Add</button></div>
       <div id="mems" style="margin-top:10px"></div></div>
+    <div class="card"><h3>Tidy memory</h3>
+      <div class="row"><button class="btn ghost sm" id="tidyrun">Check for repeats</button><button class="btn ghost sm" id="sumup">Sum up ticked</button></div>
+      <p class="hint">Nothing is merged or summed up until you say so.</p>
+      <p class="hint" id="tidynote" role="status"></p><div id="draftbox"></div><div id="tidy"></div></div>
     <div class="card"><h3>Memory used for last answer</h3><div id="facts"><span class="hint">Nothing yet.</span></div></div>
     <div class="card"><h3>Prompt sent</h3><div id="prompt"><span class="hint">Nothing yet.</span></div></div>
   </aside>
@@ -121,10 +125,10 @@ async function send(){const text=$('text').value.trim();if(!text)return;$('text'
   $('prompt').innerHTML=r.prompt?`<details open><summary>System</summary><pre>${esc(r.prompt.system)}</pre></details><details><summary>Messages (${r.prompt.messages.length})</summary><pre>${esc(r.prompt.messages.map(m=>m.role.toUpperCase()+': '+m.content).join('\n\n'))}</pre></details>`:'<span class="hint">Hidden by the display option.</span>';
  }catch(e){wait.remove();add('assistant','Error: '+e.message,[['check that Ollama is running','warn']])}$('send').disabled=false}
 async function mems(){const r=await api('/api/memories');$('mems').innerHTML=r.memories.length?'':'<span class="hint">No memories yet.</span>';
- r.memories.forEach(m=>{const d=document.createElement('div');d.className='mem';d.innerHTML=`${esc(m.text)}<br><small>version ${m.version}</small><div class="row"><button class="btn ghost sm" data-e="${m.id}">Change</button><button class="btn ghost sm" data-f="${m.id}">Forget</button></div>`;$('mems').appendChild(d)})}
+ r.memories.forEach(m=>{const d=document.createElement('div');d.className='mem';d.innerHTML=`<label style="display:flex;gap:6px;margin:0"><input type="checkbox" class="pick" value="${m.id}" aria-label="Pick to sum up" style="width:auto"><span>${esc(m.text)}</span></label><small>version ${m.version}</small><div class="row"><button class="btn ghost sm" data-e="${m.id}">Change</button><button class="btn ghost sm" data-f="${m.id}">Forget</button></div>`;$('mems').appendChild(d)})}
 $('mems').onclick=async e=>{const id=e.target.dataset.e||e.target.dataset.f;if(!id)return;
  try{if(e.target.dataset.f){await api('/api/forget','POST',{kind:'memory',id})}else{const t=prompt('New text for this memory:');if(!t)return;await api('/api/memories/'+id,'PUT',{text:t})}}catch(x){alert(x.message)}
- await mems();await waiting(e.target.dataset.f?'Held. Nothing is erased until you confirm.':'')};
+ await mems();await waiting(e.target.dataset.f?'Held. Nothing is erased until you confirm.':'');await tidy()};
 const card=()=>{const d=document.createElement('div');d.className='card';$('log').appendChild(d);return d};
 function offer(w){if(w.message){card().innerHTML=`<p class="hint" role="status">${esc(w.message)}</p>`}
  w.suggestions.forEach(s=>{const d=card();d.innerHTML=(s.action==='change'?`<p><b>Change this?</b><br>${esc(s.old)}<br>to: ${esc(s.text)}</p>`:`<p><b>Save this?</b><br>${esc(s.text)}</p>`)
@@ -159,7 +163,30 @@ $('forget').onclick=async e=>{const d=e.target.dataset;if(!d.act)return;let body
  if(d.act==='cancel'){body={};note='Cancelled. Held items are back, and cancelling erased nothing.'}
  if(d.act==='rewrite'){const t=prompt('New wording, without what you asked to forget:');if(!t)return;body.text=t}
  try{const r=await api(`/api/forget/${d.r}/${d.act}`,'POST',body);if(d.act==='confirm')note=r.changed?'The list changed. Please check it again.':r.statement}catch(x){note=x.message}
- await mems();await waiting(note)};
+ $('draftbox').innerHTML='';await mems();await waiting(note);await tidy()};
+const note=t=>{$('tidynote').textContent=t};
+async function tidy(){let r;try{r=await api('/api/tidy')}catch(x){note(x.message);return}
+ const two=(a,b)=>`<div class="mem">${esc(a)}<hr>${esc(b)}`;
+ const forgettable=(title,list)=>list.length?`<p class="hint"><b>${title}</b></p>`+list.map(i=>`<div class="mem">${esc(i.text)}<div class="row"><button class="btn ghost sm" data-act="forget" data-i="${esc(i.id)}">Forget</button></div></div>`).join(''):'';
+ $('tidy').innerHTML=(r.suggestions.length?'<p class="hint"><b>Same thing? The first one is kept, the second is archived.</b></p>':'<p class="hint">No repeats to suggest.</p>')
+  +r.suggestions.map(s=>two(s.kept.text,s.copy.text)+`<div class="row"><button class="btn sm" data-act="merge" data-k="${esc(s.kept.id)}" data-c="${esc(s.copy.id)}">Merge</button><button class="btn ghost sm" data-act="no" data-k="${esc(s.kept.id)}" data-c="${esc(s.copy.id)}">No</button></div></div>`).join('')
+  +(r.recent.length?'<p class="hint"><b>Merged or summed up</b></p>':'')
+  +r.recent.map(m=>`<div class="mem">${esc(m.kept.text)}<br><small>${m.kind==='summary'?'summary of':'merged with'}: ${m.others.map(o=>esc(o.text)).join(' · ')}</small><div class="row"><button class="btn ghost sm" data-act="undo" data-i="${m.id}">Undo</button></div></div>`).join('')
+  +forgettable('Expired, kept in the archive',r.expired)+forgettable('Fading: not used for a long time',r.fading)}
+$('tidy').onclick=async e=>{const d=e.target.dataset;if(!d.act)return;note('');
+ $('tidy').innerHTML='<p class="hint">Updating…</p>';
+ try{if(d.act==='forget'){await api('/api/forget','POST',{kind:'memory',id:d.i});note('Held. Confirm it above to erase.');await waiting()}
+  else if(d.act==='undo'){await api('/api/tidy/undo','POST',{id:d.i});note('Undone.')}
+  else{await api('/api/tidy/'+d.act,'POST',{kept:d.k,copy:d.c});note(d.act==='merge'?'Merged. You can undo this for 30 days.':'Kept separate.')}}catch(x){note(x.message)}
+ await mems();await tidy()};
+$('tidyrun').onclick=async()=>{note('Checking…');await tidy();note('')};
+$('sumup').onclick=async()=>{const ids=[...document.querySelectorAll('.pick:checked')].map(c=>c.value);
+ if(ids.length<2){note('Tick two or more memories first.');return}note('Writing a draft…');$('sumup').disabled=true;
+ try{const r=await api('/api/tidy/draft','POST',{ids});note('Read it, change what is wrong, then Save.');
+  $('draftbox').innerHTML=(r.unsupported.length?`<p class="err">Not in your memories: ${esc(r.unsupported.join(', '))}</p>`:'')+`<textarea id="draft" rows="4" aria-label="Summary draft">${esc(r.draft)}</textarea><div class="row"><button class="btn sm" id="savedraft">Save</button><button class="btn ghost sm" id="dropdraft">Cancel</button></div>`;
+  $('dropdraft').onclick=()=>{$('draftbox').innerHTML='';note('Nothing was saved.')};
+  $('savedraft').onclick=async()=>{try{await api('/api/tidy/save','POST',{ids,text:$('draft').value});$('draftbox').innerHTML='';note('Saved. The originals are archived; you can undo this for 30 days.');await mems();await tidy()}catch(x){note(x.message)}}}catch(x){note(x.message)}
+ $('sumup').disabled=false};
 $('addmem').onclick=async()=>{const t=$('newmem').value.trim();if(!t)return;await api('/api/memories','POST',{text:t});$('newmem').value='';mems()};
 $('send').onclick=send;$('text').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
 $('clear').onclick=()=>{history=[];$('log').innerHTML='<div class="empty" id="empty"><h2>New chat</h2><p>Memories are kept. History starts empty.</p></div>'};
@@ -167,6 +194,7 @@ const colour=p=>p>=.8?'var(--good)':p>=.4?'var(--warn)':'var(--bad)';
 async function runs(){try{const r=await api('/api/runs');$('runs').innerHTML=r.runs.map(x=>{const rows=Object.entries(x.behaviours).map(([b,v])=>{const p=v.passed/v.total;
   return `<div class="row2"><span>${b}</span><div class="track"><div class="fill" style="width:${p*100}%;background:${colour(p)}"></div></div><span><b>${v.passed}/${v.total}</b></span></div>`}).join('');
   return `<div class="card run"><h4>${esc(x.condition)}</h4><div class="sub">${esc(x.model)} · ${esc(x.name)}</div>${rows}</div>`}).join('')||'<span class="hint">No runs saved yet.</span>'}catch(e){$('runs').innerHTML='<span class="err">'+esc(e.message)+'</span>'}}
+tidy();
 api('/api/startup').then(r=>{if(r.warnings.length){$('startwarn').textContent='⚠ '+r.warnings.join(' ');$('startwarn').hidden=false}}).catch(()=>{});
 (async()=>{const d=await api('/api/defaults');keys.forEach(k=>$(k).value=d[k]);flags.forEach(k=>$(k).checked=d[k]);
  try{const m=await api('/api/models');$('model').innerHTML=m.models.map(n=>`<option ${n===d.model?'selected':''}>${n}</option>`).join('')}catch(e){$('model').innerHTML=`<option>${d.model}</option>`}

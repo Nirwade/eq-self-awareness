@@ -1376,3 +1376,12 @@ Looked at after the run: most of the 24 are instructions about the answer or a d
 ### D-117: T-S2-06 is finished with chat suggestions switched off (Shashi, 2026-12-28, in chat)
 
 Asked: one more attempt, or leave suggestions off and finish the task. Answer: "Finish it, off". The write path stays in the code, disabled (`SUGGESTIONS_PASSED = False`). The D-111 accuracy target was **not met** and no accuracy claim is made for it. The task's criterion on targets (fixed before a run on fresh data, wordings never reworded) is about how it was tested, and holds. A later attempt needs a new unseen set.
+
+### D-118: Consolidation suggests, the person confirms (Shashi, 2026-12-29)
+
+- "For T-S2-08, how should EQ merge repeated memories?" Answer (next-step box): "Suggest, I confirm".
+- "How eagerly should it suggest?" Answer (question card): "Find more (Recommended)": about 75 of 100 real repeats found, about 3 in 1,000 different pairs wrongly suggested in the EXP-05 synthetic test. That is cosine 0.88 with the NLI check both ways, replacing 0.92 in spec 09 section 10. Picked after seeing test numbers, so no fresh accuracy claim.
+- "Who writes the summary?" Answer (question card): "Model drafts, I approve".
+
+Design: `docs/design/29_CONSOLIDATION.md`. Choices made by Claude in it, not separately approved: expired memories are archived, never erased automatically; deleting one copy of a merged fact deletes all; deleting a summary deletes its originals.
+

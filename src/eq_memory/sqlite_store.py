@@ -801,6 +801,27 @@ class SqliteMemoryStore:
             (memory_id, memory_id)).fetchall()
         return [r[0] for r in rows]
 
+    def memory_ties(self) -> list[tuple[str, str, str]]:
+        """(kind, kept or summary, copy or original) for every merge and summary not undone (design 29)."""
+        return [(r[0], r[1], r[2]) for r in self._db.execute(
+            "SELECT kind, kept_id, other_id FROM memory_merges WHERE kind <> 'refused' AND undone_at IS NULL")]
+
+    def restore_untied(self, now: int) -> None:
+        """Where the kept memory or summary of a tie is deleted and its copy or original is not, put that one back as
+        it was. Joins the caller's transaction."""
+        rows = self._db.execute(
+            "SELECT m.row_id, m.other_id, m.was_status, m.was_dont_raise FROM memory_merges m "
+            "JOIN memories k ON k.memory_id = m.kept_id AND k.status = 'deleted' "
+            "JOIN memories o ON o.memory_id = m.other_id AND o.status <> 'deleted' "
+            "WHERE m.kind <> 'refused' AND m.undone_at IS NULL").fetchall()
+        for row in rows:
+            self.put_back(row["other_id"], row["was_status"], bool(row["was_dont_raise"]), now)
+            self._db.execute("UPDATE memory_merges SET undone_at = ? WHERE row_id = ?", (now, row["row_id"]))
+
+    def put_back(self, memory_id: str, status: str, dont_raise: bool, now: int) -> None:
+        self._db.execute("UPDATE memories SET status = ?, dont_raise = ?, updated_at = ? "
+                         "WHERE memory_id = ? AND status = 'archived'", (status, int(dont_raise), now, memory_id))
+
     def recount_support(self, now: int) -> None:
         """Take erased support out of the claim counts. Joins the caller's transaction."""
         recount.recount(self._db, now)
@@ -985,6 +1006,40 @@ def inactive_evidence_groups(db: sqlite3.Connection) -> set[str]:
 
 def memory_statements(db: sqlite3.Connection) -> list[tuple[str, str]]:
     return [(r[0], r[1]) for r in db.execute("SELECT memory_id, kind FROM memory_statements")]
+
+
+# --- merges and summaries (the rules are in consolidate.py) -------------------
+
+
+def add_merge(db: sqlite3.Connection, merge_id: int | None, kind: str, kept: str, other: str, group: str | None,
+              was_status: str | None, was_dont_raise: bool | None, at: int) -> int:
+    """One row. Without a `merge_id` the row starts a new one; returns it."""
+    if merge_id is None:
+        merge_id = db.execute("SELECT COALESCE(MAX(merge_id), 0) + 1 FROM memory_merges").fetchone()[0]
+    db.execute("INSERT INTO memory_merges (merge_id, kind, kept_id, other_id, group_id, was_status, was_dont_raise, at) "
+               "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+               (merge_id, kind, kept, other, group, was_status,
+                None if was_dont_raise is None else int(was_dont_raise), at))
+    return merge_id
+
+
+def merge_rows(db: sqlite3.Connection, since: int, merge_id: int | None = None) -> list[sqlite3.Row]:
+    """Rows that can still be undone: made at or after `since`, both memories still there."""
+    return db.execute(
+        "SELECT m.* FROM memory_merges m "
+        "JOIN memories k ON k.memory_id = m.kept_id AND k.status <> 'deleted' "
+        "JOIN memories o ON o.memory_id = m.other_id AND o.status <> 'deleted' "
+        "WHERE m.kind <> 'refused' AND m.undone_at IS NULL AND m.at >= ? AND (? IS NULL OR m.merge_id = ?) "
+        "ORDER BY m.merge_id DESC, m.row_id", (since, merge_id, merge_id)).fetchall()
+
+
+def set_merge_undone(db: sqlite3.Connection, merge_id: int, now: int) -> None:
+    db.execute("UPDATE memory_merges SET undone_at = ? WHERE merge_id = ?", (now, merge_id))
+
+
+def refused_pairs(db: sqlite3.Connection) -> set[frozenset[str]]:
+    return {frozenset((r[0], r[1]))
+            for r in db.execute("SELECT kept_id, other_id FROM memory_merges WHERE kind = 'refused'")}
 
 
 # --- lineage (the rules are in lineage.py) ------------------------------------

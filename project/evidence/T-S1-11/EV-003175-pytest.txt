@@ -1,0 +1,4 @@
+$ pytest tests/test_startup_checks.py -q -k fixed_and_read_only or cannot_change or only_ever_runs
+(exit 0, 0.4s)
+
+...                                                                      [100%]

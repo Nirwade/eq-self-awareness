@@ -105,6 +105,7 @@ class ChatApp:
         self._embedder = embedder
         self._model_cache = model_cache or Path("data/models")
         self._search = None
+        self._consolidator = None
         # The web server answers each request on a new thread, but a SQLite store works only on the thread that opened
         # it. So all memory work runs on this one thread, which also means two requests never touch it at once.
         self._memory_thread = ThreadPoolExecutor(max_workers=1, thread_name_prefix="eq-memory")
@@ -133,7 +134,16 @@ class ChatApp:
 
             embedder = self._embedder or FastEmbedEmbedder(EMBED, self._model_cache)
             self._search = MemorySearch.open(self.data_dir, Namespace("me", "chat"), embedder, "exact")
+            self._tidier().run_due()  # archives what expired; the window can ask again later
         return self._search
+
+    def _tidier(self):
+        """Only call this on the memory thread, after the memory is open."""
+        if self._consolidator is None:
+            from eq_memory.consolidate import Consolidator
+
+            self._consolidator = Consolidator(self._search)
+        return self._consolidator
 
     # --- chat -----------------------------------------------------------------
 
@@ -211,7 +221,8 @@ class ChatApp:
 
         def work(search):
             return [{"id": r.memory_id, "text": r.content, "version": r.version}
-                    for r in search.store.iter_records() if r.status is not Status.DELETED]
+                    for r in search.store.iter_records()
+                    if r.status not in (Status.DELETED, Status.ARCHIVED)]
 
         return self._with_memory(work)
 
@@ -228,6 +239,70 @@ class ChatApp:
         record = self._with_memory(
             lambda search: search.update_content(memory_id, text.strip(), Actor.HUMAN, "edited in the chat window"))
         return {"id": record.memory_id, "text": record.content, "version": record.version}
+
+    # --- tidying memory (design 29) ----------------------------------------------
+
+    def tidy(self) -> dict:
+        def work(search):
+            from eq_memory.model import Status
+
+            tidier = self._tidier()
+            tidier.run_due()
+
+            def item(memory_id):
+                return {"id": memory_id, "text": search.store.get(memory_id).content}
+
+            now = search.memory._clock()
+            return {
+                "suggestions": [{"kept": item(s.kept_id), "copy": item(s.copy_id)} for s in tidier.suggestions()],
+                "recent": [{"id": m.merge_id, "kind": m.kind, "kept": item(m.kept_id),
+                            "others": [item(i) for i in m.other_ids]} for m in tidier.recent()],
+                "fading": [item(i) for i in tidier.fading()],
+                "expired": [item(r.memory_id) for r in search.store.iter_records()
+                            if r.status is Status.ARCHIVED and r.expires_at is not None and r.expires_at <= now],
+            }
+
+        return self._with_memory(work)
+
+    def tidy_answer(self, kept_id: str, copy_id: str, merge: bool) -> dict:
+        from eq_memory.model import Actor
+
+        def work(search):
+            if merge:
+                self._tidier().merge(kept_id, copy_id, Actor.HUMAN)
+            else:
+                self._tidier().refuse(kept_id, copy_id, Actor.HUMAN)
+            return {"done": True}
+
+        return self._with_memory(work)
+
+    def tidy_draft(self, ids: list[str]) -> dict:
+        from eq_layer import memory_summary
+
+        def texts(search):
+            from eq_memory.model import NotFound, Status
+
+            records = [search.store.get(i) for i in ids]
+            if len(records) < 2 or any(r is None or r.status is not Status.ACTIVE for r in records):
+                raise NotFound("Pick two or more memories")
+            return [r.content for r in records]
+
+        notes = self._with_memory(texts)
+        client = self._client_factory(Settings(num_predict=200))  # outside the memory thread: the model is slow
+        text = memory_summary.draft(client, notes)
+        return {"draft": text, "unsupported": memory_summary.unsupported(text, notes)}
+
+    def tidy_save(self, ids: list[str], text: str) -> dict:
+        from eq_memory.model import Actor
+
+        record = self._with_memory(lambda search: self._tidier().summarise(ids, text, Actor.HUMAN))
+        return {"id": record.memory_id, "text": record.content}
+
+    def tidy_undo(self, merge_id: int) -> dict:
+        from eq_memory.model import Actor
+
+        self._with_memory(lambda search: self._tidier().undo(merge_id, Actor.HUMAN))
+        return {"done": True}
 
     # --- suggestions from messages (design 28) -----------------------------------
 

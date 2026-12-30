@@ -20,7 +20,7 @@ import time
 from collections.abc import Callable
 from dataclasses import replace
 
-from eq_memory import lineage
+from eq_memory import lineage, ties
 from eq_memory.lifecycle import (
     GONE,
     check_window,
@@ -160,12 +160,13 @@ class MemoryService:
         by_rule = kind in PROTECTED_KINDS
         twin = self.store.find_by_content_key(key)
         if twin is not None:
+            kept = self._kept_for(twin)  # a merged copy's words are the kept memory's fact
             with self.store.transaction():
                 self._remember(idempotency_key, "add", twin.memory_id, print_)
                 self._audit(twin.memory_id, "duplicate_ignored", actor, "identical content")
                 if source_ref != twin.source_ref:  # said again elsewhere: it supports the memory on its own
                     self._link_source(twin.memory_id, source_ref, source_type, now, mark=False)
-            return twin
+            return kept
         record = MemoryRecord(
             memory_id=new_memory_id(now),
             namespace=str(self.store.namespace),
@@ -413,11 +414,12 @@ class MemoryService:
 
     def delete(
         self, memory_id: str, actor: Actor, reason: DeleteReason | str,
-        *, idempotency_key: str | None = None,
+        *, idempotency_key: str | None = None, tied: bool = True,
     ) -> MemoryRecord:
         """Remove content and old versions. Keep the row's ID and an audit entry.
 
-        `reason` must be one of the fixed `DeleteReason` values, so no content can reach the audit.
+        `reason` must be one of the fixed `DeleteReason` values, so no content can reach the audit. Its merged copies
+        and summaries go too (design 29); `tied=False` is for a caller that has already worked out the whole set.
         """
         try:
             why = DeleteReason(reason)
@@ -431,7 +433,10 @@ class MemoryService:
             return replay
         record = self._live(memory_id)
         now = self._clock()
+        others = self.tied_to(memory_id) if tied else []
         with self.store.transaction():
+            for other in others:
+                self.delete(other, actor, why, tied=False)
             self.store.purge_versions(memory_id)
             tombstone = replace(
                 record, content="", source_ref=None, status=Status.DELETED,
@@ -453,9 +458,29 @@ class MemoryService:
                 if link.active:
                     self.store.put_evidence(replace(link, active=False))
             self.store.recount_support(now)  # claims stop counting what this memory supported
+            if tied:
+                self.store.restore_untied(now)
         return tombstone
 
+    def tied_to(self, memory_id: str) -> list[str]:
+        """The other memories, not yet deleted, that go when this one is deleted."""
+        found = ties.goes_with(self.store.memory_ties(), [memory_id]) - {memory_id}
+        return sorted(i for i in found
+                      if (record := self.store.get(i)) is not None and record.status is not Status.DELETED)
+
     # --- internals ------------------------------------------------------------
+
+    def _kept_for(self, record: MemoryRecord) -> MemoryRecord:
+        """The kept memory a merged copy now stands for; any other record as it is."""
+        over = {other: kept for kind, kept, other in self.store.memory_ties() if kind == "merged"}
+        seen = {record.memory_id}
+        while (kept := over.get(record.memory_id)) is not None and kept not in seen:
+            seen.add(kept)
+            found = self.store.get(kept)
+            if found is None or found.status is Status.DELETED:
+                break
+            record = found
+        return record
 
     def _link_source(self, memory_id: str, source_ref: str | None, source_type: SourceType, at: int,
                      *, mark: bool = True) -> None:

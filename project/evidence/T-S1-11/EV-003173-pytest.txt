@@ -1,0 +1,4 @@
+$ pytest tests/test_startup_checks.py -q -k state_is_read or not_text or failing_command or another_system or read_only_status_command or non_zero_exit
+(exit 0, 0.4s)
+
+..........................                                               [100%]

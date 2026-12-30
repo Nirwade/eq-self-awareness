@@ -190,32 +190,52 @@ class Deletion:
             record = self.search.memory.delete(memory_id, actor, why, idempotency_key=idempotency_key)
             return DeletionResult(record, None, None, "already deleted")
         now = self._clock()
-        with self.store.transaction():
-            salt = self.store.deletion_salt()
-            sole = self.store.claims_resting_only_on(memory_id)
-            texts = [before.content, *(v.content for v in self.store.list_versions(memory_id))]
-            activities = self.store.activities_resting_only_on(memory_id)
-            if forget_claims:
-                texts += [self.store.claim_words(claim_id) for claim_id in sole]
-                texts += [self.store.activity_words(activity_id) for activity_id in activities]
-            wanted = fingerprints(texts, salt)
-            journal_id = self.store.journal_start(memory_id, why.value, wanted, forget_claims, now)
-            record = self.search.memory.delete(memory_id, actor, why, idempotency_key=idempotency_key)
-            self.store.delete_embedding(record.slot_id)
-            self.store.bump_index_version()
-            if forget_claims:
-                for claim_id in sole:
-                    self.store.forget_claim(claim_id, now)
-                for activity_id in activities:
-                    self.store.forget_activity(activity_id, now)
-            self.store.forget_open_questions(memory_id)  # read from it and never answered: nothing to keep
-            self.store.forget_candidates(memory_id)  # a guess nobody confirmed goes with its only source
-            self.store.journal_step(journal_id, 1, now)
+        with self.store.transaction():  # the memory and everything tied to it: all of them or none (design 29)
+            others = self.search.memory.tied_to(memory_id)
+            first = self._from_database(before, actor, why, forget_claims, idempotency_key, now)
+            rest = [self._from_database(self.store.get(i), actor, why, forget_claims, None, now) for i in others]
+            self.store.restore_untied(now)
         self._after("database")
+        record, journal_id, sole, activities = first
         state, sweep, found = self._finish(journal_id)
+        for other in rest:
+            other_state, other_sweep, other_found = self._finish(other[1])
+            if other_found:
+                state, sweep, found = other_state, other_sweep, [*found, *other_found]
+            sole, activities = sole + other[2], activities + other[3]
+        sole, activities = list(dict.fromkeys(sole)), list(dict.fromkeys(activities))
+        copies = dict.fromkeys(p for i in (memory_id, *others) for p in exports_containing(self.store.path, i))
         return DeletionResult(record, journal_id, state, sweep, tuple(sole),
                               tuple(sole) if forget_claims else (), tuple(found),
-                              tuple(activities), forget_claims, tuple(exports_containing(self.store.path, memory_id)))
+                              tuple(activities), forget_claims, tuple(copies))
+
+    def _from_database(
+        self, before: MemoryRecord, actor: Actor, why: DeleteReason, forget_claims: bool,
+        idempotency_key: str | None, now: int,
+    ) -> tuple[MemoryRecord, int, list[str], list[str]]:
+        """One memory's part of the database step. Joins the caller's transaction."""
+        memory_id = before.memory_id
+        salt = self.store.deletion_salt()
+        sole = self.store.claims_resting_only_on(memory_id)
+        texts = [before.content, *(v.content for v in self.store.list_versions(memory_id))]
+        activities = self.store.activities_resting_only_on(memory_id)
+        if forget_claims:
+            texts += [self.store.claim_words(claim_id) for claim_id in sole]
+            texts += [self.store.activity_words(activity_id) for activity_id in activities]
+        wanted = fingerprints(texts, salt)
+        journal_id = self.store.journal_start(memory_id, why.value, wanted, forget_claims, now)
+        record = self.search.memory.delete(memory_id, actor, why, idempotency_key=idempotency_key, tied=False)
+        self.store.delete_embedding(record.slot_id)
+        self.store.bump_index_version()
+        if forget_claims:
+            for claim_id in sole:
+                self.store.forget_claim(claim_id, now)
+            for activity_id in activities:
+                self.store.forget_activity(activity_id, now)
+        self.store.forget_open_questions(memory_id)  # read from it and never answered: nothing to keep
+        self.store.forget_candidates(memory_id)  # a guess nobody confirmed goes with its only source
+        self.store.journal_step(journal_id, 1, now)
+        return record, journal_id, list(sole), list(activities)
 
     # --- finishing, and recovering -----------------------------------------------------------------------------------
 

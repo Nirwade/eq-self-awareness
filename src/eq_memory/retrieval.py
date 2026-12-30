@@ -123,6 +123,8 @@ class MemorySearch:
         try:
             Deletion(self).recover()
             forget.Forgetting(self).recover()
+            with self.store.transaction():  # a restored backup may hold a copy whose kept memory is deleted
+                self.store.restore_untied(self.memory._clock())
         except Exception:  # noqa: BLE001
             log.warning("an interrupted deletion could not be finished yet; it will be tried again")
 
@@ -242,9 +244,14 @@ class MemorySearch:
     def purge_expired(self, now: int | None = None, grace_ms: int = 0) -> int:
         """Delete memories expired for at least `grace_ms`. Returns how many were removed."""
         ids = self.memory.expired_memory_ids(now, grace_ms)
+        removed = 0
         for memory_id in ids:
+            record = self.store.get(memory_id)
+            if record is None or record.status is Status.DELETED:
+                continue  # already went with one tied to it (design 29)
             self.delete(memory_id, Actor.SYSTEM, DeleteReason.EXPIRED)
-        return len(ids)
+            removed += 1
+        return len(ids) if removed else 0
 
     def reembed_all(self, embedder: Embedder) -> int:
         """Move the namespace to a new embedding model. Returns vectors written."""

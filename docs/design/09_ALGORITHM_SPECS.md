@@ -212,7 +212,7 @@ Today a new value for a one-value slot (an employer) that comes only from observ
 **Tests must use the real embedding model** for the semantic matching (synonyms and rephrasings, not reworded test queries), plus an injected clock, history kept, and the ask-the-person paths.
 
 ## 10. Consolidation merge rule (M09)
-Merge two memories only if: same kind, cosine >= 0.92 (start; EXP-05), NLI entailment in **both** directions >= 0.7, and neither is protected. The older id is kept; a version is added; evidence links of both are kept; support counts add; the merge is logged and reversible for 30 days. Anything failing a condition stays separate. Compression of old episodic memories into a semantic summary requires source links and archives (never erases) the originals.
+Merge two memories only if the person says yes. **Offer** a pair only if: same kind, cosine >= 0.88 (EXP-05, D-118; was 0.92), NLI entailment in **both** directions >= 0.7, and neither is protected (design 29). The older id is kept; a version is added; evidence links of both are kept; support counts add; the merge is logged and reversible for 30 days. Anything failing a condition stays separate. Compression of old episodic memories into a semantic summary requires source links and archives (never erases) the originals.
 
 ## 11. Router escalation (M24)
 Small model for intents greeting, empathy and formatting when the message is under 120 tokens and retrieval confidence is high; large model otherwise. After the small model answers, run the checks (word limit, no diagnosis, verification layer). If a check fails, regenerate **once** with the large model; if that fails, return the safest short answer or abstain. Safety is never routed: the gate runs before routing.

@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from eq_memory import lineage, migrations, sqlite_store, trust
+from eq_memory import lineage, migrations, sqlite_store, ties, trust
 from eq_memory.export import exports_containing
 from eq_memory.model import (
     Actor,
@@ -137,7 +137,16 @@ def _walk(store: SqliteMemoryStore, request: sqlite3.Row) -> Preview:
     kept = {node for node, choice in items.items() if choice in ("kept", "copy")}
     roots = chosen if confirmed else chosen | {target}
     live = set(_live_nodes(store))
-    erase = ((roots | _fallen(store, roots)) & live) - kept if roots else set()
+    tied = store.memory_ties()
+    # What was asked for includes its merged copies and, for a summary, its originals (design 29).
+    roots = roots | {("memory", i) for i in ties.asked_for(tied, [i for k, i in roots if k == "memory"])}
+    going = roots | _fallen(store, roots) if roots else set()
+    while True:  # what fell takes its own copies and the summaries made from it
+        more = {("memory", i) for i in ties.built_from(tied, [i for k, i in going if k == "memory"])} - going
+        if not more:
+            break
+        going |= more | _fallen(store, going | more)
+    erase = (going & live) - kept
 
     messages: set[str] = set()
     for root in roots:
@@ -169,8 +178,9 @@ def held(store: SqliteMemoryStore) -> set[Node]:
     for request in sqlite_store.forget_open_requests(store.connection):
         preview = _walk(store, request)
         out |= preview.erase | preview.mentions
+    tied = store.memory_ties()
     for ids in pending_requests(store).values():  # recognised in the chat and not yet chosen (design 28)
-        for memory_id in ids:
+        for memory_id in sorted(ties.goes_with(tied, ids)):
             record = store.get(memory_id)
             if record is None or record.status is Status.DELETED:
                 continue  # forgotten another way: there is nothing left to choose, so it holds nothing
@@ -195,7 +205,7 @@ def _wipe_memories(search: MemorySearch, ids: list[str], actor: Actor) -> None:
     for memory_id in ids:
         record = search.store.get(memory_id)
         if record is not None and record.status is not Status.DELETED:
-            search.memory.delete(memory_id, actor, DeleteReason.USER_REQUESTED)
+            search.memory.delete(memory_id, actor, DeleteReason.USER_REQUESTED, tied=False)
 
 
 def _wipe_embeddings(search: MemorySearch, slots: list[int]) -> None:
@@ -398,6 +408,7 @@ class Forgetting:
         WIPES["turns"](store, turns, now)
         WIPES["embeddings"](self.search, slots)
         WIPES["memories"](self.search, memory_ids, actor)
+        store.restore_untied(now)
         store.recount_support(now)
 
         from eq_memory.delete import fingerprints, not_shared_with

@@ -46,19 +46,21 @@ def _checked(node: Node) -> Node:
 
 
 def record(store: SqliteMemoryStore, output: Node, groups: Sequence[Sequence[Node]], *, method: str, maker: str,
-           maker_version: str, at: int, contradicting: Sequence[Node] = ()) -> None:
+           maker_version: str, at: int, contradicting: Sequence[Node] = ()) -> list[str]:
     """The one writer of `lineage_links`. Each inner sequence of `groups` is one new support group. Joins the
-    caller's transaction, so an item and its links are written together or not at all."""
+    caller's transaction, so an item and its links are written together or not at all. Returns the new group ids."""
     if method not in METHODS:
         raise RuleViolation("Unknown lineage method")
     output = _checked(output)
-    rows = []
+    rows, made = [], []
     for group in groups:
         group_id = f"g:{secrets.token_hex(8)}"
+        made.append(group_id)
         rows += [(*output, *_checked(node), group_id, method, maker, maker_version, at) for node in group]
     rows += [(*output, *_checked(node), None, method, maker, maker_version, at) for node in contradicting]
     with store.transaction():
         sqlite_store.insert_lineage(store.connection, rows)
+    return made
 
 
 def mark_unknown(store: SqliteMemoryStore, node: Node, at: int) -> None:
@@ -183,6 +185,7 @@ _COLUMNS_REGISTERED = {
     "lineage_links": ("", f"link_id {_LINEAGE_COLUMNS}"),
     "lineage_unknown": ("", "kind id at"),
     "memories": ("content source_ref content_key", _MEMORY_COLUMNS),
+    "memory_merges": ("", "row_id merge_id kind kept_id other_id group_id was_status was_dont_raise at undone_at"),
     "memory_uses": ("", "memory_id used_at how"),
     "memory_versions": ("content reason", "memory_id version changed_at changed_by"),
     "evidence_link_history": ("", "history_id belief_id evidence_id role active at"),

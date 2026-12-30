@@ -80,6 +80,8 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
                 self._run(app.forget_waiting)
             elif self.path == "/api/requests":
                 self._run(app.requests_waiting)
+            elif self.path == "/api/tidy":
+                self._run(app.tidy)
             elif self.path == "/api/runs":
                 self._run(lambda: {"runs": summarise_runs(Path("experiments/runs"))})
             else:
@@ -98,6 +100,8 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
                 self._run(lambda: app.add_memory(self._body()["text"]))
             elif self.path == "/api/forget":
                 self._run(lambda: self._forget_start(self._body()))
+            elif match := re.fullmatch(r"/api/tidy/(merge|no|draft|save|undo)", self.path):
+                self._run(lambda: self._tidy(match.group(1), self._body()))
             elif match := re.fullmatch(r"/api/suggestions/(\w+)/(yes|no)", self.path):
                 self._run(lambda: (self._body(), app.answer_suggestion(match.group(1), match.group(2)))[1])
             elif match := re.fullmatch(r"/api/requests/(\w+)/(choose|dismiss|answer)", self.path):
@@ -113,6 +117,14 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
             if step == "answer":
                 return app.request_answer(ask_id, body["forget"] is True)
             return app.request_dismiss(ask_id)
+
+        def _tidy(self, step: str, body: dict):
+            if step in ("merge", "no"):
+                return app.tidy_answer(str(body["kept"]), str(body["copy"]), step == "merge")
+            if step == "undo":
+                return app.tidy_undo(int(body["id"]))
+            ids = [str(i) for i in body["ids"]]
+            return app.tidy_draft(ids) if step == "draft" else app.tidy_save(ids, str(body["text"]))
 
         def _forget_start(self, body: dict):
             return app.forget_start(str(body["kind"]), str(body["id"]))
