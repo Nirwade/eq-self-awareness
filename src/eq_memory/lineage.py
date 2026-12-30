@@ -82,13 +82,13 @@ def sources(store: SqliteMemoryStore, turn_id: str | None = None, memory_id: str
 
 def linked(store: SqliteMemoryStore, output: Node, source: Node) -> bool:
     """Whether `source` already directly supports `output`."""
-    return any(source in inputs for inputs in _support(store).get(output, {}).values())
+    return any(source in inputs for inputs in support(store).get(output, {}).values())
 
 
 # --- walking ----------------------------------------------------------------------------------------------------------
 
 
-def _support(store: SqliteMemoryStore) -> dict[Node, dict[str, set[Node]]]:
+def support(store: SqliteMemoryStore) -> dict[Node, dict[str, set[Node]]]:
     """Every supported node with its groups of inputs."""
     found: dict[Node, dict[str, set[Node]]] = {}
     for out_kind, out_id, in_kind, in_id, group in sqlite_store.lineage_support(store.connection):
@@ -111,7 +111,7 @@ def _reach(edges: dict[Node, set[Node]], start: Node) -> set[Node]:
 def descendants(store: SqliteMemoryStore, node: Node) -> set[Node]:
     """What was built on this, at any depth."""
     edges: dict[Node, set[Node]] = {}
-    for output, groups in _support(store).items():
+    for output, groups in support(store).items():
         for inputs in groups.values():
             for source in inputs:
                 edges.setdefault(source, set()).add(output)
@@ -120,20 +120,20 @@ def descendants(store: SqliteMemoryStore, node: Node) -> set[Node]:
 
 def ancestors(store: SqliteMemoryStore, node: Node) -> set[Node]:
     """What this was built on, at any depth."""
-    edges = {output: set().union(*groups.values()) for output, groups in _support(store).items()}
+    edges = {output: set().union(*groups.values()) for output, groups in support(store).items()}
     return _reach(edges, tuple(node))
 
 
 def fallen(store: SqliteMemoryStore, erased_nodes: Iterable[Node]) -> set[Node]:
     """What would have no support left without these: every one of its groups has an erased or fallen input.
     An item with no support group never falls."""
-    support = _support(store)
+    supported = support(store)
     erased = {tuple(node) for node in erased_nodes}
     gone = set(erased)
     changed = True
     while changed:
         changed = False
-        for output, groups in support.items():
+        for output, groups in supported.items():
             if output not in gone and all(inputs & gone for inputs in groups.values()):
                 gone.add(output)
                 changed = True
@@ -142,7 +142,7 @@ def fallen(store: SqliteMemoryStore, erased_nodes: Iterable[Node]) -> set[Node]:
 
 def origin_unknown(store: SqliteMemoryStore) -> set[Node]:
     """Items marked "origin unknown" that still have no support link."""
-    return sqlite_store.lineage_marks(store.connection) - set(_support(store))
+    return sqlite_store.lineage_marks(store.connection) - set(support(store))
 
 
 def unlinked(store: SqliteMemoryStore) -> set[Node]:
@@ -150,7 +150,7 @@ def unlinked(store: SqliteMemoryStore) -> set[Node]:
     live = {(kind, ident)
             for kind, (table, column, condition) in DERIVED.items()
             for ident in sqlite_store.live_ids(store.connection, table, column, condition)}
-    return live - set(_support(store)) - sqlite_store.lineage_marks(store.connection)
+    return live - set(support(store)) - sqlite_store.lineage_marks(store.connection)
 
 
 # --- the registry: what holds content ---------------------------------------------------------------------------------
@@ -203,6 +203,8 @@ _COLUMNS_REGISTERED = {
     "quarantine_memory_uses": ("", "memory_id used_at how"),
     "quarantine_memory_versions": ("content reason", "memory_id version changed_at changed_by"),
     "settings": ("value", "key"),
+    "use_limit_items": ("", "memory_id uses created_at"),
+    "use_limits": ("subject vector", "limit_id uses source_memory created_at"),
     "turns": ("text", "turn_id conv_id role at day retention erased_at erased_reason"),
 }
 _FILES_REGISTERED = (  # relative to the data folder

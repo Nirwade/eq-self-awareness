@@ -125,7 +125,7 @@ def _run(args: argparse.Namespace, memory: MemorySearch) -> int:
         )
         print(f"stored {record.memory_id} (slot {record.slot_id})")
     elif args.command == "search":
-        hits = memory.search(args.query, args.k, user_initiated=args.user_initiated,
+        hits = memory.search(args.query, args.k, user_initiated=args.user_initiated, purpose="view",
                              profile=args.profile)
         if not hits:
             print("no matches")

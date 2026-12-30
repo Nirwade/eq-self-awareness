@@ -126,7 +126,7 @@ def test_hidden_memories_need_user_initiated_search(tmp_path, backend):
 
     normal = {h.record.memory_id for h in search.search("gardening", k=10)}
     asked = {h.record.memory_id for h in search.search("gardening", k=10,
-                                                       user_initiated=True)}
+                                                       user_initiated=True, purpose="view")}
     assert normal == {visible.memory_id}
     assert asked == {visible.memory_id, quiet.memory_id, private.memory_id}
 

@@ -4,7 +4,7 @@ from eq_memory import lineage
 from eq_memory.sqlite_store import SqliteMemoryStore
 
 NEWER_TABLES = (
-    "memory_merges", "forget_items", "forget_journals", "forget_requests", "evidence_link_history", "memory_statements", "no_longer_counts", "claim_pattern_questions", "claim_candidate_evidence", "claim_candidates", "lineage_links", "lineage_unknown", "activity_checks", "activity_projects", "activity_mentions", "activity_items", "activities", "deletion_journal", "claim_history", "claim_evidence", "person_claims", "turns", "settings", "pinned_conversations")
+    "use_limits", "use_limit_items", "memory_merges", "forget_items", "forget_journals", "forget_requests", "evidence_link_history", "memory_statements", "no_longer_counts", "claim_pattern_questions", "claim_candidate_evidence", "claim_candidates", "lineage_links", "lineage_unknown", "activity_checks", "activity_projects", "activity_mentions", "activity_items", "activities", "deletion_journal", "claim_history", "claim_evidence", "person_claims", "turns", "settings", "pinned_conversations")
 
 
 def write_no_lineage(patch) -> None:

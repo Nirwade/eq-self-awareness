@@ -82,6 +82,8 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
                 self._run(app.requests_waiting)
             elif self.path == "/api/tidy":
                 self._run(app.tidy)
+            elif self.path == "/api/limits":
+                self._run(app.limits_list)
             elif self.path == "/api/runs":
                 self._run(lambda: {"runs": summarise_runs(Path("experiments/runs"))})
             else:
@@ -100,6 +102,10 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
                 self._run(lambda: app.add_memory(self._body()["text"]))
             elif self.path == "/api/forget":
                 self._run(lambda: self._forget_start(self._body()))
+            elif self.path == "/api/limits":
+                self._run(lambda: self._limit(self._body()))
+            elif match := re.fullmatch(r"/api/limits/(item/)?(\w+)/remove", self.path):
+                self._run(lambda: (self._body(), app.limit_remove(match.group(2), bool(match.group(1))))[1])
             elif match := re.fullmatch(r"/api/tidy/(merge|no|draft|save|undo)", self.path):
                 self._run(lambda: self._tidy(match.group(1), self._body()))
             elif match := re.fullmatch(r"/api/suggestions/(\w+)/(yes|no)", self.path):
@@ -125,6 +131,13 @@ def make_handler(app: ChatApp, warnings: list[str] | None = None):
                 return app.tidy_undo(int(body["id"]))
             ids = [str(i) for i in body["ids"]]
             return app.tidy_draft(ids) if step == "draft" else app.tidy_save(ids, str(body["text"]))
+
+        def _limit(self, body: dict):
+            if not isinstance(body["uses"], list):
+                raise ValueError("uses must be a list")  # noqa: TRY004  answered as a bad request
+            memory_id = body.get("id")
+            return app.limit_add(str(body.get("subject", "")), [str(u) for u in body["uses"]],
+                                 None if memory_id is None else str(memory_id))
 
         def _forget_start(self, body: dict):
             return app.forget_start(str(body["kind"]), str(body["id"]))

@@ -9,7 +9,7 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-from eq_memory import forget, lineage, pair_signals, sqlite_store
+from eq_memory import forget, limits, lineage, pair_signals, sqlite_store
 from eq_memory.model import (
     Actor,
     AuditRow,
@@ -60,7 +60,9 @@ class Consolidator:
     def suggestions(self) -> list[Suggestion]:
         """Pairs the person may want to merge, the closest first. Changes nothing."""
         held = forget.held(self.store)
-        records = sorted((r for r in self.store.iter_records() if self._open_to_change(r, held)),
+        checker = limits.Checker(self.store, self.search.embedder.embed_documents)  # no model reads a limited one
+        records = sorted((r for r in self.store.iter_records()
+                          if self._open_to_change(r, held) and not checker.reasons(("memory", r.memory_id))),
                          key=lambda r: (r.created_at, r.memory_id))
         vectors = self.store.get_embeddings([r.slot_id for r in records])
         records = [r for r in records if r.slot_id in vectors]

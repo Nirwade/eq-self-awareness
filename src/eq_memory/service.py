@@ -20,7 +20,7 @@ import time
 from collections.abc import Callable
 from dataclasses import replace
 
-from eq_memory import lineage, ties
+from eq_memory import limits, lineage, sqlite_store, ties
 from eq_memory.lifecycle import (
     GONE,
     check_window,
@@ -363,6 +363,8 @@ class MemoryService:
         updated = replace(record, status=Status.ARCHIVED, dont_raise=True,
                           updated_at=self._clock())
         with self.store.transaction():
+            if record.dont_raise and record.status is not Status.ARCHIVED:  # the person's mark, not the archive's
+                sqlite_store.add_limit_item(self.store.connection, memory_id, {"raise"}, updated.updated_at)
             self.store.replace(updated)
             self._audit(memory_id, "archived", actor, "archived_by_request")  # never the caller's words
         return updated
@@ -435,6 +437,7 @@ class MemoryService:
         now = self._clock()
         others = self.tied_to(memory_id) if tied else []
         with self.store.transaction():
+            limits.erased(self.store, [memory_id, *others], now=now)  # before the words go
             for other in others:
                 self.delete(other, actor, why, tied=False)
             self.store.purge_versions(memory_id)

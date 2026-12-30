@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from eq_memory import forget, trust
+from eq_memory import forget, limits, trust
 from eq_memory.embedding import Embedder
 from eq_memory.lifecycle import time_state
 from eq_memory.model import (
@@ -280,6 +280,7 @@ class MemorySearch:
         user_initiated: bool = False,
         now_ms: int | None = None,
         profile: str | None = None,
+        purpose=None,
     ) -> list[SearchHit]:
         """Find memories related to `query`, best first. Does not record a use.
 
@@ -288,14 +289,23 @@ class MemorySearch:
         orders the rest by relevance, adjusted by a bounded boost from
         importance and accessibility balanced by `profile` (chosen from the
         wording of the query if not given).
+
+        `purpose` says what the memories are for, so limits can be applied (design 31): None (not stated: nothing
+        limited is returned), "view" (shown to the person, no model reads them), "chat", or a set of uses.
         """
+        purpose = limits.checked_purpose(purpose)
         if k <= 0 or len(self.index) == 0:
             return []
         cfg = self.ranking
         now = self._clock() if now_ms is None else now_ms
         vector = self.embedder.embed_query(query)
         waiting = {ident for kind, ident in forget.held(self.store) if kind == "memory"}  # held, never returned
-        candidates = [c for c in self._gather(vector, max(cfg.gate, k) + len(waiting), user_initiated, now)
+        checker = limits.Checker(self.store, self.embedder.embed_documents)
+
+        def allowed(record: MemoryRecord, cosine: float) -> bool:
+            return checker.allows(record.memory_id, purpose, query, cosine)
+
+        candidates = [c for c in self._gather(vector, max(cfg.gate, k) + len(waiting), user_initiated, now, allowed)
                       if c[0].memory_id not in waiting]
         if not candidates:
             return []
@@ -324,7 +334,8 @@ class MemorySearch:
                         active_support=found["memory", h.record.memory_id].active_support) for h in best]
 
     def _gather(
-        self, vector: np.ndarray, want: int, user_initiated: bool, now: int
+        self, vector: np.ndarray, want: int, user_initiated: bool, now: int,
+        allowed: Callable[[MemoryRecord, float], bool] = lambda record, cosine: True,
     ) -> list[tuple[MemoryRecord, float]]:
         """The `want` closest visible memories with their cosine similarity."""
         fetch = max(3 * want, 30)
@@ -334,7 +345,7 @@ class MemorySearch:
             found: list[tuple[MemoryRecord, float]] = []
             for slot, cosine in raw:
                 record = records.get(slot)
-                if record is not None and self._visible(record, user_initiated, now):
+                if record is not None and self._visible(record, user_initiated, now) and allowed(record, cosine):
                     found.append((record, cosine))
                     if len(found) == want:
                         return found

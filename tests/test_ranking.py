@@ -240,7 +240,7 @@ def test_hidden_memories_stay_hidden_with_ranking(tmp_path):
                                Actor.HUMAN, dont_raise=True, importance=10)
     plain = {h.record.memory_id for h in search.search("gardening", 5, now_ms=NOW)}
     asked = {h.record.memory_id
-             for h in search.search("gardening", 5, user_initiated=True, now_ms=NOW)}
+             for h in search.search("gardening", 5, user_initiated=True, now_ms=NOW, purpose="view")}
     assert plain == {shown.memory_id}
     assert asked == {shown.memory_id, hidden.memory_id}
 

@@ -187,7 +187,7 @@ class ChatApp:
                 done["write"] = self._with_memory(lambda search: _written(search, message_id, self._writer(search).read(
                     user_text, message_id=message_id, conv_id=turn.conv_id)))
             if settings.use_memory:
-                hits = self._with_memory(lambda search: search.search(user_text, k=settings.memory_k))
+                hits = self._with_memory(lambda search: search.search(user_text, k=settings.memory_k, purpose="chat"))
                 done["facts"] = [{"id": h.record.memory_id, "text": h.record.content, "score": round(h.score, 3),
                                   "trust": str(h.trust)} for h in hits]
             done["system"], done["messages"] = build_messages(settings, payload.get("history", []), user_text,
@@ -240,6 +240,43 @@ class ChatApp:
             lambda search: search.update_content(memory_id, text.strip(), Actor.HUMAN, "edited in the chat window"))
         return {"id": record.memory_id, "text": record.content, "version": record.version}
 
+    # --- limits on use (design 31) -------------------------------------------------
+
+    def limits_list(self) -> dict:
+        def work(search):
+            from eq_memory.limits import Limits
+
+            control = Limits(search)
+
+            def text(memory_id):
+                return {"id": memory_id, "text": search.store.get(memory_id).content}
+
+            return {
+                "limits": [{"id": rule.limit_id, "subject": rule.subject, "uses": sorted(rule.uses),
+                            "covers": [text(i) for i in control.covers(rule.limit_id)]} for rule in control.list()],
+                "items": [{**text(i), "uses": sorted(uses)} for i, uses in control.items()],
+            }
+
+        return self._with_memory(work)
+
+    def limit_add(self, subject: str, uses: list[str], memory_id: str | None = None) -> dict:
+        from eq_memory.limits import Limits
+        from eq_memory.model import Actor
+
+        rule = self._with_memory(lambda search: Limits(search).add(subject, uses, Actor.HUMAN, memory_id))
+        return {"id": rule.limit_id}
+
+    def limit_remove(self, ident: str, item: bool = False) -> dict:
+        from eq_memory.limits import Limits
+        from eq_memory.model import Actor
+
+        def work(search):
+            control = Limits(search)
+            (control.remove_item if item else control.remove)(ident, Actor.HUMAN)
+            return {"done": True}
+
+        return self._with_memory(work)
+
     # --- tidying memory (design 29) ----------------------------------------------
 
     def tidy(self) -> dict:
@@ -280,11 +317,15 @@ class ChatApp:
         from eq_layer import memory_summary
 
         def texts(search):
-            from eq_memory.model import NotFound, Status
+            from eq_memory.limits import Limits
+            from eq_memory.model import NotFound, RuleViolation, Status
 
             records = [search.store.get(i) for i in ids]
             if len(records) < 2 or any(r is None or r.status is not Status.ACTIVE for r in records):
                 raise NotFound("Pick two or more memories")
+            checker = Limits(search)
+            if any(checker.blocked(("memory", i)) for i in ids):
+                raise RuleViolation("One of these has a limit on its use, so no model may read it")
             return [r.content for r in records]
 
         notes = self._with_memory(texts)

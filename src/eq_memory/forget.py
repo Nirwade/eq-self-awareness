@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from eq_memory import lineage, migrations, sqlite_store, ties, trust
+from eq_memory import limits, lineage, migrations, sqlite_store, ties, trust
 from eq_memory.export import exports_containing
 from eq_memory.model import (
     Actor,
@@ -242,6 +242,10 @@ def _wipe_candidates(store: SqliteMemoryStore, ids: list[str]) -> None:
         sqlite_store.blank_candidate(store.connection, candidate_id)
 
 
+def _wipe_limits(store: SqliteMemoryStore, memory_ids: list[str], texts: list[str], now: int) -> None:
+    limits.erased(store, memory_ids, texts, now)
+
+
 def _wipe_questions(store: SqliteMemoryStore, memory_ids: list[str], turn_ids: list[str]) -> None:
     for memory_id in memory_ids:
         store.forget_open_questions(memory_id)
@@ -252,7 +256,7 @@ def _wipe_questions(store: SqliteMemoryStore, memory_ids: list[str], turn_ids: l
 WIPES: dict[str, Callable] = {
     "memories": _wipe_memories, "embeddings": _wipe_embeddings, "index": _wipe_index, "turns": _wipe_turns,
     "claims": _wipe_claims, "activities": _wipe_activities, "candidates": _wipe_candidates,
-    "questions": _wipe_questions,
+    "questions": _wipe_questions, "limits": _wipe_limits,
 }
 
 
@@ -401,6 +405,7 @@ class Forgetting:
         journal_id = sqlite_store.forget_add_journal(
             db, found.request_id, json.dumps(memory_ids), json.dumps(by_kind["claim"]), "[]", now)
 
+        WIPES["limits"](store, memory_ids, texts, now)  # first: it reads the words that are about to go
         WIPES["candidates"](store, by_kind["candidate"])
         WIPES["questions"](store, memory_ids, turns)
         WIPES["claims"](store, by_kind["claim"], now)

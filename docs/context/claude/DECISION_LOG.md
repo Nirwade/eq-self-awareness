@@ -1397,3 +1397,19 @@ Asked on a question card. Shashi's answers, in their words:
 
 Note: design file 06 asks for 50 natural sentences; file 11 asks for at least 150 natural, hand-labelled by two people,
 in the final test set of 500. That difference is open and is settled before the EXP-01 test run.
+
+## D-120 Limits on how memories are used (T-S3-09), 2026-12-30
+
+Asked on a question card: what should EQ do in chat with a memory limited for advice, when the code cannot reliably
+tell whether a message asks for advice? Shashi chose "Answer direct questions": an advice limit still lets chat use
+the memory when the person asks about it directly.
+
+Built as `docs/design/31_LIMITS.md`: a limit is a standing rule on a subject; a direct question is judged by a word
+rule that keeps the memory out when unsure; matching uses shared words or meaning (0.48 about the subject, 0.55 asked
+about the memory, measured in `experiments/memory/limit_match/report.md`). Choices made while building, not asked:
+erasing one thing never unlimits another (the limit stays on what is left, by id); restoring a backup keeps today's
+limits; tidy suggestions leave limited memories out; a search that states no purpose returns nothing limited, so three
+older tests now say `purpose="view"`.
+
+Shashi also gave an idea for judging the goal from context:
+`docs/research/CONTEXT_DEPENDENT_MEMORY_RETRIEVAL.md` (not designed or built).

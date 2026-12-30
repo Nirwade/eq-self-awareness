@@ -538,6 +538,14 @@ def reconcile_backups(db_path: Path) -> None:
     again at the next open; until then a restore still applies the deletions to what it restores.
     """
     backups = list_backups(db_path)
+    limits = _limit_tables(db_path) if backups else None
+    for path in backups:  # a removed limit must not stay, with its words, in a copy
+        try:
+            _mirror_limits(path, limits, create=False)
+        except (sqlite3.OperationalError, OSError):
+            log.warning("a backup could not be wiped yet; it will be tried again")
+        except Exception:  # noqa: BLE001, S110  damaged: the loop below, or the next restore, deals with it
+            pass
     memory_ids = deleted_ids(db_path) if backups else []
     claim_ids = forgotten_claim_ids(db_path) if backups else []
     turns = removed_turns(db_path) if backups else []
@@ -562,6 +570,44 @@ def reconcile_backups(db_path: Path) -> None:
 
 
 # --- restore -----------------------------------------------------------------
+
+
+_LIMIT_TABLES = ("use_limits", "use_limit_items")
+
+
+def _limit_tables(path: Path) -> dict[str, list[tuple]] | None:
+    """The limits this file holds, or None if it cannot say."""
+    try:
+        with closing(connect(path)) as db:
+            if not _columns(db, "use_limits"):
+                return None
+            return {t: [tuple(r) for r in db.execute(f"SELECT * FROM {t}")] for t in _LIMIT_TABLES}
+    except (sqlite3.Error, ValueError):
+        return None
+
+
+def _mirror_limits(path: Path, tables: dict[str, list[tuple]] | None, *, create: bool) -> None:
+    """Give a copy the limits of the live file. `create` also makes the tables in an older copy."""
+    if tables is None:
+        return
+    with closing(connect(path)) as db:
+        db.execute("PRAGMA secure_delete = ON")
+        have = bool(_columns(db, "use_limits"))
+        if not have and not (create and any(tables.values())):
+            return
+        if have and all([tuple(r) for r in db.execute(f"SELECT * FROM {t}")] == rows for t, rows in tables.items()):
+            return
+        with db:
+            if not have:
+                [migration] = [m for m in load() if m.name.endswith("limits")]
+                for statement in _statements(migration.sql):
+                    db.execute(statement)
+            for table, rows in tables.items():
+                db.execute(f"DELETE FROM {table}")
+                for row in rows:
+                    db.execute(f"INSERT INTO {table} VALUES ({', '.join('?' * len(row))})", row)
+        db.execute("VACUUM")
+
 
 
 def _forget_requests(path: Path) -> list[tuple]:
@@ -658,6 +704,7 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
     mention_ids = blanked_mention_ids(db_path) if db_path.exists() else []
     details = forgotten_details(db_path) if db_path.exists() else None
     requests = _forget_requests(db_path) if db_path.exists() else []
+    limits = _limit_tables(db_path) if db_path.exists() else None
     discard_leftover(db_path)
     os.close(os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
     try:
@@ -681,6 +728,7 @@ def _swap(db_path: Path, backup_path: Path, temporary: Path, clock: Callable[[],
         apply_deletions(temporary, forgotten, forgotten_claims, turns, activity_ids, mention_ids,
                         details)  # what was deleted since the backup stays deleted
         _keep_requests(temporary, requests)  # and what was held stays held
+        _mirror_limits(temporary, limits, create=True)  # and limits stay as they are now
         if not _healthy_file(temporary):
             raise MigrationError("The restored copy did not pass its checks; nothing was changed")
         _sync(temporary)

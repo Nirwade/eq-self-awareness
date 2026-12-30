@@ -977,8 +977,41 @@ def kept_words(db: sqlite3.Connection) -> list[str]:
                "SELECT v.content FROM memory_versions v JOIN memories m USING (memory_id) WHERE m.status <> 'deleted'",
                "SELECT key || ' ' || value || ' ' || context FROM person_claims WHERE forgotten_at IS NULL",
                "SELECT name || ' ' || project || ' ' || stopped_at FROM activities WHERE forgotten_at IS NULL",
-               "SELECT text FROM activity_items", "SELECT text FROM turns WHERE text <> ''")
+               "SELECT text FROM activity_items", "SELECT text FROM turns WHERE text <> ''",
+               "SELECT subject FROM use_limits")
     return [r[0] for query in queries for r in db.execute(query)]
+
+
+# --- limits on use (the rules are in limits.py) -------------------------------
+
+
+def limit_rows(db: sqlite3.Connection) -> list[sqlite3.Row]:
+    return db.execute("SELECT limit_id, subject, vector, uses, source_memory, created_at FROM use_limits "
+                      "ORDER BY created_at, rowid").fetchall()
+
+
+def add_limit(db: sqlite3.Connection, limit_id: str, subject: str, vector: bytes, uses: str, source: str | None,
+              at: int) -> None:
+    db.execute("INSERT INTO use_limits (limit_id, subject, vector, uses, source_memory, created_at) "
+               "VALUES (?, ?, ?, ?, ?, ?)", (limit_id, subject, vector, uses, source, at))
+
+
+def delete_limit(db: sqlite3.Connection, limit_id: str) -> bool:
+    return db.execute("DELETE FROM use_limits WHERE limit_id = ?", (limit_id,)).rowcount == 1
+
+
+def limit_items(db: sqlite3.Connection) -> dict[str, set[str]]:
+    return {r[0]: set(r[1].split()) for r in db.execute("SELECT memory_id, uses FROM use_limit_items ORDER BY rowid")}
+
+
+def add_limit_item(db: sqlite3.Connection, memory_id: str, uses: set[str], at: int) -> None:
+    merged = uses | limit_items(db).get(memory_id, set())
+    db.execute("INSERT OR REPLACE INTO use_limit_items (memory_id, uses, created_at) VALUES (?, ?, ?)",
+               (memory_id, " ".join(sorted(merged)), at))
+
+
+def delete_limit_item(db: sqlite3.Connection, memory_id: str) -> bool:
+    return db.execute("DELETE FROM use_limit_items WHERE memory_id = ?", (memory_id,)).rowcount == 1
 
 
 # --- trust status (the rules are in trust.py) ---------------------------------
