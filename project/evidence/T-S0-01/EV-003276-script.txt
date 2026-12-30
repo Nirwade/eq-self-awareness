@@ -1,0 +1,5 @@
+$ script project_runtime/checks/git_clean.py
+(exit 1, 0.0s)
+
+uncommitted (excluding runtime-managed files): [' M project/dashboard_checks.jsonl']
+tracked files under the private-data folder: none
