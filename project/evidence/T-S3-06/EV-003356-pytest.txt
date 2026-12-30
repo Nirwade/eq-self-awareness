@@ -1,0 +1,4 @@
+$ pytest tests/test_self_awareness.py tests/test_core_hardening.py -q
+(exit 0, 0.4s)
+
+...............................................                          [100%]
