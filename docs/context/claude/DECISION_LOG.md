@@ -1413,3 +1413,16 @@ older tests now say `purpose="view"`.
 
 Shashi also gave an idea for judging the goal from context:
 `docs/research/CONTEXT_DEPENDENT_MEMORY_RETRIEVAL.md` (not designed or built).
+
+## D-121 Sources for the state table (T-S3-05), 2026-12-30
+
+Asked on a question card how to source the prototype's table. Shashi chose "Check real research" and added, in their
+words: "Find published scientific studies. Read their abstracts/summaries. Cite the research supporting each
+individual statement. Remove or flag statements that lack evidence. Show the revised table for approval."
+
+The table was shown (`docs/research/AFFECT_IMPACT_SOURCES.md`): A, tested on a mood; B, a link between people only;
+C, removed. Asked which lines EQ may use, Shashi answered: "A and labelled B".
+
+Built as `docs/design/32_EVALUATE.md`. Choices made while building, not asked: a pattern is a confirmed
+`recurring_feeling` claim in the evolving or stable layer; the two reply rules that hung on removed sentences now hang
+on the state, so replies do not change.

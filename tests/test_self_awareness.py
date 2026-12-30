@@ -75,26 +75,23 @@ def _state(text):
 
 
 def test_evaluate_one_bad_day_is_not_a_pattern():
-    impact = evaluate.evaluate(_state("I feel very stressed and overwhelmed"), (), today=10)
+    impact = evaluate.evaluate(_state("I feel very stressed and overwhelmed"), frozenset())
     assert not impact.is_pattern and impact.reasoning_risks
 
 
-def test_evaluate_pattern_needs_separate_days_not_repeats_on_one_day():
+def test_evaluate_pattern_comes_from_the_patterns_given_not_from_counting_days():
     state = _state("I feel very stressed and overwhelmed")
-    same_day = tuple(PastEstimate("stress", 10) for _ in range(5))
-    assert not evaluate.evaluate(state, same_day, today=10).is_pattern
-    three_days = (PastEstimate("stress", 8), PastEstimate("stress", 9))
-    assert evaluate.evaluate(state, three_days, today=10).is_pattern
+    assert not evaluate.evaluate(state, frozenset()).is_pattern
+    assert evaluate.evaluate(state, frozenset({"stress"})).is_pattern
 
 
 def test_evaluate_other_states_do_not_count_towards_a_pattern():
     state = _state("I feel very stressed and overwhelmed")
-    history = (PastEstimate("joy", 1), PastEstimate("joy", 2), PastEstimate("joy", 3))
-    assert not evaluate.evaluate(state, history, today=10).is_pattern
+    assert not evaluate.evaluate(state, frozenset({"joy"})).is_pattern
 
 
 def test_evaluate_weak_evidence_says_so():
-    impact = evaluate.evaluate(_state("what time is it"), ())
+    impact = evaluate.evaluate(_state("what time is it"), frozenset())
     assert impact.reasoning_risks == () and "Not enough" in impact.note
     assert not impact.is_pattern
 
@@ -125,7 +122,7 @@ def test_stages_refuse_to_run_out_of_order():
     with pytest.raises(ValueError):
         analyze.run(SelfRecord())
     with pytest.raises(ValueError):
-        evaluate.run(SelfRecord())
+        evaluate.run(SelfRecord(), frozenset())
     with pytest.raises(ValueError):
         adjust.run(SelfRecord())
 
@@ -133,27 +130,28 @@ def test_stages_refuse_to_run_out_of_order():
 # ---- Pipeline
 def test_pipeline_runs_all_five_stages_in_order():
     p = SelfAwarenessPipeline()
-    rec = p.run("I feel very stressed, my boss moved the deadline", memories=["tired lately"], today=10)
+    rec = p.run("I feel very stressed, my boss moved the deadline", memories=["tired lately"])
     assert rec.observation and rec.state and rec.causes is not None and rec.impact and rec.plan
     assert [m for m, _ in p.bus.history][1:] == ["observe", "recognize", "analyze", "evaluate", "adjust"]
 
 
 def test_pipeline_gives_same_answer_as_calling_the_modules_by_hand():
     text, mem = "I feel anxious about the doctor", ["pain last week"]
-    piped = SelfAwarenessPipeline().run(text, memories=mem, today=3)
+    piped = SelfAwarenessPipeline().run(text, memories=mem)
     r = SelfRecord()
     r = observe.run(r, text, None, mem, 0)
     r = recognize.run(r)
     r = analyze.run(r)
-    r = evaluate.run(r, 3)
+    r = evaluate.run(r, frozenset())
     r = adjust.run(r)
     assert piped == r
 
 
-def test_pipeline_pattern_uses_history_and_unknown_input_is_safe():
+def test_pipeline_pattern_is_passed_in_and_unknown_input_is_safe():
     p = SelfAwarenessPipeline()
     hist = [PastEstimate("stress", 1), PastEstimate("stress", 5)]
-    rec = p.run("I feel very stressed and overwhelmed", history=hist, today=9)
+    assert not p.run("I feel very stressed and overwhelmed", history=hist).impact.is_pattern
+    rec = p.run("I feel very stressed and overwhelmed", patterns=frozenset({"stress"}))
     assert rec.impact.is_pattern
     quiet = p.run("what time is it")
     assert quiet.state.label == "unknown" and quiet.plan.tone == "neutral"

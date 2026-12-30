@@ -13,7 +13,8 @@ from .model import (
            SourceType,
            confidence,
 )
+from .patterns import confirmed_feelings
 from .service import PersonModel
 
 __all__ = ["Candidate", "CandidateEvidence", "CandidateStatus", "Claim", "ClaimStatus", "EvidenceRow", "HistoryRow", "Layer", "PersonModel", "Polarity", "SourceType",
-           "confidence"]
+           "confidence", "confirmed_feelings"]

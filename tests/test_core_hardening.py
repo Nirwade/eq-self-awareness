@@ -109,8 +109,9 @@ def test_pipeline_takes_time_from_the_injected_clock():
     p = SelfAwarenessPipeline(clock=clock)
     assert p.run("I feel stressed").observation.timestamp == clock.now_ms()
     history = [PastEstimate("stress", 3, "user_reported"), PastEstimate("stress", 4, "user_reported")]
-    assert p.run("I feel stressed", history=history).impact.is_pattern  # today (day 5) came from the clock
-    assert not SelfAwarenessPipeline().run("I feel stressed", history=history).impact.is_pattern
+    # T-S3-05: counting days (history plus the clock's today) no longer makes a pattern; it is passed in
+    assert not p.run("I feel stressed", history=history).impact.is_pattern
+    assert p.run("I feel stressed", patterns=frozenset({"stress"})).impact.is_pattern
     assert p.run("I feel stressed", now=3).observation.timestamp == 3
     assert SelfAwarenessPipeline().run("I feel stressed").observation.timestamp == 0
 

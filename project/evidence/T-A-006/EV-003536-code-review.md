@@ -1,0 +1,1 @@
+T-A-006 re-review: only eq_person/__init__.py gained one export (confirmed_feelings, read only) since my last review; no change to its stored data, deletion or promised behaviour. Its tests pass. No serious findings.

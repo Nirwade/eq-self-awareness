@@ -31,9 +31,9 @@ def _plan(state: StateEstimate, impact: Impact) -> ResponsePlan:
     heavy = state.label in ("stress", "anxiety", "sadness", "anger")
     if heavy:
         rules.append("Keep it short and simple; one next step at a time.")
-    if "may overestimate risks" in impact.reasoning_risks:
+    if state.label == "anxiety":
         rules.append("Offer facts before reassurance.")
-    if "may over-commit" in impact.reasoning_risks:
+    if state.label == "joy":
         rules.append("Gently check capacity before agreeing to more.")
     if impact.is_pattern:
         rules.append("Mention the pattern only as a question, and only if the person is open to it.")

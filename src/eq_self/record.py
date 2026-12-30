@@ -39,11 +39,20 @@ class CauseHypothesis:
 
 
 @dataclass(frozen=True)
+class Citation:
+    line: str                    # the sentence it backs, word for word
+    tier: str                    # "tested" on a mood, or a "link" between people only
+    source: str                  # authors and year
+    link: str
+
+
+@dataclass(frozen=True)
 class Impact:
     reasoning_risks: tuple[str, ...]
     behaviour_risks: tuple[str, ...]
     is_pattern: bool             # True only with sustained evidence over time
     note: str
+    sources: tuple[Citation, ...] = ()
 
 
 @dataclass(frozen=True)

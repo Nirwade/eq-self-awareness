@@ -1,0 +1,1 @@
+T-S1-01 re-review after T-S3-05: pipeline.py now takes patterns instead of today, adjust.py keys two rules on the state. Probed and ran its tests (clock, bus and ports, prompt and reply rules): behaviour kept. No serious findings.

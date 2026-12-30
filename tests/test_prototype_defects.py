@@ -7,7 +7,7 @@ import math
 import pytest
 
 from eq_core import Bus, Distribution, Signal
-from eq_self import SelfAwarenessPipeline, evaluate
+from eq_self import SelfAwarenessPipeline
 from eq_self.record import PastEstimate
 
 
@@ -65,10 +65,9 @@ def test_bus_history_is_bounded():
     assert isinstance(p.bus, Bus)
 
 
-@pytest.mark.xfail(strict=True, reason="D14: AI-inferred history counts as evidence of a pattern (spec 09 section 9, T-S3-05)")
-def test_ai_inferred_history_alone_does_not_make_a_pattern():
-    history = (PastEstimate("stress", 1, "ai_inferred"), PastEstimate("stress", 2, "ai_inferred"))
-    assert evaluate.is_pattern("stress", history, today=3) is False
+def test_ai_inferred_history_alone_does_not_make_a_pattern():  # D14, fixed by T-S3-05
+    history = [PastEstimate("stress", 1, "ai_inferred"), PastEstimate("stress", 2, "ai_inferred"), PastEstimate("stress", 3, "ai_inferred")]
+    assert SelfAwarenessPipeline().run("I feel stressed", history=history).impact.is_pattern is False
 
 
 @pytest.mark.xfail(strict=True, reason="D15: repeating a word inflates its score (spec 09 section 2.5, T-S3-03)")
