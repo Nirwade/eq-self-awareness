@@ -1442,3 +1442,30 @@ on the state, so replies do not change.
   (164 / 68 / 68), and the names_feeling field.
 - Still open: design 11 asks for at least 150 natural sentences labelled by two people and a test set of 500 from at
   least 40 templates. affect_v1 has a 68-sentence test split from 17 templates. To be settled before the EXP-01 test run.
+
+## D-123 Grow the emotion test set before X-01 (Shashi, 2026-12-31)
+
+- Question "Run X-01 as a pilot now, or grow the test set first?" Answer: "Grow test set first".
+- Target from docs/design/11: a test set of 500 items, at least 150 of them natural and labelled by hand by two
+  people, from at least 40 templates.
+- affect_v1 stays as verified. The larger set is a new version (affect_v2). X-01 waits for it. Nothing has been tuned
+  or run on affect_v1.
+- Open: who the second labeller is, and whether the 50 public sentences were hand-written.
+
+## D-124 First filled labelling sheet is a self-relabel (Shashi, 2026-12-31)
+
+- A filled sheet signed "SN" was pasted in chat. Question "Did you fill in that sheet yourself, or did another
+  person?": "I filled it". It does not count as the second labeller.
+- Against the first labels: 25 of 50 agree (Cohen's kappa 0.41); 6 answers are outside the seven words. Most
+  differences: another person's or a quoted feeling given as the writer's, and sarcasm.
+- The original labels are unchanged. Claude added two examples and a one-word instruction to the sheet (not
+  separately approved). An independent second labeller is still needed.
+- Not yet answered: whether the 50 public sentences were written by Shashi or drafted by an AI tool.
+
+## D-125 Correction to D-124: the sheet was filled by another person (Shashi, 2026-12-31)
+
+- Shashi: "sorry it was soomeone else". This replaces "I filled it" in D-124: the sheet is the second labeller's
+  first pass. It was signed "SN", which are also Shashi's initials.
+- Agreement with the first labels is 25 of 50 (Cohen's kappa 0.41). This is low. The labels are not yet settled:
+  disagreements must be resolved, or the sheet redone with the clearer instructions, before these 50 are used as
+  two-person labelled items.
