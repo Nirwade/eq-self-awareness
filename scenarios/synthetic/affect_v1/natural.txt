@@ -1,0 +1,62 @@
+# 50 natural sentences for the emotion test (T-S3-01). Provided by Shashi, pasted in chat 2026-12-30.
+# One sentence per line:   label | kind | sentence | mentioned_emotion
+# label: how the WRITER feels. mentioned_emotion: another person's or a denied feeling, else -
+# label: stress, anxiety, sadness, anger, joy, calm, none
+# kind:  plain, someone_else, quoted, negation, sarcastic, look_alike
+# Made-up only: this file is public.
+
+joy | plain | I was excited when my friends agreed to try the restaurant I had chosen. | -
+stress | plain | I felt pressured when everyone waited for me to decide what to order. | -
+anger | plain | I was irritated when my friend kept interrupting me. | -
+anxiety | plain | I started worrying when the waiter looked confused by my order. | -
+sadness | plain | I felt disappointed when the evening turned out nothing like I expected. | -
+calm | plain | I felt relaxed when everyone finally settled down. | -
+joy | plain | The first bite of the meal made me genuinely happy. | -
+stress | plain | I struggled to explain what I wanted while everyone watched. | -
+anger | plain | I was frustrated that my friend kept questioning my choices. | -
+anxiety | plain | I became nervous when the waiter asked me to repeat everything. | -
+sadness | plain | I felt embarrassed remembering how confidently I had spoken earlier. | -
+calm | plain | I took a deep breath and continued the conversation. | -
+joy | plain | I loved sharing my favourite food with my friends. | -
+stress | plain | I had too many things to manage at the table. | -
+anger | plain | I hated being made fun of in front of everyone. | -
+anxiety | plain | I was afraid that I might say something inappropriate. | -
+sadness | plain | I felt miserable when nobody understood what I was trying to explain. | -
+calm | plain | I was comfortable letting everyone choose their own meal. | -
+joy | plain | We laughed together when the misunderstanding was finally explained. | -
+none | plain | The restaurant served several different kinds of curry. | -
+
+none | someone_else | My friend looked nervous when the waiter asked him to order. | anxiety
+none | someone_else | My sister was delighted when she discovered her favourite dish on the menu. | joy
+none | someone_else | The customer became furious when his order arrived late. | anger
+none | someone_else | My friend seemed disappointed that nobody appreciated his recommendation. | sadness
+none | someone_else | The waiter remained relaxed despite the confusion at the table. | calm
+none | someone_else | My colleague looked overwhelmed when everyone asked him questions at once. | stress
+
+none | quoted | He said, "Stop questioning everything I do." | anger
+none | quoted | She whispered, "What if I embarrass myself?" | anxiety
+none | quoted | My friend shouted, "This is the best meal I've ever had!" | joy
+none | quoted | He said, "I just wanted everyone to enjoy the evening." | sadness
+none | quoted | She told me, "I can't handle all these decisions right now." | stress
+none | quoted | The waiter replied, "Take your time; there's no rush." | calm
+
+calm | negation | I was not worried about what anyone thought of my food choices. | anxiety
+joy | negation | I couldn't stop smiling when everyone enjoyed the meal. | -
+none | negation | I was not angry when my friend disagreed with me. | anger
+none | negation | I wasn't afraid to ask the waiter to explain the menu. | anxiety
+none | negation | I didn't feel disappointed when we changed restaurants. | sadness
+none | negation | I did not order anything from the dessert menu. | -
+
+anger | sarcastic | Wonderful, another person explaining how I should order my own food. | -
+stress | sarcastic | Just perfect, because apparently I needed one more problem tonight. | -
+anxiety | sarcastic | Great, now everyone is staring at me; exactly what I wanted. | -
+sadness | sarcastic | What a fantastic evening, I could not possibly be having more fun. | -
+joy | sarcastic | Oh, terrible food, I suppose I'll have to eat another plate. | -
+none | sarcastic | Brilliant, the restaurant has chairs and tables; what an unexpected discovery. | -
+
+none | look_alike | The waiter looked at the menu and asked for another copy. | -
+none | look_alike | The word "anxiety" appeared in the psychology textbook. | -
+none | look_alike | My friend said the restaurant was stressful to pronounce because of its long name. | -
+none | look_alike | The curry was so hot that the temperature display showed thirty degrees. | -
+none | look_alike | The comedian used the word "sadness" while explaining the meaning of a German word. | -
+none | look_alike | He looked dead tired after working a twelve-hour shift. | -

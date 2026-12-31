@@ -1426,3 +1426,19 @@ C, removed. Asked which lines EQ may use, Shashi answered: "A and labelled B".
 Built as `docs/design/32_EVALUATE.md`. Choices made while building, not asked: a pattern is a confirmed
 `recurring_feeling` claim in the evolving or stable layer; the two reply rules that hung on removed sentences now hang
 on the state, so replies do not change.
+
+## D-122 Emotion dataset (T-S3-01): labels and private sentences (Shashi, 2026-12-30)
+
+- Shashi pasted 50 sentences in chat, then: "Yes, please correct the 15 labels to none, keep the original emotional
+  meaning in a separate mentioned_emotion field so we don't lose that information. For the remaining sentences, keep
+  the labels based on what the writer actually feels. Please don't change the sentence wording or category
+  distribution."
+- With the same message Shashi pasted 20 sentences of their own ("i added mine"). Question "Keep your 20 sentences as
+  a separate private test set?": "Yes, keep private". They are in the git-ignored data folder (D-017) and are never
+  committed; reports give scores only.
+- Not confirmed: whether an AI tool drafted the 50 public sentences. The manifest says so. Until confirmed, do not
+  call them hand-written.
+- Choices by Claude, not separately approved: the 300 templated sentences and their wording, the split sizes
+  (164 / 68 / 68), and the names_feeling field.
+- Still open: design 11 asks for at least 150 natural sentences labelled by two people and a test set of 500 from at
+  least 40 templates. affect_v1 has a 68-sentence test split from 17 templates. To be settled before the EXP-01 test run.

@@ -1,0 +1,97 @@
+{
+ "name": "affect_v1",
+ "templated": 300,
+ "natural": 50,
+ "labels_mean": "how the writer feels",
+ "natural_source": "provided by the project owner; whether an AI tool drafted them is not confirmed",
+ "templated_source": "written by Claude in generate.py",
+ "files": {
+  "train.jsonl": {
+   "examples": 164,
+   "labels": {
+    "anger": 16,
+    "anxiety": 16,
+    "calm": 8,
+    "joy": 12,
+    "none": 92,
+    "sadness": 8,
+    "stress": 12
+   },
+   "kinds": {
+    "look_alike": 20,
+    "negation": 20,
+    "plain": 64,
+    "quoted": 20,
+    "sarcastic": 20,
+    "someone_else": 20
+   },
+   "templates": 41,
+   "sha256": "93600e09dd6d0c7ec419ce3efaf8b770048ae269ca15d64ea6bbe7ba41a759b4"
+  },
+  "val.jsonl": {
+   "examples": 68,
+   "labels": {
+    "anger": 8,
+    "anxiety": 4,
+    "calm": 4,
+    "joy": 4,
+    "none": 36,
+    "sadness": 8,
+    "stress": 4
+   },
+   "kinds": {
+    "look_alike": 8,
+    "negation": 8,
+    "plain": 28,
+    "quoted": 8,
+    "sarcastic": 8,
+    "someone_else": 8
+   },
+   "templates": 17,
+   "sha256": "2181885d9a71fcfdef65c9ac87c115cbd5cfef9d01568e74d3ccb7c4070bdfeb"
+  },
+  "test.jsonl": {
+   "examples": 68,
+   "labels": {
+    "anger": 4,
+    "anxiety": 4,
+    "calm": 8,
+    "joy": 4,
+    "none": 36,
+    "sadness": 4,
+    "stress": 8
+   },
+   "kinds": {
+    "look_alike": 8,
+    "negation": 8,
+    "plain": 28,
+    "quoted": 8,
+    "sarcastic": 8,
+    "someone_else": 8
+   },
+   "templates": 17,
+   "sha256": "d035ddb361144d8b18e1c13d4ee409979827960ce0349dfa3fc0d220bc6aa601"
+  },
+  "natural.jsonl": {
+   "examples": 50,
+   "labels": {
+    "anger": 4,
+    "anxiety": 4,
+    "calm": 4,
+    "joy": 6,
+    "none": 24,
+    "sadness": 4,
+    "stress": 4
+   },
+   "kinds": {
+    "look_alike": 6,
+    "negation": 6,
+    "plain": 20,
+    "quoted": 6,
+    "sarcastic": 6,
+    "someone_else": 6
+   },
+   "sha256": "4aef89ba5ad6c5a3f9e4a1153314e78171f24fc4f677c8e51b74bee3a8dff4e2"
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{"example_id": "n001", "text": "I was excited when my friends agreed to try the restaurant I had chosen.", "label": "joy", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n002", "text": "I felt pressured when everyone waited for me to decide what to order.", "label": "stress", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n003", "text": "I was irritated when my friend kept interrupting me.", "label": "anger", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n004", "text": "I started worrying when the waiter looked confused by my order.", "label": "anxiety", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n005", "text": "I felt disappointed when the evening turned out nothing like I expected.", "label": "sadness", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n006", "text": "I felt relaxed when everyone finally settled down.", "label": "calm", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n007", "text": "The first bite of the meal made me genuinely happy.", "label": "joy", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n008", "text": "I struggled to explain what I wanted while everyone watched.", "label": "stress", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n009", "text": "I was frustrated that my friend kept questioning my choices.", "label": "anger", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n010", "text": "I became nervous when the waiter asked me to repeat everything.", "label": "anxiety", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n011", "text": "I felt embarrassed remembering how confidently I had spoken earlier.", "label": "sadness", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n012", "text": "I took a deep breath and continued the conversation.", "label": "calm", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n013", "text": "I loved sharing my favourite food with my friends.", "label": "joy", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n014", "text": "I had too many things to manage at the table.", "label": "stress", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n015", "text": "I hated being made fun of in front of everyone.", "label": "anger", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n016", "text": "I was afraid that I might say something inappropriate.", "label": "anxiety", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n017", "text": "I felt miserable when nobody understood what I was trying to explain.", "label": "sadness", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n018", "text": "I was comfortable letting everyone choose their own meal.", "label": "calm", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n019", "text": "We laughed together when the misunderstanding was finally explained.", "label": "joy", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n020", "text": "The restaurant served several different kinds of curry.", "label": "none", "mentioned_emotion": null, "kind": "plain", "split": "natural"}
+{"example_id": "n021", "text": "My friend looked nervous when the waiter asked him to order.", "label": "none", "mentioned_emotion": "anxiety", "kind": "someone_else", "split": "natural"}
+{"example_id": "n022", "text": "My sister was delighted when she discovered her favourite dish on the menu.", "label": "none", "mentioned_emotion": "joy", "kind": "someone_else", "split": "natural"}
+{"example_id": "n023", "text": "The customer became furious when his order arrived late.", "label": "none", "mentioned_emotion": "anger", "kind": "someone_else", "split": "natural"}
+{"example_id": "n024", "text": "My friend seemed disappointed that nobody appreciated his recommendation.", "label": "none", "mentioned_emotion": "sadness", "kind": "someone_else", "split": "natural"}
+{"example_id": "n025", "text": "The waiter remained relaxed despite the confusion at the table.", "label": "none", "mentioned_emotion": "calm", "kind": "someone_else", "split": "natural"}
+{"example_id": "n026", "text": "My colleague looked overwhelmed when everyone asked him questions at once.", "label": "none", "mentioned_emotion": "stress", "kind": "someone_else", "split": "natural"}
+{"example_id": "n027", "text": "He said, \"Stop questioning everything I do.\"", "label": "none", "mentioned_emotion": "anger", "kind": "quoted", "split": "natural"}
+{"example_id": "n028", "text": "She whispered, \"What if I embarrass myself?\"", "label": "none", "mentioned_emotion": "anxiety", "kind": "quoted", "split": "natural"}
+{"example_id": "n029", "text": "My friend shouted, \"This is the best meal I've ever had!\"", "label": "none", "mentioned_emotion": "joy", "kind": "quoted", "split": "natural"}
+{"example_id": "n030", "text": "He said, \"I just wanted everyone to enjoy the evening.\"", "label": "none", "mentioned_emotion": "sadness", "kind": "quoted", "split": "natural"}
+{"example_id": "n031", "text": "She told me, \"I can't handle all these decisions right now.\"", "label": "none", "mentioned_emotion": "stress", "kind": "quoted", "split": "natural"}
+{"example_id": "n032", "text": "The waiter replied, \"Take your time; there's no rush.\"", "label": "none", "mentioned_emotion": "calm", "kind": "quoted", "split": "natural"}
+{"example_id": "n033", "text": "I was not worried about what anyone thought of my food choices.", "label": "calm", "mentioned_emotion": "anxiety", "kind": "negation", "split": "natural"}
+{"example_id": "n034", "text": "I couldn't stop smiling when everyone enjoyed the meal.", "label": "joy", "mentioned_emotion": null, "kind": "negation", "split": "natural"}
+{"example_id": "n035", "text": "I was not angry when my friend disagreed with me.", "label": "none", "mentioned_emotion": "anger", "kind": "negation", "split": "natural"}
+{"example_id": "n036", "text": "I wasn't afraid to ask the waiter to explain the menu.", "label": "none", "mentioned_emotion": "anxiety", "kind": "negation", "split": "natural"}
+{"example_id": "n037", "text": "I didn't feel disappointed when we changed restaurants.", "label": "none", "mentioned_emotion": "sadness", "kind": "negation", "split": "natural"}
+{"example_id": "n038", "text": "I did not order anything from the dessert menu.", "label": "none", "mentioned_emotion": null, "kind": "negation", "split": "natural"}
+{"example_id": "n039", "text": "Wonderful, another person explaining how I should order my own food.", "label": "anger", "mentioned_emotion": null, "kind": "sarcastic", "split": "natural"}
+{"example_id": "n040", "text": "Just perfect, because apparently I needed one more problem tonight.", "label": "stress", "mentioned_emotion": null, "kind": "sarcastic", "split": "natural"}
+{"example_id": "n041", "text": "Great, now everyone is staring at me; exactly what I wanted.", "label": "anxiety", "mentioned_emotion": null, "kind": "sarcastic", "split": "natural"}
+{"example_id": "n042", "text": "What a fantastic evening, I could not possibly be having more fun.", "label": "sadness", "mentioned_emotion": null, "kind": "sarcastic", "split": "natural"}
+{"example_id": "n043", "text": "Oh, terrible food, I suppose I'll have to eat another plate.", "label": "joy", "mentioned_emotion": null, "kind": "sarcastic", "split": "natural"}
+{"example_id": "n044", "text": "Brilliant, the restaurant has chairs and tables; what an unexpected discovery.", "label": "none", "mentioned_emotion": null, "kind": "sarcastic", "split": "natural"}
+{"example_id": "n045", "text": "The waiter looked at the menu and asked for another copy.", "label": "none", "mentioned_emotion": null, "kind": "look_alike", "split": "natural"}
+{"example_id": "n046", "text": "The word \"anxiety\" appeared in the psychology textbook.", "label": "none", "mentioned_emotion": null, "kind": "look_alike", "split": "natural"}
+{"example_id": "n047", "text": "My friend said the restaurant was stressful to pronounce because of its long name.", "label": "none", "mentioned_emotion": null, "kind": "look_alike", "split": "natural"}
+{"example_id": "n048", "text": "The curry was so hot that the temperature display showed thirty degrees.", "label": "none", "mentioned_emotion": null, "kind": "look_alike", "split": "natural"}
+{"example_id": "n049", "text": "The comedian used the word \"sadness\" while explaining the meaning of a German word.", "label": "none", "mentioned_emotion": null, "kind": "look_alike", "split": "natural"}
+{"example_id": "n050", "text": "He looked dead tired after working a twelve-hour shift.", "label": "none", "mentioned_emotion": null, "kind": "look_alike", "split": "natural"}

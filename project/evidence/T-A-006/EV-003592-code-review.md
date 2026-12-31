@@ -1,0 +1,1 @@
+T-A-006 re-review after T-S3-01's new files: none of its 15 review files differ from HEAD (git diff empty). The new files (tests/test_affect_dataset.py, scenarios/synthetic/affect_v1/) are not read by project_runtime, the dashboard or its tests; the only 'scenarios' match is a comment in experiments.py. Its four test files pass (117). No serious findings.
